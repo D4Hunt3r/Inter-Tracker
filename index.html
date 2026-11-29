@@ -507,7 +507,14 @@ label.ms-pill.tick{animation:tick .38s ease-out}
  .syl-hero-note{display:none}
 }
 .gap-x-3{column-gap:.75rem}.items-stretch{align-items:stretch}.mb-2\.5{margin-bottom:.625rem}
-@media(min-width:640px){.sm\:flex{display:flex}.sm\:gap-6{gap:1.5rem}.sm\:items-center{align-items:center}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}}
+@media(min-width:640px){.sm\:flex{display:flex}.sm\:gap-6{gap:1.5rem}.sm\:items-center{align-items:center}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-xl{font-size:1.25rem;line-height:1.75rem}.sm\:col-span-2{grid-column:span 2/span 2}}
+/* ---- v12.0 Integrity Audit Ledger, Custom Milestones & Universal Branding ---- */
+.aud-row{display:grid;gap:.35rem;padding:.65rem .75rem;border-radius:var(--rad-sub,12px);border:1px solid var(--line);border-left:3.5px solid var(--warn);background:var(--sub)}
+.aud-row.slack{border-left-color:var(--bad);background:color-mix(in srgb,var(--badbg) 35%,var(--sub))}
+.aud-row.recl{border-left-color:var(--good);opacity:.78}
+.ms-ed-row{display:grid;grid-template-columns:minmax(0,1fr) 5.8rem;gap:.4rem;align-items:center}
+.sub-add-row{display:flex;align-items:center;gap:.35rem}
+.sub-add-row>select{flex:1;min-width:0}.justify-end{justify-content:flex-end}
 </style>
 </head>
 <body>
@@ -516,11 +523,11 @@ label.ms-pill.tick{animation:tick .38s ease-out}
 <header id="hdr" class="wrap mx-auto px-4 pt-4">
   <div class="hdr-top flex items-center justify-between gap-3 flex-wrap">
     <div class="brand-box flex items-center gap-2.5 min-w-0">
-      <span class="brand-mark" aria-hidden="true">CA</span>
+      <span class="brand-mark" id="brand-badge" aria-hidden="true">CA</span>
       <div class="min-w-0">
         <div class="flex items-center gap-2 flex-wrap">
-          <h1 class="text-base sm:text-lg font-bold leading-tight">CA INTERMEDIATE</h1>
-          <span class="attempt-pill">SEP 2027</span>
+          <h1 class="text-base sm:text-lg font-bold leading-tight" id="brand-title">CA INTERMEDIATE</h1>
+          <span class="attempt-pill" id="brand-pill">SEP 2027</span>
         </div>
       </div>
     </div>
@@ -559,6 +566,79 @@ label.ms-pill.tick{animation:tick .38s ease-out}
 /* ===== Constants (canonical ICAI subjects live in code, never trusted from backups) ===== */
 const KEY = 'ca_inter_tracker_v1', SCHEMA = 6, MAX_IMPORT = 5 * 1024 * 1024, MAXN = 100, MAXR = 500, TRASH_DAYS = 30, SNAP = KEY + '_pre_merge_backup';
 const COLORS = ['#7c83ff', '#a78bfa', '#38bdf8', '#34d399', '#fbbf24', '#f472b6', '#2dd4bf'];
+const MILESTONES = ['Lectures', 'Study Material Questions', 'RTP/MTP', 'Short Notes'];
+const MILESTONE_SHORT = ['Lec', 'SM', 'RTP', 'Notes'];
+const DEFAULT_MS = MILESTONES.map((name, i) => ({ name, short: MILESTONE_SHORT[i] }));
+const MS_PRESETS = [
+  { id: 'ca', name: 'CA / Exam (4)', items: [{ name: 'Lectures', short: 'Lec' }, { name: 'Study Material Questions', short: 'SM' }, { name: 'RTP/MTP', short: 'RTP' }, { name: 'Short Notes', short: 'Notes' }] },
+  { id: 'uni', name: 'College / Theory (4)', items: [{ name: 'Classes', short: 'Cls' }, { name: 'Readings', short: 'Read' }, { name: 'PYQs / Assignments', short: 'PYQ' }, { name: 'Revision Notes', short: 'Notes' }] },
+  { id: 'skill', name: 'Skill / Coding (3)', items: [{ name: 'Learn Concept', short: 'Learn' }, { name: 'Build / Practice', short: 'Build' }, { name: 'Review & Docs', short: 'Rev' }] },
+  { id: 'res', name: 'Research / Reading (2)', items: [{ name: 'Research / Read', short: 'Read' }, { name: 'Summary Notes', short: 'Notes' }] },
+  { id: 'simple', name: 'Simple Check (1)', items: [{ name: 'Completed', short: 'Done' }] }
+];
+const BRAND_DEF = () => ({
+  title: 'CA INTERMEDIATE', badge: 'CA', pill: 'SEP 2027',
+  group1: 'Group I', group2: 'Group II', groupOther: 'Other & Custom',
+  examStart: 14, examEnd: 17, examLabel: 'Exam Window',
+  passPct: 40, aggPct: 50, exemptPct: 60, showSim: true
+});
+const WORKSPACE_PRESETS = [
+  { id: 'ca_inter', name: 'CA Intermediate', desc: 'Group I / II · 2–5 PM · 40/50/60%', cfg: { title: 'CA INTERMEDIATE', badge: 'CA', pill: 'SEP 2027', group1: 'Group I', group2: 'Group II', groupOther: 'Other & Custom', examStart: 14, examEnd: 17, examLabel: 'ICAI Exam Window', passPct: 40, aggPct: 50, exemptPct: 60, showSim: true } },
+  { id: 'ca_final', name: 'CA Final', desc: 'Group I / II · 2–5 PM · 40/50/60%', cfg: { title: 'CA FINAL', badge: 'CA', pill: 'MAY 2030', group1: 'Group I', group2: 'Group II', groupOther: 'Other & Custom', examStart: 14, examEnd: 17, examLabel: 'ICAI Exam Window', passPct: 40, aggPct: 50, exemptPct: 60, showSim: true } },
+  { id: 'uni', name: 'College / University', desc: 'Core / Electives · 9–12 PM · 40/50/75%', cfg: { title: 'SEMESTER TRACKER', badge: 'UNI', pill: 'SEM 1', group1: 'Core Papers', group2: 'Electives / Labs', groupOther: 'Other & Projects', examStart: 9, examEnd: 12, examLabel: 'Exam Slot', passPct: 40, aggPct: 50, exemptPct: 75, showSim: true } },
+  { id: 'general', name: 'Universal Study Hub', desc: 'Primary / Secondary · No exam simulator', cfg: { title: 'STUDY HUB', badge: 'ST', pill: '', group1: 'Primary Focus', group2: 'Secondary Track', groupOther: 'Misc & Research', examStart: null, examEnd: null, examLabel: 'Peak Slot', passPct: 40, aggPct: 50, exemptPct: 70, showSim: false } }
+];
+const AUDIT_TAGS = [
+  ['medical', 'Sick / Health'],
+  ['emergency', 'Family / Emergency'],
+  ['schedule', 'Classes / Exam Clash'],
+  ['slacked', 'No Excuse / Slacked']
+];
+const AUDIT_TAG_MAP = Object.fromEntries(AUDIT_TAGS);
+function normMsList(raw) {
+  if (!Array.isArray(raw) || !raw.length) return DEFAULT_MS.map(x => ({ ...x }));
+  const out = [];
+  for (const x of raw.slice(0, 4)) {
+    const nm = typeof x === 'string' ? x.trim() : (x && typeof x.name === 'string' ? x.name.trim() : '');
+    if (!nm) continue;
+    const sh = (x && typeof x.short === 'string' && x.short.trim()) ? x.short.trim().slice(0, 12) : nm.split(/\s+/)[0].slice(0, 8);
+    out.push({ name: nm.slice(0, 40), short: sh });
+  }
+  return out.length ? out : DEFAULT_MS.map(x => ({ ...x }));
+}
+let stateReady = false;
+function brandCfg(st) {
+  st = st || (stateReady && state && state.settings) || {};
+  const d = BRAND_DEF(), b = (st.brand && typeof st.brand === 'object' && !Array.isArray(st.brand)) ? st.brand : {};
+  const exS = b.examStart === null ? null : (Number.isInteger(b.examStart) && b.examStart >= 0 && b.examStart <= 23 ? b.examStart : d.examStart);
+  const exE = exS === null ? null : (Number.isInteger(b.examEnd) && b.examEnd > exS && b.examEnd <= 24 ? b.examEnd : Math.min(24, exS + 3));
+  return {
+    title: (typeof b.title === 'string' && b.title.trim()) ? b.title.trim().slice(0, 40) : d.title,
+    badge: (typeof b.badge === 'string' && b.badge.trim()) ? b.badge.trim().slice(0, 3).toUpperCase() : d.badge,
+    pill: (typeof b.pill === 'string') ? b.pill.trim().slice(0, 24) : d.pill,
+    group1: (typeof b.group1 === 'string' && b.group1.trim()) ? b.group1.trim().slice(0, 32) : d.group1,
+    group2: (typeof b.group2 === 'string' && b.group2.trim()) ? b.group2.trim().slice(0, 32) : d.group2,
+    groupOther: (typeof b.groupOther === 'string' && b.groupOther.trim()) ? b.groupOther.trim().slice(0, 32) : d.groupOther,
+    examStart: exS, examEnd: exE,
+    examLabel: (typeof b.examLabel === 'string' && b.examLabel.trim()) ? b.examLabel.trim().slice(0, 32) : d.examLabel,
+    passPct: (Number.isInteger(b.passPct) && b.passPct >= 1 && b.passPct <= 95) ? b.passPct : d.passPct,
+    aggPct: (Number.isInteger(b.aggPct) && b.aggPct >= 1 && b.aggPct <= 98) ? b.aggPct : d.aggPct,
+    exemptPct: (Number.isInteger(b.exemptPct) && b.exemptPct >= 1 && b.exemptPct <= 100) ? b.exemptPct : d.exemptPct,
+    showSim: typeof b.showSim === 'boolean' ? b.showSim : d.showSim
+  };
+}
+const grpLabel = g => { const b = brandCfg(); return g === 'Group I' ? b.group1 : g === 'Group II' ? b.group2 : b.groupOther; };
+const fmtHr12 = hr => (hr === 0 || hr === 24 ? '12 AM' : hr < 12 ? hr + ' AM' : hr === 12 ? '12 PM' : (hr - 12) + ' PM');
+const examWinShort = b => { b = b || brandCfg(); return b.examStart === null ? '' : fmtHr12(b.examStart).replace(/ (AM|PM)/, (m, p) => (p === (b.examEnd >= 12 && b.examEnd < 24 ? 'PM' : 'AM') ? '' : m)) + '–' + fmtHr12(b.examEnd); };
+function applyBrand(st) {
+  const b = brandCfg(st);
+  if (typeof document === 'undefined') return;
+  document.title = b.title + ' · Study Tracker';
+  const bEl = document.getElementById('brand-badge'), tEl = document.getElementById('brand-title'), pEl = document.getElementById('brand-pill');
+  if (bEl) bEl.textContent = b.badge;
+  if (tEl) tEl.textContent = b.title;
+  if (pEl) { pEl.textContent = b.pill; pEl.style.display = b.pill ? '' : 'none'; }
+}
 const BASE_SUBJ = [
   ['sub_aa', 'Advanced Accounting', 'Group I', true],
   ['sub_law', 'Corporate and Other Laws', 'Group I', true],
@@ -567,20 +647,38 @@ const BASE_SUBJ = [
   ['sub_aud', 'Auditing and Ethics', 'Group II', true],
   ['sub_fm', 'Financial Management and Strategic Management', 'Group II', true],
   ['sub_misc', 'Miscellaneous / Other', 'Other', false]
-].map(([id, name, group, core], i) => ({ id, name, group, core, builtin: true, custom: false, col: COLORS[i] }));
+].map(([id, name, group, core], i) => ({ id, name, group, core, builtin: true, custom: false, col: COLORS[i], milestones: DEFAULT_MS.map(x => ({ ...x })) }));
+const BASE_SUBJ_MAP = new Map(BASE_SUBJ.map(b => [b.id, b]));
 const SUBJ = new Map();
 let uiReady = false;
 function syncSubjects(st) {
   SUBJ.clear();
   const scols = (uiReady && ui && ui.scols) ? ui.scols : {};
-  for (const b of BASE_SUBJ) SUBJ.set(b.id, { ...b, col: scols[b.id] || b.col });
+  const ovs = (st && st.subjOverrides && typeof st.subjOverrides === 'object' && !Array.isArray(st.subjOverrides)) ? st.subjOverrides : {};
+  for (const b of BASE_SUBJ) {
+    const ov = ovs[b.id] && typeof ovs[b.id] === 'object' ? ovs[b.id] : null;
+    if (ov && ov.hidden && b.id !== 'sub_misc') continue;
+    const grp = (b.id === 'sub_misc') ? 'Other' : (ov && (ov.group === 'Group I' || ov.group === 'Group II' || ov.group === 'Other') ? ov.group : b.group);
+    const col = (ov && /^#[0-9a-f]{6}$/i.test(ov.color || '')) ? ov.color.toLowerCase() : (scols[b.id] || b.col);
+    const name = (ov && typeof ov.name === 'string' && ov.name.trim()) ? ov.name.trim().slice(0, 60) : b.name;
+    const ms = (ov && Array.isArray(ov.milestones) && ov.milestones.length) ? normMsList(ov.milestones) : b.milestones.map(x => ({ ...x }));
+    SUBJ.set(b.id, { ...b, name, group: grp, core: grp === 'Group I' || grp === 'Group II', col, milestones: ms });
+  }
   const list = st && Array.isArray(st.customSubjects) ? st.customSubjects : [];
   for (const cs of list) {
     if (!cs || typeof cs.id !== 'string' || !cs.id || SUBJ.has(cs.id) || typeof cs.name !== 'string' || !cs.name.trim()) continue;
-    SUBJ.set(cs.id, { id: cs.id, name: cs.name, group: 'Other', core: false, builtin: false, custom: true, col: /^#[0-9a-f]{6}$/i.test(cs.color || '') ? cs.color.toLowerCase() : '#fb923c' });
+    const grp = (cs.group === 'Group I' || cs.group === 'Group II' || cs.group === 'Other') ? cs.group : 'Other';
+    const ms = Array.isArray(cs.milestones) && cs.milestones.length ? normMsList(cs.milestones) : DEFAULT_MS.map(x => ({ ...x }));
+    SUBJ.set(cs.id, { id: cs.id, name: cs.name.trim().slice(0, 60), group: grp, core: grp === 'Group I' || grp === 'Group II', builtin: false, custom: true, col: /^#[0-9a-f]{6}$/i.test(cs.color || '') ? cs.color.toLowerCase() : '#fb923c', milestones: ms });
   }
+  applyBrand(st);
 }
 syncSubjects(null);
+const subjInfo = sid => SUBJ.get(sid) || BASE_SUBJ_MAP.get(sid) || { id: sid, name: 'Other', group: 'Other', core: false, col: '#2dd4bf', milestones: DEFAULT_MS };
+const subjMilestones = sid => { const s = subjInfo(sid); return (s && Array.isArray(s.milestones) && s.milestones.length) ? s.milestones : DEFAULT_MS; };
+const chapMsTot = c => c && c.subjectId ? subjMilestones(c.subjectId).length : 4;
+const chapMsDone = c => { const n = chapMsTot(c); let k = 0; for (let i = 0; i < n; i++) if (c.m && c.m[i]) k++; return k; };
+const chapDone = c => chapMsDone(c) >= chapMsTot(c);
 const coreSubjs = () => [...SUBJ.values()].filter(s => s.core);
 const otherSubjs = () => [...SUBJ.values()].filter(s => !s.core);
 function validSubjSet(d) {
@@ -590,23 +688,21 @@ function validSubjSet(d) {
   return s;
 }
 function subjOptGroups(firstLabel) {
-  const mk = s => h('option', { value: s.id, text: s.name });
+  const b = brandCfg(), mk = s => h('option', { value: s.id, text: s.name });
   const g1 = [...SUBJ.values()].filter(s => s.group === 'Group I');
   const g2 = [...SUBJ.values()].filter(s => s.group === 'Group II');
   const ot = otherSubjs();
   return [
     firstLabel != null ? h('option', { value: '', text: firstLabel }) : null,
-    h('optgroup', { label: 'Group I' }, g1.map(mk)),
-    h('optgroup', { label: 'Group II' }, g2.map(mk)),
-    ot.length ? h('optgroup', { label: 'Other & Custom' }, ot.map(mk)) : null
+    g1.length ? h('optgroup', { label: b.group1 }, g1.map(mk)) : null,
+    g2.length ? h('optgroup', { label: b.group2 }, g2.map(mk)) : null,
+    ot.length ? h('optgroup', { label: b.groupOther }, ot.map(mk)) : null
   ].filter(Boolean);
 }
 const LEVELS = ['Easy', 'Easy-Med', 'Medium', 'Med-Hard', 'Hard'];
 const DCOL = { Easy: '#34d399', 'Easy-Med': '#a3e635', Medium: '#fbbf24', 'Med-Hard': '#fb923c', Hard: '#f87171' };
-const MILESTONES = ['Lectures', 'Study Material Questions', 'RTP/MTP', 'Short Notes'];
-const MILESTONE_SHORT = ['Lec', 'SM', 'RTP', 'Notes'];
 let sylEdit = false;
-let state, rawBad = null, sst = 'loaded', sDetail = '', tab = 'syllabus', chQ = '', dFil = '', mFil = '', aFil = 'active', lastMergeJson = null, lastFocus = null;
+let state, rawBad = null, sst = 'loaded', sDetail = '', tab = 'syllabus', chQ = '', dFil = '', mFil = '', aFil = 'active', lastMergeJson = null, lastFocus = null; stateReady = true;
 const F = { sub: '', ch: '', from: '', to: '', q: '', n: 30 };
 const open = new Set(coreSubjs().map(s => s.id));
 const GMAXDEPTH = 3, gClosed = new Set(); // groups can nest 3 levels deep; gClosed = collapsed groups (not saved, like the subject cards)
@@ -724,7 +820,7 @@ const fmtSegTip = l => {
   if (!hasSegs(l)) return '';
   return 'Active study (breaks excluded): ' + l.segs.map(([s, d]) => fmtSec12(s) + '–' + fmtSec12(s + d)).join(', ');
 };
-const prog = c => c.m.filter(Boolean).length * 25;
+const prog = c => Math.round(chapMsDone(c) / Math.max(1, chapMsTot(c)) * 100);
 function h(tag, a = {}, ...kids) { // safe DOM builder (textContent only)
   const e = document.createElement(tag);
   for (const [k, v] of Object.entries(a)) {
@@ -800,10 +896,10 @@ function starRow(n) {
     half ? h('span', { class: 'text-xs mut num', style: 'margin-left:3px', text: fmtFoc(n) }) : null);
 }
 function chapterBar(c, col) {
-  const p = prog(c);
+  const p = prog(c), ms = c.subjectId ? subjMilestones(c.subjectId) : DEFAULT_MS;
   if (uiReady && ui.barStyle === 'bar') return bar(p, col, c.name + ' progress');
-  return h('div', { class: 'seg-trk', role: 'progressbar', 'aria-label': c.name + ' progress', 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-valuenow': p },
-    MILESTONES.map((m, i) => h('div', { class: 'seg-pill' + (c.m[i] ? ' on' : ''), title: m + ': ' + (c.m[i] ? 'Done' : 'Pending'), style: c.m[i] ? '--seg-c:' + col + ';background:' + col : '' })));
+  return h('div', { class: 'seg-trk', style: 'grid-template-columns:repeat(' + ms.length + ',1fr)', role: 'progressbar', 'aria-label': c.name + ' progress', 'aria-valuemin': 0, 'aria-valuemax': 100, 'aria-valuenow': p },
+    ms.map((m, i) => h('div', { class: 'seg-pill' + (c.m[i] ? ' on' : ''), title: m.name + ': ' + (c.m[i] ? 'Done' : 'Pending'), style: c.m[i] ? '--seg-c:' + col + ';background:' + col : '' })));
 }
 
 /* ===== Storage state machine: loaded | saved | unavailable | quota | corrupt | future ===== */
@@ -817,7 +913,7 @@ function setSS(s, detail = '') {
   if (ok) warn(); // a successful save clears obsolete warnings
 }
 function warn(msg) { $('#warn').replaceChildren(msg ? h('div', { class: 'p-3 rounded-xl text-sm', style: 'background:var(--badbg);border:1px solid var(--badb);color:var(--badt)', role: 'alert', text: msg }) : ''); }
-const blank = () => ({ schemaVersion: SCHEMA, chapters: [], logs: [], mocks: [], settings: { dailyTarget: null, lastExport: null, examDate: null, weeklyTarget: null, showUpFloor: null, recMin: 300, recDays: 3, recCap: 3, saverBank: 0, saverProg: [], saverCounted: [], repairedDays: [], targetHistory: [], dayTargets: {}, blBase: 1.25, blStep: 0.25, blCap: 2.0, blDays: 7, blRound: 5, blStart: null, forgivenDays: [], customPhases: [], customSubjects: [], todos: [], ttTemplates: [], ttDays: {} }, trash: [], groups: [] });
+const blank = () => ({ schemaVersion: SCHEMA, chapters: [], logs: [], mocks: [], settings: { dailyTarget: null, lastExport: null, examDate: null, weeklyTarget: null, showUpFloor: null, recMin: 300, recDays: 3, recCap: 3, saverBank: 0, saverProg: [], saverCounted: [], repairedDays: [], targetHistory: [], dayTargets: {}, blBase: 1.25, blStep: 0.25, blCap: 2.0, blDays: 7, blRound: 5, blStart: null, forgivenDays: [], customPhases: [], customSubjects: [], subjOverrides: {}, brand: BRAND_DEF(), auditLog: [], todos: [], ttTemplates: [], ttDays: {} }, trash: [], groups: [] });
 function persist(d) { // returns error text or null; never claims success on failure
   try { localStorage.setItem(KEY, JSON.stringify(d)); setSS('saved'); updateBin(d); if (typeof csMarkDirty === 'function') csMarkDirty(false); return null; }
   catch (e) {
@@ -1186,14 +1282,38 @@ function mockErr(k, sids = SUBJ) {
 function validate(d) { // returns an error string, or null when valid
   if (d.chapters.length > 2000 || d.logs.length > 50000) return 'Too many records.';
   if (!Array.isArray(d.groups) || d.groups.length > 200) return 'Groups are missing or too many.';
-  const sids = new Set(BASE_SUBJ.map(b => b.id)), snames = new Set(BASE_SUBJ.map(b => norm(b.name)));
-  if (d.settings && typeof d.settings === 'object' && d.settings.customSubjects != null) {
-    if (!Array.isArray(d.settings.customSubjects) || d.settings.customSubjects.length > 20) return 'Invalid custom subjects (max 20).';
-    for (const cs of d.settings.customSubjects) {
-      if (!cs || typeof cs !== 'object' || typeof cs.id !== 'string' || !cs.id || cs.id.length > 80 || sids.has(cs.id)
-        || typeof cs.name !== 'string' || !clean(cs.name) || cs.name.length > 60 || snames.has(norm(cs.name))
-        || (cs.color != null && !(typeof cs.color === 'string' && /^#[0-9a-f]{6}$/i.test(cs.color)))) return 'Invalid custom subject.';
-      sids.add(cs.id); snames.add(norm(cs.name));
+  const sids = new Set(BASE_SUBJ.map(b => b.id));
+  const msArrOk = a => a == null || (Array.isArray(a) && a.length >= 1 && a.length <= 4 && a.every(x => (typeof x === 'string' && clean(x).length > 0 && x.length <= 40) || (x && typeof x === 'object' && typeof x.name === 'string' && clean(x.name).length > 0 && x.name.length <= 40 && (x.short == null || (typeof x.short === 'string' && x.short.length <= 16)))));
+  if (d.settings && typeof d.settings === 'object') {
+    if (d.settings.customSubjects != null) {
+      if (!Array.isArray(d.settings.customSubjects) || d.settings.customSubjects.length > 20) return 'Invalid custom subjects (max 20).';
+      for (const cs of d.settings.customSubjects) {
+        if (!cs || typeof cs !== 'object' || typeof cs.id !== 'string' || !cs.id || cs.id.length > 80 || sids.has(cs.id)
+          || typeof cs.name !== 'string' || !clean(cs.name) || cs.name.length > 60
+          || (cs.group != null && cs.group !== 'Group I' && cs.group !== 'Group II' && cs.group !== 'Other')
+          || (cs.color != null && !(typeof cs.color === 'string' && /^#[0-9a-f]{6}$/i.test(cs.color)))
+          || !msArrOk(cs.milestones)) return 'Invalid custom subject.';
+        sids.add(cs.id);
+      }
+    }
+    if (d.settings.subjOverrides != null) {
+      if (typeof d.settings.subjOverrides !== 'object' || Array.isArray(d.settings.subjOverrides)) return 'Invalid subject overrides.';
+      for (const [k, ov] of Object.entries(d.settings.subjOverrides)) {
+        if (!BASE_SUBJ_MAP.has(k) || !ov || typeof ov !== 'object' || Array.isArray(ov)
+          || (ov.name != null && (typeof ov.name !== 'string' || !clean(ov.name) || ov.name.length > 60))
+          || (ov.group != null && ov.group !== 'Group I' && ov.group !== 'Group II' && ov.group !== 'Other')
+          || (ov.color != null && !(typeof ov.color === 'string' && /^#[0-9a-f]{6}$/i.test(ov.color)))
+          || (ov.hidden != null && typeof ov.hidden !== 'boolean')
+          || !msArrOk(ov.milestones)) return 'Invalid subject override for ' + k + '.';
+      }
+    }
+    if (d.settings.brand != null && (typeof d.settings.brand !== 'object' || Array.isArray(d.settings.brand))) return 'Invalid workspace branding.';
+    if (d.settings.auditLog != null) {
+      if (!Array.isArray(d.settings.auditLog) || d.settings.auditLog.length > 500) return 'Invalid accountability audit log.';
+      for (const a of d.settings.auditLog) {
+        if (!a || typeof a !== 'object' || typeof a.id !== 'string' || !a.id || a.id.length > 80
+          || !isDate(a.date) || typeof a.kind !== 'string' || (a.reason != null && (typeof a.reason !== 'string' || a.reason.length > 160))) return 'Invalid audit log entry.';
+      }
     }
   }
   const gmap = new Map(), gnames = new Set();
@@ -1410,7 +1530,7 @@ function stats(logs = state.logs) {
   return S;
 }
 function subjectStat(sid) { // milestones done / milestones available over ACTIVE chapters
-  const act = state.chapters.filter(c => c.subjectId === sid && !c.archived), tot = act.length * 4, done = act.reduce((a, c) => a + c.m.filter(Boolean).length, 0);
+  const act = state.chapters.filter(c => c.subjectId === sid && !c.archived), msN = subjMilestones(sid).length, tot = act.length * msN, done = act.reduce((a, c) => a + chapMsDone(c), 0);
   return { act, done, tot, pct: tot ? Math.round(done / tot * 100) : 0, status: !done ? 'Not Started' : done === tot ? 'Completed' : 'In Progress' };
 }
 
@@ -1589,11 +1709,36 @@ function deleteCustomPhase(id) {
   });
 }
 
-/* ===== v11.2 Custom Subjects & Miscellaneous Support (Schema v6 compatible) ===== */
+/* ===== v12.0 Universal Subjects (Custom Milestones, Edit/Delete Any Subject) & Workspace Branding ===== */
 function ensureCustomSubjList(st) {
   if (!Array.isArray(st.customSubjects)) st.customSubjects = [];
+  if (!st.subjOverrides || typeof st.subjOverrides !== 'object' || Array.isArray(st.subjOverrides)) st.subjOverrides = {};
+  if (!Array.isArray(st.auditLog)) st.auditLog = [];
 }
-function saveCustomSubject(x) {
+function saveBrandSettings(patch) {
+  return commit(d => {
+    const cur = brandCfg(d.settings);
+    const next = { ...cur, ...patch };
+    if (typeof next.title !== 'string' || !clean(next.title)) return 'App heading cannot be empty.';
+    next.title = clean(next.title).slice(0, 40);
+    next.badge = clean(next.badge || next.title.slice(0, 2)).slice(0, 3).toUpperCase() || 'ST';
+    next.pill = clean(next.pill || '').slice(0, 24);
+    next.group1 = clean(next.group1 || 'Group I').slice(0, 32) || 'Group I';
+    next.group2 = clean(next.group2 || 'Group II').slice(0, 32) || 'Group II';
+    next.groupOther = clean(next.groupOther || 'Other & Custom').slice(0, 32) || 'Other & Custom';
+    next.examLabel = clean(next.examLabel || 'Exam Window').slice(0, 32) || 'Exam Window';
+    if (next.examStart !== null) {
+      if (!Number.isInteger(next.examStart) || next.examStart < 0 || next.examStart > 23) return 'Exam window start hour must be 0–23.';
+      if (!Number.isInteger(next.examEnd) || next.examEnd <= next.examStart || next.examEnd > 24) return 'Exam window end hour must be after start hour (up to 24).';
+    } else { next.examEnd = null; }
+    if (!Number.isInteger(next.passPct) || next.passPct < 1 || next.passPct > 95) return 'Pass mark % must be 1–95.';
+    if (!Number.isInteger(next.aggPct) || next.aggPct < 1 || next.aggPct > 98) return 'Aggregate % must be 1–98.';
+    if (!Number.isInteger(next.exemptPct) || next.exemptPct < 1 || next.exemptPct > 100) return 'Distinction / Exemption % must be 1–100.';
+    next.showSim = !!next.showSim;
+    d.settings.brand = next;
+  });
+}
+function saveAnySubject(x) {
   let savedId = null;
   const err = commit(d => {
     ensureCustomSubjList(d.settings);
@@ -1601,27 +1746,35 @@ function saveCustomSubject(x) {
     if (!name) return 'Enter a subject or category name.';
     if (name.length > 60) return 'Name is too long (max 60 characters).';
     const color = /^#[0-9a-f]{6}$/i.test(x.color || '') ? x.color.toLowerCase() : '#fb923c';
-    if (BASE_SUBJ.some(b => norm(b.name) === norm(name))) return 'That name matches a built-in subject. Choose a different name.';
-    if (d.settings.customSubjects.some(c => c.id !== x.id && norm(c.name) === norm(name))) return 'A custom subject with that name already exists.';
-    if (x.id) {
+    const group = (x.id === 'sub_misc') ? 'Other' : ((x.group === 'Group I' || x.group === 'Group II' || x.group === 'Other') ? x.group : 'Other');
+    const milestones = normMsList(x.milestones);
+    if (!milestones.length) return 'Add at least 1 milestone (e.g. Completed).';
+    const dup = [...SUBJ.values()].some(s => s.id !== x.id && norm(s.name) === norm(name));
+    if (dup) return 'Another active subject already has that name.';
+    if (x.id && BASE_SUBJ_MAP.has(x.id)) {
+      const prev = d.settings.subjOverrides[x.id] || {};
+      d.settings.subjOverrides[x.id] = { ...prev, name, group, color, hidden: false, milestones };
+      savedId = x.id;
+    } else if (x.id) {
       const hit = d.settings.customSubjects.find(c => c.id === x.id);
-      if (!hit) return 'Custom subject not found.';
-      hit.name = name; hit.color = color; savedId = hit.id;
+      if (!hit) return 'Subject not found.';
+      hit.name = name; hit.group = group; hit.color = color; hit.milestones = milestones; savedId = hit.id;
     } else {
       if (d.settings.customSubjects.length >= 20) return 'Maximum 20 custom subjects reached. Delete an unused one first.';
       savedId = uid('csub');
-      d.settings.customSubjects.push({ id: savedId, name, color });
+      d.settings.customSubjects.push({ id: savedId, name, group, color, milestones });
     }
   });
   return { err, id: savedId };
 }
-function deleteCustomSubject(id) {
+function deleteAnySubject(id) {
+  if (id === 'sub_misc') return 'Miscellaneous / Other is the safe fallback category and cannot be deleted (you can rename or edit its milestones anytime).';
   const err = commit(d => {
     ensureCustomSubjList(d.settings);
-    const hit = d.settings.customSubjects.find(c => c.id === id);
-    if (!hit) return 'Custom subject not found.';
+    const isBase = BASE_SUBJ_MAP.has(id);
+    const hit = isBase ? subjInfo(id) : d.settings.customSubjects.find(c => c.id === id);
+    if (!hit) return 'Subject not found.';
     const tag = ' (' + hit.name + ')';
-    // Move all chapters, groups, logs, mocks, todos, timetable blocks & bin items safely to Miscellaneous / Other (sub_misc)
     const miscChNames = new Set(d.chapters.filter(c => c.subjectId === 'sub_misc').map(c => norm(c.name)));
     for (const c of d.chapters) {
       if (c.subjectId !== id) continue;
@@ -1641,11 +1794,15 @@ function deleteCustomSubject(id) {
     if (d.settings.ttDays && typeof d.settings.ttDays === 'object') for (const arr of Object.values(d.settings.ttDays)) if (Array.isArray(arr)) for (const b of arr) if (b.subjectId === id) b.subjectId = 'sub_misc';
     for (const x of d.trash) {
       if (x && x.item && x.item.subjectId === id) {
-        if (x.kind === 'group') x.item.subjectId = 'sub_misc';
-        else { x.item.subjectId = 'sub_misc'; if (x.kind === 'chapter') x.item.groupId = null; }
+        x.item.subjectId = 'sub_misc';
+        if (x.kind === 'chapter') x.item.groupId = null;
       }
     }
-    d.settings.customSubjects = d.settings.customSubjects.filter(c => c.id !== id);
+    if (isBase) {
+      d.settings.subjOverrides[id] = { ...(d.settings.subjOverrides[id] || {}), hidden: true };
+    } else {
+      d.settings.customSubjects = d.settings.customSubjects.filter(c => c.id !== id);
+    }
   });
   if (!err) {
     if (R.sub === id) { R.sub = ''; R.ch = ''; R.grp = ''; }
@@ -1657,41 +1814,227 @@ function deleteCustomSubject(id) {
   }
   return err;
 }
-function customSubjectModal(editId) {
-  const existing = editId ? (state.settings.customSubjects || []).find(c => c.id === editId) : null;
-  const nameInp = h('input', { class: 'inp', maxlength: 60, value: existing ? existing.name : '', placeholder: 'e.g. Notes & Research, B.Com (DU SOL), ICAI Amendments', 'aria-label': 'Custom subject name' });
-  let colVal = existing ? existing.color : '#fb923c';
+function restoreHiddenSubjects() {
+  return commit(d => {
+    ensureCustomSubjList(d.settings);
+    for (const k of Object.keys(d.settings.subjOverrides)) {
+      if (d.settings.subjOverrides[k] && d.settings.subjOverrides[k].hidden) d.settings.subjOverrides[k].hidden = false;
+    }
+  });
+}
+function customSubjectModal(editId, onAdded) {
+  const existing = editId ? SUBJ.get(editId) : null;
+  const b = brandCfg();
+  const isMisc = editId === 'sub_misc';
+  const nameInp = h('input', { class: 'inp', maxlength: 60, value: existing ? existing.name : '', placeholder: 'e.g. Notes & Research, B.Com, DSA Practice, CA Final FR', 'aria-label': 'Subject name' });
+  const grpSel = h('select', { class: 'inp', disabled: isMisc, 'aria-label': 'Section or group' },
+    h('option', { value: 'Group I', text: b.group1 + ' (Primary — counts in Syllabus % & Simulator)' }),
+    h('option', { value: 'Group II', text: b.group2 + ' (Primary — counts in Syllabus % & Simulator)' }),
+    h('option', { value: 'Other', text: b.groupOther + ' (Counts in Hours, Streak & Backlog only)' }));
+  grpSel.value = existing ? existing.group : 'Other';
+  let colVal = existing ? existing.col : '#fb923c';
   const customCol = h('input', { type: 'color', value: colVal, 'aria-label': 'Custom colour', style: 'width:40px;height:36px;padding:0;border:0;background:none;cursor:pointer' });
   const colRow = h('div', { class: 'flex flex-wrap items-center gap-2' });
   const paintCols = () => {
     colRow.replaceChildren(
-      ...['#2dd4bf', '#fb923c', '#f472b6', '#a3e635', '#38bdf8', '#c084fc', '#fbbf24', '#94a3b8'].map(c =>
-        h('button', { type: 'button', 'aria-label': 'Colour ' + c, 'aria-pressed': String(colVal === c), style: 'width:32px;height:32px;border-radius:99px;cursor:pointer;background:' + c + ';border:3px solid ' + (colVal === c ? 'var(--txt)' : 'transparent') + ';box-shadow:0 0 0 1px var(--line)', onclick: () => { colVal = c; customCol.value = c; paintCols(); } })),
+      ...['#7c83ff', '#a78bfa', '#38bdf8', '#34d399', '#fbbf24', '#f472b6', '#2dd4bf', '#fb923c', '#a3e635', '#94a3b8'].map(c =>
+        h('button', { type: 'button', 'aria-label': 'Colour ' + c, 'aria-pressed': String(colVal === c), style: 'width:28px;height:28px;border-radius:99px;cursor:pointer;background:' + c + ';border:3px solid ' + (colVal === c ? 'var(--txt)' : 'transparent') + ';box-shadow:0 0 0 1px var(--line)', onclick: () => { colVal = c; customCol.value = c; paintCols(); } })),
       customCol);
   };
   customCol.addEventListener('change', () => { colVal = customCol.value.toLowerCase(); paintCols(); });
   paintCols();
+  const initMs = existing ? subjMilestones(existing.id) : MS_PRESETS[2].items;
+  const msRows = [0, 1, 2, 3].map(i => {
+    const it = initMs[i] || { name: '', short: '' };
+    const nm = h('input', { class: 'inp', maxlength: 40, value: it.name, placeholder: i === 0 ? 'Stage 1 (required)' : 'Stage ' + (i + 1) + ' (blank = hide)', style: 'min-height:36px;padding:.25rem .55rem;font-size:.82rem', 'aria-label': 'Milestone ' + (i + 1) + ' name' });
+    const sh = h('input', { class: 'inp', maxlength: 12, value: it.short, placeholder: 'Short tag', style: 'min-height:36px;padding:.25rem .45rem;font-size:.8rem', 'aria-label': 'Milestone ' + (i + 1) + ' short label' });
+    return { nm, sh };
+  });
+  const applyPreset = items => {
+    msRows.forEach((r, i) => { r.nm.value = items[i] ? items[i].name : ''; r.sh.value = items[i] ? items[i].short : ''; });
+  };
   const err = h('p', { class: 'text-xs', style: 'color:var(--bad)', role: 'alert' });
-  nameInp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); $('#modal .btn.p').click(); } });
-  modal(existing ? 'Edit custom subject' : 'Add custom subject / category', h('div', { class: 'grid gap-3 text-xs' },
-    h('p', { class: 'mut', text: 'Counts 100% toward your study hours, daily target, streak, backlog set-off & XP — without skewing your 6 ICAI papers’ syllabus % or Pass Simulator.' }),
+  modal(existing ? 'Edit subject & milestones' : 'Add custom subject / category', h('div', { class: 'grid gap-3 text-xs' },
     h('label', { class: 'grid gap-1' }, h('span', { class: 'mut font-medium', text: 'Subject / Category name' }), nameInp),
+    h('label', { class: 'grid gap-1' }, h('span', { class: 'mut font-medium', text: 'Section / Group' }), grpSel),
     h('div', { class: 'grid gap-1.5' }, h('span', { class: 'mut font-medium', text: 'Badge & chart colour' }), colRow),
+    h('div', { class: 'grid gap-2 pt-2', style: 'border-top:1px solid var(--line)' },
+      h('div', { class: 'flex flex-wrap items-center justify-between gap-1.5' },
+        h('span', { class: 'font-semibold', text: 'Chapter Milestones (1–4 stages)' }),
+        h('span', { class: 'mut', text: 'Blank slots are hidden' })),
+      h('div', { class: 'flex flex-wrap gap-1.5' }, MS_PRESETS.map(p =>
+        h('button', { type: 'button', class: 'btn s', text: p.name, onclick: () => applyPreset(p.items) }))),
+      h('div', { class: 'grid gap-1.5' }, msRows.map(r => h('div', { class: 'ms-ed-row' }, r.nm, r.sh)))),
     err),
-  [{ t: 'Cancel' }, { t: existing ? 'Save changes' : 'Add subject', c: 'p', f: () => {
-    const r = saveCustomSubject({ id: existing ? existing.id : null, name: nameInp.value, color: colVal });
+  [{ t: 'Cancel' }, { t: existing ? 'Save subject' : 'Add subject', c: 'p', f: () => {
+    const ms = [];
+    for (const r of msRows) {
+      const nm = clean(r.nm.value);
+      if (!nm) continue;
+      ms.push({ name: nm, short: clean(r.sh.value) || nm.split(/\s+/)[0].slice(0, 8) });
+    }
+    if (!ms.length) { err.textContent = 'Enter at least 1 milestone (or pick a preset above).'; return false; }
+    const r = saveAnySubject({ id: existing ? existing.id : null, name: nameInp.value, group: grpSel.value, color: colVal, milestones: ms });
     if (r.err) { err.textContent = r.err; return false; }
     if (!existing && r.id) open.add(r.id);
+    if (typeof onAdded === 'function' && r.id) onAdded(r.id);
     render();
-    toast((existing ? 'Updated' : 'Added') + ' custom subject “' + clean(nameInp.value) + '”.', null);
+    toast((existing ? 'Updated' : 'Added') + ' “' + clean(nameInp.value) + '” (' + ms.length + ' milestone' + (ms.length === 1 ? '' : 's') + ').', null);
   } }]);
 }
 function delCustomSubjectModal(id) {
-  const s = SUBJ.get(id); if (!s || !s.custom) return;
+  const s = SUBJ.get(id); if (!s || id === 'sub_misc') return;
   const nLogs = state.logs.filter(l => l.subjectId === id).length;
   const nCh = state.chapters.filter(c => c.subjectId === id).length;
-  confirmM('Delete custom subject “' + s.name + '”? ' + (nLogs || nCh ? 'Its ' + [nLogs ? nLogs + ' session' + (nLogs === 1 ? '' : 's') : null, nCh ? nCh + ' chapter' + (nCh === 1 ? '' : 's') : null].filter(Boolean).join(' & ') + ' will be safely moved to Miscellaneous / Other — zero hours are lost.' : 'No sessions or chapters are attached to it.'),
-    () => { const e = deleteCustomSubject(id); if (!e) { render(); toast('Deleted “' + s.name + '” (data moved to Miscellaneous / Other).', null); } return e; }, 'Delete subject');
+  const nMk = state.mocks.filter(m => m.subjectId === id).length;
+  const bits = [nLogs ? nLogs + ' session' + (nLogs === 1 ? '' : 's') : null, nCh ? nCh + ' chapter' + (nCh === 1 ? '' : 's') : null, nMk ? nMk + ' mock' + (nMk === 1 ? '' : 's') : null].filter(Boolean);
+  confirmM('Delete subject “' + s.name + '”? ' + (bits.length ? 'Its ' + bits.join(', ') + ' will be safely moved to Miscellaneous / Other — zero study hours are lost.' : 'No sessions or chapters are attached to it.') + (s.builtin ? ' You can restore hidden default subjects later in Settings.' : ''),
+    () => { const e = deleteAnySubject(id); if (!e) { render(); toast('Deleted “' + s.name + '”' + (bits.length ? ' (data kept in Miscellaneous / Other).' : '.'), null); } return e; }, 'Delete subject');
+}
+
+/* ===== v12.0 Accountability & Integrity Audit Ledger Engine ===== */
+function pushAudit(d, entry) {
+  ensureCustomSubjList(d.settings);
+  d.settings.auditLog.push({
+    id: uid('aud'),
+    at: nowISO(),
+    date: entry.date || today(),
+    kind: entry.kind,
+    deltaMin: Math.max(0, Math.round(entry.deltaMin || 0)),
+    ...(entry.fromMin != null ? { fromMin: Math.round(entry.fromMin) } : {}),
+    ...(entry.toMin != null ? { toMin: Math.round(entry.toMin) } : {}),
+    ...(entry.baseMin != null ? { baseMin: Math.round(entry.baseMin) } : {}),
+    ...(entry.mult != null ? { mult: entry.mult } : {}),
+    ...(entry.fromDate ? { fromDate: entry.fromDate } : {}),
+    ...(entry.toDate ? { toDate: entry.toDate } : {}),
+    tag: AUDIT_TAG_MAP[entry.tag] ? entry.tag : 'slacked',
+    reason: clean(entry.reason || '').slice(0, 160),
+    reclaimed: false
+  });
+  if (d.settings.auditLog.length > 500) d.settings.auditLog = d.settings.auditLog.slice(-500);
+}
+function scheduledTargetNoOverride(ds, st) {
+  const c = motCfg(st);
+  if (c.targetHistory.length) {
+    let hit = null;
+    for (const e of c.targetHistory) { if (e.from <= ds) hit = e; else break; }
+    if (hit) { const v = hit.days[dowOf(ds)]; return v === null ? 0 : v; }
+    return c.dailyTarget || 0;
+  }
+  return c.dailyTarget || 0;
+}
+function computeAuditSummary(S, st) {
+  S = S || stats(); st = st || (stateReady && state && state.settings) || {};
+  const cfg = motCfg(st), rawLog = Array.isArray(st.auditLog) ? st.auditLog : [];
+  const entries = rawLog.map(a => ({ ...a, retro: false }));
+  const loggedForgive = new Set(entries.filter(a => a.kind === 'forgive' && !a.reclaimed).map(a => a.date));
+  const loggedCutDay = new Set(entries.filter(a => a.kind === 'cut_day' && !a.reclaimed).map(a => a.date));
+
+  for (const ds of cfg.forgivenDays) {
+    if (loggedForgive.has(ds)) continue;
+    const tg = targetForDate(ds, st) || 0, studied = S.date.get(ds) || 0;
+    const sf = Math.max(0, tg - studied), due = Math.round(sf * cfg.blBase);
+    entries.push({ id: 'retro_fg_' + ds, at: ds + 'T23:59:00.000Z', date: ds, kind: 'forgive', deltaMin: due, baseMin: Math.round(sf), mult: cfg.blBase, tag: 'schedule', reason: 'Forgiven earlier (pre-v12)', reclaimed: false, retro: true });
+  }
+  for (const [ds, ovMin] of Object.entries(cfg.dayTargets)) {
+    if (loggedCutDay.has(ds)) continue;
+    const base = scheduledTargetNoOverride(ds, st);
+    if (base > 0 && ovMin < base) {
+      entries.push({ id: 'retro_cut_' + ds, at: ds + 'T12:00:00.000Z', date: ds, kind: 'cut_day', fromMin: base, toMin: ovMin, deltaMin: base - ovMin, tag: 'schedule', reason: ovMin === 0 ? 'Marked Rest Day earlier' : 'Lowered target earlier', reclaimed: false, retro: true });
+    }
+  }
+  entries.sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.at || '').localeCompare(a.at || ''));
+
+  let totalForgivenMin = 0, totalCutMin = 0, weightedPenaltyMin = 0, slackedCount = 0, reclaimedCount = 0, activeCount = 0;
+  for (const a of entries) {
+    if (a.reclaimed) { reclaimedCount++; continue; }
+    activeCount++;
+    const mins = a.kind === 'cut_week' ? Math.round((a.deltaMin || 0) * 0.5) : (a.deltaMin || 0);
+    if (a.kind === 'forgive') totalForgivenMin += (a.deltaMin || 0);
+    else if (a.kind === 'cut_day' || a.kind === 'cut_week') totalCutMin += (a.deltaMin || 0);
+    const w = a.tag === 'slacked' ? 1.5 : (a.tag === 'medical' || a.tag === 'emergency') ? 0.45 : 0.85;
+    weightedPenaltyMin += mins * w;
+    if (a.tag === 'slacked') slackedCount++;
+  }
+  const studiedMin = Math.max(0, S.total || 0);
+  const integrityPct = (studiedMin + weightedPenaltyMin) > 0
+    ? Math.max(0, Math.min(100, Math.round(studiedMin / (studiedMin + weightedPenaltyMin) * 100)))
+    : 100;
+  return { entries, totalForgivenMin, totalCutMin, totalWaivedMin: totalForgivenMin + totalCutMin, slackedCount, reclaimedCount, activeCount, integrityPct };
+}
+function forgiveDebtModal(ds) {
+  const S = stats(), bl = computeBacklog(S), debt = bl.byDate.get(ds);
+  const remMin = debt ? Math.round(debt.remSec / 60) : Math.max(0, (targetForDate(ds) || 0) - Math.round(S.date.get(ds) || 0));
+  const baseMin = debt ? Math.round(debt.shortfallMin) : remMin;
+  const mult = debt ? debt.mult : motCfg().blBase;
+  let tag = 'slacked';
+  const noteInp = h('input', { class: 'inp', maxlength: 160, placeholder: 'Be honest with yourself (e.g. Had fever / Wasted evening scrolling)…', 'aria-label': 'Honest reason' });
+  const tagBtns = AUDIT_TAGS.map(([k, lbl]) => {
+    const b = h('button', { type: 'button', class: 'btn s', text: lbl, onclick: () => { tag = k; paintTags(); } });
+    return [k, b];
+  });
+  const paintTags = () => tagBtns.forEach(([k, b]) => {
+    b.style.cssText = tag === k ? (k === 'slacked' ? 'border-color:var(--bad);background:var(--badbg);color:var(--badt)' : 'border-color:var(--acc);background:var(--accs)') : '';
+  });
+  paintTags();
+  modal('Forgive debt · ' + fmtDate(ds).replace(/^\w+, /, ''), h('div', { class: 'grid gap-3 text-xs' },
+    h('div', { class: 'sub flex flex-wrap items-center justify-between gap-2' },
+      h('span', { class: 'mut', text: 'Debt being waived (' + mult + '× on ' + fmtH(baseMin) + ' missed):' }),
+      h('span', { class: 'font-bold num', style: 'color:var(--bad)', text: fmtH(remMin) })),
+    h('p', { class: 'mut', text: 'This day stays honestly un-repaired on your calendar, and this waiver is recorded permanently in your Integrity Audit Log (reclaiming it later restores your score).' }),
+    h('div', { class: 'grid gap-1.5' },
+      h('span', { class: 'font-semibold mut', text: 'WHY ARE YOU FORGIVING THIS?' }),
+      h('div', { class: 'flex flex-wrap gap-1.5' }, tagBtns.map(([, b]) => b))),
+    h('label', { class: 'grid gap-1' }, h('span', { class: 'mut font-medium', text: 'Honest note (optional)' }), noteInp)),
+  [{ t: 'Keep debt & fight it' }, { t: 'Forgive & record in audit log', c: 'd', f: () => {
+    const e = forgiveBacklogDay(ds, { deltaMin: remMin, baseMin, mult, tag, reason: noteInp.value });
+    if (e) { warn(e); return false; }
+    if (tab === 'log') { renderExam(); renderTarget(); renderStreakCal(); } else render();
+    toast('Forgave ' + fmtH(remMin) + ' on ' + fmtDate(ds).replace(/^\w+, /, '') + ' — logged in Integrity Audit.', null);
+  } }]);
+}
+function auditCard() {
+  const S = stats(), aud = computeAuditSummary(S);
+  const tone = aud.integrityPct >= 90 ? 'good' : aud.integrityPct >= 75 ? 'warn' : 'bad';
+  const verdict = aud.integrityPct >= 95 ? 'Iron Integrity' : aud.integrityPct >= 85 ? 'Solid Discipline' : aud.integrityPct >= 70 ? 'Slipping — Watch Cuts' : 'Cutting Corners';
+  const kpi = (t, v, s2, col) => h('div', { class: 'sub' },
+    h('div', { class: 'text-xs mut', text: t }),
+    h('div', { class: 'text-lg font-bold num mt-0.5', style: col ? 'color:' + col : '', text: v }),
+    s2 ? h('div', { class: 'text-xs mut num mt-0.5', text: s2 }) : null);
+  const forgivenNow = new Set(motCfg().forgivenDays);
+  const shown = aud.entries.slice(0, 25);
+  return h('section', { id: 'audit-card', class: 'card p-4 sm:p-5 grid gap-3.5', 'aria-label': 'Accountability and integrity audit ledger' },
+    h('div', { class: 'flex flex-wrap items-center justify-between gap-2' },
+      h('div', {},
+        h('h2', { class: 'font-semibold ico-row' }, h('span', { style: 'color:' + (tone === 'good' ? 'var(--good)' : tone === 'warn' ? 'var(--warn)' : 'var(--bad)') }, ico('shield', 17)), h('span', { text: 'Accountability & Integrity Audit Ledger' })),
+        h('p', { class: 'text-xs mut mt-0.5', text: 'Permanent honesty log of every forgiven backlog debt, single-day target cut, and weekly schedule reduction.' })),
+      anBadge(aud.integrityPct + '% · ' + verdict, tone)),
+    bar(aud.integrityPct, tone === 'good' ? 'var(--good)' : tone === 'warn' ? 'var(--warn)' : 'var(--bad)', 'Integrity score'),
+    h('div', { class: 'grid grid-cols-2 lg:grid-cols-4 gap-2.5' },
+      kpi('Integrity score', aud.integrityPct + '%', aud.reclaimedCount ? aud.reclaimedCount + ' reclaimed ✓' : 'No shortcuts = 100%', tone === 'good' ? 'var(--good)' : tone === 'warn' ? 'var(--warn)' : 'var(--bad)'),
+      kpi('Debt forgiven', aud.totalForgivenMin ? fmtH(aud.totalForgivenMin) : '0m', aud.entries.filter(e => e.kind === 'forgive' && !e.reclaimed).length + ' day(s) waived', aud.totalForgivenMin ? 'var(--bad)' : 'var(--good)'),
+      kpi('Targets reduced', aud.totalCutMin ? fmtH(aud.totalCutMin) : '0m', aud.entries.filter(e => (e.kind === 'cut_day' || e.kind === 'cut_week') && !e.reclaimed).length + ' cut(s) logged', aud.totalCutMin ? 'var(--warn)' : 'var(--good)'),
+      kpi('“Slacked” flags', String(aud.slackedCount), 'No-excuse waivers', aud.slackedCount ? 'var(--bad)' : 'var(--good)')),
+    shown.length ? h('div', { class: 'grid gap-2' }, shown.map(a => {
+      const cls = 'aud-row' + (a.reclaimed ? ' recl' : a.tag === 'slacked' ? ' slack' : '');
+      const title = a.kind === 'forgive'
+        ? 'Forgave ' + fmtH(a.deltaMin) + ' backlog debt' + (a.mult ? ' (' + a.mult + '×)' : '')
+        : a.kind === 'cut_day'
+          ? (a.toMin === 0 ? 'Marked Rest Day: ' : 'Cut day target: ') + fmtH(a.fromMin) + ' → ' + (a.toMin ? fmtH(a.toMin) : '0m') + ' (−' + fmtH(a.deltaMin) + ')'
+          : a.kind === 'cut_week'
+            ? 'Lowered weekly schedule: ' + fmtH(a.fromMin) + '/wk → ' + fmtH(a.toMin) + '/wk (−' + fmtH(a.deltaMin) + '/wk)'
+            : 'Shifted backlog start: ' + fmtDate(a.fromDate || a.date).replace(/^\w+, /, '') + ' → ' + fmtDate(a.toDate || a.date).replace(/^\w+, /, '');
+      const canOwn = a.kind === 'forgive' && !a.reclaimed && forgivenNow.has(a.date);
+      return h('div', { class: cls },
+        h('div', { class: 'flex flex-wrap items-center justify-between gap-2 text-xs' },
+          h('div', { class: 'flex flex-wrap items-center gap-1.5 min-w-0' },
+            h('span', { class: 'font-semibold num', text: fmtDate(a.date).replace(/^\w+, /, '') }),
+            anBadge(AUDIT_TAG_MAP[a.tag] || 'Logged', a.reclaimed ? 'good' : a.tag === 'slacked' ? 'bad' : 'warn'),
+            a.reclaimed ? anBadge('Reclaimed ✓', 'good') : null),
+          canOwn ? btn('Own it (Restore debt)', 'blunforgive', a.date, 'p', 'Restore forgiven debt on ' + fmtDate(a.date)) : null),
+        h('div', { class: 'text-sm font-medium num', text: title }),
+        a.reason ? h('div', { class: 'text-xs mut break-words', text: '“' + a.reason + '”' }) : null);
+    })) : h('div', { class: 'sub text-xs mut', text: 'Clean slate! Zero forgiven debts and zero target reductions recorded so far — keep your 100% Integrity Streak alive.' }));
 }
 
 function customPhaseModal(prefill) {
@@ -1817,17 +2160,32 @@ function applyWeekdayScheduleToDraft(d, daysArr, fromDate) {
     st.blStart = earliest ? (earliest > w7 ? earliest : w7) : today();
   }
 }
-function setDayTargetOverride(ds, minsOrNull) {
+function setDayTargetOverride(ds, minsOrNull, auditMeta) {
   return commit(d => {
     ensureMotFields(d.settings);
+    ensureCustomSubjList(d.settings);
     if (!isDate(ds)) return 'Pick a valid date.';
+    const prevEff = targetForDate(ds, d.settings) || 0;
+    const baseSched = scheduledTargetNoOverride(ds, d.settings);
     if (minsOrNull === null) {
       delete d.settings.dayTargets[ds];
+      if (baseSched > prevEff) {
+        for (const a of d.settings.auditLog) if (a.kind === 'cut_day' && a.date === ds && !a.reclaimed) { a.reclaimed = true; a.reclaimedAt = nowISO(); }
+      }
     } else {
       if (!Number.isInteger(minsOrNull) || minsOrNull < 0 || minsOrNull > 1440) return 'Day target must be 0 (Rest Day) or 1 min to 24 hours.';
       const ks = Object.keys(d.settings.dayTargets).sort();
       if (!Object.prototype.hasOwnProperty.call(d.settings.dayTargets, ds) && ks.length >= 500) delete d.settings.dayTargets[ks[0]];
       d.settings.dayTargets[ds] = minsOrNull;
+      if (prevEff > 0 && minsOrNull < prevEff) {
+        pushAudit(d, {
+          date: ds, kind: 'cut_day', fromMin: prevEff, toMin: minsOrNull, deltaMin: prevEff - minsOrNull,
+          tag: (auditMeta && auditMeta.tag) || 'slacked',
+          reason: (auditMeta && auditMeta.reason) || ''
+        });
+      } else if (minsOrNull >= baseSched && baseSched > 0) {
+        for (const a of d.settings.auditLog) if (a.kind === 'cut_day' && a.date === ds && !a.reclaimed) { a.reclaimed = true; a.reclaimedAt = nowISO(); }
+      }
     }
   });
 }
@@ -1849,7 +2207,12 @@ function setMotSettings(patch) {
       if (!Array.isArray(arr) || arr.length !== 7 || arr.some(v => v !== null && (!Number.isInteger(v) || v < 1 || v > 1440))) return 'Each weekday target must be blank (Rest) or 1 min to 24 hours.';
       const eff = patch.effectiveFrom || today();
       if (!isDate(eff)) return 'Pick a valid effective date.';
+      const prevSum = currentWeekTargets(st, eff).reduce((a, v) => a + (v || 0), 0);
+      const nextSum = arr.reduce((a, v) => a + (v || 0), 0);
       applyWeekdayScheduleToDraft(d, arr, eff);
+      if (prevSum > 0 && nextSum < prevSum) {
+        pushAudit(d, { date: eff, kind: 'cut_week', fromMin: prevSum, toMin: nextSum, deltaMin: prevSum - nextSum, tag: patch.auditTag || 'schedule', reason: patch.auditReason || 'Reduced Sun–Sat weekly target schedule' });
+      }
     } else if ('dailyTarget' in patch) {
       if (patch.dailyTarget !== null && (!Number.isInteger(patch.dailyTarget) || patch.dailyTarget < 1 || patch.dailyTarget > 1440)) return 'Invalid daily target.';
       applyWeekdayScheduleToDraft(d, new Array(7).fill(patch.dailyTarget), today());
@@ -1862,22 +2225,32 @@ function setMotSettings(patch) {
     if (st.blCap < st.blBase) return 'Max multiplier cap cannot be lower than the base multiplier.';
     if ('blDays' in patch) { if (!Number.isInteger(patch.blDays) || patch.blDays < 1 || patch.blDays > 30) return 'Penalty cycle must be 1 to 30 days.'; st.blDays = patch.blDays; }
     if ('blRound' in patch) { if (patch.blRound !== 1 && patch.blRound !== 5) return 'Rounding must be 1 min or 5 min.'; st.blRound = patch.blRound; }
-    if ('blStart' in patch) { if (patch.blStart !== null && !isDate(patch.blStart)) return 'Pick a valid backlog start date.'; st.blStart = patch.blStart; }
+    if ('blStart' in patch) { if (patch.blStart !== null && !isDate(patch.blStart)) return 'Pick a valid backlog start date.'; if (st.blStart && patch.blStart && patch.blStart > st.blStart) pushAudit(d, { date: patch.blStart, kind: 'shift_start', fromDate: st.blStart, toDate: patch.blStart, deltaMin: 0, tag: 'schedule', reason: 'Pushed backlog start date forward' }); st.blStart = patch.blStart; }
   });
   return { err };
 }
-function forgiveBacklogDay(ds) {
+function forgiveBacklogDay(ds, auditMeta) {
   return commit(d => {
     ensureMotFields(d.settings);
     if (!isDate(ds)) return 'Invalid date.';
     if (!d.settings.forgivenDays.includes(ds)) { d.settings.forgivenDays.push(ds); d.settings.forgivenDays.sort(); }
     if (d.settings.forgivenDays.length > 500) d.settings.forgivenDays = d.settings.forgivenDays.slice(-500);
+    pushAudit(d, {
+      date: ds, kind: 'forgive',
+      deltaMin: (auditMeta && auditMeta.deltaMin) || 0,
+      baseMin: (auditMeta && auditMeta.baseMin) || 0,
+      mult: (auditMeta && auditMeta.mult) || d.settings.blBase,
+      tag: (auditMeta && auditMeta.tag) || 'slacked',
+      reason: (auditMeta && auditMeta.reason) || ''
+    });
   });
 }
 function unforgiveBacklogDay(ds) {
   return commit(d => {
     ensureMotFields(d.settings);
+    ensureCustomSubjList(d.settings);
     d.settings.forgivenDays = d.settings.forgivenDays.filter(x => x !== ds);
+    for (const a of d.settings.auditLog) if (a.kind === 'forgive' && a.date === ds && !a.reclaimed) { a.reclaimed = true; a.reclaimedAt = nowISO(); }
   });
 }
 function unrepairStreakDay(dateStr) {
@@ -1995,21 +2368,38 @@ function dayMetStreak(ds, mins, st) {
 }
 function dayTargetModal(ds) {
   const curOv = hasDayOverride(ds) ? motCfg().dayTargets[ds] : null;
-  const baseTg = (() => {
-    const c = motCfg();
-    if (c.targetHistory.length) { let hit = null; for (const e of c.targetHistory) { if (e.from <= ds) hit = e; else break; } return hit ? (hit.days[dowOf(ds)] || 0) : (c.dailyTarget || 0); }
-    return c.dailyTarget || 0;
-  })();
-  const eff = targetForDate(ds);
-  const dh = h('input', { type: 'number', class: 'inp num', min: '0', max: '24', step: '1', inputmode: 'numeric', placeholder: '0', value: eff && eff > 0 ? String(Math.floor(eff / 60)) : '', 'aria-label': 'Hours' });
-  const dm = h('input', { type: 'number', class: 'inp num', min: '0', max: '59', step: '1', inputmode: 'numeric', placeholder: '0', value: eff && eff > 0 ? String(eff % 60) : '', 'aria-label': 'Minutes' });
+  const baseTg = scheduledTargetNoOverride(ds);
+  const eff = targetForDate(ds) || 0;
+  const dh = h('input', { type: 'number', class: 'inp num', min: '0', max: '24', step: '1', inputmode: 'numeric', placeholder: '0', value: eff > 0 ? String(Math.floor(eff / 60)) : '', 'aria-label': 'Hours' });
+  const dm = h('input', { type: 'number', class: 'inp num', min: '0', max: '59', step: '1', inputmode: 'numeric', placeholder: '0', value: eff > 0 ? String(eff % 60) : '', 'aria-label': 'Minutes' });
   const err = h('p', { class: 'text-xs', style: 'color:var(--bad)', role: 'alert' });
+  let cutTag = 'slacked';
+  const cutNote = h('input', { class: 'inp', maxlength: 160, placeholder: 'Honest note (e.g. Unwell / Extra class / Slacked)…', 'aria-label': 'Reason for reducing target' });
+  const cutTagBtns = AUDIT_TAGS.map(([k, lbl]) => [k, h('button', { type: 'button', class: 'btn s', text: lbl, onclick: () => { cutTag = k; paintCutTags(); } })]);
+  const paintCutTags = () => cutTagBtns.forEach(([k, b]) => {
+    b.style.cssText = cutTag === k ? (k === 'slacked' ? 'border-color:var(--bad);background:var(--badbg);color:var(--badt)' : 'border-color:var(--acc);background:var(--accs)') : '';
+  });
+  paintCutTags();
+  const cutInfo = h('div', { class: 'text-xs font-semibold', style: 'color:var(--warn)' });
+  const cutBox = h('div', { class: 'sub grid gap-2 text-xs', style: 'display:none;border-color:color-mix(in srgb,var(--warn) 55%,var(--line))' },
+    cutInfo,
+    h('div', { class: 'flex flex-wrap gap-1.5' }, cutTagBtns.map(([, b]) => b)),
+    cutNote);
+  const readTot = () => { const n = el => el.value.trim() === '' ? 0 : Number(el.value); return n(dh) * 60 + n(dm); };
+  const syncCutBox = () => {
+    const t = readTot();
+    const isCut = eff > 0 && Number.isFinite(t) && t >= 0 && t < eff;
+    cutBox.style.display = isCut ? 'grid' : 'none';
+    if (isCut) cutInfo.textContent = 'Cutting ' + fmtH(eff - t) + ' off target — this will be recorded in your Integrity Audit Log:';
+  };
+  dh.addEventListener('input', syncCutBox); dm.addEventListener('input', syncCutBox);
   const finish = val => {
-    const e = setDayTargetOverride(ds, val);
+    const meta = (val !== null && eff > 0 && val < eff) ? { tag: cutTag, reason: cutNote.value } : null;
+    const e = setDayTargetOverride(ds, val, meta);
     if (e) { err.textContent = e; return false; }
     if (tab === 'log') { renderExam(); renderTarget(); renderStreakCal(); renderQuestsBox(); }
     else render();
-    toast(val === null ? 'Reverted ' + fmtDate(ds).replace(/^\w+, /, '') + ' to weekday schedule.' : val === 0 ? fmtDate(ds).replace(/^\w+, /, '') + ' set as Rest Day (0 target).' : 'Target for ' + fmtDate(ds).replace(/^\w+, /, '') + ' set to ' + fmtH(val) + '.', null);
+    toast(val === null ? 'Reverted ' + fmtDate(ds).replace(/^\w+, /, '') + ' to weekday schedule.' : val === 0 ? fmtDate(ds).replace(/^\w+, /, '') + ' set as Rest Day' + (meta ? ' (logged in Integrity Audit).' : '.') : 'Target for ' + fmtDate(ds).replace(/^\w+, /, '') + ' set to ' + fmtH(val) + (meta ? ' (cut logged in Integrity Audit).' : '.'), null);
   };
   modal('Target for ' + fmtDate(ds), h('div', { class: 'grid gap-3' },
     h('p', { class: 'text-xs mut', text: 'Weekday default for ' + WDAYS[dowOf(ds)] + ': ' + (baseTg > 0 ? fmtH(baseTg) : 'Rest / none') + (curOv !== null ? ' · Currently overridden for this date only.' : '.') }),
@@ -2017,8 +2407,9 @@ function dayTargetModal(ds) {
       h('label', { class: 'grid gap-1' }, h('span', { class: 'mut', text: 'Hours (0–24)' }), dh),
       h('label', { class: 'grid gap-1' }, h('span', { class: 'mut', text: 'Minutes (0–59)' }), dm)),
     h('div', { class: 'flex flex-wrap gap-2' },
-      h('button', { type: 'button', class: 'btn s', text: 'Mark as Rest Day (0 target)', onclick: () => { if (finish(0) !== false) closeM(); } }),
+      h('button', { type: 'button', class: 'btn s', text: 'Set to 0 (Rest Day)', onclick: () => { dh.value = '0'; dm.value = '0'; syncCutBox(); } }),
       curOv !== null ? h('button', { type: 'button', class: 'btn s', text: 'Revert to weekday default', onclick: () => { if (finish(null) !== false) closeM(); } }) : null),
+    cutBox,
     err),
   [{ t: 'Cancel' }, { t: 'Save for this day', c: 'p', f: () => {
     const n = el => el.value.trim() === '' ? 0 : Number(el.value), hv = n(dh), mv = n(dm), tot = hv * 60 + mv;
@@ -2246,8 +2637,8 @@ function subjectMenuModal(sid) {
     h('button', { type: 'button', class: 'btn', onclick: () => go(() => bulkModal(sid)), text: '+ Add many (paste a list)' }),
     h('button', { type: 'button', class: 'btn', onclick: () => go(() => groupModal(sid)), text: '+ Add group / module' }),
     hasG ? h('button', { type: 'button', class: 'btn', onclick: () => go(() => moveChaptersModal(sid)), text: 'Move chapters to a group' }) : null,
-    s.custom ? h('button', { type: 'button', class: 'btn', onclick: () => go(() => customSubjectModal(sid)), text: 'Edit subject name / colour' }) : null,
-    s.custom ? h('button', { type: 'button', class: 'btn d', onclick: () => go(() => delCustomSubjectModal(sid)), text: 'Delete custom subject' }) : null),
+    h('button', { type: 'button', class: 'btn', onclick: () => go(() => customSubjectModal(sid)), text: 'Edit subject & custom milestones' }),
+    sid !== 'sub_misc' ? h('button', { type: 'button', class: 'btn d', onclick: () => go(() => delCustomSubjectModal(sid)), text: 'Delete subject' }) : null),
   [{ t: 'Close' }]);
 }
 function chapterRow(c, S, col) {
@@ -2269,11 +2660,11 @@ function chapterRow(c, S, col) {
           diffBtn),
         h('span', { class: 'font-semibold num shrink-0', style: p === 100 ? 'color:var(--good)' : 'color:var(--mut)', text: p + '%' })),
       h('div', { class: 'ch-prog-slim' }, chapterBar(c, col)),
-      h('div', { class: 'ms-strip' }, MILESTONES.map((m, i) =>
-        h('label', { class: 'ms-pill', style: '--ck-col:' + col, title: m },
-          h('input', { type: 'checkbox', style: 'accent-color:' + col, checked: c.m[i], 'data-act': 'ms', 'data-id': c.id, 'data-i': i, 'aria-label': m + ' – ' + c.name }),
-          h('span', { class: 'ms-short', text: MILESTONE_SHORT[i] }),
-          h('span', { class: 'ms-long', text: i === 1 ? 'Study Material' : m })))));
+      (() => { const ms = subjMilestones(c.subjectId); return h('div', { class: 'ms-strip', style: 'grid-template-columns:repeat(' + ms.length + ',minmax(0,1fr))' }, ms.map((m, i) =>
+        h('label', { class: 'ms-pill', style: '--ck-col:' + col, title: m.name },
+          h('input', { type: 'checkbox', style: 'accent-color:' + col, checked: c.m[i], 'data-act': 'ms', 'data-id': c.id, 'data-i': i, 'aria-label': m.name + ' – ' + c.name }),
+          h('span', { class: 'ms-short', text: m.short }),
+          h('span', { class: 'ms-long', text: m.name })))); })());
   }
   // Full Manage Mode: all inline edit/reorder/group dropdowns visible for rapid bulk organizing
   const mixed = c.groupId && !c.archived ? gSeq(c.groupId) : null, grp = mixed || state.chapters.filter(x => x.subjectId === c.subjectId && x.archived === c.archived && x.groupId === c.groupId), gi = mixed ? mixed.indexOf('c:' + c.id) : grp.indexOf(c), lock = vLocked(c.subjectId);
@@ -2282,11 +2673,11 @@ function chapterRow(c, S, col) {
     h('div', { class: 'flex flex-wrap items-start justify-between gap-2' }, h('div', { class: 'min-w-0' }, h('div', { class: 'font-medium break-words', text: c.name }), h('div', { class: 'text-xs mut', text: 'Total Hours Spent: ' + fmtH(mins) + (c.archived ? ' · archived' : '') }), diffControls(c)),
       h('div', { class: 'flex flex-wrap gap-2' }, btn('Rename', 'rename', c.id, '', 'Rename ' + c.name), c.archived ? btn('Restore', 'restore', c.id, '', 'Restore ' + c.name) : btn('Archive', 'archive', c.id, '', 'Archive ' + c.name), btn('Delete', 'delchap', c.id, 'd', 'Delete chapter ' + c.name), rb('▲', 'chup', lock || gi === 0, 'Move ' + c.name + ' up'), rb('▼', 'chdown', lock || gi === grp.length - 1, 'Move ' + c.name + ' down'), rb('⇅ Move', 'chmove', lock || grp.length < 2, 'Move ' + c.name + ' to a position'))),
     h('div', { class: 'flex items-center gap-3' }, h('div', { class: 'flex-1' }, chapterBar(c, col)), h('span', { class: 'text-sm w-10 text-right num font-medium', text: p + '%' })),
-    h('div', { class: 'ms-strip' }, MILESTONES.map((m, i) =>
-      h('label', { class: 'ms-pill', style: '--ck-col:' + col, title: m },
-        h('input', { type: 'checkbox', style: 'accent-color:' + col, checked: c.m[i], 'data-act': 'ms', 'data-id': c.id, 'data-i': i, 'aria-label': m + ' – ' + c.name }),
-        h('span', { class: 'ms-short', text: MILESTONE_SHORT[i] }),
-        h('span', { class: 'ms-long', text: i === 1 ? 'Study Material' : m })))));
+    (() => { const ms = subjMilestones(c.subjectId); return h('div', { class: 'ms-strip', style: 'grid-template-columns:repeat(' + ms.length + ',minmax(0,1fr))' }, ms.map((m, i) =>
+      h('label', { class: 'ms-pill', style: '--ck-col:' + col, title: m.name },
+        h('input', { type: 'checkbox', style: 'accent-color:' + col, checked: c.m[i], 'data-act': 'ms', 'data-id': c.id, 'data-i': i, 'aria-label': m.name + ' – ' + c.name }),
+        h('span', { class: 'ms-short', text: m.short }),
+        h('span', { class: 'ms-long', text: m.name })))); })());
 }
 function subjectCard(s, S) {
   const st = subjectStat(s.id), q = norm(chQ), sp = V(s.id), isOpen = open.has(s.id) || !!q || vActive(sp) || aFil !== 'active', m = c => (!q || norm(c.name).includes(q)) && vMatch(c, sp, S);
@@ -2319,9 +2710,9 @@ function subjectCard(s, S) {
   return card;
 }
 function renderSyllabus() {
-  const S = stats(); let ch = 0, done = 0;
-  for (const s of coreSubjs()) { const t = subjectStat(s.id); ch += t.act.length; done += t.done; }
-  const pct = ch ? Math.round(done / (ch * 4) * 100) : 0, stat = (t, v) => h('div', {}, h('div', { class: 'text-xs mut', text: t }), h('div', { class: 'text-lg sm:text-xl font-semibold num', text: v }));
+  const S = stats(), br = brandCfg(); let ch = 0, done = 0, totMs = 0;
+  for (const s of coreSubjs()) { const t = subjectStat(s.id); ch += t.act.length; done += t.done; totMs += t.tot; }
+  const pct = totMs ? Math.round(done / totMs * 100) : 0, stat = (t, v) => h('div', {}, h('div', { class: 'text-xs mut', text: t }), h('div', { class: 'text-lg sm:text-xl font-semibold num', text: v }));
   const archN = state.chapters.filter(c => c.archived).length, asel = h('select', { class: 'inp', style: 'width:auto;min-height:36px;padding:.2rem .55rem;font-size:.82rem', 'aria-label': 'Show active or archived chapters', onchange: e => { aFil = e.target.value; renderSyllabus(); } }, h('option', { value: 'active', text: 'Active' }), h('option', { value: 'archived', text: 'Archived (' + archN + ')' }), h('option', { value: 'all', text: 'All' })); asel.value = aFil;
   ensureView(); VI = { last: new Map() }; for (const l of state.logs) if (l.chapterId && (!VI.last.has(l.chapterId) || l.date > VI.last.get(l.chapterId))) VI.last.set(l.chapterId, l.date);
   const gAct = vFilterN(vGlobal) + (vGlobal.sort !== 'manual' ? 1 : 0), vbtn = h('button', { type: 'button', class: 'btn s', style: gAct ? 'border-color:var(--acc);background:var(--accs)' : '', 'data-act': 'vopen', 'data-id': '', 'aria-label': 'Sort and filter chapters in all subjects' }, ico('sliders', 14), 'Filter' + (gAct ? ' (' + gAct + ')' : ''));
@@ -2337,11 +2728,17 @@ function renderSyllabus() {
       h('div', { class: 'flex-1' }, search),
       h('div', { class: 'syl-ctrl-row' }, vbtn, mbtn, asel, btn('Diff history', 'dhist', '', '', 'Difficulty history for all chapters'))));
   if (gAct) root.append(h('div', { class: 'sub text-sm flex flex-wrap items-center justify-between gap-2', role: 'status' }, h('span', { class: 'break-words min-w-0', text: 'All subjects · ' + vDescribe(vGlobal).join(' · ') + ' (a subject with its own settings keeps them)' }), btn('Clear', 'vclear', '', '', 'Clear sort and filter for all subjects')));
-  for (const g of ['Group I', 'Group II']) root.append(h('section', {}, h('h2', { class: 'text-sm font-semibold tracking-widest mut mb-2.5', text: g.toUpperCase() }), h('div', { class: 'grid gap-3.5' }, [...SUBJ.values()].filter(s => s.group === g).map(s => subjectCard(s, S)))));
+  for (const g of ['Group I', 'Group II']) {
+    const gList = [...SUBJ.values()].filter(s => s.group === g);
+    if (!gList.length && !sylEdit) continue;
+    root.append(h('section', {},
+      h('h2', { class: 'text-sm font-semibold tracking-widest mut mb-2.5', text: grpLabel(g).toUpperCase() }),
+      h('div', { class: 'grid gap-3.5' }, gList.length ? gList.map(s => subjectCard(s, S)) : [h('p', { class: 'text-xs mut', text: 'No subjects in ' + grpLabel(g) + ' yet. Tap + Add Subject below or edit any subject to assign it here.' })])));
+  }
   root.append(h('section', {},
     h('div', { class: 'flex flex-wrap items-center justify-between gap-2 mb-2.5' },
-      h('h2', { class: 'text-sm font-semibold tracking-widest mut', text: 'OTHER & CUSTOM SUBJECTS' }),
-      h('button', { type: 'button', class: 'btn s', 'data-act': 'csubadd' }, ico('plus', 13), 'Custom Subject')),
+      h('h2', { class: 'text-sm font-semibold tracking-widest mut', text: br.groupOther.toUpperCase() }),
+      h('button', { type: 'button', class: 'btn s', 'data-act': 'csubadd' }, ico('plus', 13), 'Add Subject')),
     h('div', { class: 'grid gap-3.5' }, otherSubjs().map(s => subjectCard(s, S)))));
   mount(root);
 }
@@ -2459,7 +2856,7 @@ function logForm(init, onSave, submitText, reset, keepCh) {
       saveSticky(subj.value, chap.value); // keep chosen Subject & Chapter sticky for rapid multi-session logging!
       tFrom.value = ''; tTo.value = ''; syncWindow(false); hours.value = ''; mns.value = ''; scs.value = ''; sync(); remarks.value = ''; focus = 3; paint(); hours.focus();
     }
-  } }, h('div', { class: 'grid sm:grid-cols-2 gap-3' }, field('Date', date), field('Subject', subj)),
+  } }, h('div', { class: 'grid sm:grid-cols-2 gap-3' }, field('Date', date), h('div', { class: 'grid gap-1 text-sm' }, h('span', { class: 'mut', text: 'Subject' }), h('div', { class: 'sub-add-row' }, subj, reset ? h('button', { type: 'button', class: 'btn s', title: 'Add custom subject', 'aria-label': 'Add custom subject', onclick: () => customSubjectModal(null, id => saveSticky(id, '')) }, ico('plus', 14)) : null))),
   h('div', { class: 'grid gap-1 text-sm' },
     h('div', { class: 'flex items-center justify-between gap-2' },
       h('span', { class: 'mut', text: 'Chapter (stays selected until you change it)' }),
@@ -2710,7 +3107,7 @@ function renderTimerBox() {
       h('div', { class: 'an-pills', role: 'group', 'aria-label': 'Timer mode' },
         h('button', { type: 'button', class: 'an-pill', 'aria-pressed': String(tm.mode === 'sw'), 'data-act': 'tmmode', 'data-id': 'sw', text: 'Stopwatch' }),
         h('button', { type: 'button', class: 'an-pill', 'aria-pressed': String(tm.mode === 'pomo'), 'data-act': 'tmmode', 'data-id': 'pomo', text: 'Pomodoro' }))),
-    h('div', { class: 'grid sm:grid-cols-2 gap-2' }, tmSub, tmCh),
+    h('div', { class: 'grid sm:grid-cols-2 gap-2' }, h('div', { class: 'sub-add-row' }, tmSub, h('button', { type: 'button', class: 'btn s', title: 'Add custom subject', 'aria-label': 'Add custom subject', onclick: () => customSubjectModal(null, id => { tm.subjectId = id; tm.chapterId = ''; saveTimer(); saveSticky(id, ''); }) }, ico('plus', 14))), tmCh),
     tm.mode === 'pomo' ? h('div', { class: 'flex flex-wrap items-center gap-1.5' }, h('span', { class: 'text-xs mut mr-1.5', text: 'Block:' }),
       POMO_PRESETS.map(p => h('button', { type: 'button', class: 'btn s', style: tm.pomoMin === p ? 'border-color:var(--acc);background:var(--accs)' : '', 'aria-pressed': String(tm.pomoMin === p), 'data-act': 'tmpomo', 'data-id': String(p), text: p + ' min' }))) : null,
     h('div', { class: 'flex flex-wrap items-center justify-between gap-3' },
@@ -3295,7 +3692,7 @@ function renderLogHistory() {
     if (l.date !== last) { last = l.date; kids.push(h('h3', { class: 'md:col-span-2 text-sm font-semibold mt-2', text: fmtDate(l.date) + ' · ' + fmtHM(S.date.get(l.date)) + ' total' })); }
     const c = state.chapters.find(x => x.id === l.chapterId), nm = l.chapterId ? l.chapterName + (c && c.name !== l.chapterName ? ' (now “' + c.name + '”)' : '') + (c && c.archived ? ' (archived)' : '') : l.chapterName ? 'General Study (was “' + l.chapterName + '”)' : 'General Study';
     kids.push(h('article', { class: 'card p-4 grid gap-2' }, h('div', { class: 'flex justify-between gap-2 items-start' }, h('div', { class: 'min-w-0' },
-      h('div', { class: 'font-medium break-words' }, h('span', { class: 'inline-block w-2.5 h-2.5 rounded-full mr-2', style: 'background:' + SUBJ.get(l.subjectId).col }), SUBJ.get(l.subjectId).name),
+      h('div', { class: 'font-medium break-words' }, h('span', { class: 'inline-block w-2.5 h-2.5 rounded-full mr-2', style: 'background:' + subjInfo(l.subjectId).col }), subjInfo(l.subjectId).name),
       h('div', { class: 'text-sm mut break-words', text: nm }),
       fmtWindow(l) ? h('div', { class: 'mt-1 flex flex-wrap items-center gap-1.5' },
         h('span', { class: 'tw-badge', title: fmtSegTip(l) || undefined }, ico('clock', 12), h('span', { text: fmtWindow(l) })),
@@ -3379,15 +3776,21 @@ function svgBarChart(title, subtitle, items, opt = {}) {
 
 // 1. ICAI Group Pass & Set-Off Simulator (all-time mocks)
 function icaiSimCard() {
-  const card = (...k) => h('section', { class: 'card p-4 sm:p-5 grid gap-3' },
+  const b = brandCfg();
+  if (!b.showSim) return null;
+  const g1Papers = [...SUBJ.values()].filter(s => s.group === 'Group I'), g2Papers = [...SUBJ.values()].filter(s => s.group === 'Group II');
+  if (!g1Papers.length && !g2Papers.length) return null;
+  const passM = b.passPct, aggM = b.aggPct, exM = b.exemptPct;
+  const card = (...k) => h('section', { class: 'card p-4 sm:p-5 grid gap-3.5', 'aria-label': 'Exam Pass Simulator' },
     h('div', { class: 'flex flex-wrap items-center justify-between gap-2' },
-      h('div', {}, h('h2', { class: 'font-semibold ico-row' }, h('span', { style: 'color:var(--acct)' }, ico('shield', 17)), h('span', { text: 'ICAI Group Pass & Set-Off Simulator' })),
-        h('p', { class: 'text-xs mut mt-0.5', text: 'All-time mock scores scaled to 100 marks per paper. ICAI rules: 40% per paper, 50% aggregate (150/300 per group or 300/600 combined set-off), 60%+ exemption.' })),
+      h('div', {},
+        h('h2', { class: 'font-semibold ico-row' }, h('span', { style: 'color:var(--acct)' }, ico('shield', 17)), h('span', { text: 'Exam Pass & Set-Off Simulator' })),
+        h('p', { class: 'text-xs mut mt-0.5', text: 'All-time mock scores scaled to 100 marks per subject. Benchmarks: ' + passM + '% pass, ' + aggM + '% aggregate, ' + exM + '%+ distinction/exemption (editable in Settings → Workspace).' })),
       h('div', { class: 'an-pills', role: 'group', 'aria-label': 'Simulator score basis' },
         h('button', { type: 'button', class: 'an-pill', 'aria-pressed': String(simMode === 'latest'), 'data-act': 'simmode', 'data-id': 'latest', text: 'Latest mock' }),
         h('button', { type: 'button', class: 'an-pill', 'aria-pressed': String(simMode === 'avg'), 'data-act': 'simmode', 'data-id': 'avg', text: 'Average' }))),
     k.flat());
-  if (!state.mocks.length) return card(h('p', { class: 'text-sm mut', text: 'Log mock tests in the Mock Tests tab to simulate your Group I (/300), Group II (/300), and Both Groups set-off (/600) pass status.' }));
+  if (!state.mocks.length) return card(h('p', { class: 'text-sm mut', text: 'Log mock tests in the Mock Tests tab to simulate your ' + b.group1 + ' and ' + b.group2 + ' pass status.' }));
   const all = sortedMocks();
   const scoreOf = sid => {
     const L = all.filter(m => m.subjectId === sid); if (!L.length) return null;
@@ -3395,42 +3798,45 @@ function icaiSimCard() {
     const avg = Math.round(L.reduce((a, m) => a + pctOf(m), 0) / L.length * 10) / 10;
     return { val: avg, n: L.length, name: L.length + ' mocks avg' };
   };
-  const evalGroup = grpName => {
-    const papers = [...SUBJ.values()].filter(s => s.group === grpName).map(s => ({ s, sc: scoreOf(s.id) }));
+  const evalGroup = (grpKey, grpTitle) => {
+    const papers = [...SUBJ.values()].filter(s => s.group === grpKey).map(s => ({ s, sc: scoreOf(s.id) }));
+    const n = papers.length, maxPts = n * 100, needAgg = n * aggM;
     const logged = papers.filter(p => p.sc !== null), total = Math.round(logged.reduce((a, p) => a + p.sc.val, 0) * 10) / 10;
-    const complete = logged.length === 3, all40 = complete && papers.every(p => p.sc.val >= 40), agg150 = complete && total >= 150;
-    const exempts = logged.filter(p => p.sc.val >= 60).length, fails = logged.filter(p => p.sc.val < 40).length;
-    return { grpName, papers, logged: logged.length, total, complete, all40, agg150, pass: all40 && agg150, exempts, fails };
+    const complete = n > 0 && logged.length === n, allPass = complete && papers.every(p => p.sc.val >= passM), aggOk = complete && total >= needAgg;
+    const exempts = logged.filter(p => p.sc.val >= exM).length, fails = logged.filter(p => p.sc.val < passM).length;
+    return { grpName: grpTitle, papers, n, maxPts, needAgg, logged: logged.length, total, complete, allPass, aggOk, pass: allPass && aggOk, exempts, fails };
   };
-  const g1 = evalGroup('Group I'), g2 = evalGroup('Group II');
-  const bothComplete = g1.complete && g2.complete, combTotal = Math.round((g1.total + g2.total) * 10) / 10;
-  const bothAll40 = g1.all40 && g2.all40, setOffPass = bothComplete && bothAll40 && combTotal >= 300;
+  const g1 = evalGroup('Group I', b.group1), g2 = evalGroup('Group II', b.group2);
+  const activeGrps = [g1, g2].filter(g => g.n > 0);
+  const totPapers = g1.n + g2.n, combMax = totPapers * 100, combNeed = totPapers * aggM;
+  const bothComplete = activeGrps.length === 2 && g1.complete && g2.complete, combTotal = Math.round((g1.total + g2.total) * 10) / 10;
+  const bothAllPass = g1.allPass && g2.allPass, setOffPass = bothComplete && bothAllPass && combTotal >= combNeed;
   const setOffHelped = setOffPass && (!g1.pass || !g2.pass);
   const paperRow = ({ s, sc }) => {
     const v = sc ? sc.val : null;
-    const bd = v === null ? anBadge('No mock', 'mut') : v >= 60 ? anBadge(v + ' · Exempt', 'good') : v >= 50 ? anBadge(v + ' · 50+', 'good') : v >= 40 ? anBadge(v + ' · Pass', 'warn') : anBadge(v + ' · <40', 'bad');
+    const bd = v === null ? anBadge('No mock', 'mut') : v >= exM ? anBadge(v + ' · ' + exM + '+', 'good') : v >= aggM ? anBadge(v + ' · ' + aggM + '+', 'good') : v >= passM ? anBadge(v + ' · Pass', 'warn') : anBadge(v + ' · <' + passM, 'bad');
     return h('div', { class: 'flex items-center justify-between gap-2 text-xs py-1', style: 'border-bottom:1px solid color-mix(in srgb,var(--line) 55%,transparent)' },
       h('span', { class: 'break-words min-w-0' }, h('span', { class: 'inline-block w-2 h-2 rounded-full mr-1.5', style: 'background:' + s.col }), s.name), bd);
   };
   const groupBox = g => {
-    const badge = !g.complete ? anBadge(g.logged + '/3 papers mocked', 'mut') : g.pass ? anBadge('PASS · ' + g.total + '/300', 'good') : setOffPass ? anBadge('PASS VIA SET-OFF', 'acc') : anBadge('NOT YET · ' + g.total + '/300', 'bad');
-    const note = !g.complete ? (3 - g.logged) + ' paper' + (3 - g.logged === 1 ? '' : 's') + ' still need a mock test.'
-      : g.pass ? '+' + Math.round((g.total - 150) * 10) / 10 + ' marks above 150 aggregate' + (g.exempts ? ' · ' + g.exempts + ' exemption' + (g.exempts === 1 ? '' : 's') : '')
-      : g.fails ? g.fails + ' paper' + (g.fails === 1 ? '' : 's') + ' below 40% minimum' + (g.total < 150 ? ' · ' + Math.round((150 - g.total) * 10) / 10 + ' marks short of 150' : '')
-      : Math.round((150 - g.total) * 10) / 10 + ' marks short of 150 aggregate (all papers ≥40%).';
+    const badge = !g.complete ? anBadge(g.logged + '/' + g.n + ' mocked', 'mut') : g.pass ? anBadge('PASS · ' + g.total + '/' + g.maxPts, 'good') : setOffPass ? anBadge('PASS VIA SET-OFF', 'acc') : anBadge('NOT YET · ' + g.total + '/' + g.maxPts, 'bad');
+    const note = !g.complete ? (g.n - g.logged) + ' subject' + (g.n - g.logged === 1 ? '' : 's') + ' still need a mock test.'
+      : g.pass ? '+' + Math.round((g.total - g.needAgg) * 10) / 10 + ' marks above ' + g.needAgg + ' aggregate' + (g.exempts ? ' · ' + g.exempts + ' at ' + exM + '%+' : '')
+      : g.fails ? g.fails + ' subject' + (g.fails === 1 ? '' : 's') + ' below ' + passM + '% minimum' + (g.total < g.needAgg ? ' · ' + Math.round((g.needAgg - g.total) * 10) / 10 + ' marks short of ' + g.needAgg : '')
+      : Math.round((g.needAgg - g.total) * 10) / 10 + ' marks short of ' + g.needAgg + ' aggregate (all ≥' + passM + '%).';
     return h('div', { class: 'sub grid gap-2' },
       h('div', { class: 'flex flex-wrap items-center justify-between gap-2' }, h('h3', { class: 'font-semibold text-sm', text: g.grpName }), badge),
-      bar(Math.min(100, g.total / 3), g.pass || setOffPass ? 'var(--good)' : g.complete && g.total >= 120 ? 'var(--warn)' : 'var(--bad)', g.grpName + ' aggregate'),
+      bar(g.maxPts ? Math.min(100, g.total / g.maxPts * 100) : 0, g.pass || setOffPass ? 'var(--good)' : g.complete && g.total >= g.needAgg * 0.8 ? 'var(--warn)' : 'var(--bad)', g.grpName + ' aggregate'),
       h('div', { class: 'grid' }, g.papers.map(paperRow)),
       h('p', { class: 'text-xs mut num', text: note }));
   };
-  const bothBanner = bothComplete
+  const bothBanner = activeGrps.length === 2 ? (bothComplete
     ? h('div', { class: 'sub flex flex-wrap items-center justify-between gap-2 text-sm' },
-        h('div', { class: 'min-w-0' }, h('b', { text: 'Both Groups Combined: ' }), h('span', { class: 'num font-semibold', style: 'color:' + (setOffPass ? 'var(--good)' : 'var(--bad)'), text: combTotal + ' / 600' }),
-          h('span', { class: 'text-xs mut block mt-0.5', text: setOffHelped ? 'Set-off benefit active! Surplus from one group covers the other (all 6 papers ≥40% and total ≥300).' : setOffPass ? 'Cleared both groups cleanly (+' + Math.round((combTotal - 300) * 10) / 10 + ' marks above 300).' : !bothAll40 ? 'Set-off requires ≥40% in every single paper first.' : Math.round((300 - combTotal) * 10) / 10 + ' marks short of the 300/600 combined aggregate.' })),
-        anBadge(setOffPass ? (setOffHelped ? 'CLEARED · SET-OFF' : 'BOTH GROUPS PASS') : 'NEEDS WORK', setOffPass ? 'good' : 'bad'))
-    : h('div', { class: 'sub text-xs mut num', text: 'Combined total so far: ' + combTotal + ' across ' + (g1.logged + g2.logged) + '/6 papers. Log at least one mock in all 6 papers to unlock the Both Groups Set-Off check.' });
-  return card(h('div', { class: 'grid md:grid-cols-2 gap-3' }, groupBox(g1), groupBox(g2)), bothBanner);
+        h('div', { class: 'min-w-0' }, h('b', { text: 'Combined Total: ' }), h('span', { class: 'num font-semibold', style: 'color:' + (setOffPass ? 'var(--good)' : 'var(--bad)'), text: combTotal + ' / ' + combMax }),
+          h('span', { class: 'text-xs mut block mt-0.5', text: setOffHelped ? 'Set-off benefit active! Surplus from one group covers the other (all ≥' + passM + '% and total ≥' + combNeed + ').' : setOffPass ? 'Cleared cleanly (+' + Math.round((combTotal - combNeed) * 10) / 10 + ' marks above ' + combNeed + ').' : !bothAllPass ? 'Set-off requires ≥' + passM + '% in every subject first.' : Math.round((combNeed - combTotal) * 10) / 10 + ' marks short of ' + combNeed + '/' + combMax + ' combined aggregate.' })),
+        anBadge(setOffPass ? (setOffHelped ? 'CLEARED · SET-OFF' : 'ALL CLEARED') : 'NEEDS WORK', setOffPass ? 'good' : 'bad'))
+    : h('div', { class: 'sub text-xs mut num', text: 'Combined total so far: ' + combTotal + ' across ' + (g1.logged + g2.logged) + '/' + totPapers + ' subjects.' })) : null;
+  return card(h('div', { class: activeGrps.length === 2 ? 'grid md:grid-cols-2 gap-3' : 'grid gap-3' }, activeGrps.map(groupBox)), bothBanner);
 }
 
 // 3. Honest Consistency & Mon–Sun Weekday Rhythm
@@ -3489,30 +3895,38 @@ function rhythmCard(logs, S, rg) {
 function funnelCard() {
   const inSel = c => !c.archived && (!R.sub || c.subjectId === R.sub) && (!R.grp || grpMatch(c.groupId || null));
   const act = state.chapters.filter(inSel);
-  const head = h('div', {}, h('h2', { class: 'font-semibold ico-row' }, h('span', { style: 'color:var(--acct)' }, ico('layers', 17)), h('span', { text: '4-Stage Milestone Funnel' })),
-    h('p', { class: 'text-xs mut mt-0.5', text: 'Tracks active chapters through Lectures → Study Material → RTP/MTP → Short Notes to expose execution bottlenecks.' }));
-  if (!act.length) return h('section', { class: 'card p-4 sm:p-5 grid gap-3' }, head, h('p', { class: 'text-sm mut', text: 'Add chapters in Master Syllabus to view the 4-stage completion funnel.' }));
-  const counts = MILESTONES.map((m, i) => ({ m, n: act.filter(c => c.m[i]).length, pct: Math.round(act.filter(c => c.m[i]).length / act.length * 100) }));
+  const subMs = R.sub ? subjMilestones(R.sub) : DEFAULT_MS;
+  const head = h('div', {}, h('h2', { class: 'font-semibold ico-row' }, h('span', { style: 'color:var(--acct)' }, ico('layers', 17)), h('span', { text: 'Milestone Completion Funnel' })),
+    h('p', { class: 'text-xs mut mt-0.5', text: 'Tracks active chapters across each stage (' + subMs.map(x => x.short).join(' → ') + ') to expose execution bottlenecks.' }));
+  if (!act.length) return h('section', { class: 'card p-4 sm:p-5 grid gap-3' }, head, h('p', { class: 'text-sm mut', text: 'Add chapters in Master Syllabus to view your milestone funnel.' }));
+  const counts = subMs.map((m, i) => {
+    const elig = act.filter(c => chapMsTot(c) > i);
+    const doneN = elig.filter(c => c.m[i]).length;
+    return { m: m.name, n: doneN, tot: elig.length, pct: elig.length ? Math.round(doneN / elig.length * 100) : 0 };
+  }).filter(x => x.tot > 0);
   const fCols = ['var(--acc)', '#38bdf8', 'var(--warn)', 'var(--good)'];
   let bigDrop = { gap: 0, from: '', to: '' };
-  for (let i = 0; i < 3; i++) { const g = counts[i].pct - counts[i + 1].pct; if (g > bigDrop.gap) bigDrop = { gap: g, from: counts[i].m, to: counts[i + 1].m }; }
+  for (let i = 0; i < counts.length - 1; i++) { const g = counts[i].pct - counts[i + 1].pct; if (g > bigDrop.gap) bigDrop = { gap: g, from: counts[i].m, to: counts[i + 1].m }; }
   const stageRows = counts.map((x, i) => h('div', { class: 'grid gap-1' },
-    h('div', { class: 'flex justify-between gap-2 text-sm' }, h('span', { class: 'font-medium', text: (i + 1) + '. ' + x.m }), h('span', { class: 'mut num shrink-0', text: x.n + ' / ' + act.length + ' (' + x.pct + '%)' })),
-    bar(x.pct, fCols[i], x.m + ': ' + x.pct + '%')));
-  // Collapsible Per-Paper Matrix (when viewing all subjects)
+    h('div', { class: 'flex justify-between gap-2 text-sm' }, h('span', { class: 'font-medium', text: (i + 1) + '. ' + x.m }), h('span', { class: 'mut num shrink-0', text: x.n + ' / ' + x.tot + ' (' + x.pct + '%)' })),
+    bar(x.pct, fCols[i % 4], x.m + ': ' + x.pct + '%')));
   let matrix = null;
   if (!R.sub) {
     const subsWith = [...SUBJ.values()].filter(s => state.chapters.some(c => !c.archived && c.subjectId === s.id));
     if (subsWith.length) {
       matrix = h('details', { class: 'sub' },
-        h('summary', { class: 'cursor-pointer text-sm font-medium', text: 'Per-paper stage matrix (' + subsWith.length + ' papers)' }),
+        h('summary', { class: 'cursor-pointer text-sm font-medium', text: 'Per-subject stage matrix (' + subsWith.length + ' subjects)' }),
         h('div', { style: 'overflow-x:auto;margin-top:.55rem' },
           h('table', { class: 'mat-tbl num' },
-            h('thead', {}, h('tr', { class: 'mut' }, h('th', { text: 'Paper' }), h('th', { text: 'Ch' }), h('th', { text: 'Lect' }), h('th', { text: 'SM Qs' }), h('th', { text: 'RTP/MTP' }), h('th', { text: 'Notes' }))),
+            h('thead', {}, h('tr', { class: 'mut' }, h('th', { text: 'Subject' }), h('th', { text: 'Ch' }), h('th', { text: 'Stage 1' }), h('th', { text: 'Stage 2' }), h('th', { text: 'Stage 3' }), h('th', { text: 'Stage 4' }))),
             h('tbody', {}, subsWith.map(s => {
-              const cs = state.chapters.filter(c => !c.archived && c.subjectId === s.id);
-              const cell = i => { const p = Math.round(cs.filter(c => c.m[i]).length / cs.length * 100); return h('td', { style: 'color:' + (p >= 75 ? 'var(--good)' : p >= 35 ? 'var(--warn)' : p === 0 ? 'var(--mut)' : 'var(--txt)'), text: p + '%' }); };
-              return h('tr', {}, h('td', { class: 'font-medium' }, h('span', { class: 'inline-block w-2 h-2 rounded-full mr-1.5', style: 'background:' + s.col }), s.name.split(' ')[0] + (s.id === 'sub_fm' ? ' & SM' : s.id === 'sub_aa' ? ' Acc' : s.id === 'sub_law' ? ' Law' : s.id === 'sub_cma' ? ' & Mgmt' : s.id === 'sub_aud' ? ' & Ethics' : '')),
+              const cs = state.chapters.filter(c => !c.archived && c.subjectId === s.id), msN = subjMilestones(s.id).length;
+              const cell = i => {
+                if (i >= msN) return h('td', { class: 'mut', text: '—' });
+                const p = Math.round(cs.filter(c => c.m[i]).length / cs.length * 100);
+                return h('td', { style: 'color:' + (p >= 75 ? 'var(--good)' : p >= 35 ? 'var(--warn)' : p === 0 ? 'var(--mut)' : 'var(--txt)'), text: p + '%' });
+              };
+              return h('tr', {}, h('td', { class: 'font-medium' }, h('span', { class: 'inline-block w-2 h-2 rounded-full mr-1.5', style: 'background:' + s.col }), s.name.length > 22 ? s.name.slice(0, 20) + '…' : s.name),
                 h('td', { class: 'mut', text: String(cs.length) }), cell(0), cell(1), cell(2), cell(3));
             })))));
     }
@@ -3541,6 +3955,7 @@ function timeOfDayCard(logs) {
   ];
   const hrToBlock = new Array(24);
   blocks.forEach((b, bi) => b.hrs.forEach(hr => { hrToBlock[hr] = bi; }));
+  const br = brandCfg(), exS = br.examStart, exE = br.examEnd;
   let examMins = 0, examFocW = 0, nonExamMins = 0, nonExamFocW = 0, totTimedMins = 0, totBreakSec = 0;
   const allocSpanSec = (startSec, durSec, scale, focus, touchedB) => {
     let pos = startSec, rem = durSec;
@@ -3550,7 +3965,7 @@ function timeOfDayCard(logs) {
       hMins[hr] += eff; hFocSum[hr] += eff * focus;
       const bi = hrToBlock[hr];
       blocks[bi].mins += eff; blocks[bi].focW += eff * focus; touchedB.add(bi);
-      if (hr >= 14 && hr < 17) { examMins += eff; examFocW += eff * focus; }
+      if (exS !== null && hr >= exS && hr < exE) { examMins += eff; examFocW += eff * focus; }
       else { nonExamMins += eff; nonExamFocW += eff * focus; }
       pos = (pos + step) % 86400; rem -= step;
     }
@@ -3582,11 +3997,12 @@ function timeOfDayCard(logs) {
   const maxH = Math.max(1, ...hMins), W = 540, H = 158, padL = 10, padR = 36, padT = 18, padB = 26, plotW = W - padL - padR, plotH = H - padT - padB;
   const svg = mk('svg', { viewBox: '0 0 ' + W + ' ' + H, style: 'width:100%;min-width:440px;height:158px;display:block', role: 'img', 'aria-label': '24-hour study distribution' });
   const slot = plotW / 24, bw = Math.max(10, slot * 0.68);
-  // Subtle highlighted backdrop for ICAI Exam Window (2 PM - 5 PM => hours 14, 15, 16)
-  const exX = padL + 14 * slot, exW = 3 * slot;
-  svg.append(mk('rect', { x: exX.toFixed(1), y: padT, width: exW.toFixed(1), height: plotH, rx: '6', fill: 'var(--warn)', opacity: '0.11' }));
-  const exTxt = mk('text', { x: (exX + exW / 2).toFixed(1), y: '11', 'text-anchor': 'middle', fill: 'var(--warn)', 'font-size': '8.5', 'font-weight': '600' });
-  exTxt.textContent = 'ICAI 2–5 PM'; svg.append(exTxt);
+  if (exS !== null && exE !== null) {
+    const exX = padL + exS * slot, exW = (exE - exS) * slot;
+    svg.append(mk('rect', { x: exX.toFixed(1), y: padT, width: exW.toFixed(1), height: plotH, rx: '6', fill: 'var(--warn)', opacity: '0.11' }));
+    const exTxt = mk('text', { x: (exX + exW / 2).toFixed(1), y: '11', 'text-anchor': 'middle', fill: 'var(--warn)', 'font-size': '8.5', 'font-weight': '600' });
+    exTxt.textContent = examWinShort(br); svg.append(exTxt);
+  }
   for (const frac of [0, 0.5, 1]) {
     const yy = padT + (1 - frac) * plotH;
     svg.append(mk('line', { x1: padL, x2: W - padR, y1: yy.toFixed(1), y2: yy.toFixed(1), stroke: 'var(--line)', 'stroke-width': '1', opacity: frac === 0 ? '0.85' : '0.45' }));
@@ -3598,7 +4014,7 @@ function timeOfDayCard(logs) {
   }
   for (let hr = 0; hr < 24; hr++) {
     const m = hMins[hr], cx = padL + hr * slot + slot / 2, bh = m > 0 ? Math.max(3, (m / maxH) * plotH) : 0, x = cx - bw / 2, y = padT + plotH - bh;
-    const isPeak = hr === peakHr && m > 0, isEx = hr >= 14 && hr < 17;
+    const isPeak = hr === peakHr && m > 0, isEx = exS !== null && hr >= exS && hr < exE;
     if (bh > 0) {
       const col = isPeak ? 'var(--good)' : isEx ? 'var(--warn)' : 'var(--acc)';
       const rect = mk('rect', { class: 'bar-col', x: x.toFixed(1), y: y.toFixed(1), width: bw.toFixed(1), height: bh.toFixed(1), rx: '3.5', fill: col, opacity: isPeak || isEx ? '0.96' : '0.78' });
@@ -3624,7 +4040,8 @@ function timeOfDayCard(logs) {
   const exPct = totTimedMins ? Math.round(examMins / totTimedMins * 100) : 0;
   const exFoc = examMins > 0 ? (examFocW / examMins) : null, nonExFoc = nonExamMins > 0 ? (nonExamFocW / nonExamMins) : null;
   const exTone = exPct >= 20 ? 'good' : exPct >= 10 ? 'warn' : 'mut';
-  const exStatus = exPct >= 20 ? 'Strong 2–5 PM habit' : exPct >= 10 ? 'Building 2–5 PM habit' : 'Low 2–5 PM practice';
+  const exWinTxt = examWinShort(br);
+  const exStatus = exPct >= 20 ? 'Strong ' + exWinTxt + ' habit' : exPct >= 10 ? 'Building ' + exWinTxt + ' habit' : 'Low ' + exWinTxt + ' practice';
   return h('section', { class: 'card p-4 sm:p-5 grid gap-3.5' },
     h('div', { class: 'flex flex-wrap items-center justify-between gap-2' }, head,
       h('div', { class: 'flex flex-wrap gap-1.5' },
@@ -3646,10 +4063,12 @@ function timeOfDayCard(logs) {
     mismatch,
     h('div', { class: 'sub flex flex-wrap items-center justify-between gap-2 text-xs' },
       h('div', { class: 'min-w-0' },
-        h('span', { class: 'font-semibold', text: 'ICAI Exam Window (2:00 PM – 5:00 PM): ' }),
-        h('span', { class: 'num', text: fmtH(examMins) + ' (' + exPct + '% of timed study)' + (exFoc !== null ? ' · avg focus ' + exFoc.toFixed(1) + '/5' + (nonExFoc !== null ? ' vs ' + nonExFoc.toFixed(1) + '/5 other hours' : '') : '') }),
+        exS !== null ? [
+          h('span', { class: 'font-semibold', text: br.examLabel + ' (' + exWinTxt + '): ' }),
+          h('span', { class: 'num', text: fmtH(examMins) + ' (' + exPct + '% of timed study)' + (exFoc !== null ? ' · avg focus ' + exFoc.toFixed(1) + '/5' + (nonExFoc !== null ? ' vs ' + nonExFoc.toFixed(1) + '/5 other hours' : '') : '') })
+        ] : h('span', { class: 'font-semibold', text: 'Timed Sessions Summary' }),
         h('div', { class: 'mut mt-0.5 num', text: 'Based on ' + timed.length + ' of ' + logs.length + ' sessions with clock times logged' + (totBreakSec >= 60 ? ' · ' + fmtH(totBreakSec / 60) + ' paused/break time excluded.' : '.') })),
-      anBadge(exStatus, exTone)));
+      exS !== null ? anBadge(exStatus, exTone) : null));
 }
 
 // 5. Focus Quality, Session Length Sweet-Spot & Burnout Signal
@@ -3818,9 +4237,9 @@ function subjectDonutCard(S) {
         bar(x.pct, x.s.col, x.s.name + ': ' + fmtH(x.m)))))),
     h('div', { class: 'sub grid gap-1.5' },
       h('div', { class: 'flex flex-wrap justify-between gap-2 text-xs num' },
-        h('span', {}, h('b', { style: 'color:var(--acct)', text: 'Group I: ' }), fmtH(S.grp['Group I'] || 0) + ' (' + g1p + '%)'),
-        h('span', {}, h('b', { style: 'color:#38bdf8', text: 'Group II: ' }), fmtH(S.grp['Group II'] || 0) + ' (' + g2p + '%)'),
-        S.grp.Other > 0 ? h('span', {}, h('b', { style: 'color:#2dd4bf', text: 'Other/Custom: ' }), fmtH(S.grp.Other) + ' (' + gop + '%)') : null),
+        h('span', {}, h('b', { style: 'color:var(--acct)', text: grpLabel('Group I') + ': ' }), fmtH(S.grp['Group I'] || 0) + ' (' + g1p + '%)'),
+        h('span', {}, h('b', { style: 'color:#38bdf8', text: grpLabel('Group II') + ': ' }), fmtH(S.grp['Group II'] || 0) + ' (' + g2p + '%)'),
+        S.grp.Other > 0 ? h('span', {}, h('b', { style: 'color:#2dd4bf', text: grpLabel('Other') + ': ' }), fmtH(S.grp.Other) + ' (' + gop + '%)') : null),
       h('div', { class: 'stk-bar' },
         h('div', { class: 'stk-seg', style: 'width:' + g1p + '%;background:var(--acc)' }),
         h('div', { class: 'stk-seg', style: 'width:' + g2p + '%;background:#38bdf8' }),
@@ -3894,7 +4313,7 @@ function computePaperMastery(S) {
   const rows = coreSubjs().map(s => {
     const mins = S.sub.get(s.id) || 0, hrs = mins / 60;
     const chs = actCh.filter(c => c.subjectId === s.id);
-    const msDone = chs.reduce((a, c) => a + c.m.filter(Boolean).length, 0);
+    const msDone = chs.reduce((a, c) => a + chapMsDone(c), 0);
     const revN = chs.reduce((a, c) => a + c.rev.length, 0);
     const mks = state.mocks.filter(m => m.subjectId === s.id);
     const mockXP = mks.reduce((a, m) => { const p = pctOf(m); return a + 60 + (p >= 60 ? 80 : p >= 50 ? 40 : 0); }, 0);
@@ -3950,9 +4369,9 @@ function computeDailyMissions() {
   const w7Start = addDays(tStr, -7), yestStr = addDays(tStr, -1);
   const sub7 = new Map(coreSubjs().map(s => [s.id, 0]));
   for (const l of state.logs) if (l.date >= w7Start && l.date <= yestStr && sub7.has(l.subjectId)) sub7.set(l.subjectId, sub7.get(l.subjectId) + logMins(l));
-  let weakSid = 'sub_aa', minM = Infinity;
+  let weakSid = [...sub7.keys()][0] || 'sub_misc', minM = Infinity;
   for (const [sid, m] of sub7) if (m < minM) { minM = m; weakSid = sid; }
-  const weakSub = SUBJ.get(weakSid), m1Cur = todaySubMins.get(weakSid) || 0, m1Goal = 45;
+  const weakSub = subjInfo(weakSid), m1Cur = todaySubMins.get(weakSid) || 0, m1Goal = 45;
   const m1 = {
     id: 'dm_bal', xp: 30,
     title: 'Paper Balance · ' + weakSub.name.split(' ')[0],
@@ -3964,8 +4383,8 @@ function computeDailyMissions() {
   const actCh = state.chapters.filter(c => !c.archived);
   const tn = dayNum(tStr), rDays = revDays();
   const revTodayN = actCh.reduce((a, c) => a + (c.rev.some(r => r.date === tStr) ? 1 : 0), 0);
-  const dueCh = actCh.filter(c => c.m.every(Boolean) && (c.rev.length ? tn - dayNum(c.rev[c.rev.length - 1].date) : Infinity) >= rDays);
-  const hardOpen = actCh.filter(c => (c.diff === 'Hard' || c.diff === 'Med-Hard') && !c.m.every(Boolean));
+  const dueCh = actCh.filter(c => chapDone(c) && (c.rev.length ? tn - dayNum(c.rev[c.rev.length - 1].date) : Infinity) >= rDays);
+  const hardOpen = actCh.filter(c => (c.diff === 'Hard' || c.diff === 'Med-Hard') && !chapDone(c));
   const hardSet = new Set(hardOpen.map(c => c.id));
   const hardMinsToday = todayLogs.filter(l => l.chapterId && hardSet.has(l.chapterId)).reduce((a, l) => a + logMins(l), 0);
   let m2;
@@ -4168,11 +4587,11 @@ function computeRecordsAndTrophies() {
   // Syllabus, Boss Chapters, Fear Conquered, Revisions & Zero-Overdue
   const actCh = state.chapters.filter(c => !c.archived);
   const coreActCh = actCh.filter(c => (SUBJ.get(c.subjectId) || {}).core);
-  const chDone = actCh.filter(c => c.m.every(Boolean)).length;
-  const totMs = coreActCh.length * 4, doneMs = coreActCh.reduce((a, c) => a + c.m.filter(Boolean).length, 0);
+  const chDone = actCh.filter(c => chapDone(c)).length;
+  const totMs = coreActCh.reduce((a, c) => a + chapMsTot(c), 0), doneMs = coreActCh.reduce((a, c) => a + chapMsDone(c), 0);
   const sylPct = totMs ? Math.round(doneMs / totMs * 100) : 0;
   const fullSubjs = coreSubjs().filter(s => { const t = subjectStat(s.id); return t.act.length > 0 && t.pct === 100; }).length;
-  const bossDone = actCh.filter(c => c.m.every(Boolean) && (c.diff === 'Hard' || c.diff === 'Med-Hard')).length;
+  const bossDone = actCh.filter(c => chapDone(c) && (c.diff === 'Hard' || c.diff === 'Med-Hard')).length;
   let fearConq = 0;
   for (const c of actCh) {
     let sawHard = false;
@@ -4184,7 +4603,7 @@ function computeRecordsAndTrophies() {
   const totRevs = actCh.reduce((a, c) => a + c.rev.length, 0);
   const maxChRev = actCh.reduce((mx, c) => Math.max(mx, c.rev.length), 0);
   const tn = dayNum(today()), rDays = revDays();
-  const dueNow = actCh.filter(c => c.m.every(Boolean) && (c.rev.length ? tn - dayNum(c.rev[c.rev.length - 1].date) : Infinity) >= rDays).length;
+  const dueNow = actCh.filter(c => chapDone(c) && (c.rev.length ? tn - dayNum(c.rev[c.rev.length - 1].date) : Infinity) >= rDays).length;
   const zeroOverdue = chDone >= 3 && dueNow === 0 ? 1 : 0;
 
   // Weekly Quotas, Clean Weeks, Backlog Auto-Repairs & To-Do Execution
@@ -4301,7 +4720,7 @@ function computeXP() {
   const S = stats(), cfg = motCfg(), tr = computeRecordsAndTrophies(), dm = computeDailyMissions();
   const studyXP = Math.round(S.total / 6); // 10 XP / hour
   const focN = state.logs.filter(l => l.focus >= 4).length, focusXP = focN * 5;
-  const msDone = state.chapters.filter(c => !c.archived).reduce((a, c) => a + c.m.filter(Boolean).length, 0), msXP = msDone * 25;
+  const msDone = state.chapters.filter(c => !c.archived).reduce((a, c) => a + chapMsDone(c), 0), msXP = msDone * 25;
   const revN = state.chapters.filter(c => !c.archived).reduce((a, c) => a + c.rev.length, 0), revXP = revN * 40;
   let mockXP = 0;
   for (const m of state.mocks) { const p = pctOf(m); mockXP += 60 + (p >= 60 ? 80 : p >= 50 ? 40 : 0); }
@@ -4393,7 +4812,7 @@ function paperMasteryCard() {
   return h('section', { class: 'card p-4 sm:p-5 grid gap-3.5', 'aria-label': 'Per-paper mastery levels' },
     h('div', { class: 'flex flex-wrap items-center justify-between gap-2' },
       h('div', {},
-        h('h2', { class: 'font-semibold ico-row' }, h('span', { style: 'color:var(--acct)' }, ico('layers', 17)), h('span', { text: 'Per-Paper Mastery Levels (6 ICAI Papers)' })),
+        h('h2', { class: 'font-semibold ico-row' }, h('span', { style: 'color:var(--acct)' }, ico('layers', 17)), h('span', { text: 'Per-Subject Mastery Levels (' + coreSubjs().length + ' Primary Subjects)' })),
         h('p', { class: 'text-xs mut mt-0.5', text: 'Each paper levels up independently (Lv 1 Novice → Lv 6 ICAI Master) from hours, milestones, revisions & mocks.' })),
       pm.weakId ? anBadge('Weakest link: ' + SUBJ.get(pm.weakId).name.split(' ')[0], 'warn') : null),
     h('div', { class: 'grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5' }, pm.rows.map(r => {
@@ -4547,6 +4966,7 @@ function renderAnalytics() {
   // If no logs match current filter/range
   if (!S.n) {
     root.append(h('div', { class: 'card p-8 text-center' }, h('div', { class: 'text-lg font-semibold', text: state.logs.length ? 'Nothing in this selection' : 'No study sessions yet' }), h('p', { class: 'mut text-sm mt-2', text: state.logs.length ? 'No study sessions match this date range and subject/chapter selection. Try widening it.' : 'Study-hour charts, focus insights, and consistency metrics will appear after your first session in the Daily Log tab.' })));
+    if (show('habits')) root.append(auditCard());
     if (R.sub) root.append(drillCard(S, rg));
     if (show('syllabus')) root.append(funnelCard(), neglectCard(), diffCard(S));
     mount(root); return;
@@ -4590,6 +5010,7 @@ function renderAnalytics() {
     const moAvg = moItems.length ? moItems.reduce((a, x) => a + x.val, 0) / moItems.length : 0;
     root.append(
       compareCard(),
+      auditCard(),
       rhythmCard(logs, S, rg),
       timeOfDayCard(logs),
       focusCard(logs),
@@ -4793,9 +5214,11 @@ function renderSettings() {
     const demoMocks = [{ date: '2026-10-01', name: 'MTP 1', marks: 44, total: 100 }, { date: '2026-10-15', name: 'MTP 2', marks: 56, total: 100 }, { date: '2026-11-01', name: 'MTP 3', marks: 65, total: 100 }];
     prevWrap.replaceChildren(h('div', { class: 'card p-4 grid gap-3' },
       h('div', { class: 'flex items-center justify-between gap-2' }, h('h3', { class: 'font-semibold text-sm', text: 'Live preview' }), h('span', { class: 'attempt-pill', text: sName.toUpperCase() })),
-      h('div', { class: 'sub flex items-center gap-3' }, ring(75, SUBJ.get('sub_aa').col, 48, 'Preview ring'),
-        h('div', { class: 'min-w-0 flex-1 grid gap-1.5' }, h('div', { class: 'font-medium text-sm truncate', text: 'Advanced Accounting' }), chapterBar(demoCh, SUBJ.get('sub_aa').col))),
-      mockSparkline(demoMocks, SUBJ.get('sub_aa').col, true),
+      (() => { const pSub = [...SUBJ.values()][0] || BASE_SUBJ[0]; return [
+        h('div', { class: 'sub flex items-center gap-3' }, ring(75, pSub.col, 48, 'Preview ring'),
+          h('div', { class: 'min-w-0 flex-1 grid gap-1.5' }, h('div', { class: 'font-medium text-sm truncate', text: pSub.name }), chapterBar({ ...demoCh, subjectId: pSub.id }, pSub.col))),
+        mockSparkline(demoMocks, pSub.col, true)
+      ]; })(),
       h('div', { class: 'flex flex-wrap items-center gap-2' }, h('button', { type: 'button', class: 'btn p s', text: 'Primary' }), h('button', { type: 'button', class: 'btn s', text: 'Button' }), starRow(4)),
       h('div', { class: 'grid gap-1' },
         h('div', { class: 'text-xs mut', text: 'Paper & difficulty palette' }),
@@ -5006,6 +5429,67 @@ function renderSettings() {
               rInp.addEventListener('change', () => { const v = Math.round(Number(rInp.value)); if (!Number.isInteger(v) || v < 1 || v > 180) { rInp.value = String(revDays()); return; } uiSet({ revDays: v }); toast('Revision interval set to ' + v + ' days.', null); });
               return h('label', { class: 'inline-flex items-center gap-1.5 text-xs mut' }, 'Custom:', rInp, 'd'); })()))));
     })();
+    const brandCard = (() => {
+      const b = brandCfg();
+      const tInp = h('input', { class: 'inp', maxlength: 40, value: b.title, placeholder: 'e.g. CA INTERMEDIATE, STUDY HUB', 'aria-label': 'App heading' });
+      const bgInp = h('input', { class: 'inp num', maxlength: 3, value: b.badge, placeholder: 'CA', style: 'width:5rem;text-transform:uppercase', 'aria-label': 'Logo badge letters' });
+      const plInp = h('input', { class: 'inp', maxlength: 24, value: b.pill, placeholder: 'e.g. SEP 2027, SEM 2 (optional)', 'aria-label': 'Subtitle pill' });
+      const g1Inp = h('input', { class: 'inp', maxlength: 32, value: b.group1, 'aria-label': 'Section 1 name' });
+      const g2Inp = h('input', { class: 'inp', maxlength: 32, value: b.group2, 'aria-label': 'Section 2 name' });
+      const goInp = h('input', { class: 'inp', maxlength: 32, value: b.groupOther, 'aria-label': 'Other section name' });
+      const exOn = h('input', { type: 'checkbox', checked: b.examStart !== null });
+      const exSInp = h('input', { type: 'number', class: 'inp num', min: '0', max: '23', step: '1', value: b.examStart !== null ? String(b.examStart) : '14', style: 'width:4.4rem;min-height:34px;padding:.18rem .4rem', 'aria-label': 'Exam window start hour (0-23)' });
+      const exEInp = h('input', { type: 'number', class: 'inp num', min: '1', max: '24', step: '1', value: b.examEnd !== null ? String(b.examEnd) : '17', style: 'width:4.4rem;min-height:34px;padding:.18rem .4rem', 'aria-label': 'Exam window end hour (1-24)' });
+      const exLInp = h('input', { class: 'inp', maxlength: 32, value: b.examLabel, style: 'min-height:34px;padding:.2rem .5rem;font-size:.82rem', 'aria-label': 'Exam window label' });
+      const pInp = h('input', { type: 'number', class: 'inp num', min: '1', max: '95', step: '1', value: String(b.passPct), style: 'width:4.4rem;min-height:34px;padding:.18rem .4rem', 'aria-label': 'Pass mark percent' });
+      const aInp = h('input', { type: 'number', class: 'inp num', min: '1', max: '98', step: '1', value: String(b.aggPct), style: 'width:4.4rem;min-height:34px;padding:.18rem .4rem', 'aria-label': 'Aggregate percent' });
+      const eInp = h('input', { type: 'number', class: 'inp num', min: '1', max: '100', step: '1', value: String(b.exemptPct), style: 'width:4.4rem;min-height:34px;padding:.18rem .4rem', 'aria-label': 'Distinction or exemption percent' });
+      const simOn = h('input', { type: 'checkbox', checked: b.showSim });
+      const bErr = h('p', { class: 'text-xs', style: 'color:var(--bad)', role: 'alert' });
+      const saveB = () => {
+        const err = saveBrandSettings({
+          title: tInp.value, badge: bgInp.value, pill: plInp.value,
+          group1: g1Inp.value, group2: g2Inp.value, groupOther: goInp.value,
+          examStart: exOn.checked ? Math.round(Number(exSInp.value)) : null,
+          examEnd: exOn.checked ? Math.round(Number(exEInp.value)) : null,
+          examLabel: exLInp.value,
+          passPct: Math.round(Number(pInp.value)), aggPct: Math.round(Number(aInp.value)), exemptPct: Math.round(Number(eInp.value)),
+          showSim: simOn.checked
+        });
+        if (err) { bErr.textContent = err; return; }
+        bErr.textContent = ''; renderExam(); uiPaint();
+        toast('Workspace branding & exam benchmarks saved (synced via Gist).', null);
+      };
+      return mkSec('brand-settings', card('Workspace, Heading & Future-Proof Setup', 'Rename the app heading, logo badge, section names, exam window & pass marks — use this same tracker for CA Inter, CA Final, college, or anything else. Syncs across devices.',
+        h('div', { class: 'grid gap-2' },
+          h('h4', { class: 'text-sm font-medium', text: 'One-tap Workspace Presets (labels only — never deletes subjects)' }),
+          h('div', { class: 'grid sm:grid-cols-2 gap-2' }, WORKSPACE_PRESETS.map(p =>
+            h('button', { type: 'button', class: 'skin-tile', 'data-act': 'wsapply', 'data-id': p.id, 'aria-pressed': String(b.title === p.cfg.title && b.badge === p.cfg.badge) },
+              h('div', { class: 'font-semibold text-xs flex items-center justify-between gap-2' }, h('span', { text: p.name }), h('span', { class: 'attempt-pill', style: 'font-size:.6rem', text: p.cfg.badge })),
+              h('div', { class: 'text-xs mut', text: p.desc }))))),
+        h('div', { class: 'grid gap-2.5 pt-2 text-xs', style: 'border-top:1px solid var(--line)' },
+          h('div', { class: 'grid sm:grid-cols-3 gap-2' },
+            h('label', { class: 'grid gap-1 sm:col-span-2' }, h('span', { class: 'mut font-medium', text: 'App heading' }), tInp),
+            h('label', { class: 'grid gap-1' }, h('span', { class: 'mut font-medium', text: 'Badge (1–3 chars)' }), bgInp)),
+          h('label', { class: 'grid gap-1' }, h('span', { class: 'mut font-medium', text: 'Header pill / Attempt tag (leave blank to hide)' }), plInp),
+          h('div', { class: 'grid sm:grid-cols-3 gap-2' },
+            h('label', { class: 'grid gap-1' }, h('span', { class: 'mut font-medium', text: 'Section 1 name' }), g1Inp),
+            h('label', { class: 'grid gap-1' }, h('span', { class: 'mut font-medium', text: 'Section 2 name' }), g2Inp),
+            h('label', { class: 'grid gap-1' }, h('span', { class: 'mut font-medium', text: 'Other section name' }), goInp)),
+          h('div', { class: 'sub grid gap-2' },
+            h('label', { class: 'flex items-center gap-2 font-medium cursor-pointer' }, exOn, h('span', { text: 'Highlight Target Exam / Peak Window on 24h Clock' })),
+            h('div', { class: 'flex flex-wrap items-center gap-2' },
+              h('span', { class: 'mut', text: 'Label:' }), h('div', { class: 'flex-1 min-w-0' }, exLInp),
+              h('span', { class: 'mut', text: 'Hours (24h):' }), exSInp, '–', exEInp)),
+          h('div', { class: 'sub grid gap-2' },
+            h('label', { class: 'flex items-center gap-2 font-medium cursor-pointer' }, simOn, h('span', { text: 'Show Exam Pass & Set-Off Simulator in Analytics' })),
+            h('div', { class: 'flex flex-wrap items-center gap-2' },
+              h('span', { class: 'mut', text: 'Pass %:' }), pInp,
+              h('span', { class: 'mut', text: 'Aggregate %:' }), aInp,
+              h('span', { class: 'mut', text: 'Distinction %:' }), eInp)),
+          bErr,
+          h('div', { class: 'flex justify-end' }, h('button', { type: 'button', class: 'btn s p', text: 'Save workspace & branding', onclick: saveB })))));
+    })();
     mainCol.replaceChildren(
       (() => {
         const connected = csConnected();
@@ -5059,6 +5543,7 @@ function renderSettings() {
         return mkSec('cloud-settings', sec);
       })(),
       motCard,
+      brandCard,
       mkSec('set-skin', card('Design skin & navigation', 'Switch the overall visual architecture, navigation layout, hero banner, and chapter bar style.',
         h('div', { class: 'grid sm:grid-cols-2 gap-2.5' }, SKINS.map(([k, n, d]) => h('button', { type: 'button', class: 'skin-tile', 'aria-pressed': String(ui.skin === k), 'data-act': 'uiskin', 'data-id': k },
           h('div', { class: 'font-semibold text-sm flex items-center justify-between gap-2' }, h('span', { text: n }), ui.skin === k ? h('span', { class: 'attempt-pill', text: 'ACTIVE' }) : null),
@@ -5120,23 +5605,26 @@ function renderSettings() {
             h('div', { class: 'flex flex-wrap gap-2' }, DENSITIES.map(([k, n]) => h('button', { type: 'button', class: 'btn s', style: pressed(ui.density === k), 'aria-pressed': String(ui.density === k), 'data-act': 'uidensity', 'data-id': k, text: n })))),
           h('div', { class: 'grid gap-1.5' }, h('h4', { class: 'text-sm font-medium', text: 'Page width' }),
             h('div', { class: 'flex flex-wrap gap-2' }, WIDTHS.map(([k, n]) => h('button', { type: 'button', class: 'btn s', style: pressed(ui.width === k), 'aria-pressed': String(ui.width === k), 'data-act': 'uiwidth', 'data-id': k, text: n }))))))),
-      mkSec('set-colors', card('Custom subjects & colours', 'Manage custom non-ICAI subjects (e.g. Notes Research, B.Com, Amendments) and customise colours for all papers & difficulty levels.',
-        h('div', { class: 'grid gap-2' },
-          h('div', { class: 'flex flex-wrap items-center justify-between gap-2' },
-            h('h4', { class: 'text-sm font-medium', text: 'Custom Subjects (' + ((state.settings.customSubjects || []).length) + '/20)' }),
-            h('button', { type: 'button', class: 'btn s p', 'data-act': 'csubadd' }, ico('plus', 13), 'Add Custom Subject')),
-          h('p', { class: 'text-xs mut', text: '“Miscellaneous / Other” is always built in. Add custom categories below — they sync via Gist and count toward hours, daily targets, streaks & backlog without affecting ICAI Pass Simulator.' }),
-          (state.settings.customSubjects || []).length ? h('div', { class: 'grid gap-2' }, (state.settings.customSubjects || []).map(cs =>
-            h('div', { class: 'sub flex flex-wrap items-center justify-between gap-2 text-xs' },
-              h('span', { class: 'flex items-center gap-2 font-medium min-w-0' },
-                h('span', { style: 'width:10px;height:10px;border-radius:99px;flex-shrink:0;background:' + cs.color }),
-                h('span', { class: 'break-words', text: cs.name })),
-              h('div', { class: 'flex gap-1.5 shrink-0' },
-                btn('Edit', 'csubedit', cs.id, '', 'Edit custom subject ' + cs.name),
-                btn('Delete', 'csubdel', cs.id, 'd', 'Delete custom subject ' + cs.name))))) : null),
-        h('div', { class: 'grid gap-2 pt-2', style: 'border-top:1px solid var(--line)' },
-          h('div', { class: 'flex items-center justify-between gap-2' }, h('h4', { class: 'text-sm font-medium', text: 'Built-in paper & Misc colours' }), btn('Reset papers', 'uiscolrst', '', '', 'Reset all paper colours to default')),
-          h('div', { class: 'grid gap-2' }, BASE_SUBJ.map(s => pickRow(s.name, 'ui-sc-' + s.id, () => ui.scols[s.id] || DEF_SUBJ_COLS[s.id], v => { ui.scols[s.id] = v; }, true)))),
+      mkSec('set-colors', card('Subjects, Custom Milestones & Colours', 'Edit milestones (1–4 custom stages), rename, recolour, re-group, or delete ANY subject — built-in or custom. Syncs across devices via Gist.',
+        (() => {
+          const hiddenN = Object.values((state.settings.subjOverrides) || {}).filter(v => v && v.hidden).length;
+          return h('div', { class: 'grid gap-2' },
+            h('div', { class: 'flex flex-wrap items-center justify-between gap-2' },
+              h('h4', { class: 'text-sm font-medium', text: 'All Active Subjects (' + SUBJ.size + ')' }),
+              h('div', { class: 'flex flex-wrap gap-1.5' },
+                hiddenN ? btn('Restore ' + hiddenN + ' hidden', 'subrestore', '', '', 'Restore hidden default subjects') : null,
+                h('button', { type: 'button', class: 'btn s p', 'data-act': 'csubadd' }, ico('plus', 13), 'Add Subject'))),
+            h('div', { class: 'grid gap-2' }, [...SUBJ.values()].map(s =>
+              h('div', { class: 'sub flex flex-wrap items-center justify-between gap-2 text-xs' },
+                h('div', { class: 'min-w-0 flex-1' },
+                  h('div', { class: 'flex items-center gap-2 font-medium' },
+                    h('span', { style: 'width:10px;height:10px;border-radius:99px;flex-shrink:0;background:' + s.col }),
+                    h('span', { class: 'break-words', text: s.name })),
+                  h('div', { class: 'mut mt-0.5', text: grpLabel(s.group) + ' · Milestones: ' + subjMilestones(s.id).map(m => m.short).join(' · ') })),
+                h('div', { class: 'flex gap-1.5 shrink-0' },
+                  btn('Edit', 'csubedit', s.id, '', 'Edit subject and milestones for ' + s.name),
+                  s.id !== 'sub_misc' ? btn('Delete', 'csubdel', s.id, 'd', 'Delete subject ' + s.name) : null)))));
+        })(),
         h('div', { class: 'grid gap-2 pt-2', style: 'border-top:1px solid var(--line)' },
           h('div', { class: 'flex items-center justify-between gap-2' }, h('h4', { class: 'text-sm font-medium', text: 'Difficulty colours' }), btn('Reset difficulty', 'uidcolrst', '', '', 'Reset all difficulty colours to default')),
           h('div', { class: 'grid sm:grid-cols-2 gap-2' }, LEVELS.map(lv => pickRow(lv, 'ui-dc-' + lv.replace(/\W/g, ''), () => ui.dcols[lv] || DEF_DIFF_COLS[lv], v => { ui.dcols[lv] = v; }, true)))))),
@@ -5155,6 +5643,7 @@ function renderSettings() {
   const setNavItems = [
     ['cloud-settings', 'Cloud Sync'],
     ['mot-settings', 'Targets & Presets'],
+    ['brand-settings', 'Workspace'],
     ['set-skin', 'Skin & Nav'],
     ['set-slots', 'Theme Slots'],
     ['set-theme', 'Theme & Colours'],
@@ -5210,8 +5699,8 @@ function renderExam() {
     return;
   }
   const S = stats(), tStr = today(), td = S.date.get(tStr) || 0, tg = targetForDate(tStr), bl = computeBacklog(S);
-  let ch = 0, done = 0; for (const s of coreSubjs()) { const t = subjectStat(s.id); ch += t.act.length; done += t.done; }
-  const pct = ch ? Math.round(done / (ch * 4) * 100) : 0;
+  let ch = 0, done = 0, totMs = 0; for (const s of coreSubjs()) { const t = subjectStat(s.id); ch += t.act.length; done += t.done; totMs += t.tot; }
+  const pct = totMs ? Math.round(done / totMs * 100) : 0;
   const xp = computeXP();
   const chips = h('div', { class: 'flex flex-wrap items-center gap-2' },
     tm.running ? h('button', { type: 'button', class: 'hero-chip tm-chip num', 'data-act': 'tab', 'data-id': 'log', title: 'Live timer running – tap to open Daily Log' }, h('span', { class: 'tm-pulse', 'aria-hidden': 'true' }), h('span', { id: 'tm-pill-txt', text: fmtClock(tm.mode === 'pomo' && tm.pomoMin * 60000 > tmElapsed() ? tm.pomoMin * 60000 - tmElapsed() : tmElapsed()) })) : null,
@@ -5227,7 +5716,7 @@ function renderExam() {
 /* ===== Weak areas (all-time; ignores the analytics filters) ===== */
 function weakCard() {
   const tn = dayNum(today()), S = stats(), mk = sortedMocks(), avgOf = a => a.length ? Math.round(a.reduce((x, y) => x + y, 0) / a.length * 10) / 10 : null;
-  const hardLv = c => LEVELS.indexOf(c.diff) >= 3, openCh = c => !c.m.every(Boolean), col = v => v === null ? 'var(--mut)' : v < 40 ? 'var(--bad)' : v < 50 ? 'var(--warn)' : 'var(--good)';
+  const br = brandCfg(), hardLv = c => LEVELS.indexOf(c.diff) >= 3, openCh = c => !chapDone(c), col = v => v === null ? 'var(--mut)' : v < br.passPct ? 'var(--bad)' : v < br.aggPct ? 'var(--warn)' : 'var(--good)';
   const rows = coreSubjs().map(s => {
     const p = mk.filter(m => m.subjectId === s.id).map(pctOf), st = subjectStat(s.id), avg = avgOf(p);
     const trend = p.length >= 3 ? Math.round((avgOf(p.slice(-2)) - avgOf(p.slice(0, -2))) * 10) / 10 : null; // latest 2 tests vs the earlier ones
@@ -5414,7 +5903,7 @@ function streakCalCard(logsOverride) {
       isRep ? h('span', { class: 'cal-sh', 'aria-hidden': 'true' }, ico('shield', 11)) : goalHit ? h('span', { class: 'cal-chk', 'aria-hidden': 'true' }) : isSoft ? h('span', { class: 'cal-soft-dot', 'aria-hidden': 'true' }) : null,
       h('span', { class: 'cal-num', text: String(d) }),
       mins > 0 ? h('span', { class: 'cal-hrs', text: calCompactH(mins) }) : isRep ? h('span', { class: 'cal-hrs', style: 'color:#38bdf8', text: 'Saved' }) : isRest && !fut ? h('span', { class: 'cal-hrs', style: 'opacity:.48', text: 'Off' }) : h('span', { class: 'cal-hrs', style: 'opacity:.32', text: fut ? '' : '·' }),
-      h('span', { class: 'cal-dots', 'aria-hidden': 'true' }, subs.map(sid => h('span', { class: 'cal-dot', style: 'background:' + SUBJ.get(sid).col })))));
+      h('span', { class: 'cal-dots', 'aria-hidden': 'true' }, subs.map(sid => h('span', { class: 'cal-dot', style: 'background:' + subjInfo(sid).col })))));
   }
   const dirCls = calDir === 'l' ? ' slide-l' : calDir === 'r' ? ' slide-r' : '';
   calDir = ''; calPopDate = '';
@@ -5431,7 +5920,14 @@ function streakCalCard(logsOverride) {
               h('span', { text: bl.active.length ? 'Backlog Ledger · ' + fmtH(bl.totalRemSec / 60) + ' overtime owed' : 'Backlog Ledger · All Clear (0m owed)' }),
               bl.cleared.length ? anBadge(bl.cleared.length + ' auto-repaired', 'good') : null),
             h('div', { class: 'text-xs mut num', text: ruleTxt + (bl.todaySurplusSec > 0 ? ' · Today’s overtime: +' + fmtH(bl.todaySurplusSec / 60) + ' applied' : '') }))),
-        h('button', { type: 'button', class: 'btn s', 'data-act': 'gomotset', title: 'Edit Sun–Sat weekday targets & Backlog rules' }, ico('sliders', 13), 'Targets & Rules')),
+        (() => {
+          const aud = computeAuditSummary(S), aTone = aud.integrityPct >= 90 ? 'var(--good)' : aud.integrityPct >= 75 ? 'var(--warn)' : 'var(--bad)';
+          return h('div', { class: 'flex flex-wrap items-center gap-1.5' },
+            h('button', { type: 'button', class: 'btn s', style: aud.totalWaivedMin > 0 ? 'border-color:color-mix(in srgb,' + aTone + ' 55%,var(--line))' : '', 'data-act': 'goaudit', title: 'View Honesty & Integrity Audit Log (forgiven debts & target cuts)' },
+              h('span', { style: 'color:' + aTone }, ico('shield', 13)),
+              h('span', { class: 'num', text: 'Integrity ' + aud.integrityPct + '%' + (aud.totalWaivedMin > 0 ? ' (' + fmtH(aud.totalWaivedMin) + ' cut)' : '') })),
+            h('button', { type: 'button', class: 'btn s', 'data-act': 'gomotset', title: 'Edit Sun–Sat weekday targets & Backlog rules' }, ico('sliders', 13), 'Targets & Rules'));
+        })()),
       bl.active.length ? h('div', { class: 'grid gap-2' }, bl.active.map((b, idx) => {
         const pctPaid = Math.min(100, Math.round(b.paidSec / Math.max(1, b.dueMin * 60) * 100));
         const safeMarkPct = Math.min(98, Math.max(2, Math.round(b.shortfallSec / Math.max(1, b.dueMin * 60) * 100)));
@@ -5492,7 +5988,7 @@ function streakCalCard(logsOverride) {
         h('div', { class: 'grid gap-1' }, selTodos.slice(0, 8).map(t =>
           h('div', { class: 'break-words', style: t.done ? 'color:var(--good)' : 'color:var(--mut)', text: (t.done ? '✓ ' : '○ ') + t.text })))) : null,
       selLogs.length ? h('div', { class: 'grid gap-2' }, selLogs.map(l => {
-        const s = SUBJ.get(l.subjectId), c = state.chapters.find(x => x.id === l.chapterId);
+        const s = subjInfo(l.subjectId), c = state.chapters.find(x => x.id === l.chapterId);
         const nm = l.chapterId ? l.chapterName + (c && c.name !== l.chapterName ? ' (now “' + c.name + '”)' : '') : l.chapterName ? 'General Study (was “' + l.chapterName + '”)' : 'General Study';
         return h('div', { class: 'flex flex-wrap items-start justify-between gap-2 p-2.5 rounded-lg border text-xs', style: 'background:var(--card);border-color:var(--line)' },
           h('div', { class: 'min-w-0 flex-1' },
@@ -5590,7 +6086,7 @@ function revRow(c) {
   const n = c.rev.length, last = n ? c.rev[n - 1].date : null, age = last ? dayNum(today()) - dayNum(last) : null;
   return h('div', { class: 'sub grid gap-2' }, h('div', { class: 'flex flex-wrap items-start justify-between gap-2' },
     h('div', { class: 'min-w-0' }, h('div', { class: 'font-medium break-words', text: c.name }),
-      h('div', { class: 'text-xs mut', text: SUBJ.get(c.subjectId).name + ' · Revisions: ' + n + ' · ' + (last ? 'last ' + (age === 0 ? 'today' : age + ' day' + (age === 1 ? '' : 's') + ' ago') + ' (' + fmtDate(last) + ')' : 'never revised') + (c.m.every(Boolean) ? '' : ' · first pass not complete') })),
+      h('div', { class: 'text-xs mut', text: subjInfo(c.subjectId).name + ' · Revisions: ' + n + ' · ' + (last ? 'last ' + (age === 0 ? 'today' : age + ' day' + (age === 1 ? '' : 's') + ' ago') + ' (' + fmtDate(last) + ')' : 'never revised') + (chapDone(c) ? '' : ' · first pass not complete') })),
     h('div', { class: 'flex flex-wrap gap-2' }, btn('Revised today', 'revtoday', c.id, '', 'Mark ' + c.name + ' revised today'), btn('Other date…', 'revdate', c.id, '', 'Mark ' + c.name + ' revised on another date'), n ? btn('History', 'revhist', c.id, '', 'Revision history of ' + c.name) : null, n ? btn('Undo last', 'revundo', c.id, 'd', 'Undo last revision of ' + c.name) : null)));
 }
 function revDateModal(id) {
@@ -5618,7 +6114,7 @@ function revLogCard(act) { // every revision across chapters, newest first
 }
 function renderRevision() {
   const tn = dayNum(today()), act = state.chapters.filter(c => !c.archived), age = c => c.rev.length ? tn - dayNum(c.rev[c.rev.length - 1].date) : Infinity;
-  const due = act.filter(c => c.m.every(Boolean) && age(c) >= revDays()).sort((a, b) => age(b) - age(a));
+  const due = act.filter(c => chapDone(c) && age(c) >= revDays()).sort((a, b) => age(b) - age(a));
   const stat = (t, v) => h('div', { class: 'card p-4' }, h('div', { class: 'text-xs mut', text: t }), h('div', { class: 'text-xl font-semibold mt-1', text: v }));
   const root = h('div', { class: 'grid gap-5' }, h('div', { class: 'grid grid-cols-3 gap-3' }, stat('Revisions logged', String(act.reduce((a, c) => a + c.rev.length, 0))), stat('Chapters revised', act.filter(c => c.rev.length).length + '/' + act.length), stat('Due now', String(due.length))),
     h('section', { class: 'card p-4 grid gap-3' }, h('h2', { class: 'font-semibold', text: 'Due for revision' }), h('p', { class: 'text-xs mut', text: 'Chapters with all four milestones done that were never revised, or not revised for ' + revDays() + '+ days. Oldest first.' }),
@@ -5691,7 +6187,7 @@ function refreshMocks() {
   }).filter(Boolean);
   sum.replaceChildren(...(cards.length ? cards : [h('p', { class: 'mut text-sm', text: 'No mock tests logged yet. Add your first one above and score trends will appear here.' })]));
   const L = all.filter(m => !mFil || m.subjectId === mFil).reverse();
-  his.replaceChildren(...(L.length ? L.map(m => h('article', { class: 'card p-4 grid gap-2' }, h('div', { class: 'flex justify-between gap-2 items-start' }, h('div', { class: 'min-w-0' }, h('div', { class: 'text-xs mut', text: fmtDate(m.date) }), h('div', { class: 'font-medium break-words', text: m.name }), h('div', { class: 'text-sm mut', text: SUBJ.get(m.subjectId).name })),
+  his.replaceChildren(...(L.length ? L.map(m => h('article', { class: 'card p-4 grid gap-2' }, h('div', { class: 'flex justify-between gap-2 items-start' }, h('div', { class: 'min-w-0' }, h('div', { class: 'text-xs mut', text: fmtDate(m.date) }), h('div', { class: 'font-medium break-words', text: m.name }), h('div', { class: 'text-sm mut', text: subjInfo(m.subjectId).name })),
     h('div', { class: 'text-right shrink-0 num' }, h('div', { class: 'font-semibold', text: m.marks + ' / ' + m.total }), h('div', { class: 'text-sm mut', text: pctOf(m) + '%' }))),
     m.remarks ? h('p', { class: 'text-sm break-words', text: m.remarks }) : null, h('div', { class: 'flex gap-2' }, btn('Edit', 'mockedit', m.id, '', 'Edit test ' + m.name), btn('Delete', 'mockdel', m.id, 'd', 'Delete test ' + m.name)))) : [h('p', { class: 'mut text-sm', text: all.length ? 'No tests match this filter.' : 'No tests logged yet.' })]));
   renderBackupBar();
@@ -5840,7 +6336,7 @@ function drillCard(S, rg) {
     const ds = L.map(l => l.date).sort();
     extra = [stat('Longest session', L.length ? fmtH(Math.max(...L.map(l => logMins(l)))) : '—'), stat('First studied', ds.length ? fmtDate(ds[0]) : '—'), stat('Last studied', ds.length ? fmtDate(ds[ds.length - 1]) : '—')];
     const info = ch ? [h('div', { class: 'sub text-sm grid gap-1' },
-      h('div', { text: 'Milestones: ' + MILESTONES.map((m, i) => (ch.m[i] ? '✓ ' : '○ ') + m).join('  ·  ') + '  (' + prog(ch) + '%)' }),
+      h('div', { text: 'Milestones: ' + subjMilestones(ch.subjectId).map((m, i) => (ch.m[i] ? '✓ ' : '○ ') + m.name).join('  ·  ') + '  (' + prog(ch) + '%)' }),
       h('div', { text: 'Difficulty now: ' + (ch.diff || 'Unrated') + (ch.dh.length ? '  ·  history: ' + ch.dh.map(x => fmtDate(x.date) + ' ' + (x.level || 'Unrated')).join(' → ') : '') }),
       h('div', { text: 'Revisions: ' + ch.rev.length + (ch.rev.length ? ' (' + ch.rev.map(x => fmtDate(x.date)).join(', ') + ')' : '') }))] : [];
     body = [...info, h('h3', { class: 'text-sm font-semibold', text: 'Sessions in this range (' + L.length + ')' }),
@@ -5912,7 +6408,7 @@ const setChapterGroup = (ids, gid) => commit(d => { // moves chapters to the END
   d.chapters.splice(at >= 0 ? at + 1 : Math.min(first, d.chapters.length), 0, ...mv);
 });
 function groupHead(g, i, n, S, s, depth, isOpen, kidCount) { // collapsible header: progress ring, optional icon, custom colour, stats
-  const set = gDesc(g.id), chs = state.chapters.filter(c => set.has(c.groupId)), act = chs.filter(c => !c.archived), tot = act.length * 4, done = act.reduce((a, c) => a + c.m.filter(Boolean).length, 0), pct = tot ? Math.round(done / tot * 100) : 0;
+  const set = gDesc(g.id), chs = state.chapters.filter(c => set.has(c.groupId)), act = chs.filter(c => !c.archived), tot = act.reduce((a, c) => a + chapMsTot(c), 0), done = act.reduce((a, c) => a + chapMsDone(c), 0), pct = tot ? Math.round(done / tot * 100) : 0;
   const mins = chs.reduce((a, c) => a + (S.chap.get(c.id) || 0), 0), col = g.color || s.col, nm = gPath(g.id);
   const mv = (t, act2, dis, label) => h('button', { type: 'button', class: 'btn s', text: t, 'data-act': act2, 'data-id': g.id, 'aria-label': label, disabled: dis });
   return h('div', { class: 'grid gap-2' },
@@ -6091,7 +6587,7 @@ function mergeBackup(cur, inc) { // returns { d, rep } or { err }. Never deletes
       const byNm = curNames.get(norm(cs0.name));
       if (byNm) { sMap.set(cs0.id, byNm); continue; }
       if (d.settings.customSubjects.length < 20) {
-        d.settings.customSubjects.push({ id: cs0.id, name: cs0.name, color: cs0.color || '#fb923c' });
+        d.settings.customSubjects.push({ id: cs0.id, name: cs0.name, group: cs0.group || 'Other', color: cs0.color || '#fb923c', ...(cs0.milestones ? { milestones: normMsList(cs0.milestones) } : {}) });
         curSids.add(cs0.id); curNames.set(norm(cs0.name), cs0.id); sMap.set(cs0.id, cs0.id); rep.any = true;
       } else {
         sMap.set(cs0.id, 'sub_misc');
@@ -6171,6 +6667,22 @@ function mergeBackup(cur, inc) { // returns { d, rep } or { err }. Never deletes
     d.settings.forgivenDays = [...fs].sort().slice(-500);
   }
   if (!d.settings.blStart && isDate(inc.settings.blStart)) { d.settings.blStart = inc.settings.blStart; rep.any = true; }
+  if (inc.settings.subjOverrides && typeof inc.settings.subjOverrides === 'object' && !Array.isArray(inc.settings.subjOverrides)) {
+    ensureCustomSubjList(d.settings);
+    for (const [k, v] of Object.entries(inc.settings.subjOverrides)) {
+      if (BASE_SUBJ_MAP.has(k) && !d.settings.subjOverrides[k]) { d.settings.subjOverrides[k] = JSON.parse(JSON.stringify(v)); rep.any = true; }
+    }
+  }
+  if (inc.settings.brand && typeof inc.settings.brand === 'object' && !d.settings.brand) { d.settings.brand = JSON.parse(JSON.stringify(inc.settings.brand)); rep.any = true; }
+  if (Array.isArray(inc.settings.auditLog) && inc.settings.auditLog.length) {
+    ensureCustomSubjList(d.settings);
+    const aMap = new Map(d.settings.auditLog.map(a => [a.id, a]));
+    for (const a0 of inc.settings.auditLog) {
+      const hit = aMap.get(a0.id);
+      if (hit) { if (a0.reclaimed && !hit.reclaimed) { hit.reclaimed = true; hit.reclaimedAt = a0.reclaimedAt || nowISO(); rep.any = true; } }
+      else if (d.settings.auditLog.length < 500) { const cp = JSON.parse(JSON.stringify(a0)); d.settings.auditLog.push(cp); aMap.set(cp.id, cp); rep.any = true; }
+    }
+  }
   if (Array.isArray(inc.settings.customPhases) && inc.settings.customPhases.length) {
     ensureMotFields(d.settings);
     const cpIds = new Set(d.settings.customPhases.map(x => x.id)), cpNames = new Set(d.settings.customPhases.map(x => norm(x.name)));
@@ -6278,7 +6790,7 @@ function toast(msg, label, fn) {
 function undoToast(msg, refresh) { const id = state.trash[state.trash.length - 1].id; toast(msg, 'Undo', () => { const e = restoreTrash(id); if (e) warn(e); else { warn(); refresh(); renderBackupBar(); } }); }
 function binModal() {
   const items = [...state.trash].reverse(), err = h('p', { class: 'text-sm', style: 'color:var(--bad)', role: 'alert' }), again = () => setTimeout(binModal, 0);
-  const desc = x => x.kind === 'group' ? 'Group · ' + SUBJ.get(x.item.subjectId).name + ' · ' + x.item.name + (x.chapterIds.length ? ' · ' + x.chapterIds.length + ' chapter' + (x.chapterIds.length === 1 ? '' : 's') + ' re-assigned on restore' : '') : x.kind === 'chapter' ? 'Chapter · ' + SUBJ.get(x.item.subjectId).name + ' · ' + x.item.name + ' · ' + prog(x.item) + '% milestones' + (x.logIds.length ? ' · ' + x.logIds.length + ' session' + (x.logIds.length === 1 ? '' : 's') + ' re-linked on restore' : '') : x.kind === 'log' ? 'Session · ' + fmtDate(x.item.date) + ' · ' + SUBJ.get(x.item.subjectId).name + ' · ' + (x.item.chapterId ? x.item.chapterName : 'General Study') + ' · ' + fmtH(logMins(x.item)) : 'Mock test · ' + fmtDate(x.item.date) + ' · ' + x.item.name + ' · ' + x.item.marks + '/' + x.item.total;
+  const desc = x => x.kind === 'group' ? 'Group · ' + subjInfo(x.item.subjectId).name + ' · ' + x.item.name + (x.chapterIds.length ? ' · ' + x.chapterIds.length + ' chapter' + (x.chapterIds.length === 1 ? '' : 's') + ' re-assigned on restore' : '') : x.kind === 'chapter' ? 'Chapter · ' + SUBJ.get(x.item.subjectId).name + ' · ' + x.item.name + ' · ' + prog(x.item) + '% milestones' + (x.logIds.length ? ' · ' + x.logIds.length + ' session' + (x.logIds.length === 1 ? '' : 's') + ' re-linked on restore' : '') : x.kind === 'log' ? 'Session · ' + fmtDate(x.item.date) + ' · ' + SUBJ.get(x.item.subjectId).name + ' · ' + (x.item.chapterId ? x.item.chapterName : 'General Study') + ' · ' + fmtH(logMins(x.item)) : 'Mock test · ' + fmtDate(x.item.date) + ' · ' + x.item.name + ' · ' + x.item.marks + '/' + x.item.total;
   const left = x => Math.max(0, Math.ceil(TRASH_DAYS - (Date.now() - Date.parse(x.deletedAt)) / 864e5));
   modal('Recycle bin (' + items.length + ')', h('div', { class: 'grid gap-3' }, h('p', { class: 'text-xs mut', text: 'Deleted sessions and mock tests stay here for ' + TRASH_DAYS + ' days, then are removed for good. Restoring puts them back exactly as they were.' }),
     items.length ? items.map(x => h('div', { class: 'sub grid gap-2' }, h('div', { class: 'text-sm break-words', text: desc(x) }), h('div', { class: 'text-xs mut', text: 'Deleted ' + fmtDate(ymd(new Date(x.deletedAt))) + ' · removed for good in ' + left(x) + ' day' + (left(x) === 1 ? '' : 's') }),
@@ -6357,10 +6869,10 @@ const csvCell = v => { let t = String(v == null ? '' : v); if (/^[=+\-@\t\r]/.te
 const toCSV = rows => rows.map(r => r.map(csvCell).join(',')).join('\r\n') + '\r\n';
 function logsCSV() {
   const rows = [['Date', 'Start Time', 'End Time', 'Subject', 'Group', 'Chapter', 'Sub-group', 'Minutes', 'Seconds', 'Hours', 'Focus (1-5)', 'Remarks', 'Created (UTC)', 'Updated (UTC)']];
-  [...state.logs].sort((a, b) => a.date.localeCompare(b.date) || (a.startTime || '').localeCompare(b.startTime || '') || a.created.localeCompare(b.created)).forEach(l => { const s = SUBJ.get(l.subjectId); rows.push([l.date, l.startTime || '', l.endTime || '', s.name, s.group, l.chapterId ? l.chapterName : l.chapterName ? 'General Study (was: ' + l.chapterName + ')' : 'General Study', (l.chapterId ? gPath((state.chapters.find(c => c.id === l.chapterId) || {}).groupId) : ''), l.minutes, l.seconds || 0, Math.round(logSecs(l) / 36) / 100, l.focus, l.remarks, l.created, l.updated]); });
+  [...state.logs].sort((a, b) => a.date.localeCompare(b.date) || (a.startTime || '').localeCompare(b.startTime || '') || a.created.localeCompare(b.created)).forEach(l => { const s = subjInfo(l.subjectId); rows.push([l.date, l.startTime || '', l.endTime || '', s.name, s.group, l.chapterId ? l.chapterName : l.chapterName ? 'General Study (was: ' + l.chapterName + ')' : 'General Study', (l.chapterId ? gPath((state.chapters.find(c => c.id === l.chapterId) || {}).groupId) : ''), l.minutes, l.seconds || 0, Math.round(logSecs(l) / 36) / 100, l.focus, l.remarks, l.created, l.updated]); });
   return toCSV(rows);
 }
-function mocksCSV() { return toCSV([['Date', 'Test', 'Subject', 'Marks', 'Total', 'Percent', 'Remarks']].concat(sortedMocks().map(m => [m.date, m.name, SUBJ.get(m.subjectId).name, m.marks, m.total, pctOf(m), m.remarks]))); }
+function mocksCSV() { return toCSV([['Date', 'Test', 'Subject', 'Marks', 'Total', 'Percent', 'Remarks']].concat(sortedMocks().map(m => [m.date, m.name, subjInfo(m.subjectId).name, m.marks, m.total, pctOf(m), m.remarks]))); }
 
 /* ===== Rendering & events ===== */
 const TABS = ['syllabus', 'log', 'revision', 'mocks', 'analytics', 'settings'];
@@ -6394,6 +6906,15 @@ const actions = {
   csubadd: () => customSubjectModal(null),
   csubedit: id => customSubjectModal(id),
   csubdel: id => delCustomSubjectModal(id),
+  subrestore: () => { const e = restoreHiddenSubjects(); if (!e) { render(); toast('Restored hidden default subjects.', null); } else warn(e); },
+  wsapply: id => {
+    const p = WORKSPACE_PRESETS.find(x => x.id === id); if (!p) return;
+    const e = saveBrandSettings(p.cfg);
+    if (e) { warn(e); return; }
+    renderExam(); if (uiPaint) uiPaint('[data-act=wsapply][data-id="' + id + '"]');
+    toast('Applied “' + p.name + '” workspace labels (your subjects & logs are untouched).', null);
+  },
+  goaudit: () => { aSec = 'habits'; tab = 'analytics'; render(); riseApp(); setTimeout(() => { const el = $('#audit-card'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80); },
   dhdel: s => { const [cid, dt, single] = String(s).split('|'); if (!fail(deleteDifficulty(cid, dt))) { render(); diffModal(single === '1' ? cid : ''); toast('Deleted difficulty entry from ' + fmtDate(dt).replace(/^\w+, /, '') + '.', null); } },
   revtoday: id => { if (!fail(markRevised(id, today()))) render(); }, revdate: id => revDateModal(id), revhist: id => revHistModal(id), revall: () => { revAll = !revAll; renderRevision(); },
   asec: v => { aSec = v; renderAnalytics(); refocus('[data-act=asec][data-id="' + v + '"]'); },
@@ -6454,7 +6975,7 @@ const actions = {
   },
   caltgt: d => dayTargetModal(d),
   calunrep: d => doUnrepairDay(d),
-  blforgive: d => confirmM('Dismiss backlog debt for ' + fmtDate(d) + '? That day stays honestly un-repaired on the calendar, and your future overtime will go to other debts instead.', () => { const e = forgiveBacklogDay(d); if (!e) { if (tab === 'log') { renderExam(); renderTarget(); renderStreakCal(); } else render(); toast('Dismissed backlog for ' + fmtDate(d).replace(/^\w+, /, '') + '.', null); } return e; }, 'Dismiss debt'),
+  blforgive: d => forgiveDebtModal(d),
   blunforgive: d => { const e = unforgiveBacklogDay(d); if (e) { warn(e); return; } if (tab === 'log') { renderExam(); renderTarget(); renderStreakCal(); } else render(); toast('Restored ' + fmtDate(d).replace(/^\w+, /, '') + ' to Backlog Ledger.', null); },
   tgthdel: d => confirmM('Remove the target schedule starting ' + fmtDate(d) + '?', () => { const e = deleteTargetTimelineEntry(d); if (!e) { renderExam(); if (uiPaint) uiPaint(); toast('Removed schedule milestone.', null); } return e; }, 'Remove'),
   gomotset: () => { tab = 'settings'; render(); setTimeout(() => { const el = $('#mot-settings'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); },
@@ -6512,7 +7033,6 @@ const actions = {
   uimotion: () => uiSet({ motion: !ui.motion }, '[data-act=uimotion]'),
   uiconfetti: () => uiSet({ confetti: !ui.confetti }, '[data-act=uiconfetti]'),
   uitestcf: () => celebrate('Confetti is active!'),
-  uiscolrst: () => uiSet({ scols: { ...DEF_SUBJ_COLS } }, '[data-act=uiscolrst]'),
   uidcolrst: () => uiSet({ dcols: { ...DEF_DIFF_COLS } }, '[data-act=uidcolrst]'),
   uipapply: id => { const p = ui.presets.find(x => x.id === id); if (!p) return; uiSet(cleanUICfg(p.cfg), '[data-act=uipapply][data-id="' + id + '"]'); toast('Applied look “' + p.name + '”.', null); },
   uipupd: id => { const p = ui.presets.find(x => x.id === id); if (!p) return; p.cfg = extractUICfg(ui); saveUI(); if (uiPaint) uiPaint('[data-act=uipupd][data-id="' + id + '"]'); toast('Updated look “' + p.name + '”.', null); },
@@ -6524,6 +7044,7 @@ const actions = {
 };
 function initializeApp() {
   loadData();
+  applyBrand(state.settings);
   loadSticky(); loadTimer();
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (_) {} // ask the browser not to evict this data
   window.addEventListener('storage', e => { // another tab of this app saved: pick up its data so this tab never overwrites it with stale state
@@ -6536,9 +7057,9 @@ function initializeApp() {
   document.addEventListener('change', e => { const t = e.target; if (t.dataset && t.dataset.act === 'chgroup') { fail(setChapterGroup([t.dataset.id], t.value || null)); renderSyllabus(); refocus('select[data-act=chgroup][data-id="' + t.dataset.id + '"]'); return; }
     if (t.dataset && t.dataset.act === 'diff') { fail(setDifficulty(t.dataset.id, t.value || null)); renderSyllabus(); refocus('select[data-act=diff][data-id="' + t.dataset.id + '"]'); return; }
     if (t.dataset && t.dataset.act === 'ms') {
-      const c0 = state.chapters.find(c => c.id === t.dataset.id), was = !!c0 && c0.m.every(Boolean), sWas = c0 && subjectStat(c0.subjectId).status;
+      const c0 = state.chapters.find(c => c.id === t.dataset.id), was = !!c0 && chapDone(c0), sWas = c0 && subjectStat(c0.subjectId).status;
       const e2 = setMilestone(t.dataset.id, +t.dataset.i, t.checked); fail(e2); renderExam(); renderSyllabus(); refocus('input[data-act=ms][data-id="' + t.dataset.id + '"][data-i="' + t.dataset.i + '"]'); { const cb = document.querySelector('input[data-act=ms][data-id="' + t.dataset.id + '"][data-i="' + t.dataset.i + '"]'), lb = cb && cb.closest('label'); if (lb && t.checked && !e2) lb.classList.add('tick'); }
-      if (!e2 && c0 && !was) { const c1 = state.chapters.find(c => c.id === c0.id); if (c1.m.every(Boolean)) celebrate(subjectStat(c1.subjectId).status === 'Completed' && sWas !== 'Completed' ? 'Subject complete: ' + SUBJ.get(c1.subjectId).name + '!' : 'Chapter complete: ' + c1.name); }
+      if (!e2 && c0 && !was) { const c1 = state.chapters.find(c => c.id === c0.id); if (chapDone(c1)) celebrate(subjectStat(c1.subjectId).status === 'Completed' && sWas !== 'Completed' ? 'Subject complete: ' + subjInfo(c1.subjectId).name + '!' : 'Chapter complete: ' + c1.name); }
     } }); // re-render reverts the box if the save failed
   $('#tabs').addEventListener('keydown', e => { const L = TABS.length, i = TABS.indexOf(tab), k = { ArrowRight: (i + 1) % L, ArrowLeft: (i + L - 1) % L, Home: 0, End: L - 1 }[e.key]; if (k === undefined) return; e.preventDefault(); tab = TABS[k]; render(); $('#tab-' + tab).focus(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape' && modalOpen()) closeM(); trapTab(e); });
