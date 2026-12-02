@@ -515,6 +515,10 @@ label.ms-pill.tick{animation:tick .38s ease-out}
 .ms-ed-row{display:grid;grid-template-columns:minmax(0,1fr) 5.8rem;gap:.4rem;align-items:center}
 .sub-add-row{display:flex;align-items:center;gap:.35rem}
 .sub-add-row>select{flex:1;min-width:0}.justify-end{justify-content:flex-end}
+/* ---- v12.1 Multi-Select Bulk Delete & Focus Confirmation ---- */
+.log-sel-card{border-color:color-mix(in srgb,var(--acc) 75%,var(--line))!important;background:color-mix(in srgb,var(--acc) 8%,var(--card))!important}
+.bulk-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;padding:.6rem .78rem;border-radius:var(--rad-sub,12px);border:1px solid color-mix(in srgb,var(--acc) 45%,var(--line));background:color-mix(in srgb,var(--acc) 10%,var(--sub))}
+.foc-pill.empty{background:var(--sub);border-color:color-mix(in srgb,var(--warn) 55%,var(--line));color:var(--mut)}
 </style>
 </head>
 <body>
@@ -580,13 +584,13 @@ const BRAND_DEF = () => ({
   title: 'CA INTERMEDIATE', badge: 'CA', pill: 'SEP 2027',
   group1: 'Group I', group2: 'Group II', groupOther: 'Other & Custom',
   examStart: 14, examEnd: 17, examLabel: 'Exam Window',
-  passPct: 40, aggPct: 50, exemptPct: 60, showSim: true
+  passPct: 40, aggPct: 50, exemptPct: 60, showSim: true, simIncludeCustom: false
 });
 const WORKSPACE_PRESETS = [
-  { id: 'ca_inter', name: 'CA Intermediate', desc: 'Group I / II · 2–5 PM · 40/50/60%', cfg: { title: 'CA INTERMEDIATE', badge: 'CA', pill: 'SEP 2027', group1: 'Group I', group2: 'Group II', groupOther: 'Other & Custom', examStart: 14, examEnd: 17, examLabel: 'ICAI Exam Window', passPct: 40, aggPct: 50, exemptPct: 60, showSim: true } },
-  { id: 'ca_final', name: 'CA Final', desc: 'Group I / II · 2–5 PM · 40/50/60%', cfg: { title: 'CA FINAL', badge: 'CA', pill: 'MAY 2030', group1: 'Group I', group2: 'Group II', groupOther: 'Other & Custom', examStart: 14, examEnd: 17, examLabel: 'ICAI Exam Window', passPct: 40, aggPct: 50, exemptPct: 60, showSim: true } },
-  { id: 'uni', name: 'College / University', desc: 'Core / Electives · 9–12 PM · 40/50/75%', cfg: { title: 'SEMESTER TRACKER', badge: 'UNI', pill: 'SEM 1', group1: 'Core Papers', group2: 'Electives / Labs', groupOther: 'Other & Projects', examStart: 9, examEnd: 12, examLabel: 'Exam Slot', passPct: 40, aggPct: 50, exemptPct: 75, showSim: true } },
-  { id: 'general', name: 'Universal Study Hub', desc: 'Primary / Secondary · No exam simulator', cfg: { title: 'STUDY HUB', badge: 'ST', pill: '', group1: 'Primary Focus', group2: 'Secondary Track', groupOther: 'Misc & Research', examStart: null, examEnd: null, examLabel: 'Peak Slot', passPct: 40, aggPct: 50, exemptPct: 70, showSim: false } }
+  { id: 'ca_inter', name: 'CA Intermediate', desc: 'Group I / II · 2–5 PM · 40/50/60%', cfg: { title: 'CA INTERMEDIATE', badge: 'CA', pill: 'SEP 2027', group1: 'Group I', group2: 'Group II', groupOther: 'Other & Custom', examStart: 14, examEnd: 17, examLabel: 'ICAI Exam Window', passPct: 40, aggPct: 50, exemptPct: 60, showSim: true, simIncludeCustom: false } },
+  { id: 'ca_final', name: 'CA Final', desc: 'Group I / II · 2–5 PM · 40/50/60%', cfg: { title: 'CA FINAL', badge: 'CA', pill: 'MAY 2030', group1: 'Group I', group2: 'Group II', groupOther: 'Other & Custom', examStart: 14, examEnd: 17, examLabel: 'ICAI Exam Window', passPct: 40, aggPct: 50, exemptPct: 60, showSim: true, simIncludeCustom: true } },
+  { id: 'uni', name: 'College / University', desc: 'Core / Electives · 9–12 PM · 40/50/75%', cfg: { title: 'SEMESTER TRACKER', badge: 'UNI', pill: 'SEM 1', group1: 'Core Papers', group2: 'Electives / Labs', groupOther: 'Other & Projects', examStart: 9, examEnd: 12, examLabel: 'Exam Slot', passPct: 40, aggPct: 50, exemptPct: 75, showSim: true, simIncludeCustom: true } },
+  { id: 'general', name: 'Universal Study Hub', desc: 'Primary / Secondary · No exam simulator', cfg: { title: 'STUDY HUB', badge: 'ST', pill: '', group1: 'Primary Focus', group2: 'Secondary Track', groupOther: 'Misc & Research', examStart: null, examEnd: null, examLabel: 'Peak Slot', passPct: 40, aggPct: 50, exemptPct: 70, showSim: false, simIncludeCustom: true } }
 ];
 const AUDIT_TAGS = [
   ['medical', 'Sick / Health'],
@@ -624,7 +628,8 @@ function brandCfg(st) {
     passPct: (Number.isInteger(b.passPct) && b.passPct >= 1 && b.passPct <= 95) ? b.passPct : d.passPct,
     aggPct: (Number.isInteger(b.aggPct) && b.aggPct >= 1 && b.aggPct <= 98) ? b.aggPct : d.aggPct,
     exemptPct: (Number.isInteger(b.exemptPct) && b.exemptPct >= 1 && b.exemptPct <= 100) ? b.exemptPct : d.exemptPct,
-    showSim: typeof b.showSim === 'boolean' ? b.showSim : d.showSim
+    showSim: typeof b.showSim === 'boolean' ? b.showSim : d.showSim,
+    simIncludeCustom: typeof b.simIncludeCustom === 'boolean' ? b.simIncludeCustom : d.simIncludeCustom
   };
 }
 const grpLabel = g => { const b = brandCfg(); return g === 'Group I' ? b.group1 : g === 'Group II' ? b.group2 : b.groupOther; };
@@ -785,16 +790,28 @@ const fmtHM = m => {
 };
 const fmtAvg = m => fmtH(Math.round(m || 0)); // clean nearest-minute formatting for averages
 const fmtDate = s => { const [y, m, d] = s.split('-').map(Number); return new Date(y, m - 1, d).toLocaleDateString(undefined, { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' }); };
-const weekStart = s => { const [y, m, d] = s.split('-').map(Number), t = new Date(y, m - 1, d); t.setDate(t.getDate() - (t.getDay() + 6) % 7); return ymd(t); };
 const weekStartSun = s => { const [y, m, d] = s.split('-').map(Number), t = new Date(y, m - 1, d); t.setDate(t.getDate() - t.getDay()); return ymd(t); };
+const weekStart = weekStartSun;
 const dayNum = s => { const [y, m, d] = s.split('-').map(Number); return Math.round(Date.UTC(y, m - 1, d) / 864e5); };
 const two = n => Number.isFinite(n) && Math.abs(n * 100 - Math.round(n * 100)) < 1e-6; // at most 2 decimals
 const addDays = (s, n) => { const [y, m, d] = s.split('-').map(Number); return ymd(new Date(y, m - 1, d + n)); };
 const isTime = s => typeof s === 'string' && /^([01]\d|2[0-3]):[0-5]\d$/.test(s);
 const timeToMin = s => Number(s.slice(0, 2)) * 60 + Number(s.slice(3, 5));
-const spanMin = (s, e) => { if (!isTime(s) || !isTime(e) || s === e) return 0; const a = timeToMin(s), b = timeToMin(e); return b > a ? b - a : (1440 - a) + b; };
+const spanMin = (s, e, totSec) => { if (!isTime(s) || !isTime(e)) return 0; if (s === e) return totSec === 86400 ? 1440 : 0; const a = timeToMin(s), b = timeToMin(e); return b > a ? b - a : (1440 - a) + b; };
+function logClockCheck(l) {
+  if (!l || (!l.startTime && !l.endTime)) return { ok: true, winSec: 0 };
+  if (!isTime(l.startTime) || !isTime(l.endTime)) return { ok: false, reason: 'Invalid From/To clock times.' };
+  const durSec = logSecs(l), spMin = spanMin(l.startTime, l.endTime, durSec), winSec = spMin * 60;
+  if (winSec <= 0) return { ok: false, reason: 'From and To times can only be identical for a full 24-hour session.' };
+  if (durSec > winSec + 59) return { ok: false, reason: 'Net duration (' + fmtHM(durSec / 60) + ') exceeds the clock window ' + fmtTime12(l.startTime) + ' – ' + fmtTime12(l.endTime) + ' (' + fmtHM(spMin) + ').' };
+  if (hasSegs(l)) {
+    const segTot = l.segs.reduce((a, p) => a + p[1], 0);
+    if (Math.abs(segTot - durSec) > 120) return { ok: false, reason: 'Recorded active intervals do not match the session duration.' };
+  }
+  return { ok: true, winSec };
+}
 const fmtTime12 = s => { if (!isTime(s)) return ''; const hh = Number(s.slice(0, 2)), mm = s.slice(3, 5), ap = hh >= 12 ? 'PM' : 'AM', h12 = hh % 12 || 12; return h12 + ':' + mm + ' ' + ap; };
-const fmtWindow = l => (l && isTime(l.startTime) && isTime(l.endTime)) ? fmtTime12(l.startTime) + ' – ' + fmtTime12(l.endTime) + (l.endTime < l.startTime ? ' (+1d)' : '') : '';
+const fmtWindow = l => (l && isTime(l.startTime) && isTime(l.endTime)) ? fmtTime12(l.startTime) + ' – ' + fmtTime12(l.endTime) + (l.endTime <= l.startTime ? ' (+1d)' : '') : '';
 const hhmmOf = dt => pad(dt.getHours()) + ':' + pad(dt.getMinutes());
 const secOfDayOf = dt => dt.getHours() * 3600 + dt.getMinutes() * 60 + dt.getSeconds();
 const fmtSec12 = sec => { const s = ((Math.floor(sec) % 86400) + 86400) % 86400, hh = Math.floor(s / 3600), mm = Math.floor((s % 3600) / 60), ap = hh >= 12 ? 'PM' : 'AM', h12 = hh % 12 || 12; return h12 + ':' + pad(mm) + ' ' + ap; };
@@ -810,9 +827,9 @@ const logBreakSec = l => {
     }
     return brk;
   }
-  if (isTime(l.startTime) && isTime(l.endTime) && l.startTime !== l.endTime) {
-    const spSec = spanMin(l.startTime, l.endTime) * 60, diff = spSec - logSecs(l);
-    return diff >= 60 ? diff : 0;
+  if (isTime(l.startTime) && isTime(l.endTime)) {
+    const spSec = spanMin(l.startTime, l.endTime, logSecs(l)) * 60, diff = spSec - logSecs(l);
+    return spSec > 0 && diff >= 60 ? diff : 0;
   }
   return 0;
 };
@@ -913,7 +930,7 @@ function setSS(s, detail = '') {
   if (ok) warn(); // a successful save clears obsolete warnings
 }
 function warn(msg) { $('#warn').replaceChildren(msg ? h('div', { class: 'p-3 rounded-xl text-sm', style: 'background:var(--badbg);border:1px solid var(--badb);color:var(--badt)', role: 'alert', text: msg }) : ''); }
-const blank = () => ({ schemaVersion: SCHEMA, chapters: [], logs: [], mocks: [], settings: { dailyTarget: null, lastExport: null, examDate: null, weeklyTarget: null, showUpFloor: null, recMin: 300, recDays: 3, recCap: 3, saverBank: 0, saverProg: [], saverCounted: [], repairedDays: [], targetHistory: [], dayTargets: {}, blBase: 1.25, blStep: 0.25, blCap: 2.0, blDays: 7, blRound: 5, blStart: null, forgivenDays: [], customPhases: [], customSubjects: [], subjOverrides: {}, brand: BRAND_DEF(), auditLog: [], todos: [], ttTemplates: [], ttDays: {} }, trash: [], groups: [] });
+const blank = () => ({ schemaVersion: SCHEMA, chapters: [], logs: [], mocks: [], settings: { dailyTarget: null, lastExport: null, examDate: null, weeklyTarget: null, showUpFloor: null, recMin: 300, recDays: 3, recCap: 3, saverBank: 0, saverProg: [], saverCounted: [], repairedDays: [], targetHistory: [], dayTargets: {}, blBase: 1.25, blStep: 0.25, blCap: 2.0, blDays: 7, blRound: 5, blStart: null, forgivenDays: [], customPhases: [], customSubjects: [], subjOverrides: {}, brand: BRAND_DEF(), auditLog: [], unlockedTrophies: {}, missionAwards: {}, todos: [], ttTemplates: [], ttDays: {} }, trash: [], groups: [] });
 function persist(d) { // returns error text or null; never claims success on failure
   try { localStorage.setItem(KEY, JSON.stringify(d)); setSS('saved'); updateBin(d); if (typeof csMarkDirty === 'function') csMarkDirty(false); return null; }
   catch (e) {
@@ -936,7 +953,7 @@ function applyState(d) { const e = persist(d); if (e) return e; state = d; syncS
 /* ===== Private GitHub Gist Cloud Sync (offline-first, token kept strictly local, never exported in backups) ===== */
 const CS_KEY = 'ca_inter_tracker_cloud_v1', CS_FILE = 'ca_inter_study_tracker_sync.json', CS_LOOK_FILE = 'ca_inter_tracker_look.json';
 let cs = { token: '', gistId: '', user: '', autoSync: true, syncTheme: true, lastRev: '', lastSyncAt: '', dirty: false, themeDirty: false };
-let csBusy = false, csQueued = false, csState = 'idle', csMsg = '', csTimer = null, csApplyingRemote = false, csLastCheckMs = 0;
+let csBusy = false, csQueued = false, csState = 'idle', csMsg = '', csTimer = null, csApplyingRemote = false, csLastCheckMs = 0, csLocalDataRev = 0, csLocalThemeRev = 0;
 
 function loadCloud() {
   try {
@@ -978,9 +995,9 @@ function csRefreshUI() {
   }
 }
 function csMarkDirty(isTheme) {
-  if (csApplyingRemote || !cs.token) return;
-  if (isTheme) { if (!cs.syncTheme) return; cs.themeDirty = true; }
-  else cs.dirty = true;
+  if (csApplyingRemote) return;
+  if (isTheme) { csLocalThemeRev++; if (!cs.token || !cs.syncTheme) return; cs.themeDirty = true; }
+  else { csLocalDataRev++; if (!cs.token) return; cs.dirty = true; }
   if (csState !== 'syncing') csState = (typeof navigator !== 'undefined' && navigator.onLine === false) ? 'offline' : 'pending';
   saveCloud();
   if (csConnected() && cs.autoSync) {
@@ -988,6 +1005,14 @@ function csMarkDirty(isTheme) {
     csTimer = setTimeout(() => cloudSync('auto'), 2500);
   }
   renderExam();
+}
+function saveRecoverySnapshot() {
+  try {
+    localStorage.setItem(SNAP, JSON.stringify({ savedAt: nowISO(), data: state }));
+    return true;
+  } catch (e) {
+    return false;
+  }
 }
 function csBuildFiles(includeTheme) {
   const files = { [CS_FILE]: { content: exportJSON() } };
@@ -1056,8 +1081,23 @@ async function cloudSync(mode = 'auto') {
   }
   csBusy = true; csState = 'syncing'; csMsg = 'Syncing with GitHub Gist…'; csRefreshUI();
   let toastNote = null;
+  const finishUpload = (rev, uploadedDataRev, uploadedThemeRev, msg) => {
+    const dataChangedDuringSync = csLocalDataRev !== uploadedDataRev;
+    const themeChangedDuringSync = cs.syncTheme && csLocalThemeRev !== uploadedThemeRev;
+    cs.lastRev = rev;
+    cs.lastSyncAt = nowISO();
+    cs.dirty = dataChangedDuringSync;
+    cs.themeDirty = themeChangedDuringSync;
+    saveCloud(); csLastCheckMs = Date.now();
+    if (dataChangedDuringSync || themeChangedDuringSync) {
+      csQueued = true;
+      csState = 'pending';
+      csMsg = 'New local edits detected during sync — queuing another push…';
+    } else {
+      csState = 'ok'; csMsg = msg;
+    }
+  };
   try {
-    // Step 1: Auto-discover existing private sync Gist, or create one if this is the first device
     if (!cs.gistId) {
       const list = await ghFetch('/gists?per_page=100');
       const found = Array.isArray(list) ? list.find(g => g && g.files && g.files[CS_FILE]) : null;
@@ -1066,22 +1106,21 @@ async function cloudSync(mode = 'auto') {
         if (found.owner && found.owner.login) cs.user = found.owner.login;
         saveCloud();
       } else {
+        const upDataRev = csLocalDataRev, upThemeRev = csLocalThemeRev;
+        const payload = csBuildFiles(true);
         const created = await ghFetch('/gists', {
           method: 'POST',
-          body: JSON.stringify({ description: 'CA Inter Study Tracker — Private Cloud Sync', public: false, files: csBuildFiles(true) })
+          body: JSON.stringify({ description: 'CA Inter Study Tracker — Private Cloud Sync', public: false, files: payload })
         });
         cs.gistId = created.id;
         cs.user = (created.owner && created.owner.login) ? created.owner.login : cs.user;
-        cs.lastRev = (created.history && created.history[0] && created.history[0].version) || created.updated_at || nowISO();
-        cs.lastSyncAt = nowISO(); cs.dirty = false; cs.themeDirty = false;
-        saveCloud(); csLastCheckMs = Date.now();
-        csState = 'ok'; csMsg = 'Created private Gist & uploaded your study data.';
+        const cRev = (created.history && created.history[0] && created.history[0].version) || created.updated_at || nowISO();
+        finishUpload(cRev, upDataRev, upThemeRev, 'Created private Gist & uploaded your study data.');
         toast('Cloud Sync connected! Private Gist created & synced.', null);
         return;
       }
     }
 
-    // Step 2: Fetch current Gist state
     const g = await ghFetch('/gists/' + encodeURIComponent(cs.gistId));
     const remoteRev = (g.history && g.history[0] && g.history[0].version) || g.updated_at || '';
     if (g.owner && g.owner.login) cs.user = g.owner.login;
@@ -1089,25 +1128,23 @@ async function cloudSync(mode = 'auto') {
     const rawLook = await csReadFile(g.files && g.files[CS_LOOK_FILE]);
     const localEmpty = !state.chapters.length && !state.logs.length && !state.mocks.length;
 
-    // Force Push: overwrite cloud with this device
     if (mode === 'forcePush') {
+      const upDataRev = csLocalDataRev, upThemeRev = csLocalThemeRev;
       const upd = await ghFetch('/gists/' + encodeURIComponent(cs.gistId), { method: 'PATCH', body: JSON.stringify({ files: csBuildFiles(true) }) });
-      cs.lastRev = (upd.history && upd.history[0] && upd.history[0].version) || upd.updated_at || nowISO();
-      cs.lastSyncAt = nowISO(); cs.dirty = false; cs.themeDirty = false;
-      saveCloud(); csLastCheckMs = Date.now();
-      csState = 'ok'; csMsg = 'Pushed this device to cloud.';
-      toast('Force pushed this device to private Gist.', null);
+      const nRev = (upd.history && upd.history[0] && upd.history[0].version) || upd.updated_at || nowISO();
+      finishUpload(nRev, upDataRev, upThemeRev, 'Pushed this device to cloud.');
+      toast(cs.dirty ? 'Pushed snapshot; syncing newer local edits…' : 'Force pushed this device to private Gist.', null);
       return;
     }
 
-    // Parse remote study backup
-    const parsed = rawStudy ? parseBackup(rawStudy) : { err: 'Empty cloud file.' };
+    const parsed = rawStudy ? parseBackup(rawStudy, { strictDates: true }) : { err: 'Empty cloud file.' };
     if (parsed.future) throw { msg: 'Cloud backup uses newer schema v' + parsed.future + '. Open the newer tracker HTML file.' };
 
-    // Force Pull: replace local with cloud (with safety snapshot)
     if (mode === 'forcePull') {
       if (parsed.err) throw { msg: 'Cloud Gist does not contain valid tracker data: ' + parsed.err };
-      try { localStorage.setItem(SNAP, exportJSON()); } catch (_) {}
+      if (!localEmpty && !saveRecoverySnapshot()) {
+        throw { msg: 'Force Pull aborted: browser storage is too full to save a local recovery snapshot first. Export a manual JSON backup in Backup & Data before retrying.' };
+      }
       const ae = csApplyRemoteState(parsed.d);
       if (ae) throw { msg: ae };
       if (rawLook) csApplyRemoteTheme(rawLook);
@@ -1115,18 +1152,15 @@ async function cloudSync(mode = 'auto') {
       saveCloud(); csLastCheckMs = Date.now();
       csState = 'ok'; csMsg = 'Pulled latest cloud data onto this device.';
       render();
-      toast('Pulled cloud data onto this device.', null);
+      toast('Pulled cloud data onto this device (recovery copy saved).', null);
       return;
     }
 
-    // Smart Auto / Manual / Connect Sync
     if (parsed.err) {
-      // Cloud file missing/empty inside Gist -> seed it from local
+      const upDataRev = csLocalDataRev, upThemeRev = csLocalThemeRev;
       const upd = await ghFetch('/gists/' + encodeURIComponent(cs.gistId), { method: 'PATCH', body: JSON.stringify({ files: csBuildFiles(true) }) });
-      cs.lastRev = (upd.history && upd.history[0] && upd.history[0].version) || upd.updated_at || nowISO();
-      cs.lastSyncAt = nowISO(); cs.dirty = false; cs.themeDirty = false;
-      saveCloud(); csLastCheckMs = Date.now();
-      csState = 'ok'; csMsg = 'Uploaded local study data to cloud.';
+      const nRev = (upd.history && upd.history[0] && upd.history[0].version) || upd.updated_at || nowISO();
+      finishUpload(nRev, upDataRev, upThemeRev, 'Uploaded local study data to cloud.');
       return;
     }
 
@@ -1135,52 +1169,50 @@ async function cloudSync(mode = 'auto') {
     const remoteChanged = !cs.lastRev || remoteRev !== cs.lastRev;
 
     if (!remoteChanged) {
-      // Cloud unchanged since our last sync
       if (!cs.dirty && !cs.themeDirty) {
         cs.lastSyncAt = nowISO(); saveCloud(); csLastCheckMs = Date.now();
         csState = 'ok'; csMsg = 'Already up to date.';
         if (mode === 'manual' || mode === 'connect') toast('Already up to date with cloud.', null);
       } else {
+        const upDataRev = csLocalDataRev, upThemeRev = csLocalThemeRev;
         const upd = await ghFetch('/gists/' + encodeURIComponent(cs.gistId), { method: 'PATCH', body: JSON.stringify({ files: csBuildFiles(true) }) });
-        cs.lastRev = (upd.history && upd.history[0] && upd.history[0].version) || upd.updated_at || nowISO();
-        cs.lastSyncAt = nowISO(); cs.dirty = false; cs.themeDirty = false;
-        saveCloud(); csLastCheckMs = Date.now();
-        csState = 'ok'; csMsg = 'Synced changes to cloud.';
-        if (mode === 'manual' || mode === 'connect') toast('Synced latest changes to cloud.', null);
+        const nRev = (upd.history && upd.history[0] && upd.history[0].version) || upd.updated_at || nowISO();
+        finishUpload(nRev, upDataRev, upThemeRev, 'Synced changes to cloud.');
+        if (mode === 'manual' || mode === 'connect') toast(cs.dirty ? 'Synced; pushing newer edits…' : 'Synced latest changes to cloud.', null);
       }
       return;
     }
 
-    // Cloud HAS changed (or first-time connect on 2nd device)
+    const preCheckDataRev = csLocalDataRev, preCheckThemeRev = csLocalThemeRev;
     const identical = csSameData(state, rem);
     if (identical) {
       if (rawLook && cs.syncTheme && !cs.themeDirty) csApplyRemoteTheme(rawLook);
       if (cs.themeDirty && cs.syncTheme) {
+        const upDataRev = csLocalDataRev, upThemeRev = csLocalThemeRev;
         const upd = await ghFetch('/gists/' + encodeURIComponent(cs.gistId), { method: 'PATCH', body: JSON.stringify({ files: csBuildFiles(true) }) });
-        cs.lastRev = (upd.history && upd.history[0] && upd.history[0].version) || upd.updated_at || remoteRev;
+        const nRev = (upd.history && upd.history[0] && upd.history[0].version) || upd.updated_at || remoteRev;
+        finishUpload(nRev, upDataRev, upThemeRev, 'Up to date with cloud.');
       } else {
-        cs.lastRev = remoteRev;
+        finishUpload(remoteRev, preCheckDataRev, preCheckThemeRev, 'Up to date with cloud.');
       }
-      cs.lastSyncAt = nowISO(); cs.dirty = false; cs.themeDirty = false;
-      saveCloud(); csLastCheckMs = Date.now();
-      csState = 'ok'; csMsg = 'Up to date with cloud.';
       if (mode === 'manual' || mode === 'connect') toast('Connected & up to date!', null);
       return;
     }
 
     if (remoteEmpty && !localEmpty) {
-      // Remote is blank, local has data -> push local
+      const upDataRev = csLocalDataRev, upThemeRev = csLocalThemeRev;
       const upd = await ghFetch('/gists/' + encodeURIComponent(cs.gistId), { method: 'PATCH', body: JSON.stringify({ files: csBuildFiles(true) }) });
-      cs.lastRev = (upd.history && upd.history[0] && upd.history[0].version) || upd.updated_at || nowISO();
-      cs.lastSyncAt = nowISO(); cs.dirty = false; cs.themeDirty = false;
-      saveCloud(); csLastCheckMs = Date.now();
-      csState = 'ok'; csMsg = 'Uploaded local study data to cloud.';
+      const nRev = (upd.history && upd.history[0] && upd.history[0].version) || upd.updated_at || nowISO();
+      finishUpload(nRev, upDataRev, upThemeRev, 'Uploaded local study data to cloud.');
       if (mode === 'manual' || mode === 'connect') toast('Uploaded your study data to cloud.', null);
       return;
     }
 
     if (!cs.dirty && (cs.lastRev !== '' || localEmpty)) {
-      // Clean Pull: other device updated (or fresh 2nd device) -> mirror remote faithfully (including edits & deletes)
+      if (csLocalDataRev !== preCheckDataRev) {
+        csQueued = true; csState = 'pending'; csMsg = 'Local edit occurred during pull — queuing safe merge…';
+        return;
+      }
       if (mode === 'auto' && csIsEditing()) {
         csState = 'pending'; csMsg = 'New cloud update ready — tap Sync once you finish typing.';
         return;
@@ -1188,31 +1220,35 @@ async function cloudSync(mode = 'auto') {
       const ae = csApplyRemoteState(rem);
       if (ae) throw { msg: ae };
       if (rawLook && cs.syncTheme && !cs.themeDirty) csApplyRemoteTheme(rawLook);
-      cs.lastRev = remoteRev; cs.lastSyncAt = nowISO(); cs.dirty = false;
+      let finalRev = remoteRev;
+      const upDataRev = csLocalDataRev, upThemeRev = csLocalThemeRev;
       if (cs.themeDirty && cs.syncTheme) {
         const upd = await ghFetch('/gists/' + encodeURIComponent(cs.gistId), { method: 'PATCH', body: JSON.stringify({ files: csBuildFiles(true) }) });
-        cs.lastRev = (upd.history && upd.history[0] && upd.history[0].version) || upd.updated_at || remoteRev;
-        cs.themeDirty = false;
+        finalRev = (upd.history && upd.history[0] && upd.history[0].version) || upd.updated_at || remoteRev;
       }
-      saveCloud(); csLastCheckMs = Date.now();
-      csState = 'ok'; csMsg = 'Pulled latest changes from cloud.';
+      finishUpload(finalRev, upDataRev, upThemeRev, 'Pulled latest changes from cloud.');
       render();
       toastNote = 'Synced latest updates from cloud.';
     } else {
-      // Both devices changed independently (or both had existing data on first pair) -> safe additive merge + push
-      try { localStorage.setItem(SNAP, exportJSON()); } catch (_) {}
+      if (!localEmpty && !saveRecoverySnapshot()) {
+        throw { msg: 'Auto-merge aborted: browser storage is too full to save a local recovery snapshot first. Export a manual JSON backup in Backup & Data before syncing.' };
+      }
+      const mergeDataRev = csLocalDataRev;
       const merged = mergeBackup(state, rem);
       if (merged.err) throw { msg: 'Auto-merge paused: ' + merged.err };
+      if (csLocalDataRev !== mergeDataRev) {
+        csQueued = true; csState = 'pending'; csMsg = 'Local edit occurred during merge — retrying safely…';
+        return;
+      }
       const ae = csApplyRemoteState(merged.d);
       if (ae) throw { msg: ae };
       if (rawLook && cs.syncTheme && !cs.themeDirty) csApplyRemoteTheme(rawLook);
+      const upDataRev = csLocalDataRev, upThemeRev = csLocalThemeRev;
       const upd = await ghFetch('/gists/' + encodeURIComponent(cs.gistId), { method: 'PATCH', body: JSON.stringify({ files: csBuildFiles(true) }) });
-      cs.lastRev = (upd.history && upd.history[0] && upd.history[0].version) || upd.updated_at || nowISO();
-      cs.lastSyncAt = nowISO(); cs.dirty = false; cs.themeDirty = false;
-      saveCloud(); csLastCheckMs = Date.now();
-      csState = 'ok'; csMsg = 'Merged & synced changes from both devices.';
+      const nRev = (upd.history && upd.history[0] && upd.history[0].version) || upd.updated_at || nowISO();
+      finishUpload(nRev, upDataRev, upThemeRev, 'Merged & synced changes from both devices.');
       render();
-      toastNote = 'Merged & synced data from both devices!';
+      toastNote = cs.dirty ? 'Merged cloud updates; syncing newer local edits…' : 'Merged & synced data from both devices!';
     }
     if (toastNote) toast(toastNote, null);
   } catch (err) {
@@ -1232,7 +1268,6 @@ async function cloudSync(mode = 'auto') {
   }
 }
 
-
 /* ===== Migration & strict validation ===== */
 function migrate(d) {
   if (!d || typeof d !== 'object' || Array.isArray(d)) return { err: 'The file is not a backup object.' };
@@ -1248,10 +1283,11 @@ function migrate(d) {
   return { d };
 }
 // Per-record checks, reused for recycle-bin items (cmap = Map of chapter id -> chapter)
-function logErr(l, cmap, lenient, sids = SUBJ) {
+function logErr(l, cmap, lenient, sids = SUBJ, strictDates = false) {
   if (!l || typeof l !== 'object') return 'not an object.';
   if (typeof l.id !== 'string' || !l.id || l.id.length > 80) return 'invalid ID.';
   if (!isDate(l.date)) return 'invalid calendar date.';
+  if (strictDates && l.date > today()) return 'date cannot be in the future (' + l.date + ').';
   if (!sids.has(l.subjectId)) return 'unknown subject.';
   if (l.chapterId !== null && typeof l.chapterId !== 'string') return 'invalid chapter reference.';
   if (l.chapterId !== null && !lenient) { const c = cmap.get(l.chapterId); if (!c) return 'references a missing chapter.'; if (c.subjectId !== l.subjectId) return 'chapter belongs to a different subject.'; }
@@ -1264,22 +1300,24 @@ function logErr(l, cmap, lenient, sids = SUBJ) {
   if (typeof l.remarks !== 'string' || l.remarks.length > MAXR) return 'invalid remarks.';
   const hs = l.startTime !== undefined && l.startTime !== null, he = l.endTime !== undefined && l.endTime !== null;
   if (hs !== he) return 'both startTime and endTime must be provided together.';
-  if (hs && (!isTime(l.startTime) || !isTime(l.endTime) || l.startTime === l.endTime)) return 'invalid session start/end time.';
+  if (hs && (!isTime(l.startTime) || !isTime(l.endTime) || (l.startTime === l.endTime && totS !== 86400))) return 'invalid session start/end time.';
   if (l.segs !== undefined && l.segs !== null) {
     if (!Array.isArray(l.segs) || l.segs.length > 100 || l.segs.some(p => !Array.isArray(p) || p.length !== 2 || !Number.isInteger(p[0]) || p[0] < 0 || p[0] > 86399 || !Number.isInteger(p[1]) || p[1] < 1 || p[1] > 86400)) return 'invalid active study segments.';
   }
   return !isTs(l.created) || !isTs(l.updated) ? 'invalid timestamps.' : null;
 }
-function mockErr(k, sids = SUBJ) {
+function mockErr(k, sids = SUBJ, strictDates = false) {
   if (!k || typeof k !== 'object') return 'not an object.';
   if (typeof k.id !== 'string' || !k.id || k.id.length > 80) return 'invalid ID.';
   if (!isDate(k.date)) return 'invalid calendar date.';
+  if (strictDates && k.date > today()) return 'mock test date cannot be in the future (' + k.date + ').';
   if (typeof k.name !== 'string' || !clean(k.name) || k.name.length > MAXN) return 'invalid name.';
   if (!sids.has(k.subjectId)) return 'unknown subject.';
   if (!two(k.total) || k.total <= 0 || k.total > 1000 || !two(k.marks) || k.marks < 0 || k.marks > k.total) return 'invalid marks.';
   return typeof k.remarks !== 'string' || k.remarks.length > MAXR || !isTs(k.created) ? 'invalid remarks or timestamp.' : null;
 }
-function validate(d) { // returns an error string, or null when valid
+function validate(d, opt = {}) { // returns an error string, or null when valid
+  const strictDates = !!(opt && opt.strictDates), tNow = today();
   if (d.chapters.length > 2000 || d.logs.length > 50000) return 'Too many records.';
   if (!Array.isArray(d.groups) || d.groups.length > 200) return 'Groups are missing or too many.';
   const sids = new Set(BASE_SUBJ.map(b => b.id));
@@ -1315,6 +1353,18 @@ function validate(d) { // returns an error string, or null when valid
           || !isDate(a.date) || typeof a.kind !== 'string' || (a.reason != null && (typeof a.reason !== 'string' || a.reason.length > 160))) return 'Invalid audit log entry.';
       }
     }
+    if (d.settings.unlockedTrophies != null) {
+      if (typeof d.settings.unlockedTrophies !== 'object' || Array.isArray(d.settings.unlockedTrophies) || Object.keys(d.settings.unlockedTrophies).length > 300) return 'Invalid unlocked trophies ledger.';
+      for (const [tid, v] of Object.entries(d.settings.unlockedTrophies)) {
+        if (!tid || tid.length > 40 || !v || typeof v !== 'object' || !Number.isInteger(v.xp) || v.xp < 0 || v.xp > 10000 || (v.at != null && !isTs(v.at))) return 'Invalid unlocked trophy entry.';
+      }
+    }
+    if (d.settings.missionAwards != null) {
+      if (typeof d.settings.missionAwards !== 'object' || Array.isArray(d.settings.missionAwards) || Object.keys(d.settings.missionAwards).length > 5000) return 'Invalid mission awards ledger.';
+      for (const [mk, v] of Object.entries(d.settings.missionAwards)) {
+        if (!mk || mk.length > 60 || !Number.isInteger(v) || v < 0 || v > 500) return 'Invalid mission award entry.';
+      }
+    }
   }
   const gmap = new Map(), gnames = new Set();
   for (const [i, g] of d.groups.entries()) { const w = 'Group #' + (i + 1) + ': ', e = groupErr(g, sids); if (e) return w + e; if (gmap.has(g.id)) return w + 'duplicate ID.'; const k = g.subjectId + '|' + (g.parentId || '') + '|' + norm(g.name); if (gnames.has(k)) return w + 'duplicate name in the same subject.'; gnames.add(k); gmap.set(g.id, g); }
@@ -1332,8 +1382,8 @@ function validate(d) { // returns an error string, or null when valid
     if (typeof c.archived !== 'boolean') return w + 'invalid archived flag.';
     if (c.groupId !== null) { const g = typeof c.groupId === 'string' ? gmap.get(c.groupId) : null; if (!g || g.subjectId !== c.subjectId) return w + 'invalid group reference.'; }
     if (c.diff !== null && !LEVELS.includes(c.diff)) return w + 'invalid difficulty.';
-    if (!Array.isArray(c.dh) || c.dh.length > 1000 || c.dh.some(x => !x || !isDate(x.date) || (x.level !== null && !LEVELS.includes(x.level)))) return w + 'invalid difficulty history.';
-    if (!Array.isArray(c.rev) || c.rev.length > 1000 || c.rev.some(x => !x || !isDate(x.date)) || new Set(c.rev.map(x => x && x.date)).size !== c.rev.length) return w + 'invalid revision history.';
+    if (!Array.isArray(c.dh) || c.dh.length > 1000 || c.dh.some(x => !x || !isDate(x.date) || (strictDates && x.date > tNow) || (x.level !== null && !LEVELS.includes(x.level)))) return w + 'invalid or future-dated difficulty history.';
+    if (!Array.isArray(c.rev) || c.rev.length > 1000 || c.rev.some(x => !x || !isDate(x.date) || (strictDates && x.date > tNow)) || new Set(c.rev.map(x => x && x.date)).size !== c.rev.length) return w + 'invalid or future-dated revision history.';
     if (!isTs(c.created)) return w + 'invalid creation timestamp.';
     cids.set(c.id, c);
   }
@@ -1343,6 +1393,7 @@ function validate(d) { // returns an error string, or null when valid
     if (typeof l.id !== 'string' || !l.id || l.id.length > 80) return w + 'invalid ID.';
     if (lids.has(l.id)) return w + 'duplicate ID.'; lids.add(l.id);
     if (!isDate(l.date)) return w + 'invalid calendar date.';
+    if (strictDates && l.date > tNow) return w + 'study session date cannot be in the future (' + l.date + ').';
     if (!sids.has(l.subjectId)) return w + 'unknown subject.';
     if (l.chapterId !== null) { const c = cids.get(l.chapterId); if (!c) return w + 'references a missing chapter.'; if (c.subjectId !== l.subjectId) return w + 'chapter belongs to a different subject.'; }
     if (typeof l.chapterName !== 'string' || l.chapterName.length > MAXN) return w + 'invalid chapter name snapshot.';
@@ -1354,7 +1405,7 @@ function validate(d) { // returns an error string, or null when valid
     if (typeof l.remarks !== 'string' || l.remarks.length > MAXR) return w + 'invalid remarks.';
     const hs = l.startTime !== undefined && l.startTime !== null, he = l.endTime !== undefined && l.endTime !== null;
     if (hs !== he) return w + 'both startTime and endTime must be provided together.';
-    if (hs && (!isTime(l.startTime) || !isTime(l.endTime) || l.startTime === l.endTime)) return w + 'invalid session start/end time.';
+    if (hs && (!isTime(l.startTime) || !isTime(l.endTime) || (l.startTime === l.endTime && totS !== 86400))) return w + 'invalid session start/end time.';
     if (l.segs !== undefined && l.segs !== null) {
       if (!Array.isArray(l.segs) || l.segs.length > 100 || l.segs.some(p => !Array.isArray(p) || p.length !== 2 || !Number.isInteger(p[0]) || p[0] < 0 || p[0] > 86399 || !Number.isInteger(p[1]) || p[1] < 1 || p[1] > 86400)) return w + 'invalid active study segments.';
     }
@@ -1367,6 +1418,7 @@ function validate(d) { // returns an error string, or null when valid
     if (!k || typeof k !== 'object') return w + 'not an object.';
     if (typeof k.id !== 'string' || !k.id || k.id.length > 80 || mids.has(k.id)) return w + 'invalid or duplicate ID.'; mids.add(k.id);
     if (!isDate(k.date)) return w + 'invalid calendar date.';
+    if (strictDates && k.date > tNow) return w + 'mock test date cannot be in the future (' + k.date + ').';
     if (typeof k.name !== 'string' || !clean(k.name) || k.name.length > MAXN) return w + 'invalid name.';
     if (!sids.has(k.subjectId)) return w + 'unknown subject.';
     if (!two(k.total) || k.total <= 0 || k.total > 1000 || !two(k.marks) || k.marks < 0 || k.marks > k.total) return w + 'invalid marks.';
@@ -1379,7 +1431,7 @@ function validate(d) { // returns an error string, or null when valid
     if (!x || typeof x !== 'object') return w + 'not an object.';
     if (typeof x.id !== 'string' || !x.id || x.id.length > 80 || tids.has(x.id)) return w + 'invalid or duplicate ID.'; tids.add(x.id);
     if (!isTs(x.deletedAt)) return w + 'invalid deletion timestamp.';
-    const e = x.kind === 'log' ? logErr(x.item, cids, true, sids) : x.kind === 'mock' ? mockErr(x.item, sids) : x.kind === 'chapter' ? chapErr(x.item, sids) : x.kind === 'group' ? groupErr(x.item, sids) : 'unknown kind.'; if (e) return w + e;
+    const e = x.kind === 'log' ? logErr(x.item, cids, true, sids, strictDates) : x.kind === 'mock' ? mockErr(x.item, sids, strictDates) : x.kind === 'chapter' ? chapErr(x.item, sids) : x.kind === 'group' ? groupErr(x.item, sids) : 'unknown kind.'; if (e) return w + e;
     if (x.kind === 'group' && (!Array.isArray(x.chapterIds) || x.chapterIds.length > 2000 || x.chapterIds.some(i => typeof i !== 'string') || !Number.isInteger(x.pos) || x.pos < 0 || (x.childIds !== undefined && (!Array.isArray(x.childIds) || x.childIds.length > 200 || x.childIds.some(i => typeof i !== 'string'))))) return w + 'invalid group restore data.';
     if (x.kind === 'chapter' && (!Array.isArray(x.logIds) || x.logIds.length > 50000 || x.logIds.some(i => typeof i !== 'string') || !Number.isInteger(x.pos) || x.pos < 0)) return w + 'invalid chapter restore data.';
     const live = x.kind === 'log' ? lids : x.kind === 'mock' ? mids : x.kind === 'chapter' ? cids : gmap, seen = x.kind === 'log' ? tl : x.kind === 'mock' ? tm : x.kind === 'chapter' ? tc : tg;
@@ -1474,7 +1526,7 @@ function validate(d) { // returns an error string, or null when valid
   return null;
 }
 // Parse + migrate + validate; returns {d} (canonical keys only) or {err} / {future}
-function parseBackup(text) {
+function parseBackup(text, opt = {}) {
   let o; try { o = JSON.parse(String(text).replace(/^\uFEFF/, '').trim()); } catch (e) { return { err: 'This is not valid JSON.' }; }
   const m = migrate(o); if (m.err || m.future) return m;
   if (m.d.schemaVersion < 3) m.d = { schemaVersion: 3, chapters: m.d.chapters.map(c => (c && typeof c === 'object') ? { diff: null, dh: [], ...c } : c), logs: m.d.logs }; // v2 -> v3: difficulty fields
@@ -1482,7 +1534,7 @@ function parseBackup(text) {
   if (m.d.schemaVersion < 5) m.d = { ...m.d, schemaVersion: 5, trash: [] }; // v4 -> v5: recycle bin
   if (m.d.schemaVersion < 6) m.d = { ...m.d, schemaVersion: 6, groups: [], chapters: m.d.chapters.map(c => (c && typeof c === 'object') ? { groupId: null, ...c } : c),
     trash: (Array.isArray(m.d.trash) ? m.d.trash : []).map(x => (x && x.kind === 'chapter' && x.item && typeof x.item === 'object') ? { ...x, item: { groupId: null, ...x.item } } : x) }; // v5 -> v6: sub-groups (live chapters AND deleted chapters in the bin)
-    const e = validate(m.d); if (e) return { err: e };
+    const e = validate(m.d, opt); if (e) return { err: e };
     // Auto-clean legacy bogus no-op difficulty entries (e.g. "Unrated → Unrated" or "Hard → Hard")
     let dhCleaned = false;
     for (const c of m.d.chapters) {
@@ -1580,11 +1632,14 @@ function checkLog(d, x, keep) {
   if (x.seconds !== undefined && x.seconds !== null && (!Number.isInteger(x.seconds) || x.seconds < 0 || x.seconds > 59)) return 'Seconds must be a whole number from 0 to 59.';
   const totS = x.minutes * 60 + (x.seconds || 0);
   if (totS < 1 || totS > 86400) return 'Enter a study duration between 1 second and 24 hours.';
-  if (!isFocus(x.focus)) return 'Choose a focus rating (1 to 5 in 0.5 steps).';
+  if (!isFocus(x.focus)) return 'Pick a focus rating (1 to 5★ in 0.5 steps) before logging.';
   const hs = !!x.startTime, he = !!x.endTime;
   if (hs !== he) return 'Enter both From and To times, or leave both empty.';
   if (hs && (!isTime(x.startTime) || !isTime(x.endTime))) return 'Pick valid From and To times.';
-  if (hs && x.startTime === x.endTime) return 'From and To times cannot be the same.';
+  if (hs) {
+    const ck = logClockCheck({ startTime: x.startTime, endTime: x.endTime, minutes: x.minutes, seconds: x.seconds, segs: x.segs });
+    if (!ck.ok) return ck.reason;
+  }
   if (x.remarks.length > MAXR) return 'Remarks are too long (max ' + MAXR + ').';
   return null;
 }
@@ -1595,6 +1650,38 @@ const addDailyLog = x => { lastSaverMint = 0; return commit(d => { const e = che
 const editDailyLog = (id, x) => { lastSaverMint = 0; return commit(d => { const l = d.logs.find(k => k.id === id); if (!l) return 'Log not found.'; const e = checkLog(d, x, l.chapterId); if (e) return e; if (x.chapterId !== l.chapterId) l.chapterName = snap(d, x.chapterId); delete l.startTime; delete l.endTime; delete l.seconds; delete l.segs; Object.assign(l, cleanLogPayload(x), { updated: nowISO() }); lastSaverMint = syncSavers(d); }); };
 const toBin = (d, kind, item) => d.trash.push({ id: uid('tr'), kind, deletedAt: nowISO(), item });
 const deleteDailyLog = id => commit(d => { const l = d.logs.find(x => x.id === id); if (!l) return 'Session not found.'; d.logs = d.logs.filter(x => x.id !== id); toBin(d, 'log', l); syncSavers(d); });
+function deleteDailyLogs(ids) {
+  const idSet = new Set(ids), trIds = [];
+  if (!idSet.size) return { err: 'No sessions selected.', count: 0, trIds };
+  const err = commit(d => {
+    const victims = d.logs.filter(l => idSet.has(l.id));
+    if (!victims.length) return 'Selected sessions were not found.';
+    d.logs = d.logs.filter(l => !idSet.has(l.id));
+    for (const l of victims) {
+      const tid = uid('tr');
+      d.trash.push({ id: tid, kind: 'log', deletedAt: nowISO(), item: l });
+      trIds.push(tid);
+    }
+    syncSavers(d);
+  });
+  return { err, count: trIds.length, trIds };
+}
+function restoreTrashMany(trIds) {
+  const idSet = new Set(trIds);
+  return commit(d => {
+    const cm = new Map(d.chapters.map(c => [c.id, c]));
+    let restored = 0;
+    for (const t of d.trash) {
+      if (!idSet.has(t.id) || t.kind !== 'log') continue;
+      if (d.logs.some(l => l.id === t.item.id)) continue;
+      const it = { ...t.item };
+      if (it.chapterId && !cm.has(it.chapterId)) it.chapterId = null;
+      if (!logErr(it, cm)) { d.logs.push(it); restored++; }
+    }
+    if (!restored) return 'Those sessions could not be restored from the recycle bin.';
+    d.trash = d.trash.filter(x => !idSet.has(x.id));
+  });
+}
 const restoreTrash = id => commit(d => {
   const t = d.trash.find(x => x.id === id); if (!t) return 'Item not found in the recycle bin.';
   const cm = new Map(d.chapters.map(c => [c.id, c]));
@@ -1650,7 +1737,7 @@ const PREP_PHASES = [
   { id: 'coaching', name: 'Coaching (Mon–Sat)', desc: 'Mon–Sat 3h · Sun 6h', days: [360, 180, 180, 180, 180, 180, 180], weekly: 1440, floor: 45 },
   { id: 'balanced', name: 'Balanced Self-Study', desc: 'Mon–Sat 5h · Sun 7h', days: [420, 300, 300, 300, 300, 300, 300], weekly: 2220, floor: 60 },
   { id: 'revision', name: 'Study Leave / Revision', desc: 'All 7 days 8h', days: [480, 480, 480, 480, 480, 480, 480], weekly: 3360, floor: 90 },
-  { id: 'sprint', name: 'Final Exam Sprint', desc: 'All 7 days 10h', days: [600, 600, 600, 600, 600, 600, 600], weekly: 4080, floor: 120 }
+  { id: 'sprint', name: 'Final Exam Sprint', desc: 'All 7 days 10h', days: [600, 600, 600, 600, 600, 600, 600], weekly: 4200, floor: 120 }
 ];
 function motCfg(st) {
   st = st || (state && state.settings) || {};
@@ -1735,6 +1822,7 @@ function saveBrandSettings(patch) {
     if (!Number.isInteger(next.aggPct) || next.aggPct < 1 || next.aggPct > 98) return 'Aggregate % must be 1–98.';
     if (!Number.isInteger(next.exemptPct) || next.exemptPct < 1 || next.exemptPct > 100) return 'Distinction / Exemption % must be 1–100.';
     next.showSim = !!next.showSim;
+    next.simIncludeCustom = !!next.simIncludeCustom;
     d.settings.brand = next;
   });
 }
@@ -2458,7 +2546,7 @@ function backupModal(importOnly) {
   const msg = h('p', { class: 'text-sm mt-1', role: 'status' }), say = (t, bad) => { msg.textContent = t; msg.style.color = bad ? 'var(--bad)' : 'var(--good)'; };
   const inp = h('textarea', { class: 'inp font-mono text-xs', rows: '4', placeholder: 'Paste backup JSON here, or choose a file', 'aria-label': 'Backup JSON to import' });
   let fileText = ''; const text = () => inp.value.trim() ? inp.value : fileText;
-  const describe = t => { const p = parseBackup(t); if (p.future) return ['This backup uses a NEWER schema (v' + p.future + ') than this app supports (v' + SCHEMA + ').', 1]; if (p.err) return ['That is not a valid backup: ' + p.err, 1]; return ['Backup ready: ' + p.d.chapters.length + ' chapters, ' + p.d.logs.length + ' sessions, ' + p.d.mocks.length + ' mock tests. Now tap “Import (replaces current data)” or “Merge into current data”.']; };
+  const describe = t => { const p = parseBackup(t, { strictDates: true }); if (p.future) return ['This backup uses a NEWER schema (v' + p.future + ') than this app supports (v' + SCHEMA + ').', 1]; if (p.err) return ['That is not a valid backup: ' + p.err, 1]; return ['Backup ready: ' + p.d.chapters.length + ' chapters, ' + p.d.logs.length + ' sessions, ' + p.d.mocks.length + ' mock tests. Now tap “Import (replaces current data)” or “Merge into current data”.']; };
   const file = h('input', { type: 'file', 'aria-label': 'Choose a backup file', class: 'text-sm', onchange: () => { // no "accept" filter on purpose: phones often grey out .json or label it text/octet-stream
     const f = file.files[0]; if (!f) return;
     if (f.size > MAX_IMPORT) { say('That file is larger than the ' + (MAX_IMPORT / 1048576) + ' MB import limit.', 1); file.value = ''; return; }
@@ -2469,7 +2557,7 @@ function backupModal(importOnly) {
   const pasteBtn = h('button', { type: 'button', class: 'btn s', text: 'Paste from clipboard', onclick: async () => { try { const t = await navigator.clipboard.readText(); if (!t.trim()) { say('The clipboard is empty.', 1); return; } inp.value = t; fileText = ''; const d = describe(t); say(d[0], d[1]); } catch (e) { say('Could not read the clipboard here. Long-press in the box below and choose Paste.', 1); } } });
   const doImport = () => {
     if (text().length > MAX_IMPORT) return say('Backup is larger than the import limit.', 1);
-    const p = parseBackup(text());
+    const p = parseBackup(text(), { strictDates: true });
     if (p.future) return say('This backup uses a NEWER schema (v' + p.future + ') than this app supports (v' + SCHEMA + '). Nothing was changed.', 1);
     if (p.err) return say('Invalid backup: ' + p.err + ' Nothing was changed.', 1);
     const body = h('div', { class: 'grid gap-3' }, h('p', { class: 'text-sm', text: 'Replace ALL current data with this backup (' + p.d.chapters.length + ' chapters, ' + p.d.logs.length + ' sessions)? This cannot be undone.' }),
@@ -2824,23 +2912,24 @@ function logForm(init, onSave, submitText, reset, keepCh) {
   const addMin = n => { const s = Math.min(86400, Math.max(0, Math.round(curSec())) + n * 60); hrs.value = Math.floor(s / 3600); mns.value = Math.floor((s % 3600) / 60); scs.value = s % 60 ? String(s % 60) : ''; sync(); };
   hrs.addEventListener('input', sync); mns.addEventListener('input', sync); scs.addEventListener('input', sync); sync(); syncWindow(false);
   const chips = h('div', { class: 'flex flex-wrap items-center gap-2' }, [['+15 min', 15], ['+30 min', 30], ['+1 hour', 60]].map(([t, n]) => h('button', { type: 'button', class: 'btn s', text: t, 'aria-label': 'Add ' + t.slice(1), onclick: () => addMin(n) })), h('button', { type: 'button', class: 'btn s', text: 'Clear', onclick: () => { hrs.value = ''; mns.value = ''; scs.value = ''; sync(); } }), tot);
-  // Half-star Focus Picker (1.0 to 5.0 in 0.5 steps): tap star for N, tap same full star again for N-0.5, or use -0.5 / +0.5 buttons
-  let focus = isFocus(init.focus) ? init.focus : 3;
+  // Half-star Focus Picker (no pre-selected default on new logs — explicit confirmation required!)
+  let focus = isFocus(init.focus) ? init.focus : null;
   const focBadge = h('span', { class: 'foc-pill', 'aria-live': 'polite' });
-  const decBtn = h('button', { type: 'button', class: 'btn s', text: '−0.5', 'aria-label': 'Decrease focus by 0.5', onclick: () => setF(Math.max(1, focus - 0.5)) });
-  const incBtn = h('button', { type: 'button', class: 'btn s', text: '+0.5', 'aria-label': 'Increase focus by 0.5', onclick: () => setF(Math.min(5, focus + 0.5)) });
+  const decBtn = h('button', { type: 'button', class: 'btn s', text: '−0.5', 'aria-label': 'Decrease focus by 0.5', onclick: () => setF(focus === null ? 1 : Math.max(1, focus - 0.5)) });
+  const incBtn = h('button', { type: 'button', class: 'btn s', text: '+0.5', 'aria-label': 'Increase focus by 0.5', onclick: () => setF(focus === null ? 1 : Math.min(5, focus + 0.5)) });
   const stars = [1, 2, 3, 4, 5].map(n => h('button', { type: 'button', class: 'star', role: 'radio', 'aria-label': n + (n > 1 ? ' stars (tap again for ' + (n - 0.5) + ')' : ' star'), onclick: () => setF(focus === n && n > 1 ? n - 0.5 : n), onkeydown: e => { const k = e.key;
-    if (k === 'ArrowRight' || k === 'ArrowUp') { e.preventDefault(); setF(Math.min(5, focus + 0.5), 1); } if (k === 'ArrowLeft' || k === 'ArrowDown') { e.preventDefault(); setF(Math.max(1, focus - 0.5), 1); } } }));
+    if (k === 'ArrowRight' || k === 'ArrowUp') { e.preventDefault(); setF(focus === null ? 1 : Math.min(5, focus + 0.5), 1); } if (k === 'ArrowLeft' || k === 'ArrowDown') { e.preventDefault(); setF(focus === null ? 1 : Math.max(1, focus - 0.5), 1); } } }));
   const paint = () => {
     stars.forEach((b, i) => {
-      const n = i + 1, kind = focus >= n ? 'on' : focus >= n - 0.5 ? 'half' : 'off';
+      const n = i + 1, kind = focus === null ? 'off' : focus >= n ? 'on' : focus >= n - 0.5 ? 'half' : 'off';
       b.classList.toggle('on', kind === 'on'); b.classList.toggle('half', kind === 'half');
       b.replaceChildren(starSvg(kind, 24));
-      const activeIdx = Math.min(5, Math.max(1, Math.ceil(focus)));
-      b.setAttribute('aria-checked', String(n === activeIdx)); b.tabIndex = n === activeIdx ? 0 : -1;
+      const activeIdx = focus === null ? 1 : Math.min(5, Math.max(1, Math.ceil(focus)));
+      b.setAttribute('aria-checked', String(focus !== null && n === activeIdx)); b.tabIndex = n === activeIdx ? 0 : -1;
     });
-    focBadge.textContent = fmtFoc(focus) + ' / 5 ★';
-    decBtn.disabled = focus <= 1; incBtn.disabled = focus >= 5;
+    focBadge.textContent = focus === null ? 'Tap a star to rate ★' : fmtFoc(focus) + ' / 5 ★';
+    focBadge.classList.toggle('empty', focus === null);
+    decBtn.disabled = focus === null || focus <= 1; incBtn.disabled = focus !== null && focus >= 5;
   };
   const setF = (v, f) => { focus = Math.round(Math.max(1, Math.min(5, v)) * 2) / 2; paint(); if (f) stars[Math.ceil(focus) - 1].focus(); }; paint();
   const remarks = h('textarea', { class: 'inp', rows: '3', maxlength: MAXR, placeholder: 'Topics covered, difficulties, wins (optional)', 'aria-label': 'Remarks' }); remarks.value = init.remarks || '';
@@ -2854,7 +2943,7 @@ function logForm(init, onSave, submitText, reset, keepCh) {
     if (!r && reset) {
       pendingFormSegs = null;
       saveSticky(subj.value, chap.value); // keep chosen Subject & Chapter sticky for rapid multi-session logging!
-      tFrom.value = ''; tTo.value = ''; syncWindow(false); hours.value = ''; mns.value = ''; scs.value = ''; sync(); remarks.value = ''; focus = 3; paint(); hours.focus();
+      tFrom.value = ''; tTo.value = ''; syncWindow(false); hours.value = ''; mns.value = ''; scs.value = ''; sync(); remarks.value = ''; focus = null; paint(); hours.focus();
     }
   } }, h('div', { class: 'grid sm:grid-cols-2 gap-3' }, field('Date', date), h('div', { class: 'grid gap-1 text-sm' }, h('span', { class: 'mut', text: 'Subject' }), h('div', { class: 'sub-add-row' }, subj, reset ? h('button', { type: 'button', class: 'btn s', title: 'Add custom subject', 'aria-label': 'Add custom subject', onclick: () => customSubjectModal(null, id => saveSticky(id, '')) }, ico('plus', 14)) : null))),
   h('div', { class: 'grid gap-1 text-sm' },
@@ -2884,6 +2973,7 @@ function submitDailyLog(x, extraToast) {
   let preWk = 0; for (const [d, m] of preS.date) if (d >= ws && d <= addDays(ws, 6)) preWk += m;
   const e = addDailyLog(x);
   if (!e) {
+    recordPermanentAwards();
     const newLog = state.logs[state.logs.length - 1];
     const postS = stats(), nextSt = streakInfo(postS), postBL = computeBacklog(postS), postXP = computeXP(), newTr = computeRecordsAndTrophies().badges.filter(b => b.done && !preTr.has(b.id)), dayTot = postS.date.get(x.date) || 0;
     let postWk = 0; for (const [d, m] of postS.date) if (d >= ws && d <= addDays(ws, 6)) postWk += m;
@@ -3026,53 +3116,98 @@ function tmSetPomo(mins) {
   if (!Number.isInteger(mins) || mins < 5 || mins > 180) return;
   tm.pomoMin = mins; tm.notified = false; saveTimer(); if (tab === 'log') renderTimerBox();
 }
-function tmNudgeFocus(delta) {
-  tm.focus = Math.round(Math.max(1, Math.min(5, (isFocus(tm.focus) ? tm.focus : 3.5) + delta)) * 2) / 2;
-  saveTimer(); if (tab === 'log') renderTimerBox();
-}
 function tmStopAndLog(fillOnly) {
   const ms = tmElapsed(); if (ms < 1000) return;
-  const nowMs = Date.now(), totalSec = Math.min(86400, Math.max(1, Math.floor(ms / 1000)));
+  const nowMs = Date.now();
+  if (tm.running) {
+    if (!Array.isArray(tm.segments)) tm.segments = [];
+    if (tm.startedAt > 0 && nowMs - tm.startedAt >= 1000) tm.segments.push({ s: tm.startedAt, e: nowMs });
+    tm.elapsedMs = ms; tm.running = false; tm.startedAt = 0;
+    saveTimer(); tmEnsureLoop(); renderExam(); if (tab === 'log') renderTimerBox();
+  }
+  const totalSec = Math.min(86400, Math.max(1, Math.floor(ms / 1000)));
   const mins = Math.floor(totalSec / 60), secs = totalSec % 60, exactMin = totalSec / 60;
   const compactSegs = tmCompactSegs(nowMs);
-  const lastActiveMs = !tm.running && Array.isArray(tm.segments) && tm.segments.length ? tm.segments[tm.segments.length - 1].e : nowMs;
+  const lastActiveMs = Array.isArray(tm.segments) && tm.segments.length ? tm.segments[tm.segments.length - 1].e : nowMs;
   const endDt = new Date(lastActiveMs), startDt = tm.firstStartedAt ? new Date(tm.firstStartedAt) : new Date(lastActiveMs - ms);
   let sStr = hhmmOf(startDt), eStr = hhmmOf(endDt);
-  if (sStr === eStr) { const bumped = new Date(startDt.getTime() + 60000); eStr = hhmmOf(bumped); }
+  if (sStr === eStr && totalSec < 86400) { const bumped = new Date(startDt.getTime() + 60000); eStr = hhmmOf(bumped); }
+  const winSec = spanMin(sStr, eStr, totalSec) * 60;
+  if (winSec > 0 && totalSec > winSec + 59) {
+    const bumpedEnd = new Date(startDt.getTime() + Math.ceil(totalSec / 60) * 60000);
+    eStr = hhmmOf(bumpedEnd);
+  }
   const brkSec = Math.max(0, Math.floor((Math.max(ms, lastActiveMs - startDt.getTime()) - ms) / 1000));
   const segsToSave = (compactSegs.length > 1 || brkSec >= 10) ? compactSegs : null;
   const logDate = ymd(startDt) <= today() ? ymd(startDt) : today();
   const sid = SUBJ.has(tm.subjectId) ? tm.subjectId : '';
   const validCh = sid && tm.chapterId && state.chapters.some(c => c.id === tm.chapterId && c.subjectId === sid && !c.archived) ? tm.chapterId : null;
-  const foc = isFocus(tm.focus) ? tm.focus : 3.5;
 
-  // Instant YPT-style real-time auto-log to the exact second (with exact active study segments, breaks excluded!)
   if (!fillOnly && sid) {
-    const x = { date: logDate, subjectId: sid, chapterId: validCh, startTime: sStr, endTime: eStr, minutes: mins, seconds: secs, focus: foc, remarks: '', ...(segsToSave ? { segs: segsToSave } : {}) };
-    const winTxt = fmtTime12(sStr) + ' – ' + fmtTime12(eStr) + (eStr < sStr ? ' (+1d)' : '') + (brkSec >= 10 ? ' · ' + fmtH(brkSec / 60) + ' break excluded' : '');
-    const err = submitDailyLog(x, 'Auto-logged ' + fmtH(exactMin) + ' (' + winTxt + ') · ' + SUBJ.get(sid).name);
-    if (err) { warn(err); return; }
-    saveSticky(sid, validCh || '');
-    tm.running = false; tm.startedAt = 0; tm.firstStartedAt = 0; tm.elapsedMs = 0; tm.notified = false; tm.segments = [];
-    saveTimer(); tmEnsureLoop(); renderExam();
-    if (tab === 'log') renderTimerBox();
+    const subObj = subjInfo(sid), chObj = validCh ? state.chapters.find(c => c.id === validCh) : null;
+    const winTxt = fmtTime12(sStr) + ' – ' + fmtTime12(eStr) + (eStr <= sStr ? ' (+1d)' : '') + (brkSec >= 10 ? ' · ' + fmtH(brkSec / 60) + ' break excluded' : '');
+    let pickedFoc = null;
+    const focBadge = h('span', { class: 'foc-pill empty', 'aria-live': 'polite', text: 'Tap a star to rate ★' });
+    const decB = h('button', { type: 'button', class: 'btn s', text: '−0.5', disabled: true, onclick: () => setPF(pickedFoc === null ? 1 : Math.max(1, pickedFoc - 0.5)) });
+    const incB = h('button', { type: 'button', class: 'btn s', text: '+0.5', onclick: () => setPF(pickedFoc === null ? 1 : Math.min(5, pickedFoc + 0.5)) });
+    const stars = [1, 2, 3, 4, 5].map(n => h('button', { type: 'button', class: 'star', role: 'radio', 'aria-label': n + (n > 1 ? ' stars (tap again for ' + (n - 0.5) + ')' : ' star'), onclick: () => setPF(pickedFoc === n && n > 1 ? n - 0.5 : n) }));
+    const remInp = h('textarea', { class: 'inp', rows: '2', maxlength: MAXR, placeholder: 'Quick remarks / topics covered (optional)', 'aria-label': 'Session remarks' });
+    const errEl = h('p', { class: 'text-xs', style: 'color:var(--bad)', role: 'alert' });
+    const paintPF = () => {
+      stars.forEach((b, i) => {
+        const n = i + 1, kind = pickedFoc === null ? 'off' : pickedFoc >= n ? 'on' : pickedFoc >= n - 0.5 ? 'half' : 'off';
+        b.classList.toggle('on', kind === 'on'); b.classList.toggle('half', kind === 'half');
+        b.replaceChildren(starSvg(kind, 26));
+      });
+      focBadge.textContent = pickedFoc === null ? 'Tap a star to rate ★' : fmtFoc(pickedFoc) + ' / 5 ★';
+      focBadge.classList.toggle('empty', pickedFoc === null);
+      decB.disabled = pickedFoc === null || pickedFoc <= 1;
+      incB.disabled = pickedFoc !== null && pickedFoc >= 5;
+      if (pickedFoc !== null) errEl.textContent = '';
+    };
+    const setPF = v => { pickedFoc = Math.round(Math.max(1, Math.min(5, v)) * 2) / 2; paintPF(); };
+    paintPF();
+    modal('Rate focus & log session', h('div', { class: 'grid gap-3 text-xs' },
+      h('div', { class: 'sub grid gap-1' },
+        h('div', { class: 'flex flex-wrap items-center justify-between gap-2' },
+          h('span', { class: 'font-semibold text-sm flex items-center gap-1.5' }, h('span', { style: 'width:8px;height:8px;border-radius:99px;background:' + subObj.col }), h('span', { text: subObj.name })),
+          h('span', { class: 'font-bold text-sm num', text: fmtH(exactMin) })),
+        h('div', { class: 'mut', text: (chObj ? chObj.name : 'General Study') + ' · ' + winTxt })),
+      h('div', { class: 'grid gap-1.5' },
+        h('div', { class: 'flex flex-wrap items-center justify-between gap-2' },
+          h('span', { class: 'font-semibold', text: 'How was your focus? (required)' }),
+          focBadge),
+        h('div', { class: 'flex flex-wrap items-center gap-2' },
+          h('div', { role: 'radiogroup', 'aria-label': 'Session focus rating', class: 'flex' }, stars),
+          h('div', { class: 'flex items-center gap-1.5' }, decB, incB))),
+      h('label', { class: 'grid gap-1' }, h('span', { class: 'mut', text: 'Remarks (optional)' }), remInp),
+      errEl),
+    [{ t: 'Cancel (keep paused)' }, { t: 'Confirm & Log Session', c: 'p', f: () => {
+      if (!isFocus(pickedFoc)) { errEl.textContent = 'Tap a star (1 to 5★) to confirm your focus rating first.'; return false; }
+      const x = { date: logDate, subjectId: sid, chapterId: validCh, startTime: sStr, endTime: eStr, minutes: mins, seconds: secs, focus: pickedFoc, remarks: remInp.value.trim(), ...(segsToSave ? { segs: segsToSave } : {}) };
+      const err = submitDailyLog(x, 'Logged ' + fmtH(exactMin) + ' · ' + fmtFoc(pickedFoc) + '★ (' + winTxt + ') · ' + subObj.name);
+      if (err) { errEl.textContent = err; return false; }
+      saveSticky(sid, validCh || '');
+      tm.running = false; tm.startedAt = 0; tm.firstStartedAt = 0; tm.elapsedMs = 0; tm.notified = false; tm.segments = [];
+      saveTimer(); tmEnsureLoop(); renderExam();
+      if (tab === 'log') renderTimerBox();
+    } }]);
     return;
   }
 
-  // Fallback / "Fill form": populate the Daily Log form below & preserve active segments
   tm.running = false; tm.startedAt = 0; tm.firstStartedAt = 0; tm.elapsedMs = 0; tm.notified = false; tm.segments = [];
   saveTimer(); tmEnsureLoop(); renderExam();
   if (tab === 'log') renderTimerBox();
   const dEl = $('#dl-date'), sEl = $('#dl-sub'), cEl = $('#dl-ch'), hEl = $('#dl-hrs'), mEl = $('#dl-mns'), scEl = $('#dl-scs'), fEl = $('#dl-from'), tEl = $('#dl-to');
   if (dEl) dEl.value = logDate;
   if (sEl && sid) { sEl.value = sid; sEl.dispatchEvent(new Event('change', { bubbles: true })); if (cEl && validCh) { cEl.value = validCh; cEl.dispatchEvent(new Event('change', { bubbles: true })); } }
-  if (fEl && tEl && sStr !== eStr) { fEl.value = sStr; tEl.value = eStr; fEl.dispatchEvent(new Event('input', { bubbles: true })); }
+  if (fEl && tEl && (sStr !== eStr || totalSec === 86400)) { fEl.value = sStr; tEl.value = eStr; fEl.dispatchEvent(new Event('input', { bubbles: true })); }
   pendingFormSegs = segsToSave;
   if (hEl && mEl) {
     hEl.value = String(Math.floor(totalSec / 3600)); mEl.value = String(Math.floor((totalSec % 3600) / 60));
     if (scEl) scEl.value = secs ? String(secs) : '';
     hEl.dispatchEvent(new Event('input', { bubbles: true }));
-    toast('Filled ' + fmtH(exactMin) + (brkSec >= 10 ? ' (' + fmtH(brkSec / 60) + ' break excluded)' : '') + ' into form.' + (!sid ? ' Pick a Subject & tap Add session.' : ' Add remarks & tap Add session.'), null);
+    toast('Filled ' + fmtH(exactMin) + (brkSec >= 10 ? ' (' + fmtH(brkSec / 60) + ' break excluded)' : '') + ' into form — pick a focus rating & tap Add session.', null);
     (sid ? hEl : (sEl || hEl)).scrollIntoView && (sid ? hEl : (sEl || hEl)).scrollIntoView({ behavior: 'smooth', block: 'center' });
   }
 }
@@ -3100,7 +3235,6 @@ function renderTimerBox() {
     tm.chapterId = tmCh.value; saveTimer(); saveSticky(tm.subjectId, tm.chapterId);
     const dlC = $('#dl-ch'); if (dlC && $('#dl-sub') && $('#dl-sub').value === tm.subjectId) dlC.value = tm.chapterId;
   });
-  const focVal = isFocus(tm.focus) ? tm.focus : 3.5;
   box.replaceChildren(h('section', { class: 'card tm-card p-4 sm:p-5 grid gap-3', 'aria-label': 'Live study timer' },
     h('div', { class: 'flex flex-wrap items-center justify-between gap-2' },
       h('div', { class: 'ico-row' }, h('span', { style: 'color:var(--acct)' }, ico('clock', 17)), h('h2', { class: 'font-semibold', text: 'Study Timer (YPT Auto-Log)' }), tm.running ? anBadge('LIVE', 'acc') : null),
@@ -3119,12 +3253,7 @@ function renderTimerBox() {
         h('button', { type: 'button', id: 'tm-stoplog', class: 'btn p', disabled: !hasTime, 'data-act': 'tmstoplog', 'aria-label': 'Stop timer and log session automatically' }, ico('stop', 14), tm.subjectId ? 'Stop & Log' : 'Stop & Fill'),
         h('button', { type: 'button', id: 'tm-fill', class: 'btn s', disabled: !hasTime, 'data-act': 'tmfill', title: 'Fill times into form below to add remarks before saving' }, 'Fill form'),
         h('button', { type: 'button', class: 'btn s', disabled: !hasTime && !tm.running, 'data-act': 'tmreset', 'aria-label': 'Reset study timer' }, ico('reset', 14), 'Reset'))),
-    h('div', { class: 'flex flex-wrap items-center justify-between gap-2 pt-1 text-xs', style: 'border-top:1px solid color-mix(in srgb,var(--line) 65%,transparent)' },
-      h('span', { class: 'mut', text: 'Auto-log focus rating:' }),
-      h('div', { class: 'flex items-center gap-1.5' },
-        h('button', { type: 'button', class: 'btn s', text: '−0.5', disabled: focVal <= 1, 'data-act': 'tmfoc', 'data-id': '-0.5', 'aria-label': 'Decrease timer focus' }),
-        h('span', { class: 'foc-pill', text: fmtFoc(focVal) + ' / 5 ★' }),
-        h('button', { type: 'button', class: 'btn s', text: '+0.5', disabled: focVal >= 5, 'data-act': 'tmfoc', 'data-id': '0.5', 'aria-label': 'Increase timer focus' }))),
+    h('div', { class: 'text-xs mut pt-1', style: 'border-top:1px solid color-mix(in srgb,var(--line) 65%,transparent)', text: 'No default focus rating — tapping Stop & Log prompts you to confirm your focus (1–5★) before saving.' }),
     tm.mode === 'pomo' ? h('div', { class: 'trk' }, h('div', { id: 'tm-bar', class: 'fill', style: 'width:0%;background:var(--acc)' })) : null));
   tmPaintLive();
 }
@@ -3674,31 +3803,97 @@ function renderDailyLogs() {
     logSubNavBar(),
     h('div', { id: 'timer-box' }),
     h('section', { class: 'card p-4 sm:p-5' }, h('h2', { class: 'font-semibold mb-1', text: 'Log a study session' }), h('p', { id: 'dsum', class: 'text-sm mut mb-3', text: sumText() }), h('div', { id: 'tgt', class: 'grid gap-2 mb-3' }),
-      logForm({ date: today(), subjectId: st.subjectId, chapterId: st.chapterId, focus: 3 }, x => submitDailyLog(x), 'Add session', true)),
+      logForm({ date: today(), subjectId: st.subjectId, chapterId: st.chapterId, focus: null }, x => submitDailyLog(x), 'Add session', true)),
     h('div', { id: 'streak-cal-box' }),
     h('div', { id: 'quests-box' }),
-    h('section', { class: 'grid gap-3' }, h('h2', { class: 'text-sm font-semibold tracking-widest mut', text: 'HISTORY' }),
+    h('section', { class: 'grid gap-3' },
+      h('div', { class: 'flex flex-wrap items-center justify-between gap-2' },
+        h('h2', { class: 'text-sm font-semibold tracking-widest mut', text: 'HISTORY' }),
+        h('div', { class: 'flex flex-wrap gap-1.5' },
+          h('button', { type: 'button', id: 'log-sel-btn', class: 'btn s' + (logSelMode ? ' p' : ''), 'data-act': 'logselmode', text: logSelMode ? 'Done selecting' : 'Select multiple' }),
+          h('button', { type: 'button', class: 'btn s d', 'data-act': 'logbulk', text: 'Bulk delete…' }))),
       h('div', { class: 'grid grid-cols-2 lg:grid-cols-5 gap-2' }, fin('Subject', fs), fin('Chapter', fc), fin('From (inclusive)', dI('From date', 'from')), fin('To (inclusive)', dI('To date', 'to')), fin('Search', q)),
+      h('div', { id: 'hist-bulk' }),
       h('div', { id: 'hist', class: 'grid gap-3 md:grid-cols-2' }), h('div', { id: 'more' }))));
   renderTimerBox(); renderTarget(); renderStreakCal(); renderQuestsBox(); renderLogHistory();
 }
-function renderLogHistory() {
-  const box = $('#hist'); if (!box) return; const q = F.q.trim().toLowerCase();
-  const all = state.logs.filter(l => (!F.sub || l.subjectId === F.sub) && (!F.ch || (F.ch === '__gen' ? !l.chapterId : l.chapterId === F.ch)) && (!F.from || l.date >= F.from) && (!F.to || l.date <= F.to) && (!q || l.remarks.toLowerCase().includes(q)))
+let logSelMode = false;
+const logSelIds = new Set();
+function filteredLogs() {
+  const q = F.q.trim().toLowerCase();
+  return state.logs.filter(l => (!F.sub || l.subjectId === F.sub) && (!F.ch || (F.ch === '__gen' ? !l.chapterId : l.chapterId === F.ch)) && (!F.from || l.date >= F.from) && (!F.to || l.date <= F.to) && (!q || l.remarks.toLowerCase().includes(q)))
     .sort((a, b) => b.date.localeCompare(a.date) || (b.startTime || '').localeCompare(a.startTime || '') || b.created.localeCompare(a.created));
+}
+function confirmBulkDeleteLogs(ids, label) {
+  if (!ids.length) { toast('No sessions to delete.', null); return; }
+  confirmM('Move ' + ids.length + ' study session' + (ids.length === 1 ? '' : 's') + ' (' + label + ') to the recycle bin? Restorable for ' + TRASH_DAYS + ' days; all totals & backlog update immediately.', () => {
+    const r = deleteDailyLogs(ids);
+    if (r.err) return r.err;
+    ids.forEach(id => logSelIds.delete(id));
+    if (!logSelIds.size) logSelMode = false;
+    refreshLog();
+    toast('Moved ' + r.count + ' session' + (r.count === 1 ? '' : 's') + ' to recycle bin.', 'Undo', () => {
+      const re2 = restoreTrashMany(r.trIds);
+      if (re2) warn(re2); else { refreshLog(); toast('Restored ' + r.count + ' session' + (r.count === 1 ? '' : 's') + '.', null); }
+    });
+  }, 'Delete ' + ids.length + ' session' + (ids.length === 1 ? '' : 's'));
+}
+function bulkDeleteLogsModal() {
+  if (!state.logs.length) { toast('No study sessions logged yet.', null); return; }
+  const match = filteredLogs(), hasFilter = !!(F.sub || F.ch || F.from || F.to || F.q.trim());
+  const dtInp = h('input', { type: 'date', class: 'inp num', max: today(), value: addDays(today(), -30), 'aria-label': 'Delete sessions strictly before this date' });
+  const prev = h('p', { class: 'text-xs mut num', role: 'status' });
+  const beforeIds = () => isDate(dtInp.value) ? state.logs.filter(l => l.date < dtInp.value).map(l => l.id) : [];
+  const upd = () => { const n = beforeIds().length; prev.textContent = n ? n + ' session' + (n === 1 ? '' : 's') + ' before ' + fmtDate(dtInp.value).replace(/^\w+, /, '') + ' will move to the recycle bin.' : 'No sessions found before that date.'; };
+  dtInp.addEventListener('input', upd); dtInp.addEventListener('change', upd); upd();
+  modal('Bulk delete past study logs', h('div', { class: 'grid gap-3 text-xs' },
+    h('div', { class: 'sub grid gap-2' },
+      h('div', { class: 'font-semibold text-sm', text: 'Delete all sessions before a date' }),
+      dtInp, prev,
+      h('button', { type: 'button', class: 'btn s d', text: 'Delete sessions before this date', onclick: () => { const ids = beforeIds(); if (!ids.length) { toast('No sessions before that date.', null); return; } closeM(); confirmBulkDeleteLogs(ids, 'before ' + fmtDate(dtInp.value).replace(/^\w+, /, '')); } })),
+    hasFilter ? h('div', { class: 'sub grid gap-2' },
+      h('div', { class: 'font-semibold text-sm', text: 'Delete all currently filtered sessions (' + match.length + ')' }),
+      h('p', { class: 'mut', text: 'Uses the Subject, Chapter, Date range & Search filters set in History.' }),
+      h('button', { type: 'button', class: 'btn s d', disabled: !match.length, text: 'Delete ' + match.length + ' matching session' + (match.length === 1 ? '' : 's'), onclick: () => { closeM(); confirmBulkDeleteLogs(match.map(l => l.id), 'matching current filters'); } })) : null,
+    h('p', { class: 'mut', text: 'Tip: You can also tap “Select multiple” in History to hand-pick specific sessions.' })),
+  [{ t: 'Close' }]);
+}
+function renderLogHistory() {
+  const box = $('#hist'), bbar = $('#hist-bulk'), sbtn = $('#log-sel-btn'); if (!box) return;
+  const all = filteredLogs();
+  const validSet = new Set(state.logs.map(l => l.id));
+  for (const id of [...logSelIds]) if (!validSet.has(id)) logSelIds.delete(id);
+  if (sbtn) { sbtn.textContent = logSelMode ? 'Done selecting' : 'Select multiple'; sbtn.className = 'btn s' + (logSelMode ? ' p' : ''); }
   const S = stats(), shown = all.slice(0, F.n), kids = []; let last = '';
+  if (bbar) {
+    if (logSelMode) {
+      const selN = logSelIds.size;
+      bbar.replaceChildren(h('div', { class: 'bulk-bar text-xs' },
+        h('span', { class: 'font-semibold num', text: selN + ' selected' + (all.length ? ' (of ' + all.length + ' matching)' : '') }),
+        h('div', { class: 'flex flex-wrap gap-1.5' },
+          h('button', { type: 'button', class: 'btn s', text: 'Select shown (' + shown.length + ')', onclick: () => { shown.forEach(l => logSelIds.add(l.id)); renderLogHistory(); } }),
+          all.length > shown.length ? h('button', { type: 'button', class: 'btn s', text: 'Select all ' + all.length, onclick: () => { all.forEach(l => logSelIds.add(l.id)); renderLogHistory(); } }) : null,
+          selN ? h('button', { type: 'button', class: 'btn s', text: 'Clear', onclick: () => { logSelIds.clear(); renderLogHistory(); } }) : null,
+          h('button', { type: 'button', class: 'btn s d', disabled: !selN, text: 'Delete selected (' + selN + ')', onclick: () => confirmBulkDeleteLogs([...logSelIds], 'selected') }))));
+    } else bbar.replaceChildren();
+  }
   if (!all.length) kids.push(h('p', { class: 'mut text-sm md:col-span-2', text: state.logs.length ? 'No sessions match these filters.' : 'No sessions logged yet. Add your first session above.' }));
   for (const l of shown) {
     if (l.date !== last) { last = l.date; kids.push(h('h3', { class: 'md:col-span-2 text-sm font-semibold mt-2', text: fmtDate(l.date) + ' · ' + fmtHM(S.date.get(l.date)) + ' total' })); }
     const c = state.chapters.find(x => x.id === l.chapterId), nm = l.chapterId ? l.chapterName + (c && c.name !== l.chapterName ? ' (now “' + c.name + '”)' : '') + (c && c.archived ? ' (archived)' : '') : l.chapterName ? 'General Study (was “' + l.chapterName + '”)' : 'General Study';
-    kids.push(h('article', { class: 'card p-4 grid gap-2' }, h('div', { class: 'flex justify-between gap-2 items-start' }, h('div', { class: 'min-w-0' },
-      h('div', { class: 'font-medium break-words' }, h('span', { class: 'inline-block w-2.5 h-2.5 rounded-full mr-2', style: 'background:' + subjInfo(l.subjectId).col }), subjInfo(l.subjectId).name),
-      h('div', { class: 'text-sm mut break-words', text: nm }),
-      fmtWindow(l) ? h('div', { class: 'mt-1 flex flex-wrap items-center gap-1.5' },
-        h('span', { class: 'tw-badge', title: fmtSegTip(l) || undefined }, ico('clock', 12), h('span', { text: fmtWindow(l) })),
-        logBreakSec(l) >= 60 ? h('span', { class: 'brk-badge', title: fmtSegTip(l) || 'Paused / break time excluded from study totals & analytics', text: fmtH(logBreakSec(l) / 60) + ' break' }) : null) : null),
-      h('div', { class: 'text-right shrink-0' }, h('div', { class: 'font-semibold num', text: fmtH(logMins(l)) }), starRow(l.focus))),
-      l.remarks ? h('p', { class: 'text-sm break-words', text: l.remarks }) : null, h('div', { class: 'flex gap-2' }, btn('Edit', 'editlog', l.id, '', 'Edit session on ' + l.date), btn('Delete', 'dellog', l.id, 'd', 'Delete session on ' + l.date))));
+    const isSel = logSelMode && logSelIds.has(l.id);
+    const ck = logSelMode ? h('input', { type: 'checkbox', class: 'td-chk', checked: isSel, 'aria-label': 'Select session on ' + l.date, onchange: e => { if (e.target.checked) logSelIds.add(l.id); else logSelIds.delete(l.id); renderLogHistory(); } }) : null;
+    kids.push(h('article', { class: 'card p-4 grid gap-2' + (isSel ? ' log-sel-card' : '') },
+      h('div', { class: 'flex justify-between gap-2 items-start' },
+        h('div', { class: 'flex items-start gap-2.5 min-w-0' }, ck, h('div', { class: 'min-w-0' },
+          h('div', { class: 'font-medium break-words' }, h('span', { class: 'inline-block w-2.5 h-2.5 rounded-full mr-2', style: 'background:' + subjInfo(l.subjectId).col }), subjInfo(l.subjectId).name),
+          h('div', { class: 'text-sm mut break-words', text: nm }),
+          fmtWindow(l) ? h('div', { class: 'mt-1 flex flex-wrap items-center gap-1.5' },
+            h('span', { class: 'tw-badge', title: fmtSegTip(l) || undefined }, ico('clock', 12), h('span', { text: fmtWindow(l) })),
+            logBreakSec(l) >= 60 ? h('span', { class: 'brk-badge', title: fmtSegTip(l) || 'Paused / break time excluded from study totals & analytics', text: fmtH(logBreakSec(l) / 60) + ' break' }) : null) : null)),
+        h('div', { class: 'text-right shrink-0' }, h('div', { class: 'font-semibold num', text: fmtH(logMins(l)) }), starRow(l.focus))),
+      l.remarks ? h('p', { class: 'text-sm break-words', text: l.remarks }) : null,
+      !logSelMode ? h('div', { class: 'flex gap-2' }, btn('Edit', 'editlog', l.id, '', 'Edit session on ' + l.date), btn('Delete', 'dellog', l.id, 'd', 'Delete session on ' + l.date)) : null));
   }
   box.replaceChildren(...kids);
   $('#more').replaceChildren(all.length > F.n ? h('button', { class: 'btn', text: 'Load more (' + (all.length - F.n) + ' remaining)', onclick: () => { F.n += 30; renderLogHistory(); } }) : '');
@@ -3778,7 +3973,8 @@ function svgBarChart(title, subtitle, items, opt = {}) {
 function icaiSimCard() {
   const b = brandCfg();
   if (!b.showSim) return null;
-  const g1Papers = [...SUBJ.values()].filter(s => s.group === 'Group I'), g2Papers = [...SUBJ.values()].filter(s => s.group === 'Group II');
+  const simSubjOk = s => s.builtin || b.simIncludeCustom;
+  const g1Papers = [...SUBJ.values()].filter(s => s.group === 'Group I' && simSubjOk(s)), g2Papers = [...SUBJ.values()].filter(s => s.group === 'Group II' && simSubjOk(s));
   if (!g1Papers.length && !g2Papers.length) return null;
   const passM = b.passPct, aggM = b.aggPct, exM = b.exemptPct;
   const card = (...k) => h('section', { class: 'card p-4 sm:p-5 grid gap-3.5', 'aria-label': 'Exam Pass Simulator' },
@@ -3799,7 +3995,7 @@ function icaiSimCard() {
     return { val: avg, n: L.length, name: L.length + ' mocks avg' };
   };
   const evalGroup = (grpKey, grpTitle) => {
-    const papers = [...SUBJ.values()].filter(s => s.group === grpKey).map(s => ({ s, sc: scoreOf(s.id) }));
+    const papers = [...SUBJ.values()].filter(s => s.group === grpKey && simSubjOk(s)).map(s => ({ s, sc: scoreOf(s.id) }));
     const n = papers.length, maxPts = n * 100, needAgg = n * aggM;
     const logged = papers.filter(p => p.sc !== null), total = Math.round(logged.reduce((a, p) => a + p.sc.val, 0) * 10) / 10;
     const complete = n > 0 && logged.length === n, allPass = complete && papers.every(p => p.sc.val >= passM), aggOk = complete && total >= needAgg;
@@ -3938,7 +4134,9 @@ function funnelCard() {
 
 // 5b. Time-of-Day, 24-Hour Peak Map & ICAI Exam-Window (2 PM–5 PM) Analytics
 function timeOfDayCard(logs) {
-  const timed = logs.filter(l => isTime(l.startTime) && isTime(l.endTime) && l.startTime !== l.endTime);
+  const rawTimed = logs.filter(l => isTime(l.startTime) && isTime(l.endTime));
+  const timed = rawTimed.filter(l => logClockCheck(l).ok);
+  const skippedClockN = rawTimed.length - timed.length;
   const head = h('div', {},
     h('h2', { class: 'font-semibold ico-row' }, h('span', { style: 'color:var(--acct)' }, ico('clock', 17)), h('span', { text: 'Study Clock & Peak Hours' })),
     h('p', { class: 'text-xs mut mt-0.5', text: 'Maps when you actually study across all 24 hours, compares hours vs focus by time of day, and checks your ICAI 2 PM–5 PM exam-window readiness.' }));
@@ -3980,7 +4178,7 @@ function timeOfDayCard(logs) {
       const sc = segTot > 0 ? (logSecs(l) / segTot) : 1;
       for (const [sSec, dSec] of l.segs) allocSpanSec(sSec, dSec, sc, l.focus, touchedB);
     } else {
-      const s = timeToMin(l.startTime), sp = spanMin(l.startTime, l.endTime);
+      const s = timeToMin(l.startTime), sp = spanMin(l.startTime, l.endTime, logSecs(l));
       if (!sp) continue;
       allocSpanSec(s * 60, sp * 60, lm / sp, l.focus, touchedB);
     }
@@ -4067,7 +4265,7 @@ function timeOfDayCard(logs) {
           h('span', { class: 'font-semibold', text: br.examLabel + ' (' + exWinTxt + '): ' }),
           h('span', { class: 'num', text: fmtH(examMins) + ' (' + exPct + '% of timed study)' + (exFoc !== null ? ' · avg focus ' + exFoc.toFixed(1) + '/5' + (nonExFoc !== null ? ' vs ' + nonExFoc.toFixed(1) + '/5 other hours' : '') : '') })
         ] : h('span', { class: 'font-semibold', text: 'Timed Sessions Summary' }),
-        h('div', { class: 'mut mt-0.5 num', text: 'Based on ' + timed.length + ' of ' + logs.length + ' sessions with clock times logged' + (totBreakSec >= 60 ? ' · ' + fmtH(totBreakSec / 60) + ' paused/break time excluded.' : '.') })),
+        h('div', { class: 'mut mt-0.5 num', text: 'Based on ' + timed.length + ' of ' + logs.length + ' sessions with valid clock times' + (totBreakSec >= 60 ? ' · ' + fmtH(totBreakSec / 60) + ' break excluded' : '') + (skippedClockN ? ' · ⚠ ' + skippedClockN + ' legacy session' + (skippedClockN === 1 ? '' : 's') + ' skipped (duration > clock window — edit in Daily Log).' : '.') })),
       exS !== null ? anBadge(exStatus, exTone) : null));
 }
 
@@ -4343,7 +4541,7 @@ function computeDailyMissions() {
     todaySubMins.set(l.subjectId, (todaySubMins.get(l.subjectId) || 0) + lm);
     if (l.focus >= 4) todayFoc4++;
     if (lm >= 45 && logBreakSec(l) < 60) todayUnbrk = true;
-    if (hasSegs(l)) {
+    if (logClockCheck(l).ok && hasSegs(l)) {
       const segTot = l.segs.reduce((a, p) => a + p[1], 0), sc = segTot > 0 ? (logSecs(l) / segTot) : 1;
       for (const [sSec, dSec] of l.segs) {
         let pos = sSec, rem = dSec;
@@ -4353,8 +4551,8 @@ function computeDailyMissions() {
           pos = (pos + step) % 86400; rem -= step;
         }
       }
-    } else if (isTime(l.startTime) && isTime(l.endTime) && l.startTime !== l.endTime) {
-      const sp = spanMin(l.startTime, l.endTime);
+    } else if (logClockCheck(l).ok && isTime(l.startTime) && isTime(l.endTime)) {
+      const sp = spanMin(l.startTime, l.endTime, logSecs(l));
       if (sp > 0) {
         let pos = timeToMin(l.startTime), rem = sp, sc = lm / sp;
         while (rem > 0) {
@@ -4536,7 +4734,7 @@ function computeRecordsAndTrophies() {
     if (l.focus === 5) fiveStars++;
     if (logBreakSec(l) < 60 && lm > maxUnbrkMin) maxUnbrkMin = lm;
     if (isTime(l.startTime) && Number(l.startTime.slice(0, 2)) < 7 && Number(l.startTime.slice(0, 2)) >= 4) earlySessions++;
-    if (hasSegs(l)) {
+    if (logClockCheck(l).ok && hasSegs(l)) {
       const segTot = l.segs.reduce((a, p) => a + p[1], 0), sc = segTot > 0 ? (logSecs(l) / segTot) : 1;
       for (const [sSec, dSec] of l.segs) {
         let pos = sSec, rem = dSec;
@@ -4546,8 +4744,8 @@ function computeRecordsAndTrophies() {
           pos = (pos + step) % 86400; rem -= step;
         }
       }
-    } else if (isTime(l.startTime) && isTime(l.endTime) && l.startTime !== l.endTime) {
-      const sp = spanMin(l.startTime, l.endTime);
+    } else if (logClockCheck(l).ok && isTime(l.startTime) && isTime(l.endTime)) {
+      const sp = spanMin(l.startTime, l.endTime, logSecs(l));
       if (sp > 0) {
         let pos = timeToMin(l.startTime), rem = sp;
         const sc = lm / sp;
@@ -4656,17 +4854,17 @@ function computeRecordsAndTrophies() {
     mkB('s100', 'volume', 'platinum', 650, 'Centurion Chain', 'Hit a 100-day study streak', st.best, 100, 'd', 'flame'),
     mkB('day8', 'volume', 'gold', 200, 'Marathon Day', 'Log 8+ hours in a single day', Math.round(bestDay.m / 60 * 10) / 10, 8, 'h', 'zap'),
     // Boss Slayers & Syllabus Mastery
-    mkB('ch1', 'boss', 'bronze', 40, 'Chapter Finisher', 'Complete all 4 milestones on 1 chapter', chDone, 1, ' ch', 'check'),
-    mkB('ch15', 'boss', 'silver', 150, 'Syllabus Grinder', 'Complete all 4 milestones on 15 chapters', chDone, 15, ' ch', 'check'),
-    mkB('ch40', 'boss', 'gold', 300, 'Syllabus Architect', 'Complete all 4 milestones on 40 chapters', chDone, 40, ' ch', 'layers'),
+    mkB('ch1', 'boss', 'bronze', 40, 'Chapter Finisher', 'Complete all configured milestones on 1 chapter', chDone, 1, ' ch', 'check'),
+    mkB('ch15', 'boss', 'silver', 150, 'Syllabus Grinder', 'Complete all configured milestones on 15 chapters', chDone, 15, ' ch', 'check'),
+    mkB('ch40', 'boss', 'gold', 300, 'Syllabus Architect', 'Complete all configured milestones on 40 chapters', chDone, 40, ' ch', 'layers'),
     mkB('sy25', 'boss', 'bronze', 100, 'Quarter Syllabus', 'Reach 25% overall syllabus completion', sylPct, 25, '%', 'layers'),
     mkB('sy50', 'boss', 'silver', 225, 'Halfway Summit', 'Reach 50% overall syllabus completion', sylPct, 50, '%', 'layers'),
     mkB('sy100', 'boss', 'platinum', 750, 'Full Syllabus Clear', 'Reach 100% overall syllabus completion', sylPct, 100, '%', 'crown'),
     mkB('sub1', 'boss', 'gold', 250, 'Paper Conqueror', 'Complete 100% of 1 CA Inter paper', fullSubjs, 1, ' paper', 'award'),
     mkB('sub3', 'boss', 'platinum', 550, 'Group Conqueror', 'Complete 100% of 3 CA Inter papers', fullSubjs, 3, ' papers', 'crown'),
-    mkB('boss1', 'boss', 'bronze', 75, 'Boss Slayer I', 'Finish all 4 milestones on 1 Hard / Med-Hard chapter', bossDone, 1, ' boss', 'shield'),
-    mkB('boss5', 'boss', 'silver', 175, 'Boss Slayer II', 'Finish all 4 milestones on 5 Hard / Med-Hard chapters', bossDone, 5, ' bosses', 'shield'),
-    mkB('boss15', 'boss', 'gold', 350, 'Boss Slayer III', 'Finish all 4 milestones on 15 Hard / Med-Hard chapters', bossDone, 15, ' bosses', 'trophy'),
+    mkB('boss1', 'boss', 'bronze', 75, 'Boss Slayer I', 'Finish all configured milestones on 1 Hard / Med-Hard chapter', bossDone, 1, ' boss', 'shield'),
+    mkB('boss5', 'boss', 'silver', 175, 'Boss Slayer II', 'Finish all configured milestones on 5 Hard / Med-Hard chapters', bossDone, 5, ' bosses', 'shield'),
+    mkB('boss15', 'boss', 'gold', 350, 'Boss Slayer III', 'Finish all configured milestones on 15 Hard / Med-Hard chapters', bossDone, 15, ' bosses', 'trophy'),
     mkB('fear1', 'boss', 'silver', 150, 'Fear Conquered', 'Downgrade a Hard/Med-Hard chapter to Medium/Easy after mastering it', fearConq, 1, ' ch', 'sparkles'),
     // ICAI Exam & Mocks
     mkB('mk1', 'exam', 'bronze', 50, 'First Mock Attempt', 'Log your first mock test', state.mocks.length, 1, ' mock', 'target'),
@@ -4712,19 +4910,53 @@ function computeRecordsAndTrophies() {
     mkB('td30', 'execution', 'gold', 350, 'Must-Do Sweeper III', 'Finish 100% of Must-Do To-Dos on 30 days', mustSweepDays, 30, 'd', 'crown'),
     mkB('prockill', 'execution', 'bronze', 75, 'Procrastination Killer', 'Complete a To-Do task that was rolled over 2+ times', procKilled, 1, ' task', 'zap')
   ];
+  const persistedTr = (state && state.settings && state.settings.unlockedTrophies && typeof state.settings.unlockedTrophies === 'object') ? state.settings.unlockedTrophies : {};
+  for (const b of badges) {
+    const rec = persistedTr[b.id];
+    if (rec && typeof rec === 'object') {
+      b.done = true; b.pct = 100; b.cur = b.goal; b.unlockedAt = rec.at || null;
+      if (Number.isInteger(rec.xp)) b.xp = rec.xp;
+    }
+  }
   const trophyXP = badges.filter(b => b.done).reduce((a, b) => a + b.xp, 0);
   return { records: { bestDay, bestWeek, bestMonth, bestStreak: st.best, bestFocusRun: bestF, topMock }, badges, trophyXP, mustSweepDays };
 }
 
+function recordPermanentAwards() {
+  if (!stateReady || !state || locked()) return 0;
+  const tr = computeRecordsAndTrophies(), dm = computeDailyMissions(), tStr = today();
+  const curTr = (state.settings.unlockedTrophies && typeof state.settings.unlockedTrophies === 'object') ? state.settings.unlockedTrophies : {};
+  const curMs = (state.settings.missionAwards && typeof state.settings.missionAwards === 'object') ? state.settings.missionAwards : {};
+  const addTr = tr.badges.filter(b => b.done && !curTr[b.id]);
+  const addMs = dm.missions.filter(m => m.done && !curMs[tStr + '|' + m.id]);
+  if (!addTr.length && !addMs.length) return 0;
+  commit(d => {
+    if (!d.settings.unlockedTrophies || typeof d.settings.unlockedTrophies !== 'object') d.settings.unlockedTrophies = {};
+    if (!d.settings.missionAwards || typeof d.settings.missionAwards !== 'object') d.settings.missionAwards = {};
+    const now = nowISO();
+    for (const b of addTr) if (!d.settings.unlockedTrophies[b.id]) d.settings.unlockedTrophies[b.id] = { at: now, xp: b.xp };
+    for (const m of addMs) { const k = tStr + '|' + m.id; if (!d.settings.missionAwards[k]) d.settings.missionAwards[k] = m.xp; }
+    const mKeys = Object.keys(d.settings.missionAwards).sort();
+    if (mKeys.length > 5000) for (const k of mKeys.slice(0, mKeys.length - 5000)) delete d.settings.missionAwards[k];
+  });
+  return addTr.length + addMs.length;
+}
+
 function computeXP() {
-  const S = stats(), cfg = motCfg(), tr = computeRecordsAndTrophies(), dm = computeDailyMissions();
+  const S = stats(), cfg = motCfg(), tr = computeRecordsAndTrophies(), dm = computeDailyMissions(), tStr = today();
   const studyXP = Math.round(S.total / 6); // 10 XP / hour
   const focN = state.logs.filter(l => l.focus >= 4).length, focusXP = focN * 5;
   const msDone = state.chapters.filter(c => !c.archived).reduce((a, c) => a + chapMsDone(c), 0), msXP = msDone * 25;
   const revN = state.chapters.filter(c => !c.archived).reduce((a, c) => a + c.rev.length, 0), revXP = revN * 40;
   let mockXP = 0;
   for (const m of state.mocks) { const p = pctOf(m); mockXP += 60 + (p >= 60 ? 80 : p >= 50 ? 40 : 0); }
-  const trophyXP = tr.trophyXP, execXP = tr.mustSweepDays * 35 + dm.missionXP;
+  const trophyXP = tr.trophyXP;
+  const mMap = (state.settings && state.settings.missionAwards && typeof state.settings.missionAwards === 'object') ? state.settings.missionAwards : {};
+  let persistedMissionXP = 0;
+  for (const v of Object.values(mMap)) if (Number.isInteger(v) && v > 0) persistedMissionXP += v;
+  let unrecordedTodayXP = 0;
+  for (const m of dm.missions) if (m.done && !mMap[tStr + '|' + m.id]) unrecordedTodayXP += m.xp;
+  const execXP = tr.mustSweepDays * 35 + persistedMissionXP + unrecordedTodayXP;
   const total = studyXP + focusXP + msXP + revXP + mockXP + trophyXP + execXP;
   let cur = RANKS[0], next = null;
   for (let i = 0; i < RANKS.length; i++) {
@@ -4873,7 +5105,7 @@ function rankAndRecordsCard() {
             h('h2', { class: 'font-semibold', text: 'Lv ' + xp.cur.lv + ' / 20 · ' + xp.cur.title }),
             anBadge(xp.total.toLocaleString() + ' XP', 'acc')),
           h('p', { class: 'text-xs mut num mt-0.5', text: (xp.next ? (xp.next.xp - xp.total).toLocaleString() + ' XP to Lv ' + xp.next.lv + ' (' + xp.next.title + ')' : 'Max Rank Lv 20 achieved! Pure CA Inter mastery.') + unlockHint }))),
-      h('div', { class: 'text-xs mut num', text: 'Permanent XP · never decays' })),
+      h('div', { class: 'text-xs mut num', text: 'Activity XP + Locked Trophy & Mission Ledger' })),
     bar(xp.pct, 'var(--warn)', 'XP progress to next rank'),
     h('div', { class: 'flex flex-wrap gap-2 text-xs mut num' },
       anBadge('Hours +' + xp.parts.studyXP, 'mut'),
@@ -5445,6 +5677,7 @@ function renderSettings() {
       const aInp = h('input', { type: 'number', class: 'inp num', min: '1', max: '98', step: '1', value: String(b.aggPct), style: 'width:4.4rem;min-height:34px;padding:.18rem .4rem', 'aria-label': 'Aggregate percent' });
       const eInp = h('input', { type: 'number', class: 'inp num', min: '1', max: '100', step: '1', value: String(b.exemptPct), style: 'width:4.4rem;min-height:34px;padding:.18rem .4rem', 'aria-label': 'Distinction or exemption percent' });
       const simOn = h('input', { type: 'checkbox', checked: b.showSim });
+      const simCustOn = h('input', { type: 'checkbox', checked: b.simIncludeCustom });
       const bErr = h('p', { class: 'text-xs', style: 'color:var(--bad)', role: 'alert' });
       const saveB = () => {
         const err = saveBrandSettings({
@@ -5454,7 +5687,8 @@ function renderSettings() {
           examEnd: exOn.checked ? Math.round(Number(exEInp.value)) : null,
           examLabel: exLInp.value,
           passPct: Math.round(Number(pInp.value)), aggPct: Math.round(Number(aInp.value)), exemptPct: Math.round(Number(eInp.value)),
-          showSim: simOn.checked
+          showSim: simOn.checked,
+          simIncludeCustom: simCustOn.checked
         });
         if (err) { bErr.textContent = err; return; }
         bErr.textContent = ''; renderExam(); uiPaint();
@@ -5483,6 +5717,7 @@ function renderSettings() {
               h('span', { class: 'mut', text: 'Hours (24h):' }), exSInp, '–', exEInp)),
           h('div', { class: 'sub grid gap-2' },
             h('label', { class: 'flex items-center gap-2 font-medium cursor-pointer' }, simOn, h('span', { text: 'Show Exam Pass & Set-Off Simulator in Analytics' })),
+            h('label', { class: 'flex items-center gap-2 cursor-pointer mut' }, simCustOn, h('span', { text: 'Include custom subjects assigned to Section 1 / 2 in Pass Simulator (off by default for CA Inter)' })),
             h('div', { class: 'flex flex-wrap items-center gap-2' },
               h('span', { class: 'mut', text: 'Pass %:' }), pInp,
               h('span', { class: 'mut', text: 'Aggregate %:' }), aInp,
@@ -5515,7 +5750,7 @@ function renderSettings() {
           toast('Cloud Sync disconnected on this device.', null);
           return null;
         }, 'Disconnect');
-        const sec = card('Cloud Sync (Private GitHub Gist)', 'Auto-syncs your chapters, study logs, mocks, targets & Streak Savers between your laptop and phone for free. Your token stays strictly in this browser and is never exported in backups.',
+        const sec = card('Cloud Sync (Private GitHub Gist)', 'Auto-syncs your study data between your laptop and phone for free. Note: your token is stored locally in browser localStorage (not encrypted at rest) — use a Classic token with ONLY the “gist” scope, avoid connecting on shared computers, and it is never exported in JSON/CSV backups.',
           h('div', { class: 'sub flex flex-wrap items-center justify-between gap-2' },
             h('div', { class: 'min-w-0' },
               h('div', { class: 'flex flex-wrap items-center gap-2' },
@@ -5591,7 +5826,7 @@ function renderSettings() {
           h('div', { class: 'flex flex-wrap gap-2' }, RADII.map(([k, n]) => h('button', { type: 'button', class: 'btn s', style: pressed(ui.radius === k), 'aria-pressed': String(ui.radius === k), 'data-act': 'uiradius', 'data-id': k, text: n })))),
         h('div', { class: 'grid gap-2 pt-2', style: 'border-top:1px solid var(--line)' }, h('h4', { class: 'text-sm font-medium', text: 'Motion & celebrations' }),
           swRow('Page & UI animations', 'Sliding nav pill, card transitions, ring draw, and smooth scrolling.', ui.motion, 'uimotion'),
-          swRow('Celebration confetti', 'Confetti burst when you finish all 4 milestones of a chapter or subject.', ui.confetti, 'uiconfetti',
+          swRow('Celebration confetti', 'Confetti burst when you finish all configured milestones of a chapter or subject.', ui.confetti, 'uiconfetti',
             ui.confetti ? h('button', { type: 'button', class: 'btn s', text: 'Test', 'data-act': 'uitestcf', 'aria-label': 'Test confetti burst' }) : null)))),
       mkSec('set-typo', card('Typography & layout', 'Pair separate heading and body fonts, tune text scale, spacing density, and page width.',
         h('div', { class: 'grid gap-2' }, h('h4', { class: 'text-sm font-medium', text: 'Heading font' }),
@@ -6001,7 +6236,7 @@ function streakCalCard(logsOverride) {
           h('div', { class: 'flex flex-col items-end gap-1 shrink-0' },
             h('span', { class: 'font-semibold num', text: fmtH(logMins(l)) }),
             starRow(l.focus),
-            btn('Edit', 'editlog', l.id, '', 'Edit session on ' + l.date)));
+            h('div', { class: 'flex gap-1.5' }, btn('Edit', 'editlog', l.id, '', 'Edit session on ' + l.date), btn('Delete', 'dellog', l.id, 'd', 'Delete session on ' + l.date))));
       })) : null);
   }
   const card = h('section', { class: 'card p-4 sm:p-5 grid gap-3.5', 'aria-label': 'Monthly streak calendar' },
@@ -6117,8 +6352,8 @@ function renderRevision() {
   const due = act.filter(c => chapDone(c) && age(c) >= revDays()).sort((a, b) => age(b) - age(a));
   const stat = (t, v) => h('div', { class: 'card p-4' }, h('div', { class: 'text-xs mut', text: t }), h('div', { class: 'text-xl font-semibold mt-1', text: v }));
   const root = h('div', { class: 'grid gap-5' }, h('div', { class: 'grid grid-cols-3 gap-3' }, stat('Revisions logged', String(act.reduce((a, c) => a + c.rev.length, 0))), stat('Chapters revised', act.filter(c => c.rev.length).length + '/' + act.length), stat('Due now', String(due.length))),
-    h('section', { class: 'card p-4 grid gap-3' }, h('h2', { class: 'font-semibold', text: 'Due for revision' }), h('p', { class: 'text-xs mut', text: 'Chapters with all four milestones done that were never revised, or not revised for ' + revDays() + '+ days. Oldest first.' }),
-      due.length ? due.map(c => revRow(c)) : h('p', { class: 'text-sm mut', text: act.length ? 'Nothing due right now. Once a chapter has all four milestones ticked, it appears here when it needs revising.' : 'Add chapters in the Master Syllabus first.' })));
+    h('section', { class: 'card p-4 grid gap-3' }, h('h2', { class: 'font-semibold', text: 'Due for revision' }), h('p', { class: 'text-xs mut', text: 'Chapters with all configured milestones done that were never revised, or not revised for ' + revDays() + '+ days. Oldest first.' }),
+      due.length ? due.map(c => revRow(c)) : h('p', { class: 'text-sm mut', text: act.length ? 'Nothing due right now. Once a chapter has all configured milestones ticked, it appears here when it needs revising.' : 'Add chapters in the Master Syllabus first.' })));
   root.append(revLogCard(act));
   for (const s of SUBJ.values()) { const cs = act.filter(c => c.subjectId === s.id); if (cs.length) root.append(h('section', { class: 'grid gap-2' }, h('h3', { class: 'text-sm font-semibold tracking-widest mut', text: s.name.toUpperCase() }), cs.map(c => revRow(c)))); }
   mount(root);
@@ -6256,7 +6491,7 @@ function timeMap(S) {
 function rangeOf() {
   const t = today(), first = state.logs.reduce((a, l) => l.date < a ? l.date : a, t);
   const mk = (from, to, text, cmp) => ({ from, to, start: from, end: to > t ? t : to, text, cmp });
-  if (R.preset === 'week') return mk(weekStart(t), t, 'This week (Monday to today)');
+  if (R.preset === 'week') return mk(weekStart(t), t, 'This week (Sunday to today)');
   if (R.preset === 'month') return mk(t.slice(0, 8) + '01', t, 'This month so far');
   if (R.preset === '30') return mk(addDays(t, -29), t, 'Last 30 days (including today)', true);
   if (R.preset === 'custom') { if (isDate(R.from) && isDate(R.to) && R.from <= R.to) return mk(R.from, R.to, fmtDate(R.from) + ' → ' + fmtDate(R.to), true); return { from: '0000-01-01', to: '9999-12-31', start: first, end: t, text: 'Pick a valid From and To date (From must not be after To). Showing all time for now.' }; }
@@ -6683,6 +6918,22 @@ function mergeBackup(cur, inc) { // returns { d, rep } or { err }. Never deletes
       else if (d.settings.auditLog.length < 500) { const cp = JSON.parse(JSON.stringify(a0)); d.settings.auditLog.push(cp); aMap.set(cp.id, cp); rep.any = true; }
     }
   }
+  if (inc.settings.unlockedTrophies && typeof inc.settings.unlockedTrophies === 'object' && !Array.isArray(inc.settings.unlockedTrophies)) {
+    if (!d.settings.unlockedTrophies || typeof d.settings.unlockedTrophies !== 'object') d.settings.unlockedTrophies = {};
+    for (const [tid, rec] of Object.entries(inc.settings.unlockedTrophies)) {
+      if (!d.settings.unlockedTrophies[tid] && Object.keys(d.settings.unlockedTrophies).length < 300) {
+        d.settings.unlockedTrophies[tid] = { at: rec.at || nowISO(), xp: rec.xp }; rep.any = true;
+      }
+    }
+  }
+  if (inc.settings.missionAwards && typeof inc.settings.missionAwards === 'object' && !Array.isArray(inc.settings.missionAwards)) {
+    if (!d.settings.missionAwards || typeof d.settings.missionAwards !== 'object') d.settings.missionAwards = {};
+    for (const [mk, v] of Object.entries(inc.settings.missionAwards)) {
+      if (!d.settings.missionAwards[mk] && Object.keys(d.settings.missionAwards).length < 5000) {
+        d.settings.missionAwards[mk] = v; rep.any = true;
+      }
+    }
+  }
   if (Array.isArray(inc.settings.customPhases) && inc.settings.customPhases.length) {
     ensureMotFields(d.settings);
     const cpIds = new Set(d.settings.customPhases.map(x => x.id)), cpNames = new Set(d.settings.customPhases.map(x => norm(x.name)));
@@ -6738,7 +6989,7 @@ function mergeBackup(cur, inc) { // returns { d, rep } or { err }. Never deletes
 }
 function doMergeFrom(inp, say) {
   if (inp.value.length > MAX_IMPORT) return say('Backup is larger than the import limit.', 1);
-  const p = parseBackup(inp.value);
+  const p = parseBackup(inp.value, { strictDates: true });
   if (p.future) return say('This backup uses a NEWER schema (v' + p.future + ') than this app supports (v' + SCHEMA + '). Nothing was changed.', 1);
   if (p.err) return say('Invalid backup: ' + p.err + ' Nothing was changed.', 1);
   const m = mergeBackup(state, p.d); if (m.err) return say(m.err, 1);
@@ -6916,7 +7167,7 @@ const actions = {
   },
   goaudit: () => { aSec = 'habits'; tab = 'analytics'; render(); riseApp(); setTimeout(() => { const el = $('#audit-card'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80); },
   dhdel: s => { const [cid, dt, single] = String(s).split('|'); if (!fail(deleteDifficulty(cid, dt))) { render(); diffModal(single === '1' ? cid : ''); toast('Deleted difficulty entry from ' + fmtDate(dt).replace(/^\w+, /, '') + '.', null); } },
-  revtoday: id => { if (!fail(markRevised(id, today()))) render(); }, revdate: id => revDateModal(id), revhist: id => revHistModal(id), revall: () => { revAll = !revAll; renderRevision(); },
+  revtoday: id => { if (!fail(markRevised(id, today()))) { recordPermanentAwards(); render(); } }, revdate: id => revDateModal(id), revhist: id => revHistModal(id), revall: () => { revAll = !revAll; renderRevision(); },
   asec: v => { aSec = v; renderAnalytics(); refocus('[data-act=asec][data-id="' + v + '"]'); },
   simmode: v => { simMode = v; renderAnalytics(); refocus('[data-act=simmode][data-id="' + v + '"]'); },
   negall: () => { neglectAll = !neglectAll; renderAnalytics(); },
@@ -6926,7 +7177,6 @@ const actions = {
   tmtoggle: () => tmToggle(),
   tmstoplog: () => tmStopAndLog(false),
   tmfill: () => tmStopAndLog(true),
-  tmfoc: v => tmNudgeFocus(Number(v)),
   tmreset: () => tmReset(),
   calprev: () => calStep(-1),
   calnext: () => calStep(1),
@@ -6934,6 +7184,8 @@ const actions = {
   calday: d => calPickDay(d),
   callog: d => calLogForDate(d),
   caltodo: d => { todoDate = d; logView = 'todo'; tab = 'log'; render(); try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (_) {} },
+  logselmode: () => { logSelMode = !logSelMode; if (!logSelMode) logSelIds.clear(); renderLogHistory(); },
+  logbulk: () => bulkDeleteLogsModal(),
   logview: v => { if (v === 'log' || v === 'todo' || v === 'tt') { logView = v; renderDailyLogs(); refocus('[data-act=logview][data-id="' + v + '"]'); } },
   tdstep: d => { todoDate = addDays(todoDate, Number(d)); renderDailyLogs(); },
   tdpick: d => { if (isDate(d)) { todoDate = d; renderDailyLogs(); } },
@@ -7044,6 +7296,7 @@ const actions = {
 };
 function initializeApp() {
   loadData();
+  recordPermanentAwards();
   applyBrand(state.settings);
   loadSticky(); loadTimer();
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (_) {} // ask the browser not to evict this data
@@ -7058,7 +7311,7 @@ function initializeApp() {
     if (t.dataset && t.dataset.act === 'diff') { fail(setDifficulty(t.dataset.id, t.value || null)); renderSyllabus(); refocus('select[data-act=diff][data-id="' + t.dataset.id + '"]'); return; }
     if (t.dataset && t.dataset.act === 'ms') {
       const c0 = state.chapters.find(c => c.id === t.dataset.id), was = !!c0 && chapDone(c0), sWas = c0 && subjectStat(c0.subjectId).status;
-      const e2 = setMilestone(t.dataset.id, +t.dataset.i, t.checked); fail(e2); renderExam(); renderSyllabus(); refocus('input[data-act=ms][data-id="' + t.dataset.id + '"][data-i="' + t.dataset.i + '"]'); { const cb = document.querySelector('input[data-act=ms][data-id="' + t.dataset.id + '"][data-i="' + t.dataset.i + '"]'), lb = cb && cb.closest('label'); if (lb && t.checked && !e2) lb.classList.add('tick'); }
+      const e2 = setMilestone(t.dataset.id, +t.dataset.i, t.checked); fail(e2); if (!e2) recordPermanentAwards(); renderExam(); renderSyllabus(); refocus('input[data-act=ms][data-id="' + t.dataset.id + '"][data-i="' + t.dataset.i + '"]'); { const cb = document.querySelector('input[data-act=ms][data-id="' + t.dataset.id + '"][data-i="' + t.dataset.i + '"]'), lb = cb && cb.closest('label'); if (lb && t.checked && !e2) lb.classList.add('tick'); }
       if (!e2 && c0 && !was) { const c1 = state.chapters.find(c => c.id === c0.id); if (chapDone(c1)) celebrate(subjectStat(c1.subjectId).status === 'Completed' && sWas !== 'Completed' ? 'Subject complete: ' + subjInfo(c1.subjectId).name + '!' : 'Chapter complete: ' + c1.name); }
     } }); // re-render reverts the box if the save failed
   $('#tabs').addEventListener('keydown', e => { const L = TABS.length, i = TABS.indexOf(tab), k = { ArrowRight: (i + 1) % L, ArrowLeft: (i + L - 1) % L, Home: 0, End: L - 1 }[e.key]; if (k === undefined) return; e.preventDefault(); tab = TABS[k]; render(); $('#tab-' + tab).focus(); });
@@ -7095,7 +7348,7 @@ function initializeApp() {
   });
   // PWA Service Worker registration (only on HTTPS / localhost; silent no-op on file://)
   if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) {
-    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(() => {});
+    navigator.serviceWorker.register('./sw.js', { scope: './' }).catch(err => { if (typeof console !== 'undefined' && console.warn) console.warn('PWA service worker registration skipped/failed:', err); });
   }
   // Optional 1-tap Install App button (appears only when browser offers native PWA install)
   let deferredInstall = null;
