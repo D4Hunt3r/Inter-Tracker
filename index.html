@@ -514,11 +514,69 @@ label.ms-pill.tick{animation:tick .38s ease-out}
 .aud-row.recl{border-left-color:var(--good);opacity:.78}
 .ms-ed-row{display:grid;grid-template-columns:minmax(0,1fr) 5.8rem;gap:.4rem;align-items:center}
 .sub-add-row{display:flex;align-items:center;gap:.35rem}
-.sub-add-row>select{flex:1;min-width:0}.justify-end{justify-content:flex-end}
+.sub-add-row>select{flex:1;min-width:0}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.mr-1{margin-right:.25rem}
 /* ---- v12.1 Multi-Select Bulk Delete & Focus Confirmation ---- */
 .log-sel-card{border-color:color-mix(in srgb,var(--acc) 75%,var(--line))!important;background:color-mix(in srgb,var(--acc) 8%,var(--card))!important}
 .bulk-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;padding:.6rem .78rem;border-radius:var(--rad-sub,12px);border:1px solid color-mix(in srgb,var(--acc) 45%,var(--line));background:color-mix(in srgb,var(--acc) 10%,var(--sub))}
 .foc-pill.empty{background:var(--sub);border-color:color-mix(in srgb,var(--warn) 55%,var(--line));color:var(--mut)}
+/* ---- v12.2 Story-Card Recap Deck & Earned-Redemption Integrity ---- */
+.rc-ov{position:fixed;inset:0;z-index:70;background:rgba(4,7,16,.84);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:max(.75rem,env(safe-area-inset-top)) .75rem max(.75rem,env(safe-area-inset-bottom));animation:fadein .18s ease-out}
+.rc-deck{width:100%;max-width:540px;max-height:92vh;display:flex;flex-direction:column;gap:.65rem;padding:.9rem 1rem;border-radius:20px;border:1px solid color-mix(in srgb,var(--acc) 36%,var(--line));background:linear-gradient(160deg,color-mix(in srgb,var(--acc) 12%,var(--card)),var(--card) 42%,color-mix(in srgb,var(--sub) 92%,var(--bg)));box-shadow:0 28px 64px -18px rgba(0,0,0,.78);overflow:hidden}
+.rc-segs{display:flex;gap:4px;width:100%}
+.rc-seg{flex:1;height:4px;border-radius:99px;background:color-mix(in srgb,var(--line) 80%,transparent);overflow:hidden;cursor:pointer;border:0;padding:0}
+.rc-seg>span{display:block;height:100%;width:0;border-radius:99px;background:var(--acc);transition:width .24s ease}
+.rc-seg.done>span{width:100%;opacity:.7}
+.rc-seg.cur>span{width:100%;background:linear-gradient(90deg,var(--acc),var(--good))}
+.rc-stage{position:relative;flex:1;min-height:360px;overflow-y:auto;padding:.9rem;border-radius:15px;border:1px solid color-mix(in srgb,var(--line) 82%,transparent);background:radial-gradient(circle at 88% 12%,color-mix(in srgb,var(--acc) 16%,transparent),transparent 55%),color-mix(in srgb,var(--sub) 92%,transparent);display:flex;flex-direction:column;gap:.75rem;animation:rcIn .22s cubic-bezier(.2,.8,.2,1)}
+@keyframes rcIn{from{opacity:0;transform:translateY(8px) scale(.985)}to{opacity:1;transform:none}}
+.rc-kicker{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--acct)}
+.rc-hero-num{font-size:2.35rem;line-height:1.08;font-weight:800;font-family:var(--hfont,var(--font));letter-spacing:-.02em}
+.rc-stat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.5rem}
+.rc-stat{padding:.6rem .68rem;border-radius:11px;border:1px solid color-mix(in srgb,var(--line) 80%,transparent);background:color-mix(in srgb,var(--card) 72%,transparent);display:grid;gap:.15rem}
+.rc-bars{display:flex;align-items:flex-end;gap:5px;height:112px;padding-top:10px}
+.rc-bar-col{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px}
+.rc-bar-val{font-size:.6rem;color:var(--mut);white-space:nowrap}
+.rc-bar-fill{width:100%;max-width:34px;border-radius:6px 6px 2px 2px;background:color-mix(in srgb,var(--acc) 72%,var(--card2));transition:height .3s ease}
+.rc-bar-fill.peak{background:linear-gradient(180deg,var(--good),var(--acc))}
+.rc-bar-fill.exam{background:var(--warn)}
+.rc-bar-lbl{font-size:.63rem;color:var(--mut);white-space:nowrap}
+.rc-persona{padding:.75rem .85rem;border-radius:13px;border:1px solid color-mix(in srgb,var(--acc) 55%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 16%,var(--card)),color-mix(in srgb,var(--good) 8%,var(--card)))}
+.rc-banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.6rem;padding:.65rem .85rem;border-radius:var(--rad-sub,12px);border:1px solid color-mix(in srgb,var(--acc) 55%,var(--line));background:linear-gradient(125deg,color-mix(in srgb,var(--acc) 14%,var(--card)),color-mix(in srgb,var(--warn) 7%,var(--card)))}
+.rc-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.45rem}
+.rc-tier-btn{min-height:32px;padding:.2rem .58rem;font-size:.76rem}
+@media(max-width:480px){
+ .rc-deck{padding:.72rem .75rem;max-height:95vh}
+ .rc-stage{min-height:320px;padding:.75rem}
+ .rc-hero-num{font-size:1.95rem}
+}
+/* ---- v12.3 State-Reactive Command Strip, Pact Circuit Breaker & Timer Anchor ---- */
+.cmd-strip{display:flex;align-items:center;justify-content:space-between;gap:.55rem;padding:.52rem .72rem;border-radius:var(--rad-sub,12px);border:1px solid var(--line);border-left:3.5px solid var(--acc);background:linear-gradient(120deg,color-mix(in srgb,var(--acc) 10%,var(--card)),var(--card) 58%);transition:border-color .18s,background .18s}
+.cmd-strip.st-debt{border-left-color:var(--bad);background:linear-gradient(120deg,color-mix(in srgb,var(--bad) 12%,var(--card)),var(--card) 58%)}
+.cmd-strip.st-zero{border-left-color:var(--warn);background:linear-gradient(120deg,color-mix(in srgb,var(--warn) 11%,var(--card)),var(--card) 58%)}
+.cmd-strip.st-final{border-left-color:var(--warn);background:linear-gradient(120deg,color-mix(in srgb,var(--warn) 14%,var(--card)),color-mix(in srgb,var(--bad) 6%,var(--card)))}
+.cmd-strip.st-good{border-left-color:var(--good);background:linear-gradient(120deg,color-mix(in srgb,var(--good) 11%,var(--card)),var(--card) 58%)}
+.cmd-strip.min{padding:.36rem .65rem}
+.cmd-main{display:grid;gap:.16rem;flex:1;min-width:0;text-align:left;background:none;border:0;color:inherit;cursor:pointer;padding:0}
+.cmd-head{display:flex;align-items:center;flex-wrap:wrap;gap:.35rem;font-size:.66rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.cmd-dot{width:6px;height:6px;border-radius:99px;background:var(--acc);flex-shrink:0}
+.cmd-strip.st-debt .cmd-dot{background:var(--bad)}
+.cmd-strip.st-zero .cmd-dot,.cmd-strip.st-final .cmd-dot{background:var(--warn)}
+.cmd-strip.st-good .cmd-dot{background:var(--good)}
+.cmd-line{font-size:.82rem;font-weight:500;line-height:1.3;color:var(--txt);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.cmd-meta{font-size:.69rem;color:var(--mut);font-weight:500;letter-spacing:0;text-transform:none}
+.cmd-acts{display:inline-flex;align-items:center;gap:.25rem;flex-shrink:0}
+.pact-cb{padding:.62rem .75rem;border-radius:var(--rad-sub,12px);border:1px solid color-mix(in srgb,var(--bad) 48%,var(--line));border-left:3.5px solid var(--bad);background:linear-gradient(135deg,color-mix(in srgb,var(--bad) 12%,var(--sub)),var(--sub));display:grid;gap:.22rem}
+.pact-cb-lbl{font-size:.63rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--bad)}
+.pact-cb-txt{font-size:.8rem;font-weight:600;line-height:1.35;color:var(--txt)}
+.pact-cb-sub{font-size:.72rem;color:var(--mut);line-height:1.3}
+.pact-cover{width:100%;max-height:175px;object-fit:cover;border-radius:12px;border:1px solid var(--line);display:block}
+.pact-block{padding:.72rem .82rem;border-radius:12px;border:1px solid var(--line);background:color-mix(in srgb,var(--sub) 92%,var(--bg));display:grid;gap:.2rem}
+.pact-lbl{font-size:.64rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--acct)}
+.tm-anchor{font-size:.74rem;color:var(--mut);font-style:italic;border-left:2px solid color-mix(in srgb,var(--acc) 55%,var(--line));padding-left:.5rem;line-height:1.3;margin-top:.15rem}
+@media(max-width:640px){
+ .cmd-strip{padding:.44rem .58rem}
+ .cmd-line{font-size:.78rem}
+}
 </style>
 </head>
 <body>
@@ -592,6 +650,53 @@ const WORKSPACE_PRESETS = [
   { id: 'uni', name: 'College / University', desc: 'Core / Electives · 9–12 PM · 40/50/75%', cfg: { title: 'SEMESTER TRACKER', badge: 'UNI', pill: 'SEM 1', group1: 'Core Papers', group2: 'Electives / Labs', groupOther: 'Other & Projects', examStart: 9, examEnd: 12, examLabel: 'Exam Slot', passPct: 40, aggPct: 50, exemptPct: 75, showSim: true, simIncludeCustom: true } },
   { id: 'general', name: 'Universal Study Hub', desc: 'Primary / Secondary · No exam simulator', cfg: { title: 'STUDY HUB', badge: 'ST', pill: '', group1: 'Primary Focus', group2: 'Secondary Track', groupOther: 'Misc & Research', examStart: null, examEnd: null, examLabel: 'Peak Slot', passPct: 40, aggPct: 50, exemptPct: 70, showSim: false, simIncludeCustom: true } }
 ];
+const PACT_IMG_KEY = 'ca_inter_tracker_pact_img_v1';
+const PACT_DEF = () => ({
+  enabled: true,
+  collapsed: false,
+  showInTimer: true,
+  showBreaker: true,
+  why: 'Finish what I started — no half-measures.',
+  stakes: 'Every shortcut I normalize today becomes the regret I carry on result day.',
+  goal: 'Walk into the exam hall calm, prepared, and proud of the work put in.',
+  zeroHour: 'Start with 10 minutes. Momentum handles the rest.',
+  debt: 'No excuses. Clear what you owe before buying comfort.',
+  momentum: 'Quiet work compounds. Protect the streak.',
+  finalStretch: 'Final stretch. Every single hour moves the needle.'
+});
+function pactCfg(st) {
+  st = st || (stateReady && state && state.settings) || {};
+  const d = PACT_DEF(), p = (st.pact && typeof st.pact === 'object' && !Array.isArray(st.pact)) ? st.pact : {};
+  const str = (k, maxL) => (typeof p[k] === 'string' && p[k].trim()) ? p[k].trim().slice(0, maxL) : d[k];
+  return {
+    enabled: typeof p.enabled === 'boolean' ? p.enabled : d.enabled,
+    collapsed: typeof p.collapsed === 'boolean' ? p.collapsed : d.collapsed,
+    showInTimer: typeof p.showInTimer === 'boolean' ? p.showInTimer : d.showInTimer,
+    showBreaker: typeof p.showBreaker === 'boolean' ? p.showBreaker : d.showBreaker,
+    why: str('why', 240),
+    stakes: str('stakes', 240),
+    goal: str('goal', 200),
+    zeroHour: str('zeroHour', 160),
+    debt: str('debt', 160),
+    momentum: str('momentum', 160),
+    finalStretch: str('finalStretch', 160)
+  };
+}
+function loadPactImg() {
+  try {
+    const v = localStorage.getItem(PACT_IMG_KEY);
+    return (typeof v === 'string' && /^data:image\/(jpeg|webp|png);base64,/.test(v) && v.length < 450000) ? v : '';
+  } catch (_) { return ''; }
+}
+function savePactImg(dataUrl) {
+  try {
+    if (!dataUrl) { localStorage.removeItem(PACT_IMG_KEY); return null; }
+    localStorage.setItem(PACT_IMG_KEY, dataUrl);
+    return null;
+  } catch (_) {
+    return 'Browser storage is full — could not save cover image. Your text Pact is still safe.';
+  }
+}
 const AUDIT_TAGS = [
   ['medical', 'Sick / Health'],
   ['emergency', 'Family / Emergency'],
@@ -880,7 +985,8 @@ const ICO_PATHS = {
   listCheck: [['path', { d: 'm3 17 2 2 4-4' }], ['path', { d: 'm3 7 2 2 4-4' }], ['path', { d: 'M13 6h8' }], ['path', { d: 'M13 12h8' }], ['path', { d: 'M13 18h8' }]],
   arrowRight: [['path', { d: 'M5 12h14' }], ['path', { d: 'm12 5 7 7-7 7' }]],
   more: [['circle', { cx: 12, cy: 12, r: 1.4 }], ['circle', { cx: 19, cy: 12, r: 1.4 }], ['circle', { cx: 5, cy: 12, r: 1.4 }]],
-  plus: [['path', { d: 'M12 5v14' }], ['path', { d: 'M5 12h14' }]]
+  plus: [['path', { d: 'M12 5v14' }], ['path', { d: 'M5 12h14' }]],
+  download: [['path', { d: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4' }], ['polyline', { points: '7 10 12 15 17 10' }], ['line', { x1: 12, x2: 12, y1: 15, y2: 3 }]]
 };
 function ico(name, size = 15, cls = '') {
   const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
@@ -930,7 +1036,7 @@ function setSS(s, detail = '') {
   if (ok) warn(); // a successful save clears obsolete warnings
 }
 function warn(msg) { $('#warn').replaceChildren(msg ? h('div', { class: 'p-3 rounded-xl text-sm', style: 'background:var(--badbg);border:1px solid var(--badb);color:var(--badt)', role: 'alert', text: msg }) : ''); }
-const blank = () => ({ schemaVersion: SCHEMA, chapters: [], logs: [], mocks: [], settings: { dailyTarget: null, lastExport: null, examDate: null, weeklyTarget: null, showUpFloor: null, recMin: 300, recDays: 3, recCap: 3, saverBank: 0, saverProg: [], saverCounted: [], repairedDays: [], targetHistory: [], dayTargets: {}, blBase: 1.25, blStep: 0.25, blCap: 2.0, blDays: 7, blRound: 5, blStart: null, forgivenDays: [], customPhases: [], customSubjects: [], subjOverrides: {}, brand: BRAND_DEF(), auditLog: [], unlockedTrophies: {}, missionAwards: {}, todos: [], ttTemplates: [], ttDays: {} }, trash: [], groups: [] });
+const blank = () => ({ schemaVersion: SCHEMA, chapters: [], logs: [], mocks: [], settings: { dailyTarget: null, lastExport: null, examDate: null, weeklyTarget: null, showUpFloor: null, recMin: 300, recDays: 3, recCap: 3, saverBank: 0, saverProg: [], saverCounted: [], repairedDays: [], targetHistory: [], dayTargets: {}, blBase: 1.25, blStep: 0.25, blCap: 2.0, blDays: 7, blRound: 5, blStart: null, forgivenDays: [], customPhases: [], customSubjects: [], subjOverrides: {}, brand: BRAND_DEF(), pact: PACT_DEF(), auditLog: [], unlockedTrophies: {}, missionAwards: {}, todos: [], ttTemplates: [], ttDays: {} }, trash: [], groups: [] });
 function persist(d) { // returns error text or null; never claims success on failure
   try { localStorage.setItem(KEY, JSON.stringify(d)); setSS('saved'); updateBin(d); if (typeof csMarkDirty === 'function') csMarkDirty(false); return null; }
   catch (e) {
@@ -1346,6 +1452,7 @@ function validate(d, opt = {}) { // returns an error string, or null when valid
       }
     }
     if (d.settings.brand != null && (typeof d.settings.brand !== 'object' || Array.isArray(d.settings.brand))) return 'Invalid workspace branding.';
+    if (d.settings.pact != null && (typeof d.settings.pact !== 'object' || Array.isArray(d.settings.pact))) return 'Invalid pact settings.';
     if (d.settings.auditLog != null) {
       if (!Array.isArray(d.settings.auditLog) || d.settings.auditLog.length > 500) return 'Invalid accountability audit log.';
       for (const a of d.settings.auditLog) {
@@ -2011,44 +2118,135 @@ function scheduledTargetNoOverride(ds, st) {
   }
   return c.dailyTarget || 0;
 }
-function computeAuditSummary(S, st) {
+function auditEntryPenalty(a) {
+  if (!a || a.reclaimed) return 0;
+  if (a.kind === 'shift_start') return 2;
+  if (a.kind === 'cut_week') {
+    const bm = Math.max(0, a.deltaMin || 0);
+    return bm > 0 ? Math.min(10, Math.max(1, Math.round((bm / 60) * 10) / 10)) : 0;
+  }
+  const bm = a.kind === 'forgive'
+    ? ((a.baseMin && a.baseMin > 0) ? a.baseMin : Math.round((a.deltaMin || 0) / Math.max(1, a.mult || 1)))
+    : Math.max(0, a.deltaMin || 0);
+  const tag = a.tag || 'slacked';
+  const rate = tag === 'slacked' ? 5 : (tag === 'medical' || tag === 'emergency') ? 1 : 2.5;
+  const cap = tag === 'slacked' ? 25 : (tag === 'medical' || tag === 'emergency') ? 10 : 20;
+  const minP = tag === 'slacked' ? 2 : 1;
+  if (bm <= 0) return tag === 'slacked' ? 2 : 0;
+  return Math.min(cap, Math.max(minP, Math.round((bm / 60) * rate * 10) / 10));
+}
+function computeAuditSummary(S, st, untilDate) {
   S = S || stats(); st = st || (stateReady && state && state.settings) || {};
-  const cfg = motCfg(st), rawLog = Array.isArray(st.auditLog) ? st.auditLog : [];
-  const entries = rawLog.map(a => ({ ...a, retro: false }));
+  const cfg = motCfg(st), rawLog = Array.isArray(st.auditLog) ? st.auditLog : [], capDate = untilDate || today();
+  const entries = rawLog.filter(a => !a.date || a.date <= capDate).map(a => ({ ...a, retro: false }));
   const loggedForgive = new Set(entries.filter(a => a.kind === 'forgive' && !a.reclaimed).map(a => a.date));
   const loggedCutDay = new Set(entries.filter(a => a.kind === 'cut_day' && !a.reclaimed).map(a => a.date));
 
   for (const ds of cfg.forgivenDays) {
-    if (loggedForgive.has(ds)) continue;
+    if (ds > capDate || loggedForgive.has(ds)) continue;
     const tg = targetForDate(ds, st) || 0, studied = S.date.get(ds) || 0;
     const sf = Math.max(0, tg - studied), due = Math.round(sf * cfg.blBase);
     entries.push({ id: 'retro_fg_' + ds, at: ds + 'T23:59:00.000Z', date: ds, kind: 'forgive', deltaMin: due, baseMin: Math.round(sf), mult: cfg.blBase, tag: 'schedule', reason: 'Forgiven earlier (pre-v12)', reclaimed: false, retro: true });
   }
   for (const [ds, ovMin] of Object.entries(cfg.dayTargets)) {
-    if (loggedCutDay.has(ds)) continue;
+    if (ds > capDate || loggedCutDay.has(ds)) continue;
     const base = scheduledTargetNoOverride(ds, st);
     if (base > 0 && ovMin < base) {
       entries.push({ id: 'retro_cut_' + ds, at: ds + 'T12:00:00.000Z', date: ds, kind: 'cut_day', fromMin: base, toMin: ovMin, deltaMin: base - ovMin, tag: 'schedule', reason: ovMin === 0 ? 'Marked Rest Day earlier' : 'Lowered target earlier', reclaimed: false, retro: true });
     }
   }
+  for (const a of entries) a.pts = auditEntryPenalty(a);
   entries.sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.at || '').localeCompare(a.at || ''));
 
-  let totalForgivenMin = 0, totalCutMin = 0, weightedPenaltyMin = 0, slackedCount = 0, reclaimedCount = 0, activeCount = 0;
+  let totalForgivenMin = 0, totalCutMin = 0, slackedCount = 0, reclaimedCount = 0, activeCount = 0;
+  const activeByDate = new Map();
   for (const a of entries) {
     if (a.reclaimed) { reclaimedCount++; continue; }
     activeCount++;
-    const mins = a.kind === 'cut_week' ? Math.round((a.deltaMin || 0) * 0.5) : (a.deltaMin || 0);
     if (a.kind === 'forgive') totalForgivenMin += (a.deltaMin || 0);
     else if (a.kind === 'cut_day' || a.kind === 'cut_week') totalCutMin += (a.deltaMin || 0);
-    const w = a.tag === 'slacked' ? 1.5 : (a.tag === 'medical' || a.tag === 'emergency') ? 0.45 : 0.85;
-    weightedPenaltyMin += mins * w;
     if (a.tag === 'slacked') slackedCount++;
+    if (isDate(a.date)) {
+      if (!activeByDate.has(a.date)) activeByDate.set(a.date, []);
+      activeByDate.get(a.date).push(a);
+    }
   }
-  const studiedMin = Math.max(0, S.total || 0);
-  const integrityPct = (studiedMin + weightedPenaltyMin) > 0
-    ? Math.max(0, Math.min(100, Math.round(studiedMin / (studiedMin + weightedPenaltyMin) * 100)))
-    : 100;
-  return { entries, totalForgivenMin, totalCutMin, totalWaivedMin: totalForgivenMin + totalCutMin, slackedCount, reclaimedCount, activeCount, integrityPct };
+
+  // Chronological Earned-Redemption Replay (starts at 100, clamped 0..100)
+  const bl = computeBacklog(S, st);
+  const repairedByClearDate = new Map();
+  for (const b of bl.cleared) {
+    if (b.shortfallMin >= 30 && b.clearedOn && b.clearedOn <= capDate) {
+      if (!repairedByClearDate.has(b.clearedOn)) repairedByClearDate.set(b.clearedOn, []);
+      repairedByClearDate.get(b.clearedOn).push(b);
+    }
+  }
+  let startD = '';
+  for (const d of S.date.keys()) if (d <= capDate && (!startD || d < startD)) startD = d;
+  for (const d of activeByDate.keys()) if (d <= capDate && (!startD || d < startD)) startD = d;
+  for (const d of repairedByClearDate.keys()) if (d <= capDate && (!startD || d < startD)) startD = d;
+
+  let score = 100, cleanDays = 0, bestCleanDays = 0, consecClean = 0;
+  let totalPenaltyPts = 0, recoveredPts = 0, cleanWeekBonuses = 0, debtRepaidBonuses = 0, cleanTargetDays = 0;
+  let lastShortcutDate = '';
+
+  if (startD && startD <= capDate) {
+    for (let ds = startD; ds <= capDate; ds = addDays(ds, 1)) {
+      const dayAud = activeByDate.get(ds) || [];
+      const dayPenAud = dayAud.filter(a => a.kind === 'forgive' || a.kind === 'cut_day');
+      const wkAud = dayAud.filter(a => a.kind === 'cut_week' || a.kind === 'shift_start');
+
+      if (dayPenAud.length || wkAud.length) {
+        const dayCap = dayPenAud.some(a => a.tag === 'slacked') ? 25 : dayPenAud.some(a => a.tag === 'schedule') ? 20 : 10;
+        const dayPen = Math.min(dayCap, dayPenAud.reduce((acc, a) => acc + (a.pts || 0), 0));
+        const wkPen = wkAud.reduce((acc, a) => acc + (a.pts || 0), 0);
+        const drop = Math.round((dayPen + wkPen) * 10) / 10;
+        if (drop > 0) {
+          score = Math.max(0, Math.round((score - drop) * 10) / 10);
+          totalPenaltyPts = Math.round((totalPenaltyPts + drop) * 10) / 10;
+        }
+        // Only Slacked & Classes/Clash cuts reset Clean Days; Sick/Emergency pauses it
+        if (dayPenAud.some(a => a.tag !== 'medical' && a.tag !== 'emergency')) {
+          cleanDays = 0; consecClean = 0; lastShortcutDate = ds;
+        }
+      }
+
+      // Earned Recovery 1: Clean Target-Hit Day (+1 pt) & 7-Day Clean Streak Bonus (+3 pts)
+      const tg = targetForDate(ds, st), baseTg = scheduledTargetNoOverride(ds, st), studied = S.date.get(ds) || 0;
+      const wasLowered = (baseTg > 0 && tg !== null && tg < baseTg) || dayPenAud.length > 0;
+      if (!wasLowered && tg && tg > 0 && metMin(studied, tg)) {
+        cleanTargetDays++;
+        cleanDays++; consecClean++;
+        if (cleanDays > bestCleanDays) bestCleanDays = cleanDays;
+        const g1 = Math.min(100 - score, 1);
+        if (g1 > 0) { score = Math.round((score + g1) * 10) / 10; recoveredPts = Math.round((recoveredPts + g1) * 10) / 10; }
+        if (consecClean % 7 === 0) {
+          cleanWeekBonuses++;
+          const g3 = Math.min(100 - score, 3);
+          if (g3 > 0) { score = Math.round((score + g3) * 10) / 10; recoveredPts = Math.round((recoveredPts + g3) * 10) / 10; }
+        }
+      } else if (ds < capDate && tg && tg > 0 && !metMin(studied, tg) && !dayPenAud.length) {
+        // Missed target without forgiving: breaks 7-day spotless streak, but does NOT reset Clean Days Since Last Shortcut
+        consecClean = 0;
+      }
+
+      // Earned Recovery 2: Fighting Backlog Debt to Auto-Repair (>=30m shortfall -> +2 pts)
+      const reps = repairedByClearDate.get(ds) || [];
+      for (let i = 0; i < reps.length; i++) {
+        debtRepaidBonuses++;
+        const g2 = Math.min(100 - score, 2);
+        if (g2 > 0) { score = Math.round((score + g2) * 10) / 10; recoveredPts = Math.round((recoveredPts + g2) * 10) / 10; }
+      }
+    }
+  }
+
+  const integrityPct = Math.max(0, Math.min(100, Math.round(score)));
+  return {
+    entries, totalForgivenMin, totalCutMin, totalWaivedMin: totalForgivenMin + totalCutMin,
+    slackedCount, reclaimedCount, activeCount, integrityPct,
+    cleanDays, bestCleanDays, consecClean, cleanTargetDays,
+    totalPenaltyPts, recoveredPts, cleanWeekBonuses, debtRepaidBonuses, lastShortcutDate
+  };
 }
 function forgiveDebtModal(ds) {
   const S = stats(), bl = computeBacklog(S), debt = bl.byDate.get(ds);
@@ -2057,19 +2255,31 @@ function forgiveDebtModal(ds) {
   const mult = debt ? debt.mult : motCfg().blBase;
   let tag = 'slacked';
   const noteInp = h('input', { class: 'inp', maxlength: 160, placeholder: 'Be honest with yourself (e.g. Had fever / Wasted evening scrolling)…', 'aria-label': 'Honest reason' });
+  const impactEl = h('span', { class: 'font-bold num' });
   const tagBtns = AUDIT_TAGS.map(([k, lbl]) => {
     const b = h('button', { type: 'button', class: 'btn s', text: lbl, onclick: () => { tag = k; paintTags(); } });
     return [k, b];
   });
-  const paintTags = () => tagBtns.forEach(([k, b]) => {
-    b.style.cssText = tag === k ? (k === 'slacked' ? 'border-color:var(--bad);background:var(--badbg);color:var(--badt)' : 'border-color:var(--acc);background:var(--accs)') : '';
-  });
+  const paintTags = () => {
+    tagBtns.forEach(([k, b]) => {
+      b.style.cssText = tag === k ? (k === 'slacked' ? 'border-color:var(--bad);background:var(--badbg);color:var(--badt)' : 'border-color:var(--acc);background:var(--accs)') : '';
+    });
+    const estPts = auditEntryPenalty({ kind: 'forgive', baseMin, deltaMin: remMin, mult, tag, reclaimed: false });
+    const resetTxt = (tag === 'medical' || tag === 'emergency') ? ' · Clean Days paused' : ' · resets Clean Days to 0';
+    impactEl.style.color = tag === 'slacked' ? 'var(--bad)' : 'var(--warn)';
+    impactEl.textContent = '−' + estPts + ' Integrity pts' + resetTxt;
+  };
   paintTags();
   modal('Forgive debt · ' + fmtDate(ds).replace(/^\w+, /, ''), h('div', { class: 'grid gap-3 text-xs' },
-    h('div', { class: 'sub flex flex-wrap items-center justify-between gap-2' },
-      h('span', { class: 'mut', text: 'Debt being waived (' + mult + '× on ' + fmtH(baseMin) + ' missed):' }),
-      h('span', { class: 'font-bold num', style: 'color:var(--bad)', text: fmtH(remMin) })),
-    h('p', { class: 'mut', text: 'This day stays honestly un-repaired on your calendar, and this waiver is recorded permanently in your Integrity Audit Log (reclaiming it later restores your score).' }),
+    h('div', { class: 'sub grid gap-1' },
+      h('div', { class: 'flex flex-wrap items-center justify-between gap-2' },
+        h('span', { class: 'mut', text: 'Debt being waived (' + mult + '× on ' + fmtH(baseMin) + ' missed):' }),
+        h('span', { class: 'font-bold num', style: 'color:var(--bad)', text: fmtH(remMin) })),
+      h('div', { class: 'flex flex-wrap items-center justify-between gap-2' },
+        h('span', { class: 'mut', text: 'Estimated Integrity impact:' }),
+        impactEl)),
+    pactBreakerBox('forgive'),
+    h('p', { class: 'mut', text: 'This day stays honestly un-repaired on your calendar, and this waiver is recorded permanently in your Integrity Audit Log. Fighting the debt with overtime instead earns +2 Integrity pts.' }),
     h('div', { class: 'grid gap-1.5' },
       h('span', { class: 'font-semibold mut', text: 'WHY ARE YOU FORGIVING THIS?' }),
       h('div', { class: 'flex flex-wrap gap-1.5' }, tagBtns.map(([, b]) => b))),
@@ -2084,7 +2294,7 @@ function forgiveDebtModal(ds) {
 function auditCard() {
   const S = stats(), aud = computeAuditSummary(S);
   const tone = aud.integrityPct >= 90 ? 'good' : aud.integrityPct >= 75 ? 'warn' : 'bad';
-  const verdict = aud.integrityPct >= 95 ? 'Iron Integrity' : aud.integrityPct >= 85 ? 'Solid Discipline' : aud.integrityPct >= 70 ? 'Slipping — Watch Cuts' : 'Cutting Corners';
+  const verdict = aud.integrityPct >= 95 ? 'Iron Integrity' : aud.integrityPct >= 85 ? 'Solid Discipline' : aud.integrityPct >= 70 ? 'Slipping — Earn It Back' : 'Cutting Corners';
   const kpi = (t, v, s2, col) => h('div', { class: 'sub' },
     h('div', { class: 'text-xs mut', text: t }),
     h('div', { class: 'text-lg font-bold num mt-0.5', style: col ? 'color:' + col : '', text: v }),
@@ -2095,14 +2305,14 @@ function auditCard() {
     h('div', { class: 'flex flex-wrap items-center justify-between gap-2' },
       h('div', {},
         h('h2', { class: 'font-semibold ico-row' }, h('span', { style: 'color:' + (tone === 'good' ? 'var(--good)' : tone === 'warn' ? 'var(--warn)' : 'var(--bad)') }, ico('shield', 17)), h('span', { text: 'Accountability & Integrity Audit Ledger' })),
-        h('p', { class: 'text-xs mut mt-0.5', text: 'Permanent honesty log of every forgiven backlog debt, single-day target cut, and weekly schedule reduction.' })),
+        h('p', { class: 'text-xs mut mt-0.5', text: 'Earned-redemption score (0–100): drops on cuts/waivers (−5/h Slacked · −2.5/h Clash · −1/h Sick) and recovers via clean target days (+1), spotless weeks (+3 bonus), or paying off debt (+2).' })),
       anBadge(aud.integrityPct + '% · ' + verdict, tone)),
     bar(aud.integrityPct, tone === 'good' ? 'var(--good)' : tone === 'warn' ? 'var(--warn)' : 'var(--bad)', 'Integrity score'),
     h('div', { class: 'grid grid-cols-2 lg:grid-cols-4 gap-2.5' },
-      kpi('Integrity score', aud.integrityPct + '%', aud.reclaimedCount ? aud.reclaimedCount + ' reclaimed ✓' : 'No shortcuts = 100%', tone === 'good' ? 'var(--good)' : tone === 'warn' ? 'var(--warn)' : 'var(--bad)'),
-      kpi('Debt forgiven', aud.totalForgivenMin ? fmtH(aud.totalForgivenMin) : '0m', aud.entries.filter(e => e.kind === 'forgive' && !e.reclaimed).length + ' day(s) waived', aud.totalForgivenMin ? 'var(--bad)' : 'var(--good)'),
-      kpi('Targets reduced', aud.totalCutMin ? fmtH(aud.totalCutMin) : '0m', aud.entries.filter(e => (e.kind === 'cut_day' || e.kind === 'cut_week') && !e.reclaimed).length + ' cut(s) logged', aud.totalCutMin ? 'var(--warn)' : 'var(--good)'),
-      kpi('“Slacked” flags', String(aud.slackedCount), 'No-excuse waivers', aud.slackedCount ? 'var(--bad)' : 'var(--good)')),
+      kpi('Integrity score', aud.integrityPct + '%', aud.recoveredPts > 0 ? '+' + aud.recoveredPts + ' pts earned back' : aud.reclaimedCount ? aud.reclaimedCount + ' reclaimed ✓' : 'No shortcuts = 100%', tone === 'good' ? 'var(--good)' : tone === 'warn' ? 'var(--warn)' : 'var(--bad)'),
+      kpi('Clean days streak', aud.cleanDays + 'd', 'Best: ' + aud.bestCleanDays + 'd · no cuts/waivers', aud.cleanDays >= 7 ? 'var(--good)' : aud.cleanDays > 0 ? 'var(--acct)' : 'var(--mut)'),
+      kpi('All-time waived/cut', aud.totalWaivedMin ? fmtH(aud.totalWaivedMin) : '0m', (aud.totalForgivenMin ? fmtH(aud.totalForgivenMin) + ' debt' : '0m debt') + ' · ' + (aud.totalCutMin ? fmtH(aud.totalCutMin) + ' cuts' : '0m cuts'), aud.totalWaivedMin ? 'var(--warn)' : 'var(--good)'),
+      kpi('“Slacked” flags', String(aud.slackedCount), aud.debtRepaidBonuses ? aud.debtRepaidBonuses + ' debt(s) fought & won' : 'No-excuse shortcuts', aud.slackedCount ? 'var(--bad)' : 'var(--good)')),
     shown.length ? h('div', { class: 'grid gap-2' }, shown.map(a => {
       const cls = 'aud-row' + (a.reclaimed ? ' recl' : a.tag === 'slacked' ? ' slack' : '');
       const title = a.kind === 'forgive'
@@ -2118,11 +2328,219 @@ function auditCard() {
           h('div', { class: 'flex flex-wrap items-center gap-1.5 min-w-0' },
             h('span', { class: 'font-semibold num', text: fmtDate(a.date).replace(/^\w+, /, '') }),
             anBadge(AUDIT_TAG_MAP[a.tag] || 'Logged', a.reclaimed ? 'good' : a.tag === 'slacked' ? 'bad' : 'warn'),
-            a.reclaimed ? anBadge('Reclaimed ✓', 'good') : null),
+            !a.reclaimed && a.pts > 0 ? anBadge('−' + a.pts + ' pts', a.tag === 'slacked' ? 'bad' : 'warn') : null,
+            a.reclaimed ? anBadge('Reclaimed · Refunded ✓', 'good') : null),
           canOwn ? btn('Own it (Restore debt)', 'blunforgive', a.date, 'p', 'Restore forgiven debt on ' + fmtDate(a.date)) : null),
         h('div', { class: 'text-sm font-medium num', text: title }),
         a.reason ? h('div', { class: 'text-xs mut break-words', text: '“' + a.reason + '”' }) : null);
     })) : h('div', { class: 'sub text-xs mut', text: 'Clean slate! Zero forgiven debts and zero target reductions recorded so far — keep your 100% Integrity Streak alive.' }));
+}
+
+
+/* ===== v12.3 State-Reactive Command Strip, Pact Modal & Shortcut Circuit Breaker ===== */
+function savePactSettings(patch) {
+  return commit(d => {
+    const cur = pactCfg(d.settings), next = { ...cur, ...patch };
+    const cleanField = (v, fb, maxL) => (typeof v === 'string' && clean(v)) ? clean(v).slice(0, maxL) : fb;
+    const def = PACT_DEF();
+    d.settings.pact = {
+      enabled: !!next.enabled,
+      collapsed: !!next.collapsed,
+      showInTimer: !!next.showInTimer,
+      showBreaker: !!next.showBreaker,
+      why: cleanField(next.why, def.why, 240),
+      stakes: cleanField(next.stakes, def.stakes, 240),
+      goal: cleanField(next.goal, def.goal, 200),
+      zeroHour: cleanField(next.zeroHour, def.zeroHour, 160),
+      debt: cleanField(next.debt, def.debt, 160),
+      momentum: cleanField(next.momentum, def.momentum, 160),
+      finalStretch: cleanField(next.finalStretch, def.finalStretch, 160)
+    };
+  });
+}
+function computePactState(S) {
+  S = S || stats();
+  const p = pactCfg(), tStr = today(), todayMin = S.date.get(tStr) || 0, todayTg = targetForDate(tStr);
+  const bl = computeBacklog(S), aud = computeAuditSummary(S), st = streakInfo(S, true);
+  const ex = state.settings && isDate(state.settings.examDate) ? state.settings.examDate : null;
+  const daysLeft = ex ? (dayNum(ex) - dayNum(tStr)) : null;
+
+  // Priority 1: Final Stretch (<= 60 days to exam)
+  if (daysLeft !== null && daysLeft >= 0 && daysLeft <= 60) {
+    const coreCh = state.chapters.filter(c => !c.archived && (SUBJ.get(c.subjectId) || {}).core);
+    const untouched = coreCh.filter(c => chapMsDone(c) === 0).length;
+    const meta = (daysLeft === 0 ? 'Exam day' : daysLeft + 'd left') + (untouched ? ' · ' + untouched + ' ch untouched' : coreCh.length ? ' · all chapters started' : '') + (bl.active.length ? ' · ' + fmtH(bl.totalRemSec / 60) + ' debt' : '');
+    return { key: 'finalStretch', cls: 'st-final', kicker: 'FINAL STRETCH', line: p.finalStretch, meta, p, todayMin, todayTg, bl, aud, st, daysLeft };
+  }
+  // Priority 2: Debt / Slipping (active backlog or Integrity < 90%)
+  if (bl.active.length > 0 || aud.integrityPct < 90) {
+    const bits = [bl.active.length ? 'Backlog ' + fmtH(bl.totalRemSec / 60) : null, 'Integrity ' + aud.integrityPct + '%', todayTg && todayTg > 0 ? fmtH(todayMin) + ' / ' + fmtH(todayTg) + ' today' : null].filter(Boolean);
+    return { key: 'debt', cls: 'st-debt', kicker: bl.active.length ? 'DEBT ACTIVE' : 'REBUILD INTEGRITY', line: p.debt, meta: bits.join(' · '), p, todayMin, todayTg, bl, aud, st, daysLeft };
+  }
+  // Priority 3: Zero-Hour (0m logged today while a target is waiting)
+  if (Math.round(todayMin * 60) === 0 && todayTg && todayTg > 0) {
+    return { key: 'zeroHour', cls: 'st-zero', kicker: 'ZERO LOGGED TODAY', line: p.zeroHour, meta: '0m logged · ' + fmtH(todayTg) + ' target waiting', p, todayMin, todayTg, bl, aud, st, daysLeft };
+  }
+  // Priority 4: Momentum (today's target hit OR 7+ clean days OR 7+ streak)
+  if ((todayTg && todayTg > 0 && metMin(todayMin, todayTg)) || aud.cleanDays >= 7 || st.cur >= 7) {
+    const bits = [todayTg && metMin(todayMin, todayTg) ? 'Target hit (' + fmtH(todayMin) + ')' : (todayMin > 0 ? fmtH(todayMin) + ' today' : null), aud.cleanDays >= 3 ? aud.cleanDays + 'd clean' : (st.cur > 0 ? st.cur + 'd streak' : null)].filter(Boolean);
+    return { key: 'momentum', cls: 'st-good', kicker: 'MOMENTUM', line: p.momentum, meta: bits.join(' · ') || 'Steady pace', p, todayMin, todayTg, bl, aud, st, daysLeft };
+  }
+  // Default: Steady / In Motion
+  const sMeta = todayMin > 0 ? (fmtH(todayMin) + (todayTg && todayTg > 0 ? ' / ' + fmtH(todayTg) + ' today' : ' today')) : (todayTg === 0 ? 'Planned Rest Day' : 'Ready when you are');
+  return { key: 'steady', cls: 'st-steady', kicker: 'THE PACT', line: p.momentum, meta: sMeta + (aud.cleanDays > 0 ? ' · ' + aud.cleanDays + 'd clean' : ''), p, todayMin, todayTg, bl, aud, st, daysLeft };
+}
+function commandStripEl(S) {
+  const p = pactCfg();
+  if (!p.enabled) return null;
+  const st = computePactState(S);
+  if (p.collapsed) {
+    return h('div', { class: 'cmd-strip min ' + st.cls, role: 'region', 'aria-label': 'Pact command strip' },
+      h('button', { type: 'button', class: 'cmd-main', 'data-act': 'pactopen', title: 'Open The Pact' },
+        h('div', { class: 'cmd-head' },
+          h('span', { class: 'cmd-dot', 'aria-hidden': 'true' }),
+          h('span', { text: st.kicker }),
+          h('span', { class: 'cmd-meta num', text: '· ' + st.meta }))),
+      h('div', { class: 'cmd-acts' },
+        h('button', { type: 'button', class: 'btn s', style: 'min-height:28px;padding:.15rem .45rem;font-size:.72rem', 'data-act': 'pacttoggle', title: 'Expand command strip', 'aria-label': 'Expand command strip', text: '▼' })));
+  }
+  return h('div', { class: 'cmd-strip ' + st.cls, role: 'region', 'aria-label': 'Pact command strip' },
+    h('button', { type: 'button', class: 'cmd-main', 'data-act': 'pactopen', title: 'Tap to open or edit The Pact' },
+      h('div', { class: 'cmd-head' },
+        h('span', { class: 'cmd-dot', 'aria-hidden': 'true' }),
+        h('span', { text: st.kicker }),
+        h('span', { class: 'cmd-meta num', text: '· ' + st.meta })),
+      h('div', { class: 'cmd-line', text: st.line })),
+    h('div', { class: 'cmd-acts' },
+      h('button', { type: 'button', class: 'btn s', style: 'min-height:28px;padding:.15rem .45rem;font-size:.72rem', 'data-act': 'pactopen', title: 'View or edit The Pact', text: 'Pact' }),
+      h('button', { type: 'button', class: 'btn s', style: 'min-height:28px;padding:.15rem .42rem;font-size:.72rem', 'data-act': 'pacttoggle', title: 'Collapse strip', 'aria-label': 'Collapse command strip', text: '▲' })));
+}
+function pactBreakerBox(kind) {
+  const p = pactCfg();
+  if (!p.showBreaker) return null;
+  const lead = kind === 'cut' ? p.debt : p.stakes;
+  const sub = kind === 'cut' ? p.stakes : p.why;
+  return h('div', { class: 'pact-cb', role: 'note' },
+    h('div', { class: 'pact-cb-lbl', text: 'YOUR PACT · WRITTEN ON A DISCIPLINED DAY' }),
+    h('div', { class: 'pact-cb-txt', text: '“' + lead + '”' }),
+    sub && sub !== lead ? h('div', { class: 'pact-cb-sub', text: sub }) : null);
+}
+function compressCoverImage(file, onDone) {
+  const reader = new FileReader();
+  reader.onerror = () => onDone('Could not read that image file.');
+  reader.onload = () => {
+    const img = new Image();
+    img.onerror = () => onDone('Unsupported image format.');
+    img.onload = () => {
+      try {
+        const maxW = 900, maxH = 420;
+        let w = img.width, h0 = img.height;
+        const sc = Math.min(1, maxW / Math.max(1, w), maxH / Math.max(1, h0));
+        w = Math.max(1, Math.round(w * sc)); h0 = Math.max(1, Math.round(h0 * sc));
+        const cv = document.createElement('canvas'); cv.width = w; cv.height = h0;
+        const ctx = cv.getContext('2d');
+        ctx.drawImage(img, 0, 0, w, h0);
+        let url = cv.toDataURL('image/jpeg', 0.78);
+        if (url.length > 380000) url = cv.toDataURL('image/jpeg', 0.6);
+        onDone(null, url);
+      } catch (_) { onDone('Could not process that image.'); }
+    };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+}
+function pactModal(editMode = false) {
+  const S = stats(), st = computePactState(S), p = st.p, imgUrl = loadPactImg();
+  if (!editMode) {
+    const metaBadges = h('div', { class: 'flex flex-wrap gap-1.5' },
+      anBadge(st.kicker, st.cls === 'st-debt' ? 'bad' : st.cls === 'st-good' ? 'good' : st.cls === 'st-zero' || st.cls === 'st-final' ? 'warn' : 'acc'),
+      anBadge('Integrity ' + st.aud.integrityPct + '%', st.aud.integrityPct >= 90 ? 'good' : st.aud.integrityPct >= 75 ? 'warn' : 'bad'),
+      st.bl.active.length ? anBadge('Backlog ' + fmtH(st.bl.totalRemSec / 60), 'bad') : anBadge('0m Backlog', 'good'),
+      st.daysLeft !== null && st.daysLeft >= 0 ? anBadge(st.daysLeft + 'd to exam', 'mut') : null);
+    const body = h('div', { class: 'grid gap-3 text-xs' },
+      imgUrl ? h('img', { src: imgUrl, alt: 'Personal Pact visual', class: 'pact-cover' }) : null,
+      metaBadges,
+      h('div', { class: 'pact-block' }, h('span', { class: 'pact-lbl', text: 'WHY I AM DOING THIS' }), h('div', { class: 'text-sm font-medium break-words', text: p.why })),
+      h('div', { class: 'pact-block', style: 'border-left:3px solid var(--bad)' }, h('span', { class: 'pact-lbl', style: 'color:var(--bad)', text: 'IF I COAST (STAKES)' }), h('div', { class: 'text-sm font-medium break-words', text: p.stakes })),
+      h('div', { class: 'pact-block', style: 'border-left:3px solid var(--good)' }, h('span', { class: 'pact-lbl', style: 'color:var(--good)', text: 'TARGET OUTCOME' }), h('div', { class: 'text-sm font-medium break-words', text: p.goal })),
+      h('div', { class: 'sub grid gap-1.5' },
+        h('div', { class: 'font-semibold mut', text: 'ACTIVE STATE TRIGGER · ' + st.kicker }),
+        h('div', { class: 'text-sm font-semibold', text: '“' + st.line + '”' }),
+        h('div', { class: 'mut', text: 'Triggers automatically based on today’s hours, backlog, integrity & exam countdown — and flashes inside Forgive / Cut Target modals.' })));
+    modal('The Pact', body, [
+      { t: 'Edit Pact & Lines', f: () => { pactModal(true); return false; } },
+      { t: 'Back to work', c: 'p' }
+    ]);
+    return;
+  }
+
+  // Edit Mode
+  const ta = (v, maxL, ph) => { const e = h('textarea', { class: 'inp', rows: '2', maxlength: maxL, placeholder: ph, style: 'font-size:.82rem' }); e.value = v; return e; };
+  const inp = (v, maxL, ph) => h('input', { class: 'inp', maxlength: maxL, value: v, placeholder: ph, style: 'min-height:36px;padding:.25rem .55rem;font-size:.82rem' });
+  const whyEl = ta(p.why, 240, 'Why are you putting yourself through this?');
+  const stakesEl = ta(p.stakes, 240, 'What happens if you keep coasting? (Flashes on Forgive/Cut)');
+  const goalEl = inp(p.goal, 200, 'Exact target outcome');
+  const zEl = inp(p.zeroHour, 160, 'Line when 0m logged today');
+  const dEl = inp(p.debt, 160, 'Line when Backlog > 0 or Integrity < 90%');
+  const mEl = inp(p.momentum, 160, 'Line when Target hit or streak active');
+  const fEl = inp(p.finalStretch, 160, 'Line when <= 60 days to exam');
+  const enCk = h('input', { type: 'checkbox', checked: p.enabled });
+  const brCk = h('input', { type: 'checkbox', checked: p.showBreaker });
+  const tmCk = h('input', { type: 'checkbox', checked: p.showInTimer });
+
+  let stagedImg = imgUrl, imgTouched = false;
+  const imgPrevWrap = h('div', { class: 'grid gap-1.5' });
+  const fileInp = h('input', { type: 'file', accept: 'image/*', style: 'display:none' });
+  const imgMsg = h('span', { class: 'mut' });
+  const paintImg = () => {
+    imgPrevWrap.replaceChildren(
+      stagedImg ? h('img', { src: stagedImg, alt: 'Cover preview', class: 'pact-cover', style: 'max-height:110px' }) : null,
+      h('div', { class: 'flex flex-wrap items-center gap-2' },
+        h('button', { type: 'button', class: 'btn s', text: stagedImg ? 'Change cover image' : '+ Add cover image (device-local)', onclick: () => fileInp.click() }),
+        stagedImg ? h('button', { type: 'button', class: 'btn s d', text: 'Remove image', onclick: () => { stagedImg = ''; imgTouched = true; imgMsg.textContent = 'Image will be removed on save.'; paintImg(); } }) : null,
+        imgMsg));
+  };
+  fileInp.addEventListener('change', () => {
+    const f = fileInp.files && fileInp.files[0]; if (!f) return;
+    compressCoverImage(f, (e, url) => {
+      if (e) { imgMsg.textContent = e; return; }
+      stagedImg = url; imgTouched = true; imgMsg.textContent = 'Compressed (' + Math.round(url.length / 1024) + ' KB · local only, never bloats Gist).'; paintImg();
+    });
+  });
+  paintImg();
+
+  const fld = (lbl, el) => h('label', { class: 'grid gap-1' }, h('span', { class: 'mut font-medium', text: lbl }), el);
+  modal('Edit The Pact & Reactive Lines', h('div', { class: 'grid gap-2.5 text-xs' },
+    fld('Why I am doing this', whyEl),
+    fld('If I coast (Stakes — also flashes in Forgive / Cut modals)', stakesEl),
+    fld('Target outcome', goalEl),
+    h('div', { class: 'grid gap-2 pt-2', style: 'border-top:1px solid var(--line)' },
+      h('span', { class: 'font-semibold', text: 'State-Reactive Lines (auto-switch based on your behaviour)' }),
+      fld('Zero-Hour (0m logged today)', zEl),
+      fld('Debt / Slipping (Backlog active or Integrity < 90%)', dEl),
+      fld('Momentum (Target hit or 7+ clean days)', mEl),
+      fld('Final Stretch (≤ 60 days to exam)', fEl)),
+    h('div', { class: 'grid gap-1.5 pt-2', style: 'border-top:1px solid var(--line)' },
+      h('span', { class: 'font-semibold', text: 'Optional Cover Visual (stored locally on this device)' }),
+      fileInp, imgPrevWrap),
+    h('div', { class: 'grid gap-1.5 pt-2', style: 'border-top:1px solid var(--line)' },
+      h('label', { class: 'flex items-center gap-2 cursor-pointer' }, enCk, h('span', { text: 'Show slim Command Strip on Syllabus & Daily Log' })),
+      h('label', { class: 'flex items-center gap-2 cursor-pointer' }, brCk, h('span', { text: 'Flash Pact Circuit Breaker inside Forgive Debt & Cut Target modals' })),
+      h('label', { class: 'flex items-center gap-2 cursor-pointer' }, tmCk, h('span', { text: 'Show 1-line mantra anchor under Live Study Timer while ticking' })))),
+  [
+    { t: 'Cancel', f: () => { pactModal(false); return false; } },
+    { t: 'Save Pact', c: 'p', f: () => {
+      if (imgTouched) { const ie = savePactImg(stagedImg); if (ie) toast(ie, null); }
+      const e = savePactSettings({
+        enabled: enCk.checked, showBreaker: brCk.checked, showInTimer: tmCk.checked,
+        why: whyEl.value, stakes: stakesEl.value, goal: goalEl.value,
+        zeroHour: zEl.value, debt: dEl.value, momentum: mEl.value, finalStretch: fEl.value
+      });
+      if (e) { warn(e); return false; }
+      render();
+      toast('Saved The Pact (text synced via Gist).', null);
+    } }
+  ]);
 }
 
 function customPhaseModal(prefill) {
@@ -2470,6 +2888,7 @@ function dayTargetModal(ds) {
   paintCutTags();
   const cutInfo = h('div', { class: 'text-xs font-semibold', style: 'color:var(--warn)' });
   const cutBox = h('div', { class: 'sub grid gap-2 text-xs', style: 'display:none;border-color:color-mix(in srgb,var(--warn) 55%,var(--line))' },
+    pactBreakerBox('cut'),
     cutInfo,
     h('div', { class: 'flex flex-wrap gap-1.5' }, cutTagBtns.map(([, b]) => b)),
     cutNote);
@@ -2807,6 +3226,7 @@ function renderSyllabus() {
   const mbtn = h('button', { type: 'button', class: 'btn s' + (sylEdit ? ' p' : ''), 'aria-pressed': String(sylEdit), 'data-act': 'syledit', title: 'Toggle inline reorder, group & delete buttons on every card', text: sylEdit ? 'Done managing' : 'Manage' });
   const search = h('input', { id: 'chq', type: 'search', class: 'inp', style: 'min-height:40px', placeholder: 'Search chapters…', 'aria-label': 'Search chapters', value: chQ, oninput: e => { const pos = e.target.selectionStart; chQ = e.target.value; renderSyllabus(); const i = $('#chq'); if (i) { i.focus(); const p = pos == null ? chQ.length : Math.min(pos, chQ.length); i.setSelectionRange(p, p); } } });
   const root = h('div', { class: 'grid gap-4 sm:gap-6' },
+    commandStripEl(S),
     h('section', { class: 'card syl-hero p-4 grid gap-3', 'aria-label': 'Overall preparation' },
       h('div', { class: 'syl-hero-top' },
         h('div', { class: 'grid grid-cols-3 gap-3 flex-1 min-w-0' }, stat('Chapters', String(ch)), stat('Tracked', pct + '%'), stat('Studied', fmtH(S.total))),
@@ -3247,7 +3667,8 @@ function renderTimerBox() {
     h('div', { class: 'flex flex-wrap items-center justify-between gap-3' },
       h('div', { class: 'grid gap-1 min-w-0' },
         h('div', { id: 'tm-disp', class: 'tm-clock' + (tm.running ? ' run' : ''), 'aria-live': 'off', text: '00:00' }),
-        h('div', { id: 'tm-sub', class: 'text-xs mut num', text: '' })),
+        h('div', { id: 'tm-sub', class: 'text-xs mut num', text: '' }),
+        (tm.running || hasTime) && pactCfg().showInTimer ? h('div', { class: 'tm-anchor', text: '“' + computePactState().line + '”' }) : null),
       h('div', { class: 'flex flex-wrap items-center gap-2' },
         h('button', { type: 'button', class: 'btn ' + (tm.running ? '' : 'p'), 'data-act': 'tmtoggle', 'aria-label': tm.running ? 'Pause study timer' : 'Start study timer' }, ico(tm.running ? 'pause' : 'play', 15), tm.running ? 'Pause' : hasTime ? 'Resume' : 'Start'),
         h('button', { type: 'button', id: 'tm-stoplog', class: 'btn p', disabled: !hasTime, 'data-act': 'tmstoplog', 'aria-label': 'Stop timer and log session automatically' }, ico('stop', 14), tm.subjectId ? 'Stop & Log' : 'Stop & Fill'),
@@ -3801,6 +4222,8 @@ function renderDailyLogs() {
   const st = validSticky();
   mount(h('div', { class: 'grid gap-6' },
     logSubNavBar(),
+    commandStripEl(),
+    recapBannerEl(),
     h('div', { id: 'timer-box' }),
     h('section', { class: 'card p-4 sm:p-5' }, h('h2', { class: 'font-semibold mb-1', text: 'Log a study session' }), h('p', { id: 'dsum', class: 'text-sm mut mb-3', text: sumText() }), h('div', { id: 'tgt', class: 'grid gap-2 mb-3' }),
       logForm({ date: today(), subjectId: st.subjectId, chapterId: st.chapterId, focus: null }, x => submitDailyLog(x), 'Add session', true)),
@@ -5177,14 +5600,813 @@ function trophyShelfCard() {
     trophyCat === 'all' && (badges.length > shown.length || trophyAll) ? h('button', { type: 'button', class: 'btn s', text: trophyAll ? 'Show compact cabinet' : 'Show all ' + badges.length + ' trophies', 'data-act': 'trall' }) : null);
 }
 
+
+/* ===== v12.2 Escalating Study Recaps (Weekly 4-Slide · Monthly 7-Slide · Yearly & Full Journey 10-Slide + Offline PNG Poster) ===== */
+const RECAP_SEEN_KEY = 'ca_inter_tracker_recap_seen_v1';
+let rcState = { open: false, tier: 'weekly', key: '', slide: 0 };
+
+function loadRecapSeen() {
+  try { const r = JSON.parse(localStorage.getItem(RECAP_SEEN_KEY) || '{}'); return (r && typeof r === 'object' && !Array.isArray(r)) ? r : {}; }
+  catch (_) { return {}; }
+}
+function markRecapSeen(k) {
+  const seen = loadRecapSeen(); seen[k] = nowISO();
+  const ks = Object.keys(seen); if (ks.length > 60) delete seen[ks[0]];
+  try { localStorage.setItem(RECAP_SEEN_KEY, JSON.stringify(seen)); } catch (_) {}
+}
+function recapReadyPrompt() {
+  const tStr = today(), dt = new Date(+tStr.slice(0, 4), +tStr.slice(5, 7) - 1, +tStr.slice(8)), dom = dt.getDate(), dow = dt.getDay();
+  const seen = loadRecapSeen();
+  // Priority 1: Monthly Recap ready during days 1..5 if previous month has study logs
+  if (dom <= 5) {
+    const pmDt = new Date(dt.getFullYear(), dt.getMonth() - 1, 1);
+    const pmKey = pmDt.getFullYear() + '-' + pad(pmDt.getMonth() + 1);
+    const pmLogs = state.logs.filter(l => l.date.slice(0, 7) === pmKey);
+    if (pmLogs.length && !seen['monthly:' + pmKey]) {
+      const mName = pmDt.toLocaleDateString(undefined, { month: 'long', year: 'numeric' });
+      return { tier: 'monthly', key: pmKey, seenKey: 'monthly:' + pmKey, label: mName + ' Recap ready', sub: '7-slide Strategic Deep-Dive · ' + fmtH(pmLogs.reduce((a, l) => a + logMins(l), 0)) + ' studied' };
+    }
+  }
+  // Priority 2: Weekly Recap ready on Sun / Mon if last Sun–Sat week has study logs
+  if (dow === 0 || dow === 1) {
+    const prevWs = addDays(weekStartSun(tStr), -7), prevWe = addDays(prevWs, 6);
+    const pwLogs = state.logs.filter(l => l.date >= prevWs && l.date <= prevWe);
+    if (pwLogs.length && !seen['weekly:' + prevWs]) {
+      return { tier: 'weekly', key: prevWs, seenKey: 'weekly:' + prevWs, label: 'Last Week’s Recap ready', sub: '4-slide Tactical Debrief · ' + fmtH(pwLogs.reduce((a, l) => a + logMins(l), 0)) + ' studied' };
+    }
+  }
+  return null;
+}
+function recapBannerEl() {
+  const pr = recapReadyPrompt(); if (!pr) return null;
+  return h('div', { class: 'rc-banner' },
+    h('div', { class: 'flex items-center gap-2.5 min-w-0' },
+      h('span', { style: 'color:var(--warn);flex-shrink:0' }, ico('sparkles', 18)),
+      h('div', { class: 'min-w-0' },
+        h('div', { class: 'text-sm font-semibold', text: pr.label }),
+        h('div', { class: 'text-xs mut num', text: pr.sub }))),
+    h('div', { class: 'flex items-center gap-1.5 shrink-0' },
+      h('button', { type: 'button', class: 'btn s p', onclick: () => { markRecapSeen(pr.seenKey); openRecap(pr.tier, pr.key); } }, ico('play', 12), 'View Recap'),
+      h('button', { type: 'button', class: 'btn s', 'aria-label': 'Dismiss recap prompt', text: '✕', onclick: () => { markRecapSeen(pr.seenKey); render(); } })));
+}
+function recapPeriods(tier) {
+  const tStr = today();
+  if (tier === 'journey') return [{ key: 'all', label: 'Full Prep Journey (All-Time)' }];
+  if (tier === 'weekly') {
+    const curWs = weekStartSun(tStr), set = new Set([curWs]);
+    for (const l of state.logs) set.add(weekStartSun(l.date));
+    return [...set].sort((a, b) => b.localeCompare(a)).slice(0, 52).map(ws => {
+      const we = addDays(ws, 6);
+      const lbl = (ws === curWs ? 'This Week · ' : '') + fmtDate(ws).replace(/^\w+, /, '').replace(/ \d{4}$/, '') + ' – ' + fmtDate(we).replace(/^\w+, /, '');
+      return { key: ws, label: lbl };
+    });
+  }
+  if (tier === 'monthly') {
+    const curMo = tStr.slice(0, 7), set = new Set([curMo]);
+    for (const l of state.logs) set.add(l.date.slice(0, 7));
+    return [...set].sort((a, b) => b.localeCompare(a)).slice(0, 36).map(mo => {
+      const dt = new Date(+mo.slice(0, 4), +mo.slice(5, 7) - 1, 1);
+      return { key: mo, label: (mo === curMo ? 'This Month · ' : '') + dt.toLocaleDateString(undefined, { month: 'long', year: 'numeric' }) };
+    });
+  }
+  const curY = tStr.slice(0, 4), set = new Set([curY]);
+  for (const l of state.logs) set.add(l.date.slice(0, 4));
+  return [...set].sort((a, b) => b.localeCompare(a)).map(yr => ({ key: yr, label: yr + (yr === curY ? ' (So Far)' : ' Full Year') }));
+}
+function pickStudyPersona(logs, examMins, totTimedMins, avgFoc, maxUnbrkMin, activeDays, spanDays) {
+  const hMins = new Array(24).fill(0);
+  for (const l of logs) {
+    if (!logClockCheck(l).ok || !isTime(l.startTime) || !isTime(l.endTime)) continue;
+    const hr = Number(l.startTime.slice(0, 2));
+    hMins[hr] += logMins(l);
+  }
+  const morn = [4, 5, 6, 7, 8, 9, 10, 11].reduce((a, i) => a + hMins[i], 0);
+  const night = [22, 23, 0, 1, 2, 3].reduce((a, i) => a + hMins[i], 0);
+  const exPct = totTimedMins > 0 ? examMins / totTimedMins : 0;
+  const consist = spanDays > 0 ? activeDays / spanDays : 0;
+  if (!logs.length) return { name: 'Blank Canvas', desc: 'Log sessions in this period to unlock your personalised study archetype.' };
+  if (exPct >= 0.25 && examMins >= 180) return { name: 'Exam-Window Warrior', desc: 'You train right inside your peak exam window — building real test-day stamina.' };
+  if (totTimedMins > 0 && morn / totTimedMins >= 0.42) return { name: 'Dawn Grinder', desc: 'You win the day before most people open a book — morning hours drive your momentum.' };
+  if (totTimedMins > 0 && night / totTimedMins >= 0.34) return { name: 'Midnight Architect', desc: 'Late-night quiet is your superpower — deep focus peaks after everyone else sleeps.' };
+  if (maxUnbrkMin >= 90 && avgFoc >= 4.0) return { name: 'Deep-Work Monk', desc: 'Long, zero-break focus blocks with elite concentration — pure quality over noise.' };
+  if (consist >= 0.8) return { name: 'Iron Metronome', desc: 'Relentless daily show-up rate — compounding small wins without missing a beat.' };
+  return { name: 'Balanced Strategist', desc: 'Steady, multi-subject progress with adaptable rhythm across the clock.' };
+}
+function computeRecapClock(logs) {
+  const br = brandCfg(), exS = br.examStart, exE = br.examEnd;
+  const hMins = new Array(24).fill(0), hFoc = new Array(24).fill(0);
+  let examMins = 0, totTimedMins = 0, maxUnbrkMin = 0;
+  for (const l of logs) {
+    const lm = logMins(l);
+    if (logBreakSec(l) < 60 && lm > maxUnbrkMin) maxUnbrkMin = lm;
+    if (!isTime(l.startTime) || !isTime(l.endTime) || !logClockCheck(l).ok) continue;
+    totTimedMins += lm;
+    const alloc = (sSec, dSec, sc) => {
+      let pos = sSec, rem = dSec;
+      while (rem > 0) {
+        const hr = Math.floor(pos / 3600) % 24, step = Math.min(rem, 3600 - (pos % 3600)), eff = (step / 60) * sc;
+        hMins[hr] += eff; hFoc[hr] += eff * l.focus;
+        if (exS !== null && hr >= exS && hr < exE) examMins += eff;
+        pos = (pos + step) % 86400; rem -= step;
+      }
+    };
+    if (hasSegs(l)) {
+      const st = l.segs.reduce((a, p) => a + p[1], 0), sc = st > 0 ? (logSecs(l) / st) : 1;
+      for (const [s, d] of l.segs) alloc(s, d, sc);
+    } else {
+      const sp = spanMin(l.startTime, l.endTime, logSecs(l));
+      if (sp > 0) alloc(timeToMin(l.startTime) * 60, sp * 60, lm / sp);
+    }
+  }
+  let peakHr = -1, peakHrMin = 0, sharpHr = -1, sharpHrAvg = 0;
+  for (let hr = 0; hr < 24; hr++) {
+    if (hMins[hr] > peakHrMin) { peakHrMin = hMins[hr]; peakHr = hr; }
+    if (hMins[hr] >= 20 && (hFoc[hr] / hMins[hr]) > sharpHrAvg) { sharpHrAvg = hFoc[hr] / hMins[hr]; sharpHr = hr; }
+  }
+  const morn = [5, 6, 7, 8, 9, 10, 11].reduce((a, i) => a + hMins[i], 0);
+  const aft = [12, 13, 14, 15, 16].reduce((a, i) => a + hMins[i], 0);
+  const eve = [17, 18, 19, 20, 21].reduce((a, i) => a + hMins[i], 0);
+  const night = [22, 23, 0, 1, 2, 3, 4].reduce((a, i) => a + hMins[i], 0);
+  return { hMins, examMins, totTimedMins, maxUnbrkMin, peakHr, peakHrMin, sharpHr, sharpHrAvg, morn, aft, eve, night };
+}
+function computeWeekGradeFor(ws, allS, cfg, repSet) {
+  const we = addDays(ws, 6), tStr = today(), isCur = ws === weekStartSun(tStr), endCap = isCur ? tStr : we;
+  const wLogs = state.logs.filter(l => l.date >= ws && l.date <= we);
+  const wkMins = wLogs.reduce((a, l) => a + logMins(l), 0);
+  let schedSum = 0, reqDays = 0, hitDays = 0, elapsedDays = 0;
+  for (let ds = ws; ds <= we; ds = addDays(ds, 1)) {
+    const dtg = targetForDate(ds);
+    if (dtg && dtg > 0) schedSum += dtg;
+    if (ds <= endCap) {
+      elapsedDays++;
+      if (dtg === 0) continue;
+      reqDays++;
+      if (dayMetStreak(ds, allS.date.get(ds) || 0) || repSet.has(ds)) hitDays++;
+    }
+  }
+  const baseQuota = cfg.weeklyTarget || schedSum || 1080;
+  const effQuota = isCur ? Math.max(60, baseQuota * (elapsedDays / 7)) : baseQuota;
+  const volRatio = Math.min(1, wkMins / Math.max(1, effQuota));
+  const consRatio = reqDays > 0 ? Math.min(1, hitDays / reqDays) : (wkMins > 0 ? 1 : 0);
+  const focAvg = wkMins > 0 ? wLogs.reduce((a, l) => a + logMins(l) * l.focus, 0) / wkMins : 0;
+  const focRatio = wkMins > 0 ? Math.max(0, Math.min(1, (focAvg - 2.2) / 2.3)) : 0;
+  const wkTodos = (state.settings.todos || []).filter(t => t.date >= ws && t.date <= endCap && (t.pri || 'normal') === 'must');
+  const hasMust = wkTodos.length > 0;
+  const mustDone = wkTodos.filter(t => t.done).length, mustRatio = hasMust ? mustDone / wkTodos.length : null;
+  const score = wkMins === 0 && !hasMust ? 0 : Math.round(hasMust ? (volRatio * 40 + consRatio * 30 + focRatio * 20 + mustRatio * 10) : (volRatio * 44 + consRatio * 34 + focRatio * 22));
+  const grade = score >= 90 ? 'S' : score >= 80 ? 'A+' : score >= 70 ? 'A' : score >= 55 ? 'B' : 'C';
+  return { ws, we, wkMins, baseQuota, score, grade, hitDays, reqDays, focAvg, mustDone, mustTot: wkTodos.length };
+}
+function buildRecapData(tier, key) {
+  const tStr = today(), allS = stats(), cfg = motCfg(), br = brandCfg(), bl = computeBacklog(allS), repSet = allRepairedSet(allS, true);
+  let from, to, prevFrom = null, prevTo = null, title = '', subtitle = '';
+  if (tier === 'weekly') {
+    from = key; to = addDays(key, 6); prevFrom = addDays(key, -7); prevTo = addDays(key, -1);
+    title = 'WEEKLY RECAP';
+    subtitle = fmtDate(from).replace(/^\w+, /, '').replace(/ \d{4}$/, '') + ' – ' + fmtDate(to).replace(/^\w+, /, '');
+  } else if (tier === 'monthly') {
+    const y = +key.slice(0, 4), m = +key.slice(5, 7);
+    const dim = new Date(y, m, 0).getDate();
+    from = key + '-01'; to = key + '-' + pad(dim);
+    const pDt = new Date(y, m - 2, 1), pDim = new Date(pDt.getFullYear(), pDt.getMonth() + 1, 0).getDate();
+    prevFrom = pDt.getFullYear() + '-' + pad(pDt.getMonth() + 1) + '-01';
+    prevTo = pDt.getFullYear() + '-' + pad(pDt.getMonth() + 1) + '-' + pad(pDim);
+    title = new Date(y, m - 1, 1).toLocaleDateString(undefined, { month: 'long', year: 'numeric' }).toUpperCase();
+    subtitle = 'Monthly Strategic Deep-Dive';
+  } else if (tier === 'yearly') {
+    from = key + '-01-01'; to = key + '-12-31';
+    const py = String(Number(key) - 1); prevFrom = py + '-01-01'; prevTo = py + '-12-31';
+    title = key + ' WRAPPED';
+    subtitle = br.title + ' · Full Year Chronicle';
+  } else {
+    const earliest = state.logs.reduce((a, l) => (!a || l.date < a ? l.date : a), tStr);
+    from = earliest; to = tStr;
+    title = 'PREP JOURNEY';
+    subtitle = br.title + ' · ' + fmtDate(from).replace(/^\w+, /, '') + ' → Today';
+  }
+  const endCap = to > tStr ? tStr : to;
+  const pLogs = state.logs.filter(l => l.date >= from && l.date <= to);
+  const pS = stats(pLogs);
+  const prevMins = (prevFrom && prevTo) ? state.logs.filter(l => l.date >= prevFrom && l.date <= prevTo).reduce((a, l) => a + logMins(l), 0) : null;
+  const deltaMin = prevMins !== null ? (pS.total - prevMins) : null;
+  const spanDays = Math.max(1, dayNum(endCap) - dayNum(from) + 1);
+  const avgFoc = pS.n ? pS.focus / pS.n : 0;
+  const clk = computeRecapClock(pLogs);
+  const persona = pickStudyPersona(pLogs, clk.examMins, clk.totTimedMins, avgFoc, clk.maxUnbrkMin, pS.days.size, spanDays);
+
+  // Subject breakdown sorted by minutes
+  const subRows = [...SUBJ.values()].map(s => ({ s, mins: pS.sub.get(s.id) || 0, pct: pS.total ? Math.round((pS.sub.get(s.id) || 0) / pS.total * 1000) / 10 : 0 }))
+    .filter(r => r.mins > 0).sort((a, b) => b.mins - a.mins);
+  const coreByMin = coreSubjs().map(s => ({ s, mins: pS.sub.get(s.id) || 0 })).sort((a, b) => a.mins - b.mins);
+  const negSub = coreByMin.length ? coreByMin[0] : null;
+
+  // Peak day & longest streak inside period
+  let bestDay = { d: '', m: 0 };
+  for (const [d, m] of pS.date) if (m > bestDay.m) bestDay = { d, m };
+  let pBestStreak = 0, run = 0;
+  for (let ds = from; ds <= endCap; ds = addDays(ds, 1)) {
+    const m = pS.date.get(ds) || 0;
+    if (dayMetStreak(ds, m) || repSet.has(ds)) { run++; if (run > pBestStreak) pBestStreak = run; }
+    else if (targetForDate(ds) !== 0) run = 0;
+  }
+
+  // Revisions, chapters, Hard bosses, Fear Conquered inside period
+  const actCh = state.chapters.filter(c => !c.archived);
+  let pRevs = 0, topRevCh = null;
+  for (const c of actCh) {
+    const n = c.rev.filter(r => r.date >= from && r.date <= to).length;
+    pRevs += n;
+    if (n > 0 && (!topRevCh || n > topRevCh.n)) topRevCh = { c, n };
+  }
+  let pFear = 0;
+  for (const c of actCh) {
+    let sawHard = false;
+    for (const h0 of cleanDiffHist(c.dh)) {
+      if (h0.level === 'Hard' || h0.level === 'Med-Hard') sawHard = true;
+      else if (sawHard && h0.date >= from && h0.date <= to && (h0.level === 'Easy' || h0.level === 'Easy-Med' || h0.level === 'Medium')) { pFear++; break; }
+    }
+  }
+  const chDoneAll = actCh.filter(c => chapDone(c)).length;
+  const bossDoneAll = actCh.filter(c => chapDone(c) && (c.diff === 'Hard' || c.diff === 'Med-Hard')).length;
+  const tn = dayNum(tStr), rDays = revDays();
+  const overdueRevs = actCh.filter(c => chapDone(c) && (c.rev.length ? tn - dayNum(c.rev[c.rev.length - 1].date) : Infinity) >= rDays).length;
+
+  // Mocks inside period
+  const pMocks = sortedMocks().filter(m => m.date >= from && m.date <= to);
+  let bestMock = null, pAvgMock = null, pExempts = 0, maxJump = 0;
+  const mkBySub = new Map();
+  for (const m of pMocks) {
+    const p = pctOf(m);
+    if (!bestMock || p > bestMock.p) bestMock = { m, p };
+    if (p >= br.exemptPct) pExempts++;
+    if (!mkBySub.has(m.subjectId)) mkBySub.set(m.subjectId, []);
+    mkBySub.get(m.subjectId).push(p);
+  }
+  if (pMocks.length) pAvgMock = Math.round(pMocks.reduce((a, m) => a + pctOf(m), 0) / pMocks.length * 10) / 10;
+  for (const arr of mkBySub.values()) { let lo = Infinity; for (const p of arr) { if (p - lo > maxJump) maxJump = Math.round(p - lo); if (p < lo) lo = p; } }
+
+  // Integrity & Audits in period + global Integrity snapshot
+  const audAll = computeAuditSummary(allS, state.settings, endCap);
+  const pAudits = audAll.entries.filter(a => !a.reclaimed && a.date >= from && a.date <= to);
+  const pWaivedMin = pAudits.reduce((a, x) => a + (x.kind === 'forgive' || x.kind === 'cut_day' ? (x.deltaMin || 0) : 0), 0);
+  const pRepaid = bl.cleared.filter(b => b.clearedOn && b.clearedOn >= from && b.clearedOn <= to);
+  const pRepaidMin = pRepaid.reduce((a, b) => a + Math.round(b.paidSec / 60), 0);
+
+  // Must-Do sweep days in period
+  const pTodos = (state.settings.todos || []).filter(t => t.date >= from && t.date <= endCap && (t.pri || 'normal') === 'must');
+  const pMustDone = pTodos.filter(t => t.done).length, pMustTot = pTodos.length;
+  const mDayMap = new Map();
+  for (const t of pTodos) {
+    if (!mDayMap.has(t.date)) mDayMap.set(t.date, { tot: 0, done: 0 });
+    const o = mDayMap.get(t.date); o.tot++; if (t.done) o.done++;
+  }
+  let pMustSweepDays = 0; for (const o of mDayMap.values()) if (o.tot > 0 && o.done === o.tot) pMustSweepDays++;
+
+  // Weekly grades inside period
+  const wkGrades = [];
+  for (let ws = weekStartSun(from); ws <= endCap; ws = addDays(ws, 7)) {
+    wkGrades.push(computeWeekGradeFor(ws, allS, cfg, repSet));
+  }
+  const sRankWeeks = wkGrades.filter(w => w.grade === 'S').length;
+
+  // 7-day strip (for Weekly) & Monthly strip (for Yearly / Journey)
+  const weekDays7 = tier === 'weekly' ? WDAYS.map((w, i) => {
+    const ds = addDays(from, i), m = pS.date.get(ds) || 0;
+    return { w, ds, m, hit: dayMetStreak(ds, m) || repSet.has(ds) };
+  }) : [];
+
+  const monthBars = [];
+  if (tier === 'yearly') {
+    for (let mo = 0; mo < 12; mo++) {
+      const mk = key + '-' + pad(mo + 1);
+      monthBars.push({ key: mk, lbl: new Date(+key, mo, 1).toLocaleDateString(undefined, { month: 'short' }), m: pS.month.get(mk) || 0 });
+    }
+  } else if (tier === 'journey') {
+    const mks = [...pS.month.keys()].sort().slice(-12);
+    for (const mk of mks) {
+      monthBars.push({ key: mk, lbl: new Date(+mk.slice(0, 4), +mk.slice(5, 7) - 1, 1).toLocaleDateString(undefined, { month: 'short' }) + " '" + mk.slice(2, 4), m: pS.month.get(mk) || 0 });
+    }
+  }
+
+  // Focus sweet-spot duration bucket inside period
+  const fB = [
+    { lbl: '< 45 min', f: m => m < 45, s: 0, n: 0 },
+    { lbl: '45–90 min', f: m => m >= 45 && m <= 90, s: 0, n: 0 },
+    { lbl: '1.5–2.5 h', f: m => m > 90 && m <= 150, s: 0, n: 0 },
+    { lbl: '2.5 h+', f: m => m > 150, s: 0, n: 0 }
+  ];
+  for (const l of pLogs) { const b = fB.find(x => x.f(logMins(l))); if (b) { b.s += l.focus; b.n++; } }
+  const sweetSpot = fB.filter(b => b.n >= 2).sort((a, b) => (b.s / b.n) - (a.s / a.n))[0] || null;
+
+  // Trophies unlocked in this period + global XP/Trophy snapshot
+  const xp = computeXP(), trAll = computeRecordsAndTrophies();
+  const pTrophies = trAll.badges.filter(b => b.done && b.unlockedAt && b.unlockedAt.slice(0, 10) >= from && b.unlockedAt.slice(0, 10) <= to);
+  const rareTrophies = trAll.badges.filter(b => b.done && (b.tier === 'platinum' || b.tier === 'gold')).sort((a, b) => (b.tier === 'platinum' ? 1 : 0) - (a.tier === 'platinum' ? 1 : 0) || b.xp - a.xp);
+
+  // Best Focus Run & Best Week inside period
+  const chronoP = [...pLogs].sort((a, b) => a.date.localeCompare(b.date) || (a.startTime || '').localeCompare(b.startTime || ''));
+  let curF = 0, pBestFocRun = 0;
+  for (const l of chronoP) { if (l.focus >= 4) { curF++; if (curF > pBestFocRun) pBestFocRun = curF; } else curF = 0; }
+  let pBestWeek = { ws: '', m: 0 };
+  for (const w of wkGrades) if (w.wkMins > pBestWeek.m) pBestWeek = { ws: w.ws, m: w.wkMins };
+
+  return {
+    tier, key, from, to, endCap, title, subtitle, br, pLogs, pS, prevMins, deltaMin, spanDays, avgFoc, clk, persona,
+    subRows, negSub, bestDay, pBestStreak, pRevs, topRevCh, pFear, chDoneAll, bossDoneAll, overdueRevs,
+    pMocks, bestMock, pAvgMock, pExempts, maxJump, audAll, pAudits, pWaivedMin, pRepaid, pRepaidMin,
+    pMustDone, pMustTot, pMustSweepDays, wkGrades, sRankWeeks, weekDays7, monthBars, sweetSpot,
+    xp, trAll, pTrophies, rareTrophies, pBestFocRun, pBestWeek
+  };
+}
+function buildRecapSlides(d) {
+  const kpi = (lbl, val, sub, col) => h('div', { class: 'rc-stat' },
+    h('div', { class: 'text-xs mut', text: lbl }),
+    h('div', { class: 'text-base sm:text-lg font-bold num', style: col ? 'color:' + col : '', text: val }),
+    sub ? h('div', { class: 'text-xs mut num truncate', text: sub }) : null);
+  const deltaStr = d.deltaMin === null ? null : (d.deltaMin >= 0 ? '▲ +' : '▼ −') + fmtHM(Math.abs(d.deltaMin)) + ' vs prior';
+  const topSub = d.subRows[0] || null;
+  const hrLbl = hr => hr < 0 ? '—' : fmtHr12(hr);
+
+  if (d.tier === 'weekly') {
+    const wg = d.wkGrades[0] || { grade: 'C', score: 0, hitDays: 0, reqDays: 0, baseQuota: 0 };
+    const mx7 = Math.max(1, ...d.weekDays7.map(x => x.m));
+    return [
+      // Slide 1: The Verdict
+      () => [
+        h('div', { class: 'rc-kicker', text: 'SLIDE 1 · THE WEEKLY VERDICT' }),
+        h('div', { class: 'flex items-center justify-between gap-3' },
+          h('div', {},
+            h('div', { class: 'rc-hero-num num', style: 'color:var(--acct)', text: fmtHM(d.pS.total) }),
+            h('div', { class: 'text-xs mut num mt-1', text: d.subtitle + (deltaStr ? ' · ' + deltaStr : '') })),
+          h('div', { class: 'gr-tile ' + (wg.grade === 'S' ? 'gS' : wg.grade === 'A+' ? 'gAp' : wg.grade === 'A' ? 'gA' : wg.grade === 'B' ? 'gB' : 'gC'), style: 'min-width:74px' },
+            h('span', { class: 'text-xs mut', text: 'GRADE' }),
+            h('span', { class: 'gr-letter', text: wg.grade }),
+            h('span', { class: 'text-xs num', text: wg.score + '/100' }))),
+        h('div', { class: 'rc-stat-grid' },
+          kpi('Active Days', d.pS.days.size + ' / 7', d.pS.n + ' sessions logged'),
+          kpi('Average Focus', d.avgFoc ? d.avgFoc.toFixed(1) + ' / 5 ★' : '—', d.clk.maxUnbrkMin ? 'Longest unbroken: ' + fmtH(d.clk.maxUnbrkMin) : 'No breaks logged'),
+          kpi('Top Subject', topSub ? topSub.s.name.split(' ')[0] : '—', topSub ? fmtH(topSub.mins) + ' (' + topSub.pct + '%)' : 'Log a session', topSub ? topSub.s.col : ''),
+          kpi('Peak Day', d.bestDay.m ? fmtH(d.bestDay.m) : '—', d.bestDay.d ? fmtDate(d.bestDay.d).replace(/^\w+, /, '').replace(/ \d{4}$/, '') : '—'))
+      ],
+      // Slide 2: 7-Day Rhythm & Focus
+      () => [
+        h('div', { class: 'rc-kicker', text: 'SLIDE 2 · 7-DAY RHYTHM (SUN–SAT)' }),
+        h('h3', { class: 'font-semibold text-base', text: d.pS.total ? 'Your week at a glance' : 'Quiet week — fresh start ahead' }),
+        h('div', { class: 'rc-bars' }, d.weekDays7.map(x => {
+          const pctH = x.m > 0 ? Math.max(8, Math.round(x.m / mx7 * 100)) : 3;
+          const isPk = x.ds === d.bestDay.d && x.m > 0;
+          return h('div', { class: 'rc-bar-col' },
+            h('span', { class: 'rc-bar-val num', text: x.m > 0 ? calCompactH(x.m) : '' }),
+            h('div', { class: 'rc-bar-fill' + (isPk ? ' peak' : ''), style: 'height:' + pctH + '%;opacity:' + (x.m > 0 ? '1' : '.25') }),
+            h('span', { class: 'rc-bar-lbl', style: isPk ? 'color:var(--good);font-weight:700' : '', text: x.w }));
+        })),
+        h('div', { class: 'grid gap-1.5' }, d.subRows.slice(0, 3).map(r =>
+          h('div', { class: 'grid gap-1' },
+            h('div', { class: 'flex justify-between text-xs' }, h('span', { class: 'truncate font-medium', text: r.s.name }), h('span', { class: 'mut num shrink-0', text: fmtH(r.mins) + ' · ' + r.pct + '%' })),
+            bar(r.pct, r.s.col, r.s.name))))
+      ],
+      // Slide 3: Execution & Integrity
+      () => [
+        h('div', { class: 'rc-kicker', text: 'SLIDE 3 · EXECUTION & INTEGRITY' }),
+        h('h3', { class: 'font-semibold text-base', text: d.pWaivedMin === 0 ? 'Zero shortcuts taken this week' : fmtH(d.pWaivedMin) + ' cut or waived this week' }),
+        h('div', { class: 'rc-stat-grid' },
+          kpi('Target Days Hit', wg.hitDays + ' / ' + wg.reqDays, wg.baseQuota ? 'Quota: ' + fmtH(wg.baseQuota) : 'No quota set', wg.hitDays >= wg.reqDays && wg.reqDays > 0 ? 'var(--good)' : ''),
+          kpi('Must-Do Tasks', d.pMustTot ? d.pMustDone + ' / ' + d.pMustTot : 'None set', d.pMustSweepDays ? d.pMustSweepDays + ' full sweep day(s)' : 'Use To-Do tab'),
+          kpi('Integrity Score', d.audAll.integrityPct + '%', d.audAll.cleanDays + ' clean days streak', d.audAll.integrityPct >= 90 ? 'var(--good)' : d.audAll.integrityPct >= 75 ? 'var(--warn)' : 'var(--bad)'),
+          kpi('Backlog Repaid', d.pRepaidMin ? fmtH(d.pRepaidMin) : '0m', d.pRepaid.length ? d.pRepaid.length + ' day(s) auto-repaired' : (d.pAudits.length ? d.pAudits.length + ' shortcut(s) logged' : 'Clean ledger'), d.pRepaidMin ? 'var(--good)' : ''))
+      ],
+      // Slide 4: Next Week's Tactical Fix
+      () => [
+        h('div', { class: 'rc-kicker', text: 'SLIDE 4 · NEXT WEEK’S TACTICAL FIX' }),
+        h('h3', { class: 'font-semibold text-base', text: 'One concrete focus for the week ahead' }),
+        h('div', { class: 'rc-persona grid gap-1.5' },
+          h('div', { class: 'text-sm font-bold', text: d.negSub ? 'Rebalance: ' + d.negSub.s.name : 'Keep your current balance' }),
+          h('div', { class: 'text-xs mut', text: d.negSub ? 'Lightest primary subject this week (' + fmtH(d.negSub.mins) + '). Front-load 2 focused blocks here early next week.' : 'Add primary subjects to track weekly balance.' })),
+        h('div', { class: 'rc-stat-grid' },
+          kpi('Overdue Revisions', String(d.overdueRevs), d.overdueRevs ? 'Clear in Revision tab' : 'Zero overdue ✓', d.overdueRevs ? 'var(--warn)' : 'var(--good)'),
+          kpi('Revisions This Week', String(d.pRevs), d.pMocks.length + ' mock(s) logged')),
+        h('button', { type: 'button', class: 'btn p w-full', onclick: () => downloadRecapPNG(d) }, ico('download', 15), 'Save Weekly Recap Poster (PNG)')
+      ]
+    ];
+  }
+
+  if (d.tier === 'monthly') {
+    const examEquiv = Math.round(d.pS.total / 180 * 10) / 10;
+    const g1p = d.pS.total ? Math.round((d.pS.grp['Group I'] || 0) / d.pS.total * 100) : 0;
+    const gop = d.pS.total ? Math.round((d.pS.grp.Other || 0) / d.pS.total * 100) : 0;
+    const g2p = d.pS.total ? Math.max(0, 100 - g1p - gop) : 0;
+    return [
+      // Slide 1: Month Cover
+      () => [
+        h('div', { class: 'rc-kicker', text: 'SLIDE 1 · MONTH IN REVIEW' }),
+        h('div', { class: 'text-xs font-semibold mut', text: d.title }),
+        h('div', { class: 'rc-hero-num num', style: 'color:var(--acct)', text: fmtHM(d.pS.total) }),
+        h('div', { class: 'text-xs mut num', text: (deltaStr || 'First recorded month') + ' · Equal to ' + examEquiv + ' full 3-hour exams' }),
+        h('div', { class: 'rc-stat-grid mt-1' },
+          kpi('Active Study Days', d.pS.days.size + ' / ' + d.spanDays, Math.round(d.pS.days.size / d.spanDays * 100) + '% show-up rate'),
+          kpi('Total Sessions', String(d.pS.n), d.pS.days.size ? 'Avg ' + fmtAvg(d.pS.total / d.pS.days.size) + '/active day' : '—'),
+          kpi('Best Single Day', d.bestDay.m ? fmtH(d.bestDay.m) : '—', d.bestDay.d ? fmtDate(d.bestDay.d).replace(/^\w+, /, '') : '—'),
+          kpi('Avg Focus', d.avgFoc ? d.avgFoc.toFixed(2) + ' / 5 ★' : '—', d.clk.maxUnbrkMin ? 'Max unbroken: ' + fmtH(d.clk.maxUnbrkMin) : '—'))
+      ],
+      // Slide 2: Study Persona & Peak Clock
+      () => [
+        h('div', { class: 'rc-kicker', text: 'SLIDE 2 · MONTHLY STUDY PERSONA' }),
+        h('div', { class: 'rc-persona grid gap-1.5' },
+          h('div', { class: 'text-xs font-bold tracking-widest', style: 'color:var(--acct)', text: 'ARCHETYPE CROWNED' }),
+          h('div', { class: 'text-xl font-bold', text: d.persona.name }),
+          h('div', { class: 'text-xs mut', text: d.persona.desc })),
+        h('div', { class: 'rc-stat-grid' },
+          kpi('Peak Study Hour', hrLbl(d.clk.peakHr), d.clk.peakHrMin ? fmtH(d.clk.peakHrMin) + ' logged' : 'Log clock times to unlock'),
+          kpi('Sharpest Focus Hour', hrLbl(d.clk.sharpHr), d.clk.sharpHrAvg ? d.clk.sharpHrAvg.toFixed(1) + '★ average' : 'Needs 20m+ timed'),
+          kpi(d.br.examStart !== null ? d.br.examLabel : 'Timed Study', d.br.examStart !== null ? fmtH(d.clk.examMins) : fmtH(d.clk.totTimedMins), d.br.examStart !== null ? examWinShort(d.br) : 'Clock-tracked time'),
+          kpi('Longest Zero-Break', d.clk.maxUnbrkMin ? fmtH(d.clk.maxUnbrkMin) : '—', 'Unbroken deep-work record'))
+      ],
+      // Slide 3: Subject Dominance & Balance
+      () => [
+        h('div', { class: 'rc-kicker', text: 'SLIDE 3 · SUBJECT DOMINANCE & BALANCE' }),
+        h('h3', { class: 'font-semibold text-base', text: topSub ? topSub.s.name + ' led your month (' + topSub.pct + '%)' : 'No subjects studied this month' }),
+        h('div', { class: 'grid gap-2' }, d.subRows.slice(0, 5).map(r =>
+          h('div', { class: 'grid gap-1' },
+            h('div', { class: 'flex justify-between gap-2 text-xs' },
+              h('span', { class: 'font-medium truncate' }, h('span', { class: 'inline-block w-2 h-2 rounded-full mr-1.5', style: 'background:' + r.s.col }), r.s.name),
+              h('span', { class: 'mut num shrink-0', text: fmtH(r.mins) + ' · ' + r.pct + '%' })),
+            bar(r.pct, r.s.col, r.s.name)))),
+        h('div', { class: 'sub grid gap-1.5 text-xs num' },
+          h('div', { class: 'flex flex-wrap justify-between gap-1.5' },
+            h('span', { text: d.br.group1 + ': ' + g1p + '%' }),
+            h('span', { text: d.br.group2 + ': ' + g2p + '%' }),
+            gop > 0 ? h('span', { text: d.br.groupOther + ': ' + gop + '%' }) : null),
+          h('div', { class: 'stk-bar' },
+            h('div', { class: 'stk-seg', style: 'width:' + g1p + '%;background:var(--acc)' }),
+            h('div', { class: 'stk-seg', style: 'width:' + g2p + '%;background:#38bdf8' }),
+            gop > 0 ? h('div', { class: 'stk-seg', style: 'width:' + gop + '%;background:#2dd4bf' }) : null)),
+        d.negSub ? h('div', { class: 'text-xs mut', text: 'Weakest link this month: ' + d.negSub.s.name + ' (' + fmtH(d.negSub.mins) + ').' }) : null
+      ],
+      // Slide 4: Syllabus & Bosses
+      () => [
+        h('div', { class: 'rc-kicker', text: 'SLIDE 4 · SYLLABUS & BOSS SLAYERS' }),
+        h('h3', { class: 'font-semibold text-base', text: d.pRevs ? d.pRevs + ' chapter revision' + (d.pRevs === 1 ? '' : 's') + ' locked in' : 'Building your foundation' }),
+        h('div', { class: 'rc-stat-grid' },
+          kpi('Revisions This Month', String(d.pRevs), d.topRevCh ? 'Top: ' + d.topRevCh.c.name : 'Log in Revision tab'),
+          kpi('Fear Conquered', String(d.pFear), 'Hard → Easy/Med downgrades', d.pFear ? 'var(--good)' : ''),
+          kpi('Chapters Cleared', String(d.chDoneAll), 'All configured milestones done'),
+          kpi('Hard Bosses Slain', String(d.bossDoneAll), 'All-time Hard/Med-Hard done'))
+      ],
+      // Slide 5: Mock Test Pulse
+      () => [
+        h('div', { class: 'rc-kicker', text: 'SLIDE 5 · MOCK TEST PULSE' }),
+        h('h3', { class: 'font-semibold text-base', text: d.pMocks.length ? d.pMocks.length + ' mock test' + (d.pMocks.length === 1 ? '' : 's') + ' attempted' : 'No mocks logged this month' }),
+        h('div', { class: 'rc-stat-grid' },
+          kpi('Highest Score', d.bestMock ? d.bestMock.p + '%' : '—', d.bestMock ? d.bestMock.m.name : 'Log mocks in Mocks tab', d.bestMock && d.bestMock.p >= d.br.exemptPct ? 'var(--good)' : ''),
+          kpi('Month Average', d.pAvgMock !== null ? d.pAvgMock + '%' : '—', 'Target aggregate: ' + d.br.aggPct + '%'),
+          kpi(d.br.exemptPct + '%+ Distinctions', String(d.pExempts), 'High-scoring papers'),
+          kpi('Biggest Comeback', d.maxJump > 0 ? '+' + d.maxJump + '%' : '—', 'Same-subject jump'))
+      ],
+      // Slide 6: Streak & Integrity Strip
+      () => [
+        h('div', { class: 'rc-kicker', text: 'SLIDE 6 · WEEKLY GRADES & INTEGRITY' }),
+        h('div', { class: 'wk-grade-strip' }, d.wkGrades.map(w =>
+          h('div', { class: 'gr-tile ' + (w.grade === 'S' ? 'gS' : w.grade === 'A+' ? 'gAp' : w.grade === 'A' ? 'gA' : w.grade === 'B' ? 'gB' : 'gC') },
+            h('span', { class: 'text-xs mut num', text: fmtDate(w.ws).replace(/^\w+, /, '').replace(/ \d{4}$/, '') }),
+            h('span', { class: 'gr-letter', text: w.grade }),
+            h('span', { class: 'text-xs mut num', text: fmtH(w.wkMins) })))),
+        h('div', { class: 'rc-stat-grid' },
+          kpi('Month Best Streak', d.pBestStreak + 'd', d.sRankWeeks + ' S-Rank week(s)'),
+          kpi('Integrity Score', d.audAll.integrityPct + '%', d.audAll.cleanDays + 'd clean · ' + (d.pWaivedMin ? fmtH(d.pWaivedMin) + ' cut' : '0m cut'), d.audAll.integrityPct >= 90 ? 'var(--good)' : 'var(--warn)'))
+      ],
+      // Slide 7: Trophies & Rank
+      () => [
+        h('div', { class: 'rc-kicker', text: 'SLIDE 7 · TROPHIES & RANK CLIMB' }),
+        h('div', { class: 'rc-persona flex items-center justify-between gap-2' },
+          h('div', {},
+            h('div', { class: 'text-xs mut', text: 'CURRENT STANDING' }),
+            h('div', { class: 'text-lg font-bold', text: 'Lv ' + d.xp.cur.lv + ' · ' + d.xp.cur.title })),
+          anBadge(d.xp.total.toLocaleString() + ' XP', 'acc')),
+        d.pTrophies.length
+          ? h('div', { class: 'grid gap-1.5' },
+              h('div', { class: 'text-xs font-semibold mut', text: 'UNLOCKED THIS MONTH (' + d.pTrophies.length + ')' }),
+              d.pTrophies.slice(0, 4).map(b => h('div', { class: 'sub flex items-center justify-between gap-2 text-xs' }, h('span', { class: 'font-semibold', text: b.name }), h('span', { class: 'tier-pill ' + b.tier, text: b.tier + ' +' + b.xp }))))
+          : h('div', { class: 'sub text-xs mut', text: d.trAll.badges.filter(b => b.done).length + ' / ' + d.trAll.badges.length + ' total trophies unlocked across your journey.' }),
+        h('button', { type: 'button', class: 'btn p w-full', onclick: () => downloadRecapPNG(d) }, ico('download', 15), 'Save Monthly Recap Poster (PNG)')
+      ]
+    ];
+  }
+
+  // Yearly OR Full Prep Journey (10-Slide Full Wrapped!)
+  const mxMo = Math.max(1, ...d.monthBars.map(x => x.m));
+  const pkMo = [...d.monthBars].sort((a, b) => b.m - a.m)[0];
+  const quietMo = [...d.monthBars].filter(x => x.m > 0).sort((a, b) => a.m - b.m)[0];
+  const halfIdx = Math.max(1, Math.floor(d.monthBars.length / 2));
+  const h1m = d.monthBars.slice(0, halfIdx).reduce((a, x) => a + x.m, 0);
+  const h2m = d.monthBars.slice(halfIdx).reduce((a, x) => a + x.m, 0);
+  const pmMap = new Map(computePaperMastery().rows.map(r => [r.s.id, r]));
+  const mxHr = Math.max(1, ...d.clk.hMins);
+  return [
+    // Slide 1: Title Reel
+    () => [
+      h('div', { class: 'rc-kicker', text: 'SLIDE 1 / 10 · ' + (d.tier === 'journey' ? 'FULL PREP JOURNEY' : 'YEARLY WRAPPED') }),
+      h('div', { class: 'text-xs font-bold mut', text: d.subtitle }),
+      h('div', { class: 'rc-hero-num num', style: 'color:var(--acct)', text: fmtHM(d.pS.total) }),
+      h('div', { class: 'rc-persona grid gap-1' },
+        h('div', { class: 'text-xs mut', text: 'YOUR SIGNATURE ARCHETYPE' }),
+        h('div', { class: 'text-lg font-bold', text: d.persona.name }),
+        h('div', { class: 'text-xs mut', text: d.persona.desc })),
+      h('div', { class: 'rc-stat-grid' },
+        kpi('Active Days', d.pS.days.size + ' / ' + d.spanDays, Math.round(d.pS.days.size / d.spanDays * 100) + '% consistency'),
+        kpi('Sessions Logged', String(d.pS.n), 'Equal to ' + Math.round(d.pS.total / 180) + ' full exams'))
+    ],
+    // Slide 2: 12-Month Rollercoaster
+    () => [
+      h('div', { class: 'rc-kicker', text: 'SLIDE 2 / 10 · MONTHLY ROLLERCOASTER' }),
+      h('h3', { class: 'font-semibold text-base', text: pkMo && pkMo.m ? 'Peak month: ' + pkMo.lbl + ' (' + fmtH(pkMo.m) + ')' : 'Your monthly curve' }),
+      h('div', { class: 'rc-bars' }, d.monthBars.map(x => {
+        const pctH = x.m > 0 ? Math.max(8, Math.round(x.m / mxMo * 100)) : 3;
+        const isPk = pkMo && x.key === pkMo.key && x.m > 0;
+        return h('div', { class: 'rc-bar-col' },
+          h('div', { class: 'rc-bar-fill' + (isPk ? ' peak' : ''), style: 'height:' + pctH + '%;opacity:' + (x.m > 0 ? '1' : '.22'), title: x.lbl + ': ' + fmtH(x.m) }),
+          h('span', { class: 'rc-bar-lbl', style: isPk ? 'color:var(--good);font-weight:700' : '', text: x.lbl.slice(0, 3) }));
+      })),
+      h('div', { class: 'rc-stat-grid' },
+        kpi('Peak Month', pkMo && pkMo.m ? pkMo.lbl : '—', pkMo && pkMo.m ? fmtH(pkMo.m) : '—', 'var(--good)'),
+        kpi('2nd-Half Momentum', h1m > 0 ? (h2m >= h1m ? '▲ +' : '▼ ') + Math.round((h2m - h1m) / h1m * 100) + '%' : (h2m ? fmtH(h2m) : '—'), quietMo ? 'Quietest: ' + quietMo.lbl + ' (' + fmtH(quietMo.m) + ')' : '—'))
+    ],
+    // Slide 3: Hall of Fame Records
+    () => [
+      h('div', { class: 'rc-kicker', text: 'SLIDE 3 / 10 · HALL OF FAME RECORDS' }),
+      h('h3', { class: 'font-semibold text-base', text: 'Your personal peaks' }),
+      h('div', { class: 'rc-stat-grid' },
+        kpi('Greatest Single Day', d.bestDay.m ? fmtH(d.bestDay.m) : '—', d.bestDay.d ? fmtDate(d.bestDay.d).replace(/^\w+, /, '') : '—', 'var(--acct)'),
+        kpi('Greatest Week', d.pBestWeek.m ? fmtH(d.pBestWeek.m) : '—', d.pBestWeek.ws ? 'Week of ' + fmtDate(d.pBestWeek.ws).replace(/^\w+, /, '') : '—'),
+        kpi('Longest Streak', d.pBestStreak + ' days', 'Target + repaired chain', 'var(--good)'),
+        kpi('Max Unbroken Block', d.clk.maxUnbrkMin ? fmtH(d.clk.maxUnbrkMin) : '—', 'Zero pauses · Best 4★+ run: ' + d.pBestFocRun))
+    ],
+    // Slide 4: Time Empire
+    () => [
+      h('div', { class: 'rc-kicker', text: 'SLIDE 4 / 10 · YOUR TIME EMPIRE' }),
+      h('h3', { class: 'font-semibold text-base', text: d.subRows.length + ' subject' + (d.subRows.length === 1 ? '' : 's') + ' powered your hours' }),
+      h('div', { class: 'grid gap-2' }, d.subRows.slice(0, 7).map((r, idx) => {
+        const pm = pmMap.get(r.s.id);
+        return h('div', { class: 'grid gap-1' },
+          h('div', { class: 'flex justify-between gap-2 text-xs' },
+            h('span', { class: 'font-medium truncate' }, (idx + 1) + '. ', h('span', { class: 'inline-block w-2 h-2 rounded-full mr-1', style: 'background:' + r.s.col }), r.s.name, pm ? h('span', { class: 'mut', text: ' · Lv ' + pm.cur.lv }) : null),
+            h('span', { class: 'mut num shrink-0', text: fmtH(r.mins) + ' (' + r.pct + '%)' })),
+          bar(r.pct, r.s.col, r.s.name));
+      }))
+    ],
+    // Slide 5: Study DNA (24h Clock Fingerprint)
+    () => [
+      h('div', { class: 'rc-kicker', text: 'SLIDE 5 / 10 · YOUR STUDY DNA' }),
+      h('h3', { class: 'font-semibold text-base', text: d.clk.peakHr >= 0 ? 'Peak energy hits at ' + hrLbl(d.clk.peakHr) : 'Log From–To clock times to map your DNA' }),
+      h('div', { class: 'rc-bars', style: 'height:86px;gap:2px' }, d.clk.hMins.map((m, hr) => {
+        const pctH = m > 0 ? Math.max(8, Math.round(m / mxHr * 100)) : 3;
+        const isEx = d.br.examStart !== null && hr >= d.br.examStart && hr < d.br.examEnd;
+        const isPk = hr === d.clk.peakHr && m > 0;
+        return h('div', { class: 'rc-bar-col', title: hrLbl(hr) + ': ' + fmtH(m) },
+          h('div', { class: 'rc-bar-fill' + (isPk ? ' peak' : isEx ? ' exam' : ''), style: 'height:' + pctH + '%;opacity:' + (m > 0 ? '1' : '.2') }),
+          h('span', { class: 'rc-bar-lbl', style: 'font-size:.54rem', text: hr % 4 === 0 ? (hr === 0 ? '12a' : hr === 12 ? '12p' : hr < 12 ? hr + 'a' : (hr - 12) + 'p') : '' }));
+      })),
+      h('div', { class: 'rc-stat-grid' },
+        kpi(d.br.examStart !== null ? d.br.examLabel : 'Timed Study', d.br.examStart !== null ? fmtH(d.clk.examMins) : fmtH(d.clk.totTimedMins), d.br.examStart !== null ? examWinShort(d.br) : 'Clock-tracked'),
+        kpi('Focus Sweet-Spot', d.sweetSpot ? d.sweetSpot.lbl : '—', d.sweetSpot ? (d.sweetSpot.s / d.sweetSpot.n).toFixed(1) + '★ avg focus' : 'Needs 2+ sessions'),
+        kpi('Morning vs Night', fmtH(d.clk.morn) + ' / ' + fmtH(d.clk.night), 'Afternoon: ' + fmtH(d.clk.aft) + ' · Eve: ' + fmtH(d.clk.eve)),
+        kpi('Average Focus', d.avgFoc ? d.avgFoc.toFixed(2) + ' / 5 ★' : '—', 'Across ' + d.pS.n + ' sessions'))
+    ],
+    // Slide 6: Syllabus & Memory Vault
+    () => [
+      h('div', { class: 'rc-kicker', text: 'SLIDE 6 / 10 · SYLLABUS & MEMORY VAULT' }),
+      h('h3', { class: 'font-semibold text-base', text: d.pRevs + ' revisions logged · ' + d.chDoneAll + ' chapters cleared' }),
+      h('div', { class: 'rc-stat-grid' },
+        kpi('Revisions Logged', String(d.pRevs), d.topRevCh ? 'Most revised: ' + d.topRevCh.c.name + ' (' + d.topRevCh.n + '×)' : '—'),
+        kpi('Chapters Cleared', String(d.chDoneAll), 'All configured milestones done'),
+        kpi('Hard Bosses Slain', String(d.bossDoneAll), 'Hard / Med-Hard completed'),
+        kpi('Fear Conquered', String(d.pFear), 'Downgraded Hard → Med/Easy', d.pFear ? 'var(--good)' : ''))
+    ],
+    // Slide 7: Mock Test Evolution
+    () => [
+      h('div', { class: 'rc-kicker', text: 'SLIDE 7 / 10 · MOCK TEST EVOLUTION' }),
+      h('h3', { class: 'font-semibold text-base', text: d.pMocks.length ? d.pMocks.length + ' mock test' + (d.pMocks.length === 1 ? '' : 's') + ' conquered' : 'Ready for your first mock series' }),
+      h('div', { class: 'rc-stat-grid' },
+        kpi('Highest Score', d.bestMock ? d.bestMock.p + '%' : '—', d.bestMock ? d.bestMock.m.name : '—', d.bestMock && d.bestMock.p >= d.br.exemptPct ? 'var(--good)' : ''),
+        kpi('Average Score', d.pAvgMock !== null ? d.pAvgMock + '%' : '—', 'Aggregate bar: ' + d.br.aggPct + '%'),
+        kpi('Biggest Comeback', d.maxJump > 0 ? '+' + d.maxJump + '%' : '—', 'Single-subject leap', d.maxJump >= 10 ? 'var(--good)' : ''),
+        kpi(d.br.exemptPct + '%+ Scores', String(d.pExempts), 'Exemption / Distinction marks'))
+    ],
+    // Slide 8: Integrity Chronicle
+    () => [
+      h('div', { class: 'rc-kicker', text: 'SLIDE 8 / 10 · INTEGRITY CHRONICLE' }),
+      h('h3', { class: 'font-semibold text-base', text: d.audAll.integrityPct >= 90 ? 'Promises kept under pressure' : 'Honest ledger — every shortcut accounted for' }),
+      h('div', { class: 'rc-stat-grid' },
+        kpi('Integrity Score', d.audAll.integrityPct + '%', d.audAll.cleanDays + 'd clean (Best ' + d.audAll.bestCleanDays + 'd)', d.audAll.integrityPct >= 90 ? 'var(--good)' : d.audAll.integrityPct >= 75 ? 'var(--warn)' : 'var(--bad)'),
+        kpi('Debt Fought & Won', d.pRepaidMin ? fmtH(d.pRepaidMin) : '0m', d.pRepaid.length + ' day(s) auto-repaired', d.pRepaidMin ? 'var(--good)' : ''),
+        kpi('Waived / Cut Time', d.pWaivedMin ? fmtH(d.pWaivedMin) : '0m', d.pAudits.length + ' audit event(s)', d.pWaivedMin ? 'var(--warn)' : 'var(--good)'),
+        kpi('S-Rank Weeks', String(d.sRankWeeks), d.pMustSweepDays + ' Must-Do sweep day(s)', d.sRankWeeks ? '#fbbf24' : ''))
+    ],
+    // Slide 9: Trophy Vault & Rank Journey
+    () => [
+      h('div', { class: 'rc-kicker', text: 'SLIDE 9 / 10 · TROPHY VAULT & RANK' }),
+      h('div', { class: 'rc-persona flex items-center justify-between gap-2' },
+        h('div', {},
+          h('div', { class: 'text-xs mut', text: 'RANK ACHIEVED' }),
+          h('div', { class: 'text-lg font-bold', text: 'Lv ' + d.xp.cur.lv + ' / 20 · ' + d.xp.cur.title }),
+          h('div', { class: 'text-xs mut num', text: d.trAll.badges.filter(b => b.done).length + ' / ' + d.trAll.badges.length + ' trophies unlocked' })),
+        anBadge(d.xp.total.toLocaleString() + ' XP', 'acc')),
+      d.rareTrophies.length
+        ? h('div', { class: 'grid gap-1.5' },
+            h('div', { class: 'text-xs font-semibold mut', text: 'RAREST TROPHIES EARNED' }),
+            d.rareTrophies.slice(0, 4).map(b => h('div', { class: 'sub flex items-center justify-between gap-2 text-xs' },
+              h('span', { class: 'font-semibold truncate', text: b.name }),
+              h('span', { class: 'tier-pill ' + b.tier, text: b.tier }))))
+        : h('div', { class: 'sub text-xs mut', text: 'Keep grinding to unlock your first Gold & Platinum trophies!' })
+    ],
+    // Slide 10: Signature Poster Summary
+    () => [
+      h('div', { class: 'rc-kicker', text: 'SLIDE 10 / 10 · SIGNATURE POSTER' }),
+      h('div', { class: 'rc-persona grid gap-2 text-center' },
+        h('div', { class: 'text-xs font-bold tracking-widest', style: 'color:var(--acct)', text: d.br.title + ' · ' + d.title }),
+        h('div', { class: 'rc-hero-num num', text: fmtHM(d.pS.total) }),
+        h('div', { class: 'text-xs font-semibold', text: d.persona.name + ' · Lv ' + d.xp.cur.lv + ' ' + d.xp.cur.title }),
+        h('div', { class: 'flex flex-wrap justify-center gap-1.5 mt-1' },
+          anBadge(d.pS.days.size + ' active days', 'acc'),
+          anBadge(d.pBestStreak + 'd best streak', 'good'),
+          anBadge('Integrity ' + d.audAll.integrityPct + '%', d.audAll.integrityPct >= 90 ? 'good' : 'warn'),
+          topSub ? anBadge('#1 ' + topSub.s.name.split(' ')[0], 'mut') : null)),
+      h('button', { type: 'button', class: 'btn p w-full', onclick: () => downloadRecapPNG(d) }, ico('download', 15), 'Download Showcase Poster (PNG)')
+    ]
+  ];
+}
+function downloadRecapPNG(d) {
+  try {
+    const W = 1080, H = d.tier === 'weekly' ? 1160 : 1350;
+    const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+    const ctx = cv.getContext('2d');
+    const bg = (curPal && curPal.bg) || '#0b1020', card = (curPal && curPal.card) || '#141b30', card2 = (curPal && curPal.card2) || '#1b2440', line = (curPal && curPal.line) || '#2a3558', txt = (curPal && curPal.txt) || '#e6e9f5', mut = (curPal && curPal.mut) || '#a3acd1', acc = (ui && ui.acc) || '#7c83ff', good = '#34d399', warn = '#fbbf24';
+    const rrect = (x, y, w, h0, r) => { ctx.beginPath(); ctx.roundRect ? ctx.roundRect(x, y, w, h0, r) : ctx.rect(x, y, w, h0); };
+    // Background gradient + ambient halo
+    const g = ctx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, bg); g.addColorStop(1, card);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    const rg = ctx.createRadialGradient(W * 0.85, H * 0.12, 40, W * 0.85, H * 0.12, 540);
+    rg.addColorStop(0, acc + '33'); rg.addColorStop(1, acc + '00');
+    ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+    // Outer frame
+    rrect(44, 44, W - 88, H - 88, 36); ctx.fillStyle = card; ctx.fill();
+    ctx.lineWidth = 2; ctx.strokeStyle = line; ctx.stroke();
+    // Header pill + Brand
+    ctx.fillStyle = acc; rrect(88, 88, 62, 62, 16); ctx.fill();
+    ctx.fillStyle = '#0b1020'; ctx.font = '800 28px Inter,system-ui,sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(d.br.badge, 119, 120);
+    ctx.textAlign = 'left'; ctx.fillStyle = txt; ctx.font = '800 30px Inter,system-ui,sans-serif';
+    ctx.fillText(d.br.title, 170, 108);
+    ctx.fillStyle = mut; ctx.font = '600 22px Inter,system-ui,sans-serif';
+    ctx.fillText(d.title + ' · ' + d.subtitle, 170, 140);
+    // Hero Hours
+    ctx.fillStyle = acc; ctx.font = '800 108px Inter,system-ui,sans-serif';
+    ctx.fillText(fmtHM(d.pS.total), 88, 265);
+    ctx.fillStyle = txt; ctx.font = '700 30px Inter,system-ui,sans-serif';
+    ctx.fillText(d.persona.name + '  ·  Lv ' + d.xp.cur.lv + ' ' + d.xp.cur.title, 88, 340);
+    // 4 Stat Tiles
+    const tiles = [
+      ['ACTIVE DAYS', d.pS.days.size + ' / ' + d.spanDays, d.pS.n + ' sessions'],
+      ['AVG FOCUS', d.avgFoc ? d.avgFoc.toFixed(2) + ' / 5 ★' : '—', d.clk.maxUnbrkMin ? 'Max unbroken ' + fmtH(d.clk.maxUnbrkMin) : 'Tracked'],
+      ['INTEGRITY', d.audAll.integrityPct + '%', d.audAll.cleanDays + 'd clean streak'],
+      ['BEST STREAK', d.pBestStreak + ' days', d.bestDay.m ? 'Peak day ' + fmtH(d.bestDay.m) : '—']
+    ];
+    tiles.forEach((t, idx) => {
+      const col = idx % 2, row = Math.floor(idx / 2), tx = 88 + col * 462, ty = 390 + row * 155;
+      rrect(tx, ty, 440, 134, 22); ctx.fillStyle = card2; ctx.fill(); ctx.strokeStyle = line; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.fillStyle = mut; ctx.font = '700 18px Inter,system-ui,sans-serif'; ctx.fillText(t[0], tx + 26, ty + 34);
+      ctx.fillStyle = idx === 2 ? (d.audAll.integrityPct >= 90 ? good : warn) : txt; ctx.font = '800 42px Inter,system-ui,sans-serif'; ctx.fillText(t[1], tx + 26, ty + 82);
+      ctx.fillStyle = mut; ctx.font = '500 19px Inter,system-ui,sans-serif'; ctx.fillText(t[2], tx + 26, ty + 114);
+    });
+    // Mini chart (7-day for weekly, monthly bars for yearly/journey, or top subjects for monthly)
+    let curY = 735;
+    if (d.tier === 'weekly' && d.weekDays7.length) {
+      ctx.fillStyle = mut; ctx.font = '700 20px Inter,system-ui,sans-serif'; ctx.fillText('7-DAY STUDY RHYTHM (SUN–SAT)', 88, curY);
+      const mx = Math.max(1, ...d.weekDays7.map(x => x.m));
+      d.weekDays7.forEach((x, i) => {
+        const bx = 94 + i * 128, bh = x.m > 0 ? Math.max(16, Math.round(x.m / mx * 165)) : 8;
+        rrect(bx, curY + 205 - bh, 86, bh, 12); ctx.fillStyle = x.ds === d.bestDay.d && x.m > 0 ? good : acc; ctx.fill();
+        ctx.fillStyle = mut; ctx.font = '600 20px Inter,system-ui,sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(x.w, bx + 43, curY + 234);
+        if (x.m > 0) { ctx.fillStyle = txt; ctx.font = '600 18px Inter,system-ui,sans-serif'; ctx.fillText(calCompactH(x.m), bx + 43, curY + 190 - bh); }
+      });
+      ctx.textAlign = 'left';
+    } else if ((d.tier === 'yearly' || d.tier === 'journey') && d.monthBars.length) {
+      ctx.fillStyle = mut; ctx.font = '700 20px Inter,system-ui,sans-serif'; ctx.fillText('MONTHLY TRAJECTORY', 88, curY);
+      const mx = Math.max(1, ...d.monthBars.map(x => x.m)), step = Math.floor(890 / d.monthBars.length), bw = Math.max(24, step - 14);
+      d.monthBars.forEach((x, i) => {
+        const bx = 90 + i * step, bh = x.m > 0 ? Math.max(14, Math.round(x.m / mx * 160)) : 8;
+        rrect(bx, curY + 195 - bh, bw, bh, 10); ctx.fillStyle = x.m === mx && x.m > 0 ? good : acc; ctx.fill();
+        ctx.fillStyle = mut; ctx.font = '600 17px Inter,system-ui,sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText(x.lbl.slice(0, 3), bx + bw / 2, curY + 222);
+      });
+      ctx.textAlign = 'left'; curY += 270;
+    }
+    // Top Subjects Bars
+    if (d.tier !== 'weekly' && d.subRows.length) {
+      ctx.fillStyle = mut; ctx.font = '700 20px Inter,system-ui,sans-serif'; ctx.fillText('TOP SUBJECTS', 88, curY);
+      const maxShow = d.tier === 'monthly' ? 5 : 3;
+      d.subRows.slice(0, maxShow).forEach((r, i) => {
+        const y0 = curY + 34 + i * 74;
+        ctx.fillStyle = txt; ctx.font = '600 23px Inter,system-ui,sans-serif'; ctx.fillText(r.s.name.slice(0, 34), 88, y0);
+        ctx.textAlign = 'right'; ctx.fillStyle = mut; ctx.font = '600 22px Inter,system-ui,sans-serif'; ctx.fillText(fmtH(r.mins) + ' · ' + r.pct + '%', W - 88, y0);
+        ctx.textAlign = 'left';
+        rrect(88, y0 + 18, W - 176, 16, 8); ctx.fillStyle = line; ctx.fill();
+        rrect(88, y0 + 18, Math.max(16, Math.round((W - 176) * r.pct / 100)), 16, 8); ctx.fillStyle = r.s.col || acc; ctx.fill();
+      });
+    }
+    // Footer stamp
+    ctx.fillStyle = mut; ctx.font = '600 19px Inter,system-ui,sans-serif';
+    ctx.fillText('Generated offline · ' + d.xp.total.toLocaleString() + ' XP · ' + d.trAll.badges.filter(b => b.done).length + '/' + d.trAll.badges.length + ' Trophies', 88, H - 82);
+    const a = document.createElement('a');
+    a.download = ('Recap_' + d.tier + '_' + d.key + '.png').replace(/[^a-zA-Z0-9._-]/g, '_');
+    a.href = cv.toDataURL('image/png');
+    a.click();
+    toast('Saved ' + d.tier + ' recap poster PNG!', null);
+  } catch (e) {
+    warn('Could not export recap PNG in this browser.');
+  }
+}
+function closeRecap() {
+  rcState.open = false;
+  const ov = document.getElementById('rc-ov');
+  if (ov) ov.remove();
+  document.body.style.overflow = '';
+}
+function renderRecapDeck() {
+  if (!rcState.open) return;
+  const periods = recapPeriods(rcState.tier);
+  if (!periods.some(p => p.key === rcState.key)) rcState.key = periods[0].key;
+  const data = buildRecapData(rcState.tier, rcState.key);
+  const slides = buildRecapSlides(data);
+  rcState.slide = Math.max(0, Math.min(slides.length - 1, rcState.slide));
+
+  const tierBtns = [['weekly', 'Weekly'], ['monthly', 'Monthly'], ['yearly', 'Yearly'], ['journey', 'Journey']].map(([k, lbl]) =>
+    h('button', { type: 'button', class: 'btn s rc-tier-btn' + (rcState.tier === k ? ' p' : ''), text: lbl, onclick: () => { rcState.tier = k; rcState.key = recapPeriods(k)[0].key; rcState.slide = 0; renderRecapDeck(); } }));
+  const pSel = h('select', { class: 'inp', style: 'min-height:34px;padding:.18rem .5rem;font-size:.8rem', 'aria-label': 'Select recap period', onchange: e => { rcState.key = e.target.value; rcState.slide = 0; renderRecapDeck(); } },
+    periods.map(p => h('option', { value: p.key, text: p.label })));
+  pSel.value = rcState.key;
+
+  const segs = h('div', { class: 'rc-segs', role: 'tablist', 'aria-label': 'Recap slides' }, slides.map((_, i) =>
+    h('button', { type: 'button', class: 'rc-seg' + (i < rcState.slide ? ' done' : i === rcState.slide ? ' cur' : ''), 'aria-label': 'Slide ' + (i + 1) + ' of ' + slides.length, onclick: () => { rcState.slide = i; renderRecapDeck(); } }, h('span', {}))));
+
+  const stage = h('div', { class: 'rc-stage' }, slides[rcState.slide]());
+  // Touch swipe support on phones
+  let tx0 = 0;
+  stage.addEventListener('touchstart', e => { if (e.touches && e.touches[0]) tx0 = e.touches[0].clientX; }, { passive: true });
+  stage.addEventListener('touchend', e => {
+    if (!e.changedTouches || !e.changedTouches[0]) return;
+    const dx = e.changedTouches[0].clientX - tx0;
+    if (Math.abs(dx) > 48) {
+      if (dx < 0 && rcState.slide < slides.length - 1) { rcState.slide++; renderRecapDeck(); }
+      else if (dx > 0 && rcState.slide > 0) { rcState.slide--; renderRecapDeck(); }
+    }
+  }, { passive: true });
+
+  const deck = h('div', { class: 'rc-deck', role: 'dialog', 'aria-modal': 'true', 'aria-label': data.title },
+    segs,
+    h('div', { class: 'flex items-center justify-between gap-2' },
+      h('div', { class: 'flex flex-wrap gap-1' }, tierBtns),
+      h('button', { type: 'button', class: 'btn s', 'aria-label': 'Close recap', text: '✕', onclick: closeRecap })),
+    periods.length > 1 ? pSel : null,
+    stage,
+    h('div', { class: 'rc-foot' },
+      h('button', { type: 'button', class: 'btn s', disabled: rcState.slide <= 0, onclick: () => { rcState.slide--; renderRecapDeck(); } }, ico('chevL', 14), 'Prev'),
+      h('div', { class: 'flex items-center gap-2' },
+        h('span', { class: 'text-xs mut num', text: (rcState.slide + 1) + ' / ' + slides.length }),
+        h('button', { type: 'button', class: 'btn s', title: 'Save Recap Poster PNG', onclick: () => downloadRecapPNG(data) }, ico('download', 13), 'PNG')),
+      rcState.slide < slides.length - 1
+        ? h('button', { type: 'button', class: 'btn s p', onclick: () => { rcState.slide++; renderRecapDeck(); } }, 'Next', ico('chevR', 14))
+        : h('button', { type: 'button', class: 'btn s p', text: 'Done', onclick: closeRecap })));
+
+  let ov = document.getElementById('rc-ov');
+  if (!ov) {
+    ov = h('div', { id: 'rc-ov', class: 'rc-ov', onclick: e => { if (e.target === ov) closeRecap(); } });
+    document.body.append(ov);
+    document.body.style.overflow = 'hidden';
+  }
+  ov.replaceChildren(deck);
+}
+function openRecap(tier, key) {
+  rcState.tier = (tier === 'weekly' || tier === 'monthly' || tier === 'yearly' || tier === 'journey') ? tier : 'weekly';
+  const periods = recapPeriods(rcState.tier);
+  rcState.key = (key && periods.some(p => p.key === key)) ? key : periods[0].key;
+  rcState.slide = 0;
+  rcState.open = true;
+  renderRecapDeck();
+}
+
 function renderAnalytics() {
   gmapCache = null;
   const rg = rangeOf(), logs = state.logs.filter(l => l.date >= rg.from && l.date <= rg.to && logFilt(l)), S = stats(logs), root = h('div', { class: 'grid gap-5' });
   const secBar = h('div', { class: 'flex flex-wrap items-center justify-between gap-2' },
     h('div', { class: 'an-pills', role: 'group', 'aria-label': 'Analytics sections' },
       [['all', 'All Stats'], ['quests', 'Quests & Trophies'], ['exam', 'Exam & Mocks'], ['habits', 'Habits & Focus'], ['syllabus', 'Syllabus & Depth']].map(([k, lbl]) =>
-        h('button', { type: 'button', class: 'an-pill', 'aria-pressed': String(aSec === k), 'data-act': 'asec', 'data-id': k, text: lbl }))));
+        h('button', { type: 'button', class: 'an-pill', 'aria-pressed': String(aSec === k), 'data-act': 'asec', 'data-id': k, text: lbl }))),
+    h('button', { type: 'button', class: 'btn s p', 'data-act': 'recap', 'data-id': 'weekly', title: 'Open Weekly, Monthly, Yearly & Full Journey Story Recaps' }, ico('sparkles', 14), 'Recaps'));
   root.append(secBar);
+  const rcBan = recapBannerEl();
+  if (rcBan) root.append(rcBan);
   const show = k => aSec === 'all' || aSec === k;
 
   // Global Quests, Rank, Paper Mastery, Weekly Report Card, Daily Missions & Tiered Trophies
@@ -5723,6 +6945,11 @@ function renderSettings() {
               h('span', { class: 'mut', text: 'Aggregate %:' }), aInp,
               h('span', { class: 'mut', text: 'Distinction %:' }), eInp)),
           bErr,
+          h('div', { class: 'sub flex flex-wrap items-center justify-between gap-2' },
+            h('div', { class: 'min-w-0' },
+              h('div', { class: 'font-semibold', text: 'The Pact & State-Reactive Command Strip' }),
+              h('div', { class: 'mut', text: pactCfg().enabled ? 'Command Strip active on Syllabus & Daily Log · Circuit Breaker ' + (pactCfg().showBreaker ? 'ON' : 'OFF') : 'Command Strip hidden — tap Configure to re-enable or edit your Pact.' })),
+            h('button', { type: 'button', class: 'btn s', 'data-act': 'pactopen', text: 'Configure Pact' })),
           h('div', { class: 'flex justify-end' }, h('button', { type: 'button', class: 'btn s p', text: 'Save workspace & branding', onclick: saveB })))));
     })();
     mainCol.replaceChildren(
@@ -6160,7 +7387,7 @@ function streakCalCard(logsOverride) {
           return h('div', { class: 'flex flex-wrap items-center gap-1.5' },
             h('button', { type: 'button', class: 'btn s', style: aud.totalWaivedMin > 0 ? 'border-color:color-mix(in srgb,' + aTone + ' 55%,var(--line))' : '', 'data-act': 'goaudit', title: 'View Honesty & Integrity Audit Log (forgiven debts & target cuts)' },
               h('span', { style: 'color:' + aTone }, ico('shield', 13)),
-              h('span', { class: 'num', text: 'Integrity ' + aud.integrityPct + '%' + (aud.totalWaivedMin > 0 ? ' (' + fmtH(aud.totalWaivedMin) + ' cut)' : '') })),
+              h('span', { class: 'num', text: 'Integrity ' + aud.integrityPct + '%' + (aud.cleanDays > 0 ? ' · ' + aud.cleanDays + 'd clean' : aud.totalWaivedMin > 0 ? ' (' + fmtH(aud.totalWaivedMin) + ' cut)' : '') })),
             h('button', { type: 'button', class: 'btn s', 'data-act': 'gomotset', title: 'Edit Sun–Sat weekday targets & Backlog rules' }, ico('sliders', 13), 'Targets & Rules'));
         })()),
       bl.active.length ? h('div', { class: 'grid gap-2' }, bl.active.map((b, idx) => {
@@ -6909,6 +8136,7 @@ function mergeBackup(cur, inc) { // returns { d, rep } or { err }. Never deletes
     }
   }
   if (inc.settings.brand && typeof inc.settings.brand === 'object' && !d.settings.brand) { d.settings.brand = JSON.parse(JSON.stringify(inc.settings.brand)); rep.any = true; }
+  if (inc.settings.pact && typeof inc.settings.pact === 'object' && !Array.isArray(inc.settings.pact) && !d.settings.pact) { d.settings.pact = JSON.parse(JSON.stringify(inc.settings.pact)); rep.any = true; }
   if (Array.isArray(inc.settings.auditLog) && inc.settings.auditLog.length) {
     ensureCustomSubjList(d.settings);
     const aMap = new Map(d.settings.auditLog.map(a => [a.id, a]));
@@ -7259,6 +8487,9 @@ const actions = {
     document.querySelectorAll('.set-nav-btn').forEach(b => b.classList.toggle('on', b.dataset.id === id));
   },
   goquests: () => { aSec = 'quests'; tab = 'analytics'; render(); riseApp(); try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (_) {} },
+  recap: t => openRecap(t || 'weekly'),
+  pactopen: () => pactModal(false),
+  pacttoggle: () => { const p = pactCfg(); const e = savePactSettings({ collapsed: !p.collapsed }); if (e) warn(e); else render(); },
   gocloud: () => { tab = 'settings'; render(); setTimeout(() => { const el = $('#cloud-settings'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); },
   cssync: () => cloudSync('manual'),
   csauto: () => { cs.autoSync = !cs.autoSync; saveCloud(); if (uiPaint) uiPaint('[data-act=csauto]'); toast(cs.autoSync ? 'Auto-sync enabled.' : 'Auto-sync paused (manual Sync Now still works).', null); },
@@ -7315,7 +8546,16 @@ function initializeApp() {
       if (!e2 && c0 && !was) { const c1 = state.chapters.find(c => c.id === c0.id); if (chapDone(c1)) celebrate(subjectStat(c1.subjectId).status === 'Completed' && sWas !== 'Completed' ? 'Subject complete: ' + subjInfo(c1.subjectId).name + '!' : 'Chapter complete: ' + c1.name); }
     } }); // re-render reverts the box if the save failed
   $('#tabs').addEventListener('keydown', e => { const L = TABS.length, i = TABS.indexOf(tab), k = { ArrowRight: (i + 1) % L, ArrowLeft: (i + L - 1) % L, Home: 0, End: L - 1 }[e.key]; if (k === undefined) return; e.preventDefault(); tab = TABS[k]; render(); $('#tab-' + tab).focus(); });
-  document.addEventListener('keydown', e => { if (e.key === 'Escape' && modalOpen()) closeM(); trapTab(e); });
+  document.addEventListener('keydown', e => {
+    if (rcState.open) {
+      if (e.key === 'Escape') { e.preventDefault(); closeRecap(); return; }
+      if (e.key === 'ArrowRight') { e.preventDefault(); rcState.slide++; renderRecapDeck(); return; }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); rcState.slide = Math.max(0, rcState.slide - 1); renderRecapDeck(); return; }
+      return;
+    }
+    if (e.key === 'Escape' && modalOpen()) closeM();
+    trapTab(e);
+  });
   const totop = h('button', { type: 'button', id: 'totop', class: 'btn', 'aria-label': 'Back to top', title: 'Back to top', tabindex: '-1', 'aria-hidden': 'true', onclick: () => { try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (_) { /* ignore */ } } }, ico('arrowUp', 18)); document.body.append(totop);
   window.addEventListener('resize', () => { syncNavHost(); raf(moveNavPill); }, { passive: true });
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => raf(moveNavPill));
@@ -7330,7 +8570,7 @@ function initializeApp() {
     }
   }); }, { passive: true });
   document.addEventListener('keydown', e => { // 1-6 switch tabs, / jumps to chapter search (ignored while typing or in a dialog)
-    if (e.ctrlKey || e.metaKey || e.altKey || modalOpen() || locked()) return; const t = e.target, tg = t && t.tagName; if (tg === 'INPUT' || tg === 'TEXTAREA' || tg === 'SELECT' || (t && t.isContentEditable)) return;
+    if (e.ctrlKey || e.metaKey || e.altKey || modalOpen() || rcState.open || locked()) return; const t = e.target, tg = t && t.tagName; if (tg === 'INPUT' || tg === 'TEXTAREA' || tg === 'SELECT' || (t && t.isContentEditable)) return;
     const i = e.key.length === 1 ? '123456'.indexOf(e.key) : -1; if (i >= 0) { e.preventDefault(); actions.tab(TABS[i]); const tb = $('#tab-' + TABS[i]); if (tb) tb.focus({ preventScroll: true }); return; }
     if (e.key === '/') { e.preventDefault(); if (tab !== 'syllabus') actions.tab('syllabus'); const q = $('#chq'); if (q) q.focus(); }
   });
