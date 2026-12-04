@@ -747,29 +747,61 @@ function dayProfileCfg(st) {
     examName: (typeof r.examName === 'string' && r.examName.trim()) ? r.examName.trim().slice(0, 28) : d.examName
   };
 }
+function customDayProfilesOf(st) {
+  st = st || (stateReady && state && state.settings) || {};
+  if (!Array.isArray(st.customDayProfiles)) return [];
+  const out = [], seen = new Set(DAY_PROFILE_IDS);
+  for (const c of st.customDayProfiles.slice(0, 10)) {
+    if (!c || typeof c !== 'object' || typeof c.id !== 'string' || !c.id || seen.has(c.id)) continue;
+    const nm = typeof c.name === 'string' ? c.name.trim().slice(0, 28) : '';
+    if (!nm) continue;
+    seen.add(c.id);
+    const badge = (typeof c.badge === 'string' && c.badge.trim()) ? c.badge.trim().slice(0, 3).toUpperCase() : nm.slice(0, 2).toUpperCase();
+    const col = /^#[0-9a-f]{6}$/i.test(c.color || '') ? c.color.toLowerCase() : '#f472b6';
+    const mins = (Number.isInteger(c.mins) && c.mins >= 0 && c.mins <= 1440) ? c.mins : 180;
+    out.push({ id: c.id, name: nm, badge, color: col, mins });
+  }
+  return out;
+}
+function allDayProfileIds(st) {
+  return [...DAY_PROFILE_IDS, ...customDayProfilesOf(st).map(c => c.id)];
+}
+function validDayProfileSet(st) {
+  return new Set(allDayProfileIds(st));
+}
 function weekDayTypesOf(st) {
   st = st || (stateReady && state && state.settings) || {};
-  const r = st.weekDayTypes;
-  if (Array.isArray(r) && r.length === 7 && r.every(x => DAY_PROFILE_IDS.includes(x))) return r.slice();
+  const r = st.weekDayTypes, valid = validDayProfileSet(st);
+  if (Array.isArray(r) && r.length === 7 && r.every(x => valid.has(x))) return r.slice();
   return WEEK_DAY_TYPES_DEF();
 }
 function dayProfileMeta(pid, st) {
-  const b = DAY_PROFILE_BASE[pid] || DAY_PROFILE_BASE.class, cfg = dayProfileCfg(st);
-  const name = pid === 'exam' ? cfg.examName : b.name;
-  const short = pid === 'exam' ? cfg.examName.split(/[\s/]+/)[0].slice(0, 10) : b.short;
-  const mins = pid === 'rest' ? 0 : cfg[pid];
-  return { id: b.id, name, short, badge: b.badge, col: b.col, mins };
+  if (DAY_PROFILE_BASE[pid]) {
+    const b = DAY_PROFILE_BASE[pid], cfg = dayProfileCfg(st);
+    const name = pid === 'exam' ? cfg.examName : b.name;
+    const short = pid === 'exam' ? cfg.examName.split(/[\s/]+/)[0].slice(0, 10) : b.short;
+    const mins = pid === 'rest' ? 0 : cfg[pid];
+    return { id: b.id, name, short, badge: b.badge, col: b.col, mins, custom: false };
+  }
+  const hit = customDayProfilesOf(st).find(c => c.id === pid);
+  if (hit) {
+    const short = hit.name.split(/[\s/]+/)[0].slice(0, 10) || hit.badge;
+    return { id: hit.id, name: hit.name, short, badge: hit.badge, col: hit.color, mins: hit.mins, custom: true };
+  }
+  const b = DAY_PROFILE_BASE.class, cfg = dayProfileCfg(st);
+  return { id: b.id, name: b.name, short: b.short, badge: b.badge, col: b.col, mins: cfg.class, custom: false };
 }
 function dayProfileOf(ds, st) {
   st = st || (stateReady && state && state.settings) || {};
   const dt = (st.dayTypes && typeof st.dayTypes === 'object' && !Array.isArray(st.dayTypes)) ? st.dayTypes : {};
-  if (dt[ds] && DAY_PROFILE_IDS.includes(dt[ds])) return dt[ds];
+  const valid = validDayProfileSet(st);
+  if (dt[ds] && valid.has(dt[ds])) return dt[ds];
   if (targetForDate(ds, st) === 0) return 'rest';
   return weekDayTypesOf(st)[dowOf(ds)] || 'class';
 }
 function hasExplicitDayType(ds, st) {
   st = st || (stateReady && state && state.settings) || {};
-  return !!(st.dayTypes && typeof st.dayTypes === 'object' && Object.prototype.hasOwnProperty.call(st.dayTypes, ds) && DAY_PROFILE_IDS.includes(st.dayTypes[ds]));
+  return !!(st.dayTypes && typeof st.dayTypes === 'object' && Object.prototype.hasOwnProperty.call(st.dayTypes, ds) && validDayProfileSet(st).has(st.dayTypes[ds]));
 }
 function normMsList(raw) {
   if (!Array.isArray(raw) || !raw.length) return DEFAULT_MS.map(x => ({ ...x }));
@@ -1106,7 +1138,7 @@ function setSS(s, detail = '') {
   if (ok) warn(); // a successful save clears obsolete warnings
 }
 function warn(msg) { $('#warn').replaceChildren(msg ? h('div', { class: 'p-3 rounded-xl text-sm', style: 'background:var(--badbg);border:1px solid var(--badb);color:var(--badt)', role: 'alert', text: msg }) : ''); }
-const blank = () => ({ schemaVersion: SCHEMA, chapters: [], logs: [], mocks: [], settings: { dailyTarget: null, lastExport: null, examDate: null, weeklyTarget: null, showUpFloor: null, recMin: 300, recDays: 3, recCap: 3, saverBank: 0, saverProg: [], saverCounted: [], repairedDays: [], targetHistory: [], dayTargets: {}, dayTypes: {}, dayProfileCfg: DAY_PROFILE_CFG_DEF(), weekDayTypes: WEEK_DAY_TYPES_DEF(), plannedDays: [], blBase: 1.25, blStep: 0.25, blCap: 2.0, blDays: 7, blRound: 5, blStart: null, forgivenDays: [], customPhases: [], customSubjects: [], subjOverrides: {}, brand: BRAND_DEF(), pact: PACT_DEF(), auditLog: [], unlockedTrophies: {}, missionAwards: {}, todos: [], ttTemplates: [], ttDays: {} }, trash: [], groups: [] });
+const blank = () => ({ schemaVersion: SCHEMA, chapters: [], logs: [], mocks: [], settings: { dailyTarget: null, lastExport: null, examDate: null, weeklyTarget: null, showUpFloor: null, recMin: 300, recDays: 3, recCap: 3, saverBank: 0, saverProg: [], saverCounted: [], repairedDays: [], targetHistory: [], dayTargets: {}, dayTypes: {}, dayProfileCfg: DAY_PROFILE_CFG_DEF(), customDayProfiles: [], weekDayTypes: WEEK_DAY_TYPES_DEF(), plannedDays: [], blBase: 1.25, blStep: 0.25, blCap: 2.0, blDays: 7, blRound: 5, blStart: null, forgivenDays: [], customPhases: [], customSubjects: [], subjOverrides: {}, brand: BRAND_DEF(), pact: PACT_DEF(), auditLog: [], unlockedTrophies: {}, missionAwards: {}, todos: [], ttTemplates: [], ttDays: {} }, trash: [], groups: [] });
 function persist(d) { // returns error text or null; never claims success on failure
   try { localStorage.setItem(KEY, JSON.stringify(d)); setSS('saved'); updateBin(d); if (typeof csMarkDirty === 'function') csMarkDirty(false); return null; }
   catch (e) {
@@ -1523,9 +1555,21 @@ function validate(d, opt = {}) { // returns an error string, or null when valid
     }
     if (d.settings.brand != null && (typeof d.settings.brand !== 'object' || Array.isArray(d.settings.brand))) return 'Invalid workspace branding.';
     if (d.settings.pact != null && (typeof d.settings.pact !== 'object' || Array.isArray(d.settings.pact))) return 'Invalid pact settings.';
+    const dpIds = new Set(DAY_PROFILE_IDS);
+    if (d.settings.customDayProfiles != null) {
+      if (!Array.isArray(d.settings.customDayProfiles) || d.settings.customDayProfiles.length > 10) return 'Invalid custom day profiles (max 10).';
+      for (const cp of d.settings.customDayProfiles) {
+        if (!cp || typeof cp !== 'object' || typeof cp.id !== 'string' || !cp.id || cp.id.length > 60 || dpIds.has(cp.id)
+          || typeof cp.name !== 'string' || !clean(cp.name) || cp.name.length > 28
+          || (cp.badge != null && (typeof cp.badge !== 'string' || !clean(cp.badge) || cp.badge.length > 3))
+          || (cp.color != null && !(typeof cp.color === 'string' && /^#[0-9a-f]{6}$/i.test(cp.color)))
+          || !Number.isInteger(cp.mins) || cp.mins < 0 || cp.mins > 1440) return 'Invalid custom day profile.';
+        dpIds.add(cp.id);
+      }
+    }
     if (d.settings.dayTypes != null) {
       if (typeof d.settings.dayTypes !== 'object' || Array.isArray(d.settings.dayTypes) || Object.keys(d.settings.dayTypes).length > 1500) return 'Invalid day types.';
-      for (const [k, v] of Object.entries(d.settings.dayTypes)) if (!isDate(k) || !DAY_PROFILE_IDS.includes(v)) return 'Invalid day type for ' + k + '.';
+      for (const [k, v] of Object.entries(d.settings.dayTypes)) if (!isDate(k) || !dpIds.has(v)) return 'Invalid day type for ' + k + '.';
     }
     if (d.settings.plannedDays != null) {
       if (!Array.isArray(d.settings.plannedDays) || d.settings.plannedDays.length > 1500 || d.settings.plannedDays.some(x => !isDate(x))) return 'Invalid planned days.';
@@ -1537,7 +1581,7 @@ function validate(d, opt = {}) { // returns an error string, or null when valid
       if (dp.examName != null && (typeof dp.examName !== 'string' || !clean(dp.examName) || dp.examName.length > 28)) return 'Invalid custom day profile name.';
     }
     if (d.settings.weekDayTypes != null) {
-      if (!Array.isArray(d.settings.weekDayTypes) || d.settings.weekDayTypes.length !== 7 || !d.settings.weekDayTypes.every(x => DAY_PROFILE_IDS.includes(x))) return 'Invalid default weekday types.';
+      if (!Array.isArray(d.settings.weekDayTypes) || d.settings.weekDayTypes.length !== 7 || !d.settings.weekDayTypes.every(x => dpIds.has(x))) return 'Invalid default weekday types.';
     }
     if (d.settings.auditLog != null) {
       if (!Array.isArray(d.settings.auditLog) || d.settings.auditLog.length > 500) return 'Invalid accountability audit log.';
@@ -1961,6 +2005,7 @@ function ensureMotFields(st) {
   st.dayTypes = { ...c.dayTypes };
   st.plannedDays = [...new Set(c.plannedDays)].sort();
   if (!st.dayProfileCfg || typeof st.dayProfileCfg !== 'object' || Array.isArray(st.dayProfileCfg)) st.dayProfileCfg = DAY_PROFILE_CFG_DEF();
+  if (!Array.isArray(st.customDayProfiles)) st.customDayProfiles = [];
   if (!Array.isArray(st.weekDayTypes) || st.weekDayTypes.length !== 7) st.weekDayTypes = WEEK_DAY_TYPES_DEF();
   st.blBase = c.blBase; st.blStep = c.blStep; st.blCap = Math.max(c.blBase, c.blCap);
   st.blDays = c.blDays; st.blRound = c.blRound; st.blStart = c.blStart;
@@ -2802,29 +2847,120 @@ function saveDayProfileSettings(cfgPatch, weekTypes) {
     ensureMotFields(d.settings);
     const cur = dayProfileCfg(d.settings), next = { ...cur, ...cfgPatch };
     for (const k of ['class', 'half', 'holiday', 'exam']) {
-      if (!Number.isInteger(next[k]) || next[k] < 15 || next[k] > 1440) return 'Each day profile target must be 15 min to 24 hours.';
+      if (!Number.isInteger(next[k]) || next[k] < 15 || next[k] > 1440) return 'Each built-in day profile target must be 15 min to 24 hours.';
     }
     const en = clean(next.examName || '');
     if (!en || en.length > 28) return 'Enter a short name (1–28 chars) for the 5th day profile.';
     next.examName = en;
     d.settings.dayProfileCfg = next;
     if (Array.isArray(weekTypes)) {
-      if (weekTypes.length !== 7 || !weekTypes.every(x => DAY_PROFILE_IDS.includes(x))) return 'Invalid default weekday profile mapping.';
+      const valid = validDayProfileSet(d.settings);
+      if (weekTypes.length !== 7 || !weekTypes.every(x => valid.has(x))) return 'Invalid default weekday profile mapping.';
       d.settings.weekDayTypes = weekTypes.slice();
     }
   });
+}
+function saveCustomDayProfile(x) {
+  let savedId = null;
+  const err = commit(d => {
+    ensureMotFields(d.settings);
+    const name = clean(x.name || '');
+    if (!name) return 'Enter a day profile name.';
+    if (name.length > 28) return 'Name is too long (max 28 characters).';
+    const badge = (clean(x.badge || '') || name.slice(0, 2)).slice(0, 3).toUpperCase();
+    const color = /^#[0-9a-f]{6}$/i.test(x.color || '') ? x.color.toLowerCase() : '#f472b6';
+    const mins = x.mins;
+    if (!Number.isInteger(mins) || mins < 0 || mins > 1440) return 'Default capacity must be 0 (Rest-style) or up to 24 hours.';
+    const builtInDup = DAY_PROFILE_IDS.some(id => norm(dayProfileMeta(id, d.settings).name) === norm(name));
+    if (builtInDup) return 'That name matches a built-in day profile. Pick a different name.';
+    if (d.settings.customDayProfiles.some(c => c.id !== x.id && norm(c.name) === norm(name))) return 'A custom day profile with that name already exists.';
+    if (x.id) {
+      const hit = d.settings.customDayProfiles.find(c => c.id === x.id);
+      if (!hit) return 'Custom day profile not found.';
+      hit.name = name; hit.badge = badge; hit.color = color; hit.mins = mins; savedId = hit.id;
+    } else {
+      if (d.settings.customDayProfiles.length >= 10) return 'Maximum 10 custom day profiles reached. Delete an unused one first.';
+      savedId = uid('cdp');
+      d.settings.customDayProfiles.push({ id: savedId, name, badge, color, mins });
+    }
+  });
+  return { err, id: savedId };
+}
+function deleteCustomDayProfile(id) {
+  const err = commit(d => {
+    ensureMotFields(d.settings);
+    if (!d.settings.customDayProfiles.some(c => c.id === id)) return 'Custom day profile not found.';
+    d.settings.customDayProfiles = d.settings.customDayProfiles.filter(c => c.id !== id);
+    // Remove explicit dayTypes pointing to deleted profile while keeping dayTargets & study hours 100% untouched!
+    for (const [ds, pid] of Object.entries(d.settings.dayTypes)) if (pid === id) delete d.settings.dayTypes[ds];
+    d.settings.weekDayTypes = d.settings.weekDayTypes.map(pid => pid === id ? 'class' : pid);
+  });
+  if (!err) {
+    if (R.dtype === id) R.dtype = '';
+    if (calPaintBrush === id) calPaintBrush = 'half';
+  }
+  return err;
+}
+function customDayProfileModal(editId, onSaved) {
+  const existing = editId ? customDayProfilesOf().find(c => c.id === editId) : null;
+  const nameInp = h('input', { class: 'inp', maxlength: 28, value: existing ? existing.name : '', placeholder: 'e.g. Mock Test Day, Travel Day, Light / Sick', 'aria-label': 'Custom day profile name' });
+  const badgeInp = h('input', { class: 'inp num', maxlength: 3, value: existing ? existing.badge : '', placeholder: 'MK', style: 'width:5.2rem;text-transform:uppercase', 'aria-label': 'Calendar corner badge (1–3 chars)' });
+  const initM = existing ? existing.mins : 240;
+  const hi = h('input', { type: 'number', class: 'inp num', min: '0', max: '24', step: '1', inputmode: 'numeric', value: String(Math.floor(initM / 60)), 'aria-label': 'Default hours' });
+  const mi = h('input', { type: 'number', class: 'inp num', min: '0', max: '59', step: '1', inputmode: 'numeric', value: String(initM % 60), 'aria-label': 'Default minutes' });
+  let colVal = existing ? existing.color : '#f472b6';
+  const customCol = h('input', { type: 'color', value: colVal, 'aria-label': 'Profile colour', style: 'width:38px;height:34px;padding:0;border:0;background:none;cursor:pointer' });
+  const colRow = h('div', { class: 'flex flex-wrap items-center gap-2' });
+  const paintCols = () => {
+    colRow.replaceChildren(
+      ...['#f472b6', '#2dd4bf', '#fb923c', '#38bdf8', '#a3e635', '#c084fc', '#fbbf24', '#f87171'].map(c =>
+        h('button', { type: 'button', 'aria-label': 'Colour ' + c, 'aria-pressed': String(colVal === c), style: 'width:28px;height:28px;border-radius:99px;cursor:pointer;background:' + c + ';border:3px solid ' + (colVal === c ? 'var(--txt)' : 'transparent') + ';box-shadow:0 0 0 1px var(--line)', onclick: () => { colVal = c; customCol.value = c; paintCols(); } })),
+      customCol);
+  };
+  customCol.addEventListener('change', () => { colVal = customCol.value.toLowerCase(); paintCols(); });
+  paintCols();
+  const errEl = h('p', { class: 'text-xs', style: 'color:var(--bad)', role: 'alert' });
+  modal(existing ? 'Edit custom day profile' : 'Add custom day profile', h('div', { class: 'grid gap-3 text-xs' },
+    h('p', { class: 'mut', text: 'Creates a reusable day profile (synced via Gist) that appears in Today’s pill, Calendar Paint Mode, Bulk Range, and Analytics Bifurcation.' }),
+    h('div', { class: 'grid sm:grid-cols-3 gap-2' },
+      h('label', { class: 'grid gap-1 sm:col-span-2' }, h('span', { class: 'mut font-medium', text: 'Profile name' }), nameInp),
+      h('label', { class: 'grid gap-1' }, h('span', { class: 'mut font-medium', text: 'Badge (1–3)' }), badgeInp)),
+    h('div', { class: 'grid grid-cols-2 gap-2.5' },
+      h('label', { class: 'grid gap-1' }, h('span', { class: 'mut font-medium', text: 'Default hours (0–24)' }), hi),
+      h('label', { class: 'grid gap-1' }, h('span', { class: 'mut font-medium', text: 'Minutes (0–59)' }), mi)),
+    h('div', { class: 'grid gap-1.5' }, h('span', { class: 'mut font-medium', text: 'Badge & chart colour' }), colRow),
+    errEl),
+  [{ t: 'Cancel' }, { t: existing ? 'Save profile' : 'Add profile', c: 'p', f: () => {
+    const n = el => el.value.trim() === '' ? 0 : Number(el.value), hv = n(hi), mv = n(mi), tot = hv * 60 + mv;
+    if (!Number.isInteger(hv) || !Number.isInteger(mv) || hv < 0 || mv < 0 || tot > 1440) { errEl.textContent = 'Enter whole hours & minutes (0 to 24 h).'; return false; }
+    const r = saveCustomDayProfile({ id: existing ? existing.id : null, name: nameInp.value, badge: badgeInp.value, color: colVal, mins: tot });
+    if (r.err) { errEl.textContent = r.err; return false; }
+    if (typeof onSaved === 'function') { closeM(); onSaved(r.id); return false; }
+    render();
+    toast((existing ? 'Updated' : 'Added') + ' custom day profile “' + clean(nameInp.value) + '” (' + (tot ? fmtH(tot) : '0h') + ').', null);
+  } }]);
+}
+function delCustomDayProfileModal(id) {
+  const m = customDayProfilesOf().find(c => c.id === id); if (!m) return;
+  const taggedN = Object.values(motCfg().dayTypes).filter(v => v === id).length;
+  confirmM('Delete custom day profile “' + m.name + '”? ' + (taggedN ? taggedN + ' tagged date(s) will revert to their weekday label, while all past targets & study hours stay 100% untouched.' : 'No dates are tagged with it.'),
+    () => { const e = deleteCustomDayProfile(id); if (!e) { render(); toast('Deleted custom day profile “' + m.name + '”.', null); } return e; }, 'Delete profile');
 }
 function setDayProfilesBatch(dates, profileIdOrNull, opt = {}) {
   const uniq = [...new Set(dates.filter(isDate))].sort();
   if (!uniq.length) return { err: 'Select at least one valid date.', count: 0, audited: 0, planned: 0 };
   if (uniq.length > 120) return { err: 'Select at most 120 dates at once.', count: 0, audited: 0, planned: 0 };
-  if (profileIdOrNull !== null && !DAY_PROFILE_IDS.includes(profileIdOrNull)) return { err: 'Invalid day profile.', count: 0, audited: 0, planned: 0 };
+  if (profileIdOrNull !== null && !validDayProfileSet().has(profileIdOrNull)) return { err: 'Invalid day profile.', count: 0, audited: 0, planned: 0 };
   const syncTarget = opt.syncTarget !== false;
+  const hasCustomMin = opt.customMins !== undefined && opt.customMins !== null;
+  if (hasCustomMin && (!Number.isInteger(opt.customMins) || opt.customMins < 0 || opt.customMins > 1440)) {
+    return { err: 'Target hours & minutes must be between 0 and 24 hours.', count: 0, audited: 0, planned: 0 };
+  }
   let audited = 0, planned = 0;
   const err = commit(d => {
     ensureMotFields(d.settings);
     ensureCustomSubjList(d.settings);
-    const tStr = today(), dpCfg = dayProfileCfg(d.settings);
+    const tStr = today();
     for (const ds of uniq) {
       const prevEff = targetForDate(ds, d.settings) || 0;
       const baseSched = scheduledTargetNoOverride(ds, d.settings);
@@ -2842,7 +2978,7 @@ function setDayProfilesBatch(dates, profileIdOrNull, opt = {}) {
         if (!Object.prototype.hasOwnProperty.call(d.settings.dayTypes, ds) && dtKs.length >= 1500) delete d.settings.dayTypes[dtKs[0]];
         d.settings.dayTypes[ds] = profileIdOrNull;
         if (syncTarget) {
-          const newTgt = profileIdOrNull === 'rest' ? 0 : dpCfg[profileIdOrNull];
+          const newTgt = hasCustomMin ? opt.customMins : dayProfileMeta(profileIdOrNull, d.settings).mins;
           const ovKs = Object.keys(d.settings.dayTargets).sort();
           if (!Object.prototype.hasOwnProperty.call(d.settings.dayTargets, ds) && ovKs.length >= 500) delete d.settings.dayTargets[ovKs[0]];
           d.settings.dayTargets[ds] = newTgt;
@@ -2870,33 +3006,61 @@ function setDayProfilesBatch(dates, profileIdOrNull, opt = {}) {
   });
   return { err, count: uniq.length, audited, planned };
 }
-function dayProfileModal(ds) {
+function dayProfileModal(ds, preselectPid) {
   const tStr = today(), isFut = ds > tStr, curPid = dayProfileOf(ds), isExplicit = hasExplicitDayType(ds);
   const curTgt = targetForDate(ds) || 0, basePid = weekDayTypesOf()[dowOf(ds)];
-  let selPid = curPid, syncTgt = true, cutTag = 'schedule';
+  const allPids = allDayProfileIds();
+  let selPid = (preselectPid && allPids.includes(preselectPid)) ? preselectPid : curPid;
+  let syncTgt = true, cutTag = 'schedule';
+  const initM = (selPid === curPid && curTgt > 0) ? curTgt : dayProfileMeta(selPid).mins;
+  const dh = h('input', { type: 'number', class: 'inp num', min: '0', max: '24', step: '1', inputmode: 'numeric', value: String(Math.floor(initM / 60)), 'aria-label': 'Target hours for this day', style: 'min-height:36px;padding:.2rem .45rem' });
+  const dm = h('input', { type: 'number', class: 'inp num', min: '0', max: '59', step: '1', inputmode: 'numeric', value: String(initM % 60), 'aria-label': 'Target minutes for this day', style: 'min-height:36px;padding:.2rem .45rem' });
+  const setHm = mins => { dh.value = String(Math.floor(mins / 60)); dm.value = String(mins % 60); };
+  const readHm = () => {
+    const n = el => el.value.trim() === '' ? 0 : Number(el.value), hv = n(dh), mv = n(dm), tot = hv * 60 + mv;
+    if (!Number.isInteger(hv) || !Number.isInteger(mv) || hv < 0 || mv < 0 || mv > 59 || tot > 1440) return null;
+    return tot;
+  };
   const cutNote = h('input', { class: 'inp', maxlength: 160, placeholder: 'e.g. Extra class announced / Unwell / Travel…', 'aria-label': 'Reason for lowering target' });
   const syncCk = h('input', { type: 'checkbox', checked: true });
   const impactBox = h('div', { class: 'grid gap-2' });
+  const errEl = h('p', { class: 'text-xs', style: 'color:var(--bad)', role: 'alert' });
+  const rstDefBtn = h('button', { type: 'button', class: 'btn s', text: 'Reset to default', onclick: () => { setHm(dayProfileMeta(selPid).mins); paint(); } });
+  const tgtBox = h('div', { class: 'sub grid gap-2' },
+    h('div', { class: 'flex flex-wrap items-center justify-between gap-2' },
+      h('span', { class: 'font-semibold', text: 'Target for this day (editable on the spot)' }),
+      rstDefBtn),
+    h('div', { class: 'grid grid-cols-2 gap-2.5' },
+      h('label', { class: 'grid gap-1' }, h('span', { class: 'mut', text: 'Hours (0–24)' }), dh),
+      h('label', { class: 'grid gap-1' }, h('span', { class: 'mut', text: 'Minutes (0–59)' }), dm)));
   const cutTagBtns = AUDIT_TAGS.map(([k, lbl]) => [k, h('button', { type: 'button', class: 'btn s', text: lbl, onclick: () => { cutTag = k; paintTags(); } })]);
   const paintTags = () => cutTagBtns.forEach(([k, b]) => {
     b.style.cssText = cutTag === k ? (k === 'slacked' ? 'border-color:var(--bad);background:var(--badbg);color:var(--badt)' : 'border-color:var(--acc);background:var(--accs)') : '';
   });
   paintTags();
-  const tileBtns = DAY_PROFILE_IDS.map(pid => {
+  const tileBtns = allPids.map(pid => {
     const m = dayProfileMeta(pid);
-    const b = h('button', { type: 'button', class: 'dp-tile', onclick: () => { selPid = pid; paint(); } },
+    const desc = pid === 'class' ? 'Standard coaching / college day' : pid === 'half' ? 'Cancelled class / light schedule' : pid === 'holiday' ? 'Zero classes · full self-study day' : pid === 'exam' ? 'Customisable built-in profile' : pid === 'rest' ? 'Planned recovery · no backlog' : 'Custom profile · badge ' + m.badge;
+    const b = h('button', { type: 'button', class: 'dp-tile', onclick: () => { selPid = pid; setHm(m.mins); paint(); } },
       h('div', { class: 'flex items-center justify-between gap-2 text-xs font-semibold' },
-        h('span', { class: 'flex items-center gap-1.5' }, h('span', { class: 'dp-dot', style: 'background:' + m.col }), h('span', { text: m.name })),
-        h('span', { class: 'mut num', text: m.mins > 0 ? fmtH(m.mins) : '0h' })),
-      h('div', { class: 'text-xs mut', text: pid === 'class' ? 'Standard coaching / college day' : pid === 'half' ? 'Cancelled class / light schedule' : pid === 'holiday' ? 'Zero classes · full self-study day' : pid === 'exam' ? 'Custom 5th profile (editable in Settings)' : 'Planned recovery · no backlog' }));
+        h('span', { class: 'flex items-center gap-1.5 min-w-0' }, h('span', { class: 'dp-dot', style: 'background:' + m.col }), h('span', { class: 'truncate', text: m.name })),
+        h('span', { class: 'mut num shrink-0', text: m.mins > 0 ? fmtH(m.mins) : '0h' })),
+      h('div', { class: 'text-xs mut truncate', text: desc }));
     return [pid, b];
   });
   const paint = () => {
     tileBtns.forEach(([pid, b]) => b.classList.toggle('on', pid === selPid));
     const m = dayProfileMeta(selPid);
-    const nextTgt = m.mins;
+    tgtBox.style.display = syncTgt ? 'grid' : 'none';
+    const nextTgt = readHm();
+    rstDefBtn.style.display = (nextTgt !== null && nextTgt !== m.mins) ? '' : 'none';
+    rstDefBtn.textContent = 'Use ' + m.short + ' default (' + (m.mins ? fmtH(m.mins) : '0h') + ')';
+    errEl.textContent = '';
     if (!syncTgt) {
       impactBox.replaceChildren(h('div', { class: 'sub text-xs mut', text: 'Label-only mode: tags ' + fmtDate(ds).replace(/^\w+, /, '') + ' as ' + m.name + ' for Analytics bifurcation without changing its ' + (curTgt > 0 ? fmtH(curTgt) : '0h') + ' target or backlog.' }));
+    } else if (nextTgt === null) {
+      impactBox.replaceChildren();
+      errEl.textContent = 'Enter whole hours (0–24) and minutes (0–59), max 24h.';
     } else if (nextTgt > curTgt) {
       impactBox.replaceChildren(h('div', { class: 'sub text-xs', style: 'border-color:var(--goodb);color:var(--good)', text: 'Raising capacity (' + fmtH(curTgt) + ' → ' + fmtH(nextTgt) + ') · 0 Integrity penalty. Overtime now measures cleanly above ' + fmtH(nextTgt) + '.' }));
     } else if (nextTgt < curTgt && curTgt > 0) {
@@ -2914,6 +3078,7 @@ function dayProfileModal(ds) {
       impactBox.replaceChildren(h('div', { class: 'sub text-xs mut', text: 'Target stays at ' + (nextTgt > 0 ? fmtH(nextTgt) : '0h') + ' · Day tagged as ' + m.name + '.' }));
     }
   };
+  dh.addEventListener('input', paint); dm.addEventListener('input', paint);
   syncCk.addEventListener('change', () => { syncTgt = syncCk.checked; paint(); });
   paint();
   const refreshAfter = msg => {
@@ -2923,15 +3088,21 @@ function dayProfileModal(ds) {
   };
   modal('Day profile · ' + fmtDate(ds).replace(/^\w+, /, ''), h('div', { class: 'grid gap-3 text-xs' },
     h('div', { class: 'flex flex-wrap items-center justify-between gap-2 mut' },
-      h('span', { text: WDAYS[dowOf(ds)] + ' baseline: ' + dayProfileMeta(basePid).name + (isExplicit ? ' · Custom tag active' : '') }),
-      isExplicit ? h('button', { type: 'button', class: 'btn s', text: 'Revert to default', onclick: () => { const r = setDayProfilesBatch([ds], null, { syncTarget: syncTgt }); if (!r.err) { closeM(); refreshAfter('Reverted ' + fmtDate(ds).replace(/^\w+, /, '') + ' to weekday default.'); } else warn(r.err); } }) : null),
+      h('span', { text: WDAYS[dowOf(ds)] + ' baseline: ' + dayProfileMeta(basePid).name + (isExplicit ? ' · Custom tag' : '') }),
+      h('div', { class: 'flex flex-wrap gap-1.5' },
+        customDayProfilesOf().length < 10 ? h('button', { type: 'button', class: 'btn s', text: '+ Custom profile', onclick: () => customDayProfileModal(null, newId => dayProfileModal(ds, newId)) }) : null,
+        isExplicit ? h('button', { type: 'button', class: 'btn s', text: 'Revert', onclick: () => { const r = setDayProfilesBatch([ds], null, { syncTarget: syncTgt }); if (!r.err) { closeM(); refreshAfter('Reverted ' + fmtDate(ds).replace(/^\w+, /, '') + ' to weekday default.'); } else warn(r.err); } }) : null)),
     h('div', { class: 'grid sm:grid-cols-2 gap-2' }, tileBtns.map(([, b]) => b)),
-    h('label', { class: 'flex items-center gap-2 cursor-pointer font-medium' }, syncCk, h('span', { text: 'Auto-adjust target to profile capacity (uncheck for Analytics label only)' })),
-    impactBox),
+    h('label', { class: 'flex items-center gap-2 cursor-pointer font-medium' }, syncCk, h('span', { text: 'Set target for this day (uncheck for Analytics label only)' })),
+    tgtBox,
+    impactBox,
+    errEl),
   [{ t: 'Cancel' }, { t: 'Apply day profile', c: 'p', f: () => {
-    const r = setDayProfilesBatch([ds], selPid, { syncTarget: syncTgt, tag: cutTag, reason: cutNote.value });
-    if (r.err) { warn(r.err); return false; }
-    refreshAfter(fmtDate(ds).replace(/^\w+, /, '') + ' → ' + dayProfileMeta(selPid).name + (syncTgt ? ' (' + (dayProfileMeta(selPid).mins ? fmtH(dayProfileMeta(selPid).mins) : 'Rest') + ')' : ' (label only)') + '.');
+    const customMins = syncTgt ? readHm() : null;
+    if (syncTgt && customMins === null) { errEl.textContent = 'Enter whole hours (0–24) and minutes (0–59), max 24h.'; return false; }
+    const r = setDayProfilesBatch([ds], selPid, { syncTarget: syncTgt, customMins, tag: cutTag, reason: cutNote.value });
+    if (r.err) { errEl.textContent = r.err; return false; }
+    refreshAfter(fmtDate(ds).replace(/^\w+, /, '') + ' → ' + dayProfileMeta(selPid).name + (syncTgt ? ' (' + (customMins ? fmtH(customMins) : 'Rest') + ')' : ' (label only)') + '.');
   } }]);
 }
 function bulkDayProfileModal(prefillFrom) {
@@ -2942,6 +3113,18 @@ function bulkDayProfileModal(prefillFrom) {
   let selPid = 'holiday', syncTgt = true, cutTag = 'schedule';
   const cutNote = h('input', { class: 'inp', maxlength: 160, placeholder: 'Honest note for any past/today target reductions…', 'aria-label': 'Reason' });
   const syncCk = h('input', { type: 'checkbox', checked: true });
+  const initM = dayProfileMeta(selPid).mins;
+  const bh = h('input', { type: 'number', class: 'inp num', min: '0', max: '24', step: '1', inputmode: 'numeric', value: String(Math.floor(initM / 60)), 'aria-label': 'Target hours per day', style: 'min-height:36px;padding:.2rem .45rem' });
+  const bm = h('input', { type: 'number', class: 'inp num', min: '0', max: '59', step: '1', inputmode: 'numeric', value: String(initM % 60), 'aria-label': 'Target minutes per day', style: 'min-height:36px;padding:.2rem .45rem' });
+  const setHm = mins => { bh.value = String(Math.floor(mins / 60)); bm.value = String(mins % 60); };
+  const readHm = () => {
+    const n = el => el.value.trim() === '' ? 0 : Number(el.value), hv = n(bh), mv = n(bm), tot = hv * 60 + mv;
+    if (!Number.isInteger(hv) || !Number.isInteger(mv) || hv < 0 || mv < 0 || mv > 59 || tot > 1440) return null;
+    return tot;
+  };
+  const tgtWrap = h('div', { class: 'sub grid grid-cols-2 gap-2.5' },
+    h('label', { class: 'grid gap-1' }, h('span', { class: 'mut', text: 'Target hours / day (editable)' }), bh),
+    h('label', { class: 'grid gap-1' }, h('span', { class: 'mut', text: 'Minutes (0–59)' }), bm));
   const errEl = h('p', { class: 'text-xs', style: 'color:var(--bad)', role: 'alert' });
   const sumEl = h('div', { class: 'grid gap-2' });
 
@@ -2950,10 +3133,10 @@ function bulkDayProfileModal(prefillFrom) {
     return b;
   });
   const profSel = h('select', { class: 'inp', 'aria-label': 'Day profile to apply' },
-    DAY_PROFILE_IDS.map(pid => { const m = dayProfileMeta(pid); return h('option', { value: pid, text: m.name + ' (' + (m.mins ? fmtH(m.mins) : '0h Rest') + ')' }); }),
+    allDayProfileIds().map(pid => { const m = dayProfileMeta(pid); return h('option', { value: pid, text: m.name + ' (' + (m.mins ? fmtH(m.mins) : '0h Rest') + ')' }); }),
     h('option', { value: '__clear', text: 'Clear custom tags (revert to weekday defaults)' }));
   profSel.value = selPid;
-  profSel.addEventListener('change', () => { selPid = profSel.value; paint(); });
+  profSel.addEventListener('change', () => { selPid = profSel.value; if (selPid !== '__clear') setHm(dayProfileMeta(selPid).mins); paint(); });
 
   const cutTagBtns = AUDIT_TAGS.map(([k, lbl]) => [k, h('button', { type: 'button', class: 'btn s', text: lbl, onclick: () => { cutTag = k; paintTags(); } })]);
   const paintTags = () => cutTagBtns.forEach(([k, b]) => {
@@ -2971,17 +3154,19 @@ function bulkDayProfileModal(prefillFrom) {
   };
   const paint = () => {
     wdBtns.forEach((b, i) => { b.style.cssText = wdOn[i] ? 'border-color:var(--acc);background:var(--accs)' : 'opacity:.5'; });
+    tgtWrap.style.display = (syncTgt && selPid !== '__clear') ? 'grid' : 'none';
     errEl.textContent = '';
     const dates = collectDates();
     if (dates === null) { errEl.textContent = 'Date range can be at most 120 days at a time.'; sumEl.replaceChildren(); return; }
     if (!dates.length) { sumEl.replaceChildren(h('div', { class: 'sub text-xs mut', text: 'Pick a valid From → To range and at least one weekday.' })); return; }
     const futN = dates.filter(d => d > tStr).length, pastN = dates.length - futN;
+    const nt = (syncTgt && selPid !== '__clear') ? readHm() : null;
+    if (syncTgt && selPid !== '__clear' && nt === null) { errEl.textContent = 'Enter whole hours (0–24) and minutes (0–59).'; }
     let cutsPast = 0;
-    if (syncTgt && selPid !== '__clear') {
-      const nt = dayProfileMeta(selPid).mins;
+    if (syncTgt && selPid !== '__clear' && nt !== null) {
       for (const ds of dates) if (ds <= tStr && (targetForDate(ds) || 0) > nt) cutsPast++;
     }
-    const kids = [h('div', { class: 'sub text-xs num', text: dates.length + ' day' + (dates.length === 1 ? '' : 's') + ' selected (' + futN + ' future planned · ' + pastN + ' today/past)' })];
+    const kids = [h('div', { class: 'sub text-xs num', text: dates.length + ' day' + (dates.length === 1 ? '' : 's') + ' selected (' + futN + ' future planned · ' + pastN + ' today/past)' + (nt !== null ? ' · ' + (nt ? fmtH(nt) + '/day' : '0h Rest') : '') })];
     if (cutsPast > 0) {
       kids.push(pactBreakerBox('cut'),
         h('div', { class: 'sub grid gap-2 text-xs', style: 'border-color:color-mix(in srgb,var(--warn) 55%,var(--line))' },
@@ -2992,6 +3177,7 @@ function bulkDayProfileModal(prefillFrom) {
     sumEl.replaceChildren(...kids);
   };
   fInp.addEventListener('change', paint); tInp.addEventListener('change', paint);
+  bh.addEventListener('input', paint); bm.addEventListener('input', paint);
   syncCk.addEventListener('change', () => { syncTgt = syncCk.checked; paint(); });
   paint();
 
@@ -3008,17 +3194,20 @@ function bulkDayProfileModal(prefillFrom) {
           h('button', { type: 'button', class: 'btn s', text: 'Wknd', onclick: () => { wdOn.forEach((_, i) => wdOn[i] = i === 0 || i === 6); paint(); } }))),
       h('div', { class: 'flex flex-wrap gap-1' }, wdBtns)),
     h('label', { class: 'grid gap-1' }, h('span', { class: 'mut font-medium', text: 'Day profile' }), profSel),
-    h('label', { class: 'flex items-center gap-2 cursor-pointer font-medium' }, syncCk, h('span', { text: 'Update targets to profile capacity (uncheck for label only)' })),
+    h('label', { class: 'flex items-center gap-2 cursor-pointer font-medium' }, syncCk, h('span', { text: 'Set target per day (uncheck for Analytics label only)' })),
+    tgtWrap,
     sumEl, errEl),
   [{ t: 'Cancel' }, { t: 'Apply to range', c: 'p', f: () => {
     const dates = collectDates();
     if (!dates || !dates.length) { errEl.textContent = 'Pick a valid date range (1–120 days).'; return false; }
     const pid = selPid === '__clear' ? null : selPid;
-    const r = setDayProfilesBatch(dates, pid, { syncTarget: syncTgt, tag: cutTag, reason: cutNote.value });
+    const customMins = (syncTgt && pid) ? readHm() : null;
+    if (syncTgt && pid && customMins === null) { errEl.textContent = 'Enter whole hours (0–24) and minutes (0–59).'; return false; }
+    const r = setDayProfilesBatch(dates, pid, { syncTarget: syncTgt, customMins, tag: cutTag, reason: cutNote.value });
     if (r.err) { errEl.textContent = r.err; return false; }
     if (tab === 'log') { renderExam(); renderTarget(); renderStreakCal(); renderQuestsBox(); }
     else render();
-    toast((pid ? 'Tagged ' + r.count + ' day' + (r.count === 1 ? '' : 's') + ' as ' + dayProfileMeta(pid).name : 'Reverted ' + r.count + ' day' + (r.count === 1 ? '' : 's') + ' to defaults') + (r.planned ? ' (' + r.planned + ' planned ahead · 0 penalty)' : '') + '.', null);
+    toast((pid ? 'Tagged ' + r.count + ' day' + (r.count === 1 ? '' : 's') + ' as ' + dayProfileMeta(pid).name + (syncTgt ? ' (' + (customMins ? fmtH(customMins) : 'Rest') + ')' : '') : 'Reverted ' + r.count + ' day' + (r.count === 1 ? '' : 's') + ' to defaults') + (r.planned ? ' (' + r.planned + ' planned ahead · 0 penalty)' : '') + '.', null);
   } }]);
 }
 function deleteTargetTimelineEntry(fromDate) {
@@ -4871,16 +5060,17 @@ function dayTypeBreakdownCard(rg) {
     byDayMin.set(l.date, (byDayMin.get(l.date) || 0) + lm);
     const fo = byDayFoc.get(l.date) || { s: 0, n: 0 }; fo.s += l.focus; fo.n++; byDayFoc.set(l.date, fo);
   }
-  const buckets = Object.fromEntries(DAY_PROFILE_IDS.map(pid => [pid, { pid, m: dayProfileMeta(pid), days: 0, active: 0, mins: 0, tgDays: 0, tgHits: 0, tgSum: 0, focS: 0, focN: 0, best: { d: '', m: 0 } }]));
+  const allPids = allDayProfileIds();
+  const buckets = Object.fromEntries(allPids.map(pid => [pid, { pid, m: dayProfileMeta(pid), days: 0, active: 0, mins: 0, tgDays: 0, tgHits: 0, tgSum: 0, focS: 0, focN: 0, best: { d: '', m: 0 } }]));
   for (let ds = rg.start; ds <= rg.end; ds = addDays(ds, 1)) {
-    const pid = dayProfileOf(ds), b = buckets[pid], dm = byDayMin.get(ds) || 0, dtg = targetForDate(ds);
+    const pid = dayProfileOf(ds), b = buckets[pid] || buckets.class, dm = byDayMin.get(ds) || 0, dtg = targetForDate(ds);
     b.days++; b.mins += dm;
     if (dm > 0) b.active++;
     if (dm > b.best.m) b.best = { d: ds, m: dm };
     if (dtg && dtg > 0) { b.tgDays++; b.tgSum += dtg; if (metMin(dm, dtg)) b.tgHits++; }
     const fo = byDayFoc.get(ds); if (fo) { b.focS += fo.s; b.focN += fo.n; }
   }
-  const nonZero = DAY_PROFILE_IDS.map(pid => buckets[pid]).filter(b => b.days > 0 && (b.mins > 0 || b.tgDays > 0 || b.pid === 'class' || b.pid === 'holiday'));
+  const nonZero = allPids.map(pid => buckets[pid]).filter(b => b.days > 0 && (b.mins > 0 || b.tgDays > 0 || b.pid === 'class' || b.pid === 'holiday' || b.m.custom));
   const maxAvg = Math.max(60, ...nonZero.map(b => b.days ? b.mins / b.days : 0));
 
   let insight = null;
@@ -7461,7 +7651,7 @@ function renderSettings() {
           const exNameInp = h('input', { class: 'inp', maxlength: 28, value: dpCfg.examName, placeholder: 'College / Exam', style: 'min-height:34px;padding:.18rem .48rem;font-size:.82rem', 'aria-label': 'Custom 5th day profile name' });
           const wkSels = WDAYS.map((w, i) => {
             const s = h('select', { class: 'inp', style: 'min-height:32px;padding:.14rem .35rem;font-size:.76rem', 'aria-label': w + ' default day type' },
-              DAY_PROFILE_IDS.map(pid => h('option', { value: pid, text: dayProfileMeta(pid).short })));
+              allDayProfileIds().map(pid => h('option', { value: pid, text: dayProfileMeta(pid).short })));
             s.value = wkT[i]; return s;
           });
           const dpErr = h('p', { class: 'text-xs', style: 'color:var(--bad)', role: 'alert' });
@@ -7477,10 +7667,13 @@ function renderSettings() {
             dpErr.textContent = ''; renderExam(); uiPaint();
             toast('Saved Day Profiles & Sun–Sat baseline (past locked days stay untouched).', null);
           };
+          const custDps = customDayProfilesOf();
           return h('div', { class: 'grid gap-2.5 pt-2 text-xs', style: 'border-top:1px solid var(--line)' },
             h('div', { class: 'flex flex-wrap items-center justify-between gap-2' },
-              h('h4', { class: 'text-sm font-medium', text: 'Day Profiles & Default Capacities (5 Profiles)' }),
-              h('button', { type: 'button', class: 'btn s', 'data-act': 'calrange', text: 'Bulk Tag Date Range…' })),
+              h('h4', { class: 'text-sm font-medium', text: 'Day Profiles & Default Capacities (' + (5 + custDps.length) + ' Active)' }),
+              h('div', { class: 'flex flex-wrap gap-1.5' },
+                h('button', { type: 'button', class: 'btn s p', 'data-act': 'cdpadd' }, ico('plus', 13), 'Custom Profile'),
+                h('button', { type: 'button', class: 'btn s', 'data-act': 'calrange', text: 'Bulk Range…' }))),
             h('p', { class: 'mut', text: 'Used when switching Today or painting calendar dates (Full Class, Half Day, Full Holiday, Custom 5th, Rest). Changing defaults never alters past days.' }),
             h('div', { class: 'dp-cfg-grid' }, dpInps.map(x =>
               h('div', { class: 'sub flex flex-wrap items-center justify-between gap-2' },
@@ -7496,6 +7689,16 @@ function renderSettings() {
                   h('button', { type: 'button', class: 'btn s', text: 'Mon–Sat Class · Sun Hol', onclick: () => { wkSels.forEach((s, i) => s.value = i === 0 ? 'holiday' : 'class'); } }),
                   h('button', { type: 'button', class: 'btn s', text: 'All 7d Holiday', onclick: () => { wkSels.forEach(s => s.value = 'holiday'); } }))),
               h('div', { class: 'wk-tgrid' }, WDAYS.map((w, i) => h('div', { class: 'wk-tcell' }, h('span', { class: 'font-semibold text-xs', text: w }), wkSels[i])))),
+            custDps.length ? h('div', { class: 'grid gap-1.5' },
+              h('span', { class: 'font-medium mut', text: 'Custom Day Profiles (' + custDps.length + '/10)' }),
+              custDps.map(cp => h('div', { class: 'sub flex flex-wrap items-center justify-between gap-2' },
+                h('span', { class: 'flex items-center gap-2 font-medium min-w-0' },
+                  h('span', { class: 'dp-dot', style: 'background:' + cp.color }),
+                  h('span', { class: 'truncate', text: cp.name }),
+                  anBadge(cp.badge + ' · ' + (cp.mins ? fmtH(cp.mins) : '0h'), 'mut')),
+                h('div', { class: 'flex gap-1.5 shrink-0' },
+                  btn('Edit', 'cdpedit', cp.id, '', 'Edit custom day profile ' + cp.name),
+                  btn('Delete', 'cdpdel', cp.id, 'd', 'Delete custom day profile ' + cp.name))))) : null,
             dpErr,
             h('div', { class: 'flex justify-end' }, h('button', { type: 'button', class: 'btn s p', text: 'Save Day Profiles', onclick: saveDP })));
         })(),
@@ -7905,7 +8108,7 @@ function streakInfo(S, useRepairs = true) {
 }
 /* ===== Interactive Monthly Streak Calendar (Sun–Sat + Repaired Shields + Show-Up Floor + Saver Vault) ===== */
 const _nowD = new Date();
-let calY = _nowD.getFullYear(), calM = _nowD.getMonth(), calSel = '', calDir = '', calPopDate = '', calPaintMode = false, calPaintBrush = 'half', calPaintSync = true;
+let calY = _nowD.getFullYear(), calM = _nowD.getMonth(), calSel = '', calDir = '', calPopDate = '', calPaintMode = false, calPaintBrush = 'half', calPaintSync = true, calPaintMins = null;
 const calPaintDates = new Set();
 function calCompactH(m) {
   const ts = Math.round((m || 0) * 60);
@@ -7952,19 +8155,19 @@ function calApplyPaint() {
   const dates = [...calPaintDates].sort();
   if (!dates.length) { toast('Tap one or more calendar dates to paint first.', null); return; }
   const pid = calPaintBrush === '__clear' ? null : calPaintBrush;
+  const customMins = (calPaintSync && pid) ? (Number.isInteger(calPaintMins) ? calPaintMins : dayProfileMeta(pid).mins) : null;
   const tStr = today();
   const finish = (tag, reason) => {
-    const r = setDayProfilesBatch(dates, pid, { syncTarget: calPaintSync, tag, reason });
+    const r = setDayProfilesBatch(dates, pid, { syncTarget: calPaintSync, customMins, tag, reason });
     if (r.err) { warn(r.err); return false; }
-    calPaintDates.clear(); calPaintMode = false;
+    calPaintDates.clear(); calPaintMode = false; calPaintMins = null;
     if (tab === 'log') { renderExam(); renderTarget(); renderStreakCal(); renderQuestsBox(); }
     else render();
-    toast((pid ? 'Tagged ' + r.count + ' day' + (r.count === 1 ? '' : 's') + ' as ' + dayProfileMeta(pid).name : 'Reverted ' + r.count + ' day' + (r.count === 1 ? '' : 's') + ' to defaults') + (r.planned ? ' (' + r.planned + ' planned ahead · 0 penalty)' : '') + '.', null);
+    toast((pid ? 'Tagged ' + r.count + ' day' + (r.count === 1 ? '' : 's') + ' as ' + dayProfileMeta(pid).name + (calPaintSync ? ' (' + (customMins ? fmtH(customMins) : 'Rest') + ')' : '') : 'Reverted ' + r.count + ' day' + (r.count === 1 ? '' : 's') + ' to defaults') + (r.planned ? ' (' + r.planned + ' planned ahead · 0 penalty)' : '') + '.', null);
   };
   let cutsPast = 0;
-  if (calPaintSync && pid) {
-    const nt = dayProfileMeta(pid).mins;
-    for (const ds of dates) if (ds <= tStr && (targetForDate(ds) || 0) > nt) cutsPast++;
+  if (calPaintSync && pid && customMins !== null) {
+    for (const ds of dates) if (ds <= tStr && (targetForDate(ds) || 0) > customMins) cutsPast++;
   }
   if (cutsPast > 0) {
     let tag = 'schedule';
@@ -8191,19 +8394,30 @@ function streakCalCard(logsOverride) {
         h('button', { type: 'button', class: 'btn s', 'data-act': 'calnext', 'aria-label': 'Next month', title: 'Next month' }, ico('chevR', 15)),
         !isCurMonth ? btn('Today', 'caltoday', '', '', 'Jump to current month') : null)),
     calPaintMode ? (() => {
-      const brushes = [...DAY_PROFILE_IDS.map(pid => [pid, dayProfileMeta(pid)]), ['__clear', { name: 'Clear / Default', col: 'var(--mut)' }]];
-      const syncBox = h('input', { type: 'checkbox', checked: calPaintSync, onchange: e => { calPaintSync = e.target.checked; } });
+      const allIds = allDayProfileIds();
+      if (calPaintBrush !== '__clear' && !allIds.includes(calPaintBrush)) { calPaintBrush = 'half'; calPaintMins = null; }
+      const brushes = [...allIds.map(pid => [pid, dayProfileMeta(pid)]), ['__clear', { name: 'Clear / Default', col: 'var(--mut)' }]];
+      const effM = calPaintBrush === '__clear' ? 0 : (Number.isInteger(calPaintMins) ? calPaintMins : dayProfileMeta(calPaintBrush).mins);
+      const syncBox = h('input', { type: 'checkbox', checked: calPaintSync, onchange: e => { calPaintSync = e.target.checked; if (tab === 'log') renderStreakCal(); else renderAnalytics(); } });
+      const ph = h('input', { type: 'number', class: 'inp num', min: '0', max: '24', step: '1', inputmode: 'numeric', value: String(Math.floor(effM / 60)), 'aria-label': 'Paint target hours', style: 'width:3.4rem;min-height:30px;padding:.12rem .35rem;font-size:.78rem' });
+      const pm = h('input', { type: 'number', class: 'inp num', min: '0', max: '59', step: '1', inputmode: 'numeric', value: String(effM % 60), 'aria-label': 'Paint target minutes', style: 'width:3.4rem;min-height:30px;padding:.12rem .35rem;font-size:.78rem' });
+      const syncPM = () => { const hv = Math.max(0, Math.min(24, Math.floor(Number(ph.value) || 0))), mv = Math.max(0, Math.min(59, Math.floor(Number(pm.value) || 0))); calPaintMins = Math.min(1440, hv * 60 + mv); };
+      ph.addEventListener('input', syncPM); pm.addEventListener('input', syncPM);
       return h('div', { class: 'paint-bar text-xs' },
         h('div', { class: 'flex flex-wrap items-center justify-between gap-2' },
           h('span', { class: 'font-semibold', text: 'Tap dates below to select (' + calPaintDates.size + ' selected · switch months freely)' }),
           h('div', { class: 'flex flex-wrap items-center gap-1.5' },
             calPaintDates.size ? h('button', { type: 'button', class: 'btn s', text: 'Clear picks', onclick: () => { calPaintDates.clear(); if (tab === 'log') renderStreakCal(); else renderAnalytics(); } }) : null,
             h('button', { type: 'button', class: 'btn s p', disabled: !calPaintDates.size, text: 'Apply (' + calPaintDates.size + ')', onclick: calApplyPaint }))),
-        h('div', { class: 'flex flex-wrap gap-1.5' }, brushes.map(([k, m]) =>
-          h('button', { type: 'button', class: 'btn s', style: calPaintBrush === k ? 'border-color:var(--acc);background:var(--accs)' : '', onclick: () => { calPaintBrush = k; if (tab === 'log') renderStreakCal(); else renderAnalytics(); } },
-            h('span', { class: 'dp-dot', style: 'background:' + m.col }),
-            h('span', { text: m.name })))),
-        h('label', { class: 'flex items-center gap-2 cursor-pointer mut' }, syncBox, h('span', { text: 'Also update targets to profile capacity (future cuts = 0 Integrity penalty)' })));
+        h('div', { class: 'flex flex-wrap gap-1.5' },
+          brushes.map(([k, m]) =>
+            h('button', { type: 'button', class: 'btn s', style: calPaintBrush === k ? 'border-color:var(--acc);background:var(--accs)' : '', onclick: () => { calPaintBrush = k; calPaintMins = k === '__clear' ? null : m.mins; if (tab === 'log') renderStreakCal(); else renderAnalytics(); } },
+              h('span', { class: 'dp-dot', style: 'background:' + m.col }),
+              h('span', { text: m.name }))),
+          customDayProfilesOf().length < 10 ? h('button', { type: 'button', class: 'btn s', text: '+ Custom', onclick: () => customDayProfileModal(null, id => { calPaintBrush = id; calPaintMins = dayProfileMeta(id).mins; if (tab === 'log') renderStreakCal(); else renderAnalytics(); }) }) : null),
+        h('div', { class: 'flex flex-wrap items-center justify-between gap-2' },
+          h('label', { class: 'flex items-center gap-2 cursor-pointer mut' }, syncBox, h('span', { text: 'Set target per day (future cuts = 0 penalty)' })),
+          calPaintSync && calPaintBrush !== '__clear' ? h('div', { class: 'flex items-center gap-1 num' }, h('span', { class: 'mut', text: 'Target:' }), ph, 'h', pm, 'm') : null));
     })() : null,
     vaultBar,
     elapsedInMo ? h('div', { class: 'grid gap-1' },
@@ -8503,7 +8717,7 @@ function selBar() {
   if (csel) csel.value = R.ch;
   const dtsel = h('select', { class: 'inp', style: 'width:auto;max-width:100%' + (R.dtype ? ';border-color:var(--acc);background:var(--accs)' : ''), 'aria-label': 'Day type filter', onchange: e => { R.dtype = e.target.value; renderAnalytics(); } },
     h('option', { value: '', text: 'All day types' }),
-    DAY_PROFILE_IDS.map(pid => h('option', { value: pid, text: dayProfileMeta(pid).name })));
+    allDayProfileIds().map(pid => h('option', { value: pid, text: dayProfileMeta(pid).name })));
   dtsel.value = R.dtype;
   return h('div', { class: 'flex flex-wrap items-center gap-2' }, h('span', { class: 'text-sm mut', text: 'Focus:' }), ssel, gsel, csel, dtsel);
 }
@@ -8872,10 +9086,27 @@ function mergeBackup(cur, inc) { // returns { d, rep } or { err }. Never deletes
   }
   if (inc.settings.brand && typeof inc.settings.brand === 'object' && !d.settings.brand) { d.settings.brand = JSON.parse(JSON.stringify(inc.settings.brand)); rep.any = true; }
   if (inc.settings.pact && typeof inc.settings.pact === 'object' && !Array.isArray(inc.settings.pact) && !d.settings.pact) { d.settings.pact = JSON.parse(JSON.stringify(inc.settings.pact)); rep.any = true; }
+  const dpMap = new Map();
+  if (Array.isArray(inc.settings.customDayProfiles) && inc.settings.customDayProfiles.length) {
+    ensureMotFields(d.settings);
+    const curIds = validDayProfileSet(d.settings), curNames = new Map(customDayProfilesOf(d.settings).map(c => [norm(c.name), c.id]));
+    for (const cp0 of inc.settings.customDayProfiles) {
+      if (curIds.has(cp0.id)) { dpMap.set(cp0.id, cp0.id); continue; }
+      const byNm = curNames.get(norm(cp0.name));
+      if (byNm) { dpMap.set(cp0.id, byNm); continue; }
+      if (d.settings.customDayProfiles.length < 10) {
+        d.settings.customDayProfiles.push({ id: cp0.id, name: cp0.name, badge: cp0.badge || cp0.name.slice(0, 2).toUpperCase(), color: cp0.color || '#f472b6', mins: cp0.mins });
+        curIds.add(cp0.id); curNames.set(norm(cp0.name), cp0.id); dpMap.set(cp0.id, cp0.id); rep.any = true;
+      }
+    }
+  }
+  const mergedDpValid = validDayProfileSet(d.settings);
+  const mapDp = pid => { const m = dpMap.get(pid) || pid; return mergedDpValid.has(m) ? m : null; };
   if (inc.settings.dayTypes && typeof inc.settings.dayTypes === 'object' && !Array.isArray(inc.settings.dayTypes)) {
     ensureMotFields(d.settings);
-    for (const [ds, pid] of Object.entries(inc.settings.dayTypes)) {
-      if (isDate(ds) && DAY_PROFILE_IDS.includes(pid) && !Object.prototype.hasOwnProperty.call(d.settings.dayTypes, ds) && Object.keys(d.settings.dayTypes).length < 1500) {
+    for (const [ds, pid0] of Object.entries(inc.settings.dayTypes)) {
+      const pid = mapDp(pid0);
+      if (isDate(ds) && pid && !Object.prototype.hasOwnProperty.call(d.settings.dayTypes, ds) && Object.keys(d.settings.dayTypes).length < 1500) {
         d.settings.dayTypes[ds] = pid; rep.any = true;
       }
     }
@@ -8887,7 +9118,7 @@ function mergeBackup(cur, inc) { // returns { d, rep } or { err }. Never deletes
     d.settings.plannedDays = [...ps].sort().slice(-1500);
   }
   if (inc.settings.dayProfileCfg && typeof inc.settings.dayProfileCfg === 'object' && !d.settings.dayProfileCfg) { d.settings.dayProfileCfg = JSON.parse(JSON.stringify(inc.settings.dayProfileCfg)); rep.any = true; }
-  if (Array.isArray(inc.settings.weekDayTypes) && inc.settings.weekDayTypes.length === 7 && !d.settings.weekDayTypes) { d.settings.weekDayTypes = inc.settings.weekDayTypes.slice(); rep.any = true; }
+  if (Array.isArray(inc.settings.weekDayTypes) && inc.settings.weekDayTypes.length === 7 && !d.settings.weekDayTypes) { d.settings.weekDayTypes = inc.settings.weekDayTypes.map(x => mapDp(x) || 'class'); rep.any = true; }
   if (Array.isArray(inc.settings.auditLog) && inc.settings.auditLog.length) {
     ensureCustomSubjList(d.settings);
     const aMap = new Map(d.settings.auditLog.map(a => [a.id, a]));
@@ -9206,7 +9437,10 @@ const actions = {
   },
   caltgt: d => dayTargetModal(d),
   calprof: d => dayProfileModal(d),
-  calpaint: () => { calPaintMode = !calPaintMode; if (!calPaintMode) calPaintDates.clear(); if (tab === 'log') renderStreakCal(); else renderAnalytics(); },
+  calpaint: () => { calPaintMode = !calPaintMode; if (!calPaintMode) { calPaintDates.clear(); calPaintMins = null; } if (tab === 'log') renderStreakCal(); else renderAnalytics(); },
+  cdpadd: () => customDayProfileModal(null),
+  cdpedit: id => customDayProfileModal(id),
+  cdpdel: id => delCustomDayProfileModal(id),
   calrange: () => bulkDayProfileModal(calSel || today()),
   rhmode: v => { if (v === 'hrs' || v === 'pct') { rhythmMode = v; renderAnalytics(); refocus('[data-act=rhmode][data-id="' + v + '"]'); } },
   calunrep: d => doUnrepairDay(d),
