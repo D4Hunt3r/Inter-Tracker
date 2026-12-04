@@ -437,6 +437,57 @@ select.inp{text-overflow:ellipsis}
 .tier-pill.silver{color:#cbd5e1;border-color:color-mix(in srgb,#94a3b8 55%,var(--line));background:color-mix(in srgb,#94a3b8 14%,transparent)}
 .tier-pill.gold{color:#fbbf24;border-color:color-mix(in srgb,#fbbf24 60%,var(--line));background:color-mix(in srgb,#fbbf24 14%,transparent)}
 .tier-pill.platinum{color:#38bdf8;border-color:color-mix(in srgb,#38bdf8 65%,var(--line));background:color-mix(in srgb,#38bdf8 16%,transparent)}
+.tier-pill.obsidian{color:#e879f9;border-color:color-mix(in srgb,#c084fc 75%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,#c084fc 22%,transparent),color-mix(in srgb,#38bdf8 16%,transparent))}
+.tr-card.on.t-obsidian{border-color:color-mix(in srgb,#c084fc 70%,var(--line));background:linear-gradient(145deg,color-mix(in srgb,#a855f7 16%,var(--sub)),color-mix(in srgb,#06b6d4 8%,var(--sub)))}
+.tr-card.on.t-obsidian .tr-ico{color:#e879f9;border-color:color-mix(in srgb,#c084fc 75%,var(--line));background:color-mix(in srgb,#a855f7 22%,var(--sub))}
+.tr-card.secret-locked{border-style:dashed;opacity:.76;background:repeating-linear-gradient(135deg,var(--sub),var(--sub) 10px,color-mix(in srgb,var(--card) 55%,var(--sub)) 10px,color-mix(in srgb,var(--card) 55%,var(--sub)) 20px)}
+/* ---- v13.0 Trophy Vault, Collectibles, Sets, Alerts & Crest Frames ---- */
+.ach-banner{position:fixed;top:max(.85rem,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:85;width:min(94vw,430px);padding:.68rem .88rem;border-radius:16px;border:1.5px solid var(--acc);background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 18%,var(--card)),var(--card) 62%);box-shadow:0 20px 44px -14px rgba(0,0,0,.72);display:flex;align-items:center;gap:.72rem;cursor:pointer;animation:achDrop .32s cubic-bezier(.2,.9,.2,1)}
+.ach-banner.t-bronze{border-color:#d97706}
+.ach-banner.t-silver{border-color:#94a3b8}
+.ach-banner.t-gold{border-color:#fbbf24}
+.ach-banner.t-platinum{border-color:#38bdf8}
+.ach-banner.t-obsidian{border-color:#c084fc}
+@keyframes achDrop{from{opacity:0;transform:translate(-50%,-18px) scale(.96)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+.ach-spot{display:grid;gap:.85rem;justify-items:center;text-align:center;padding:.55rem .25rem}
+.ach-crest{width:74px;height:74px;border-radius:22px;display:grid;place-items:center;border:2px solid var(--acc);background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--acc) 36%,var(--card)),var(--sub));box-shadow:0 0 32px -6px var(--acc);position:relative}
+.ach-crest.t-gold{border-color:#fbbf24;color:#fbbf24;box-shadow:0 0 34px -4px #fbbf24}
+.ach-crest.t-platinum{border-color:#38bdf8;color:#38bdf8;box-shadow:0 0 36px -4px #38bdf8}
+.ach-crest.t-obsidian{border-color:#c084fc;color:#e879f9;box-shadow:0 0 38px -4px #c084fc}
+.ach-crest.t-set{border-color:var(--good);color:var(--good);box-shadow:0 0 36px -4px var(--good)}
+.lad-card{display:grid;gap:.45rem;padding:.76rem .85rem;border-radius:var(--rad-sub,12px);border:1px solid var(--line);background:var(--sub);transition:border-color .16s}
+.lad-card.lit{border-color:color-mix(in srgb,var(--acc) 55%,var(--line))}
+.lad-card.maxed{border-color:color-mix(in srgb,#c084fc 70%,var(--line));background:linear-gradient(145deg,color-mix(in srgb,#a855f7 14%,var(--sub)),var(--sub))}
+.lad-pips{display:flex;align-items:center;gap:4px}
+.lad-pip{height:6px;flex:1;border-radius:99px;background:var(--trk);border:1px solid color-mix(in srgb,var(--line) 75%,transparent)}
+.lad-pip.on.p-bronze{background:#f59e0b;border-color:#f59e0b}
+.lad-pip.on.p-silver{background:#cbd5e1;border-color:#cbd5e1}
+.lad-pip.on.p-gold{background:#fbbf24;border-color:#fbbf24}
+.lad-pip.on.p-platinum{background:#38bdf8;border-color:#38bdf8}
+.lad-pip.on.p-obsidian{background:linear-gradient(90deg,#c084fc,#38bdf8);border-color:#c084fc}
+.set-card{display:grid;gap:.55rem;padding:.82rem .88rem;border-radius:var(--rad-sub,12px);border:1.5px solid var(--line);background:var(--sub)}
+.set-card.done{border-color:color-mix(in srgb,var(--good) 65%,var(--line));background:linear-gradient(145deg,color-mix(in srgb,var(--good) 11%,var(--sub)),var(--sub))}
+.relic-row{display:flex;flex-wrap:wrap;gap:.38rem}
+.relic-chip{display:inline-flex;align-items:center;gap:.3rem;padding:.24rem .52rem;border-radius:99px;font-size:.72rem;border:1px solid var(--line);background:var(--card);color:var(--mut)}
+.relic-chip.on{border-color:color-mix(in srgb,var(--good) 58%,var(--line));background:color-mix(in srgb,var(--good) 12%,var(--card));color:var(--txt);font-weight:600}
+.hunt-strip{display:grid;gap:.3rem;padding:.52rem .68rem;border-radius:var(--rad-sub,12px);border:1px dashed color-mix(in srgb,var(--acc) 55%,var(--line));background:color-mix(in srgb,var(--acc) 8%,var(--sub))}
+.show-row{display:flex;flex-wrap:wrap;gap:.4rem}
+.show-crest{display:inline-flex;align-items:center;gap:.35rem;padding:.24rem .58rem;border-radius:99px;font-size:.73rem;font-weight:600;border:1px solid var(--line);background:var(--card)}
+.show-crest.t-gold{border-color:color-mix(in srgb,#fbbf24 65%,var(--line));color:#fbbf24}
+.show-crest.t-platinum{border-color:color-mix(in srgb,#38bdf8 65%,var(--line));color:#38bdf8}
+.show-crest.t-obsidian{border-color:color-mix(in srgb,#c084fc 75%,var(--line));color:#e879f9}
+.show-crest.t-silver{border-color:color-mix(in srgb,#94a3b8 60%,var(--line));color:#cbd5e1}
+.show-crest.t-bronze{border-color:color-mix(in srgb,#d97706 60%,var(--line));color:#f59e0b}
+.flair-pill{display:inline-flex;align-items:center;padding:.05rem .45rem;border-radius:99px;font-size:.66rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;border:1px solid color-mix(in srgb,#fbbf24 60%,var(--line));background:color-mix(in srgb,#fbbf24 14%,transparent);color:#fbbf24}
+/* Equipped Header Crest Frames on #brand-badge */
+.brand-mark.cr-aegis{box-shadow:0 0 0 2px #f43f5e,0 0 18px -2px #f43f5e,inset 0 1px 0 rgba(255,255,255,.45)}
+.brand-mark.cr-laurel{box-shadow:0 0 0 2px #fbbf24,0 0 18px -2px #fbbf24,inset 0 1px 0 rgba(255,255,255,.45)}
+.brand-mark.cr-prism{box-shadow:0 0 0 2px #38bdf8,0 0 20px -2px #c084fc,inset 0 1px 0 rgba(255,255,255,.45)}
+.brand-mark.cr-obsidian{box-shadow:0 0 0 2px #e879f9,0 0 22px -1px #a855f7,inset 0 1px 0 rgba(255,255,255,.5)}
+.cmd-strip.aegis-glow{box-shadow:0 0 0 1px color-mix(in srgb,#fbbf24 45%,transparent),0 8px 22px -12px color-mix(in srgb,#fbbf24 40%,transparent)}
+.rew-chip{display:inline-flex;align-items:center;gap:.35rem;padding:.34rem .62rem;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:.75rem;cursor:pointer;transition:border-color .15s,background .15s}
+.rew-chip.on{border-color:var(--acc);background:var(--accs);font-weight:600}
+.rew-chip.locked{opacity:.48;cursor:not-allowed}
 .radar-card{display:grid;gap:.35rem;padding:.68rem .78rem;border-radius:var(--rad-sub,12px);border:1px dashed color-mix(in srgb,var(--acc) 55%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 10%,var(--sub)),var(--sub))}
 .pm-card{display:grid;gap:.42rem;padding:.74rem .82rem;border-radius:var(--rad-sub,12px);border:1px solid var(--line);background:var(--sub)}
 .pm-card.weak{border-color:color-mix(in srgb,var(--warn) 55%,var(--line))}
@@ -1102,7 +1153,9 @@ const ICO_PATHS = {
   plus: [['path', { d: 'M12 5v14' }], ['path', { d: 'M5 12h14' }]],
   download: [['path', { d: 'M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4' }], ['polyline', { points: '7 10 12 15 17 10' }], ['line', { x1: 12, x2: 12, y1: 15, y2: 3 }]],
   lock: [['rect', { x: 4, y: 11, width: 16, height: 10, rx: 2 }], ['path', { d: 'M8 11V7a4 4 0 0 1 8 0v4' }]],
-  compass: [['circle', { cx: 12, cy: 12, r: 9 }], ['polygon', { points: '16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76' }]]
+  compass: [['circle', { cx: 12, cy: 12, r: 9 }], ['polygon', { points: '16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76' }]],
+  gem: [['polygon', { points: '6 3 18 3 22 9 12 22 2 9 6 3' }], ['line', { x1: 2, x2: 22, y1: 9, y2: 9 }], ['polyline', { points: '12 22 8 9 12 3 16 9 12 22' }]],
+  volume: [['polygon', { points: '11 5 6 9 2 9 2 15 6 15 11 19 11 5' }], ['path', { d: 'M15.54 8.46a5 5 0 0 1 0 7.07' }], ['path', { d: 'M19.07 4.93a10 10 0 0 1 0 14.14' }]]
 };
 function ico(name, size = 15, cls = '') {
   const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
@@ -1152,7 +1205,7 @@ function setSS(s, detail = '') {
   if (ok) warn(); // a successful save clears obsolete warnings
 }
 function warn(msg) { $('#warn').replaceChildren(msg ? h('div', { class: 'p-3 rounded-xl text-sm', style: 'background:var(--badbg);border:1px solid var(--badb);color:var(--badt)', role: 'alert', text: msg }) : ''); }
-const blank = () => ({ schemaVersion: SCHEMA, chapters: [], logs: [], mocks: [], settings: { dailyTarget: null, lastExport: null, examDate: null, weeklyTarget: null, showUpFloor: null, recMin: 300, recDays: 3, recCap: 3, saverBank: 0, saverProg: [], saverCounted: [], repairedDays: [], targetHistory: [], dayTargets: {}, dayTypes: {}, dayProfileCfg: DAY_PROFILE_CFG_DEF(), customDayProfiles: [], weekDayTypes: WEEK_DAY_TYPES_DEF(), plannedDays: [], blBase: 1.25, blStep: 0.25, blCap: 2.0, blDays: 7, blRound: 5, blStart: null, forgivenDays: [], customPhases: [], customSubjects: [], subjOverrides: {}, brand: BRAND_DEF(), pact: PACT_DEF(), auditLog: [], unlockedTrophies: {}, missionAwards: {}, todos: [], ttTemplates: [], ttDays: {} }, trash: [], groups: [] });
+const blank = () => ({ schemaVersion: SCHEMA, chapters: [], logs: [], mocks: [], settings: { dailyTarget: null, lastExport: null, examDate: null, weeklyTarget: null, showUpFloor: null, recMin: 300, recDays: 3, recCap: 3, saverBank: 0, saverProg: [], saverCounted: [], repairedDays: [], targetHistory: [], dayTargets: {}, dayTypes: {}, dayProfileCfg: DAY_PROFILE_CFG_DEF(), customDayProfiles: [], weekDayTypes: WEEK_DAY_TYPES_DEF(), plannedDays: [], blBase: 1.25, blStep: 0.25, blCap: 2.0, blDays: 7, blRound: 5, blStart: null, forgivenDays: [], customPhases: [], customSubjects: [], subjOverrides: {}, brand: BRAND_DEF(), pact: PACT_DEF(), auditLog: [], unlockedTrophies: {}, missionAwards: {}, pinnedTrophies: [], huntTrophy: null, trophyEvents: {}, todos: [], ttTemplates: [], ttDays: {} }, trash: [], groups: [] });
 function persist(d) { // returns error text or null; never claims success on failure
   try { localStorage.setItem(KEY, JSON.stringify(d)); setSS('saved'); updateBin(d); if (typeof csMarkDirty === 'function') csMarkDirty(false); return null; }
   catch (e) {
@@ -1616,6 +1669,11 @@ function validate(d, opt = {}) { // returns an error string, or null when valid
         if (!mk || mk.length > 60 || !Number.isInteger(v) || v < 0 || v > 500) return 'Invalid mission award entry.';
       }
     }
+    if (d.settings.pinnedTrophies != null) {
+      if (!Array.isArray(d.settings.pinnedTrophies) || d.settings.pinnedTrophies.length > 3 || d.settings.pinnedTrophies.some(x => typeof x !== 'string' || !x || x.length > 40)) return 'Invalid pinned showcase trophies.';
+    }
+    if (d.settings.huntTrophy != null && (typeof d.settings.huntTrophy !== 'string' || d.settings.huntTrophy.length > 40)) return 'Invalid active trophy hunt.';
+    if (d.settings.trophyEvents != null && (typeof d.settings.trophyEvents !== 'object' || Array.isArray(d.settings.trophyEvents))) return 'Invalid trophy events.';
   }
   const gmap = new Map(), gnames = new Set();
   for (const [i, g] of d.groups.entries()) { const w = 'Group #' + (i + 1) + ': ', e = groupErr(g, sids); if (e) return w + e; if (gmap.has(g.id)) return w + 'duplicate ID.'; const k = g.subjectId + '|' + (g.parentId || '') + '|' + norm(g.name); if (gnames.has(k)) return w + 'duplicate name in the same subject.'; gnames.add(k); gmap.set(g.id, g); }
@@ -2436,7 +2494,7 @@ function forgiveDebtModal(ds) {
       h('span', { class: 'font-semibold mut', text: 'WHY ARE YOU FORGIVING THIS?' }),
       h('div', { class: 'flex flex-wrap gap-1.5' }, tagBtns.map(([, b]) => b))),
     h('label', { class: 'grid gap-1' }, h('span', { class: 'mut font-medium', text: 'Honest note (optional)' }), noteInp)),
-  [{ t: 'Keep debt & fight it' }, { t: 'Forgive & record in audit log', c: 'd', f: () => {
+  [{ t: 'Keep debt & fight it', f: () => { noteBouncerRespected(today()); } }, { t: 'Forgive & record in audit log', c: 'd', f: () => {
     const e = forgiveBacklogDay(ds, { deltaMin: remMin, baseMin, mult, tag, reason: noteInp.value });
     if (e) { warn(e); return false; }
     if (tab === 'log') { renderExam(); renderTarget(); renderStreakCal(); } else render();
@@ -2556,7 +2614,8 @@ function commandStripEl(S) {
       h('div', { class: 'cmd-acts' },
         h('button', { type: 'button', class: 'btn s', style: 'min-height:28px;padding:.15rem .45rem;font-size:.72rem', 'data-act': 'pacttoggle', title: 'Expand command strip', 'aria-label': 'Expand command strip', text: '▼' })));
   }
-  return h('div', { class: 'cmd-strip ' + st.cls, role: 'region', 'aria-label': 'Pact command strip' },
+  const aegisGlow = !!(state.settings && state.settings.unlockedTrophies && state.settings.unlockedTrophies.sec_bouncer);
+  return h('div', { class: 'cmd-strip ' + st.cls + (aegisGlow ? ' aegis-glow' : ''), role: 'region', 'aria-label': 'Pact command strip' },
     h('button', { type: 'button', class: 'cmd-main', 'data-act': 'pactopen', title: 'Tap to open or edit The Pact' },
       h('div', { class: 'cmd-head' },
         h('span', { class: 'cmd-dot', 'aria-hidden': 'true' }),
@@ -2612,6 +2671,7 @@ function pactModal(editMode = false) {
     const body = h('div', { class: 'grid gap-3 text-xs' },
       imgUrl ? h('img', { src: imgUrl, alt: 'Personal Pact visual', class: 'pact-cover' }) : null,
       metaBadges,
+      showcaseStripEl(computeRecordsAndTrophies(), true),
       h('div', { class: 'pact-block' }, h('span', { class: 'pact-lbl', text: 'WHY I AM DOING THIS' }), h('div', { class: 'text-sm font-medium break-words', text: p.why })),
       h('div', { class: 'pact-block', style: 'border-left:3px solid var(--bad)' }, h('span', { class: 'pact-lbl', style: 'color:var(--bad)', text: 'IF I COAST (STAKES)' }), h('div', { class: 'text-sm font-medium break-words', text: p.stakes })),
       h('div', { class: 'pact-block', style: 'border-left:3px solid var(--good)' }, h('span', { class: 'pact-lbl', style: 'color:var(--good)', text: 'TARGET OUTCOME' }), h('div', { class: 'text-sm font-medium break-words', text: p.goal })),
@@ -3462,7 +3522,7 @@ function dayTargetModal(ds) {
     futNote,
     cutBox,
     err),
-  [{ t: 'Cancel' }, { t: 'Save for this day', c: 'p', f: () => {
+  [{ t: 'Cancel', f: () => { const t0 = readTot(); if (!isFutDay && eff > 0 && Number.isFinite(t0) && t0 < eff) noteBouncerRespected(ds); } }, { t: 'Save for this day', c: 'p', f: () => {
     const n = el => el.value.trim() === '' ? 0 : Number(el.value), hv = n(dh), mv = n(dm), tot = hv * 60 + mv;
     if (!Number.isInteger(hv) || !Number.isInteger(mv) || hv < 0 || mv < 0 || tot > 1440) { err.textContent = 'Enter whole hours & minutes (0 to 24 h).'; return false; }
     return finish(tot);
@@ -3503,6 +3563,59 @@ function exportBox(json, file, say, done) { // textarea + Download + Copy
     h('button', { type: 'button', class: 'btn s', text: 'Copy ' + (file.endsWith('.csv') ? 'CSV' : 'JSON'), onclick: async () => { try { await navigator.clipboard.writeText(json); say('Copied.'); if (done) done(); } catch (e) { ta.select(); say('Select the text and copy it manually.', 1); } } })));
 }
 
+function storageBreakdown() {
+  const byteLen = s => (typeof s === 'string' ? s.length : 0);
+  const logsB = byteLen(JSON.stringify(state.logs || []));
+  const trashB = byteLen(JSON.stringify(state.trash || []));
+  const stateB = byteLen(JSON.stringify(state || {}));
+  const otherStateB = Math.max(0, stateB - logsB - trashB);
+  let snapB = 0, imgB = 0, miscB = 0;
+  try {
+    snapB = byteLen(localStorage.getItem(SNAP) || '');
+    imgB = byteLen(localStorage.getItem(PACT_IMG_KEY) || '');
+    for (const k of [UI_KEY, CS_KEY, TM_KEY, STICKY_KEY, VKEY, RECAP_SEEN_KEY, CEL_KEY]) {
+      miscB += byteLen(localStorage.getItem(k) || '');
+    }
+  } catch (_) {}
+  const totalB = stateB + snapB + imgB + miscB;
+  const capB = 5 * 1024 * 1024;
+  const pct = Math.min(100, Math.round(totalB / capB * 1000) / 10);
+  // Count trimmable pause/resume segments on logs older than 30 days
+  const cut30 = addDays(today(), -30);
+  let trimLogs = 0, trimBytes = 0;
+  for (const l of state.logs) {
+    if (l.date < cut30 && Array.isArray(l.segs) && l.segs.length) {
+      trimLogs++;
+      trimBytes += byteLen(JSON.stringify(l.segs)) + 8;
+    }
+  }
+  const remLogsEst = Math.max(0, Math.floor((capB * 0.85 - totalB) / 360));
+  const yrsEst = Math.round((remLogsEst / (6 * 365)) * 10) / 10;
+  return { totalB, capB, pct, stateB, logsB, otherStateB, trashB, snapB, imgB, miscB, trimLogs, trimBytes, yrsEst };
+}
+function optimizeStorageSafe() {
+  const cut30 = addDays(today(), -30);
+  let trimmedN = 0, clearedSnap = false;
+  const err = commit(d => {
+    for (const l of d.logs) {
+      if (l.date < cut30 && Array.isArray(l.segs) && l.segs.length) {
+        delete l.segs;
+        trimmedN++;
+      }
+    }
+  });
+  if (err) return { err };
+  try {
+    const rawSnap = localStorage.getItem(SNAP);
+    if (rawSnap) {
+      const o = JSON.parse(rawSnap);
+      const ageMs = o && o.savedAt ? (Date.now() - Date.parse(o.savedAt)) : Infinity;
+      if (ageMs > 7 * 864e5) { localStorage.removeItem(SNAP); clearedSnap = true; }
+    }
+  } catch (_) {}
+  return { err: null, trimmedN, clearedSnap };
+}
+
 /* ===== Backup / import ===== */
 const exportJSON = () => JSON.stringify({ schemaVersion: SCHEMA, exportedAt: nowISO(), chapters: state.chapters, logs: state.logs, mocks: state.mocks, settings: state.settings, trash: state.trash, groups: state.groups }, null, 2);
 function backupModal(importOnly) {
@@ -3532,7 +3645,31 @@ function backupModal(importOnly) {
     h('div', { class: 'sub flex flex-wrap items-center justify-between gap-2 text-xs' },
       h('span', { class: 'ico-row mut' }, ico('cloud', 14), h('span', { text: csConnected() ? 'GitHub Cloud Sync active · last synced ' + csRelTime(cs.lastSyncAt) : 'Want automatic laptop ↔ phone sync? Enable free GitHub Gist Cloud Sync.' })),
       h('button', { type: 'button', class: 'btn s p', text: csConnected() ? 'Manage Cloud Sync' : 'Set up Cloud Sync', onclick: () => { closeM(); actions.gocloud(); } })),
-    h('p', { class: 'text-xs mut', text: 'Data lives in this browser profile on this device only (LocalStorage). It is not encrypted or in the cloud, and clearing browser data may erase it. Your data currently uses about ' + Math.max(1, Math.round(JSON.stringify(state).length / 1024)) + ' KB of the roughly 5 MB a browser usually allows.' }),
+    (() => {
+      const sb = storageBreakdown();
+      const kb = b => b >= 1048576 ? (b / 1048576).toFixed(2) + ' MB' : Math.max(1, Math.round(b / 1024)) + ' KB';
+      const tone = sb.pct >= 80 ? 'var(--bad)' : sb.pct >= 50 ? 'var(--warn)' : 'var(--good)';
+      const canOpt = sb.trimLogs > 0 || sb.snapB > 0;
+      return h('div', { class: 'sub grid gap-2 text-xs' },
+        h('div', { class: 'flex flex-wrap items-center justify-between gap-2' },
+          h('span', { class: 'font-semibold', text: 'Browser Storage Health (LocalStorage)' }),
+          h('span', { class: 'font-semibold num', style: 'color:' + tone, text: kb(sb.totalB) + ' / 5 MB (' + sb.pct + '%)' })),
+        bar(Math.max(1, sb.pct), tone, 'Browser storage usage'),
+        h('div', { class: 'flex flex-wrap gap-1.5 mut num' },
+          anBadge('Logs: ' + kb(sb.logsB), 'mut'),
+          anBadge('App & Settings: ' + kb(sb.otherStateB), 'mut'),
+          sb.trashB > 100 ? anBadge('Bin: ' + kb(sb.trashB), 'warn') : null,
+          sb.snapB > 0 ? anBadge('Recovery Copy: ' + kb(sb.snapB), 'mut') : null,
+          sb.imgB > 0 ? anBadge('Pact Cover: ' + kb(sb.imgB), 'mut') : null),
+        h('div', { class: 'flex flex-wrap items-center justify-between gap-2 mut' },
+          h('span', { text: 'Estimated headroom: ~' + (sb.yrsEst >= 5 ? '5+ years' : sb.yrsEst + ' years') + ' at 6 sessions/day. Data is local & unencrypted unless backed up.' }),
+          !importOnly && canOpt ? h('button', { type: 'button', class: 'btn s', title: 'Trims verbose pause-segment arrays from 30d+ old logs & clears 7d+ old recovery snapshot — zero logs or analytics lost', text: 'Optimize safely', onclick: () => {
+            const r = optimizeStorageSafe();
+            if (r.err) { say(r.err, 1); return; }
+            backupModal(importOnly);
+            toast(r.trimmedN || r.clearedSnap ? 'Storage optimized (' + [r.trimmedN ? 'trimmed segments on ' + r.trimmedN + ' old logs' : null, r.clearedSnap ? 'cleared old recovery snapshot' : null].filter(Boolean).join(' · ') + '). Zero analytics affected.' : 'Already lean — nothing old to trim right now.', null);
+          } }) : null));
+    })(),
     importOnly ? null : [h('h4', { class: 'font-semibold text-sm', text: 'Export backup' }), exportBox(exportJSON(), 'CA_Inter_Study_Backup.json', say, noteExport),
       h('details', { class: 'text-sm' }, h('summary', { class: 'cursor-pointer mut py-1', text: 'Export CSV (open in Excel / Google Sheets)' }), h('div', { class: 'grid gap-3 mt-2' }, h('p', { class: 'text-xs mut', text: 'Study sessions (all dates):' }), exportBox(logsCSV(), 'CA_Inter_Study_Log.csv', say), h('p', { class: 'text-xs mut', text: 'Mock tests:' }), exportBox(mocksCSV(), 'CA_Inter_Mock_Tests.csv', say)))],
     h('h4', { class: 'font-semibold text-sm', text: 'Import backup' }), file, pasteBtn, inp, h('div', { class: 'flex flex-wrap gap-2' }, h('button', { type: 'button', class: 'btn s', text: 'Import (replaces current data)', onclick: doImport }), importOnly ? null : h('button', { type: 'button', class: 'btn s', text: 'Merge into current data', onclick: () => doMergeFrom({ get value() { return text(); } }, say) })), msg, importOnly ? null : snapSection(), importOnly ? null : h('details', { class: 'text-sm' }, h('summary', { class: 'cursor-pointer py-1', style: 'color:var(--bad)', text: 'Danger zone' }), h('div', { class: 'grid gap-2 mt-2' }, h('p', { class: 'text-xs mut', text: 'Erase everything: chapters, sessions, mock tests, the recycle bin and settings. Export a backup first. This cannot be undone.' }), h('button', { type: 'button', class: 'btn s d', text: 'Erase all data…', onclick: eraseModal })))), [{ t: 'Close' }]);
@@ -3613,9 +3750,9 @@ function quickDiffModal(cid) {
   const c = state.chapters.find(x => x.id === cid); if (!c) return;
   const dhCount = cleanDiffHist(c.dh).length;
   const pick = lv => {
-    const e = setDifficulty(cid, lv);
+    const preA = snapshotAwardState(), e = setDifficulty(cid, lv);
     if (e) { warn(e); return; }
-    closeM(); renderSyllabus();
+    closeM(); checkAndNotifyAwards(preA); renderSyllabus();
     toast((lv ? 'Difficulty set to ' + lv : 'Difficulty cleared') + ' · ' + c.name, null);
   };
   modal('Difficulty · ' + c.name, h('div', { class: 'grid gap-3' },
@@ -3932,28 +4069,61 @@ function logForm(init, onSave, submitText, reset, keepCh) {
   field('Remarks', remarks), err, h('button', { type: 'submit', class: 'btn p', text: submitText }));
 }
 // Shared log-submission handler (used by BOTH the manual Daily Log form AND YPT-style Live Timer auto-log)
+const CEL_KEY = 'ca_inter_tracker_cel_v1';
+function loadCelLatch() {
+  try { const r = JSON.parse(localStorage.getItem(CEL_KEY) || '{}'); return (r && typeof r === 'object' && !Array.isArray(r)) ? r : {}; }
+  catch (_) { return {}; }
+}
+function saveCelLatch(patch) {
+  const cur = { ...loadCelLatch(), ...patch };
+  try { localStorage.setItem(CEL_KEY, JSON.stringify(cur)); } catch (_) {}
+}
 function submitDailyLog(x, extraToast) {
-  const preS = stats(), prevSt = streakInfo(preS), preBL = computeBacklog(preS), preXP = computeXP(), preTr = new Set(computeRecordsAndTrophies().badges.filter(b => b.done).map(b => b.id)), prevBestDay = Math.max(0, ...preS.date.values()), cfg = motCfg(), ws = weekStartSun(today());
+  const tStr = today(), preS = stats(), prevSt = streakInfo(preS), preBL = computeBacklog(preS), preAward = snapshotAwardState();
+  const cfg = motCfg(), ws = weekStartSun(tStr), dayTg = targetForDate(x.date);
+  const preDayTot = preS.date.get(x.date) || 0;
+  let prevBestOther = 0;
+  for (const [d, m] of preS.date) if (d !== x.date && m > prevBestOther) prevBestOther = m;
   let preWk = 0; for (const [d, m] of preS.date) if (d >= ws && d <= addDays(ws, 6)) preWk += m;
   const e = addDailyLog(x);
   if (!e) {
-    recordPermanentAwards();
     const newLog = state.logs[state.logs.length - 1];
-    const postS = stats(), nextSt = streakInfo(postS), postBL = computeBacklog(postS), postXP = computeXP(), newTr = computeRecordsAndTrophies().badges.filter(b => b.done && !preTr.has(b.id)), dayTot = postS.date.get(x.date) || 0;
+    const postS = stats(), nextSt = streakInfo(postS), postBL = computeBacklog(postS), dayTot = postS.date.get(x.date) || 0;
     let postWk = 0; for (const [d, m] of postS.date) if (d >= ws && d <= addDays(ws, 6)) postWk += m;
     const newlyCleared = [...postBL.clearedDates].filter(dt => !preBL.clearedDates.has(dt));
+    const cel = loadCelLatch();
+    const crossedTodayTarget = x.date === tStr && cel.targetDate !== tStr && (
+      (dayTg && dayTg > 0 && !metMin(preDayTot, dayTg) && metMin(dayTot, dayTg)) ||
+      (nextSt.cur > prevSt.cur)
+    );
+    // Secret Trophy check: Buzzer Beater (locked target after 11:15 PM saving an active 3d+ streak!)
+    if (crossedTodayTarget && prevSt.cur >= 3) {
+      const nowD = new Date();
+      const endMin = isTime(x.endTime) ? timeToMin(x.endTime) : (nowD.getHours() * 60 + nowD.getMinutes());
+      if (endMin >= 23 * 60 + 15) {
+        commit(d => { if (!d.settings.trophyEvents || typeof d.settings.trophyEvents !== 'object') d.settings.trophyEvents = {}; d.settings.trophyEvents.buzzerSaved = true; });
+      }
+    }
+    const aw = checkAndNotifyAwards(preAward);
+    const crossedWeekQuota = !!(cfg.weeklyTarget && cel.weekWs !== ws && !metMin(preWk, cfg.weeklyTarget) && metMin(postWk, cfg.weeklyTarget));
+    const crossedPB = prevBestOther > 0 && cel.pbDate !== x.date && preDayTot <= prevBestOther && dayTot > prevBestOther;
     refreshLog(x.date);
-    if (postXP.cur.lv > preXP.cur.lv) {
-      celebrate('RANK UP! Lv ' + postXP.cur.lv + ' · ' + postXP.cur.title + '!');
-    } else if (newlyCleared.length > 0) {
+    if (newlyCleared.length > 0) {
       const lbl = newlyCleared.length === 1 ? fmtDate(newlyCleared[0]).replace(/^\w+, /, '') : newlyCleared.length + ' missed days';
       celebrate('Backlog paid off! Auto-repaired ' + lbl + ' with a Streak Shield!');
-    } else if (newTr.length > 0) {
-      celebrate('Trophy Unlocked: ' + newTr[0].name + ' (+' + newTr[0].xp + ' XP)' + (newTr.length > 1 ? ' & +' + (newTr.length - 1) + ' more!' : '!'));
-    } else if (cfg.weeklyTarget && !metMin(preWk, cfg.weeklyTarget) && metMin(postWk, cfg.weeklyTarget)) celebrate('Weekly quota crushed! (' + fmtHM(postWk) + ' this week)');
-    else if (x.date === today() && nextSt.cur > prevSt.cur) celebrate(nextSt.cur + '-day study streak locked!');
-    else if (preS.n > 0 && dayTot > prevBestDay) celebrate('New Personal Best single day: ' + fmtHM(dayTot) + '!');
-    else if (extraToast && newLog) toast(extraToast, 'Edit / Remarks', () => editModal(newLog.id));
+    } else if (crossedWeekQuota) {
+      saveCelLatch({ weekWs: ws });
+      celebrate('Weekly quota crushed! (' + fmtHM(postWk) + ' this week)');
+    } else if (crossedTodayTarget) {
+      saveCelLatch({ targetDate: tStr });
+      celebrate(dayTg && dayTg > 0 ? 'Daily target locked! (' + fmtHM(dayTot) + ' · ' + nextSt.cur + 'd streak)' : nextSt.cur + '-day study streak locked!');
+    } else if (crossedPB) {
+      saveCelLatch({ pbDate: x.date });
+      celebrate('New Personal Best single day: ' + fmtHM(dayTot) + '!');
+    } else if (!aw.rankedUp && !aw.newSets.length && !aw.newBadges.length) {
+      if (extraToast && newLog) toast(extraToast, 'Edit / Remarks', () => editModal(newLog.id));
+      else if (newLog) toast('Logged ' + fmtH(logMins(newLog)) + ' · ' + subjInfo(newLog.subjectId).name, 'Edit / Remarks', () => editModal(newLog.id));
+    }
   }
   return e;
 }
@@ -4575,8 +4745,9 @@ function renderTodoView() {
     const ch = t.chapterId ? state.chapters.find(c => c.id === t.chapterId) : null;
     const doneTime = t.done && t.doneAt ? new Date(t.doneAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }) : '';
     const cb = h('input', { type: 'checkbox', class: 'td-chk', checked: t.done, 'aria-label': 'Mark “' + t.text + '” as ' + (t.done ? 'incomplete' : 'done'), onchange: () => {
-      const r = toggleTodoItem(t.id);
+      const preA = snapshotAwardState(), r = toggleTodoItem(t.id);
       if (r.err) { warn(r.err); return; }
+      checkAndNotifyAwards(preA);
       renderDailyLogs();
       if (r.hitAll) celebrate('100% of today’s To-Do list crushed!');
       else if (r.hitMust) celebrate('All Must-Do tasks locked in for today!');
@@ -5528,7 +5699,7 @@ function diffCard(S) {
 }
 
 /* ===== v11.0 Gamification Engine: 20 Ranks, 59 Tiered Trophies, Paper Mastery, Smart Daily Missions & Weekly Report Card ===== */
-const RANKS = [
+const RANKS_CA = [
   { lv: 1, title: 'Foundation Spark', xp: 0 },
   { lv: 2, title: 'Ledger Apprentice', xp: 250 },
   { lv: 3, title: 'Provisions Scout', xp: 650 },
@@ -5550,35 +5721,236 @@ const RANKS = [
   { lv: 19, title: 'AIR Contender', xp: 53500 },
   { lv: 20, title: 'CA Inter Grandmaster', xp: 62000 }
 ];
+const RANKS_UNIV = [
+  { lv: 1, title: 'Spark', xp: 0 },
+  { lv: 2, title: 'Apprentice', xp: 250 },
+  { lv: 3, title: 'Note Seeker', xp: 650 },
+  { lv: 4, title: 'Focus Keeper', xp: 1200 },
+  { lv: 5, title: 'Discipline Scout', xp: 2000 },
+  { lv: 6, title: 'Method Analyst', xp: 3100 },
+  { lv: 7, title: 'Concept Builder', xp: 4500 },
+  { lv: 8, title: 'Deep Tactician', xp: 6200 },
+  { lv: 9, title: 'Subject Specialist', xp: 8200 },
+  { lv: 10, title: 'Distinction Hunter', xp: 10600 },
+  { lv: 11, title: 'Senior Scholar', xp: 13400 },
+  { lv: 12, title: 'Master Strategist', xp: 16600 },
+  { lv: 13, title: 'Track Contender', xp: 20200 },
+  { lv: 14, title: 'Elite Contender', xp: 24200 },
+  { lv: 15, title: 'Exam Ready', xp: 28800 },
+  { lv: 16, title: 'Test Veteran', xp: 34000 },
+  { lv: 17, title: 'Memory Architect', xp: 40000 },
+  { lv: 18, title: 'Full-Course Finisher', xp: 46500 },
+  { lv: 19, title: 'Top Rank Contender', xp: 53500 },
+  { lv: 20, title: 'Study Grandmaster', xp: 62000 }
+];
+function activeRanks() {
+  const b = brandCfg();
+  return /\b(CA|ICAI)\b/i.test(b.title + ' ' + b.badge) ? RANKS_CA : RANKS_UNIV;
+}
+const RANKS = RANKS_CA;
 const PAPER_LVLS = [
   { lv: 1, title: 'Novice', xp: 0 },
   { lv: 2, title: 'Initiate', xp: 250 },
   { lv: 3, title: 'Practitioner', xp: 700 },
   { lv: 4, title: 'Specialist', xp: 1500 },
   { lv: 5, title: 'Exemption Ready', xp: 2800 },
-  { lv: 6, title: 'ICAI Master', xp: 4500 }
+  { lv: 6, title: 'Master', xp: 4500 }
 ];
 const TROPHY_CATS = [
-  ['all', 'All'],
-  ['volume', 'Volume & Streaks'],
-  ['boss', 'Boss Slayers'],
-  ['exam', 'Exam & Mocks'],
-  ['revision', 'Revisions'],
-  ['focus', 'Deep Work'],
-  ['execution', 'Execution']
+  ['ladders', 'Ladders (12)'],
+  ['feats', 'Feats (27)'],
+  ['secrets', 'Secrets (10)'],
+  ['sets', 'Collectibles & Sets'],
+  ['timeline', 'Timeline']
 ];
-let trophyAll = false, trophyCat = 'all';
+// Collectible Vault Sets — individual relics combine into Sets that unlock real equippable app cosmetics!
+const COLLECTIBLE_SETS = [
+  { id: 'set_ironclad', name: 'Ironclad Relics', desc: 'Forged from accountability, debt repayment & killing procrastination.', reqs: ['cln21', 'rep3', 'prockill'], bonusXP: 200,
+    rewardTitle: 'Crimson Aegis Crest + “Ironclad” Flair', rewardKind: 'crest', rewardVal: 'aegis', flair: 'Ironclad', accent: null, theme: null, ic: 'shield' },
+  { id: 'set_deepwork', name: 'Deep-Work Artifacts', desc: 'Earned through unbroken focus blocks and sustained flow states.', reqs: ['lf20', 'unbrk90', 'frun5'], bonusXP: 250,
+    rewardTitle: 'Monolith Jade Theme + Electric Mint Accent', rewardKind: 'theme', rewardVal: 'jade', flair: 'Deep Monk', accent: { name: 'Electric Mint', hex: '#10f5a0' }, theme: 'jade', ic: 'zap' },
+  { id: 'set_codex', name: 'Scholar’s Codex', desc: 'Assembled by clearing chapters, slaying hard bosses & conquering fear.', reqs: ['ch10', 'boss5', 'rev10', 'fear1'], bonusXP: 300,
+    rewardTitle: 'Golden Laurel Crest + Champagne Gold Accent', rewardKind: 'crest', rewardVal: 'laurel', flair: 'Grand Scholar', accent: { name: 'Champagne Gold', hex: '#f6c453' }, theme: null, ic: 'layers' },
+  { id: 'set_regalia', name: 'Exam Hall Regalia', desc: 'Proves battle-readiness inside mocks and your target exam clock.', reqs: ['mk5', 'ex60', 'ex30'], bonusXP: 300,
+    rewardTitle: 'Solaris Noir Theme + Plasma Cyan Accent', rewardKind: 'theme', rewardVal: 'solaris', flair: 'Exam Ace', accent: { name: 'Plasma Cyan', hex: '#22d3ee' }, theme: 'solaris', ic: 'award' },
+  { id: 'set_tactician', name: 'Capacity Tactician', desc: 'Rewards consistent streaks, weekly quotas & capitalising on half days.', reqs: ['s21', 'wk4', 'half5'], bonusXP: 250,
+    rewardTitle: 'Prismatic Pulse Crest + Hyper Coral Accent', rewardKind: 'crest', rewardVal: 'prism', flair: 'Tactician', accent: { name: 'Hyper Coral', hex: '#ff5c8a' }, theme: null, ic: 'calendar' },
+  { id: 'set_shadow', name: 'Shadow Vault', desc: 'Uncover any 3 Classified Secret Trophies hidden inside your tracker.', reqSecretCount: 3, reqs: [], bonusXP: 400,
+    rewardTitle: 'Aether Void Theme + Obsidian Crown Crest + Astral Violet Accent', rewardKind: 'theme', rewardVal: 'aether', flair: 'Shadow Walker', accent: { name: 'Astral Violet', hex: '#c084fc' }, theme: 'aether', crestExtra: 'obsidian', ic: 'gem' }
+];
+const CREST_FRAMES = [
+  { id: 'none', name: 'Classic Clean', reqText: 'Default' },
+  { id: 'aegis', name: 'Crimson Aegis', setId: 'set_ironclad', reqText: 'Ironclad Relics Set' },
+  { id: 'laurel', name: 'Golden Laurel', setId: 'set_codex', reqText: 'Scholar’s Codex Set' },
+  { id: 'prism', name: 'Prismatic Pulse', setId: 'set_tactician', reqText: 'Capacity Tactician Set' },
+  { id: 'obsidian', name: 'Obsidian Crown', setId: 'set_shadow', obsAlso: true, reqText: 'Shadow Vault Set or 1st Obsidian' }
+];
+const LEGACY_TR_MAP = {
+  h250: 'h100', s100: 's50', ch15: 'ch10', ch40: 'ch25', boss15: 'boss12',
+  rev25: 'rev10', rev50: 'rev35', rev100: 'rev80', mk15: 'mk12', wk5: 'wk4',
+  wk12: 'wk10', rep5: 'rep3', rep10: 'rep7', td5: 'td3', td15: 'td10', td30: 'td25',
+  f5: 'lf5', f25: 'lf20'
+};
+let trophyAll = false, trophyCat = 'ladders';
+const ladOpen = new Set();
+
+function trophyEventsOf(st) {
+  st = st || (stateReady && state && state.settings) || {};
+  const te = (st.trophyEvents && typeof st.trophyEvents === 'object' && !Array.isArray(st.trophyEvents)) ? st.trophyEvents : {};
+  return {
+    bouncerDates: Array.isArray(te.bouncerDates) ? te.bouncerDates : [],
+    phoenixLow: !!te.phoenixLow,
+    ghostPeakMin: typeof te.ghostPeakMin === 'number' ? te.ghostPeakMin : 0,
+    buzzerSaved: !!te.buzzerSaved
+  };
+}
+function noteBouncerRespected(ds) {
+  if (!stateReady || !state || locked() || !isDate(ds)) return;
+  if (!pactCfg().showBreaker) return;
+  commit(d => {
+    if (!d.settings.trophyEvents || typeof d.settings.trophyEvents !== 'object') d.settings.trophyEvents = {};
+    const arr = Array.isArray(d.settings.trophyEvents.bouncerDates) ? d.settings.trophyEvents.bouncerDates : [];
+    if (!arr.includes(ds)) { arr.push(ds); arr.sort(); d.settings.trophyEvents.bouncerDates = arr.slice(-100); }
+  });
+}
+function togglePinnedTrophy(tid) {
+  const err = commit(d => {
+    const arr = Array.isArray(d.settings.pinnedTrophies) ? d.settings.pinnedTrophies.slice() : [];
+    const idx = arr.indexOf(tid);
+    if (idx >= 0) arr.splice(idx, 1);
+    else {
+      if (arr.length >= 3) return 'Showcase holds up to 3 trophies. Unpin one first to swap it in.';
+      arr.push(tid);
+    }
+    d.settings.pinnedTrophies = arr;
+  });
+  return err;
+}
+function setHuntTrophy(tid) {
+  return commit(d => { d.settings.huntTrophy = (d.settings.huntTrophy === tid) ? null : (tid || null); });
+}
+
+/* ===== v13.0 Synthesized Offline Unlock Chime & Tiered Celebration Queue ===== */
+function playUnlockChime(isMajor) {
+  try {
+    if (uiReady && ui.sound === false) return;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    const ctx = new AC();
+    const notes = isMajor ? [523.25, 659.25, 783.99, 1046.5] : [587.33, 739.99, 880.0];
+    const now = ctx.currentTime;
+    notes.forEach((freq, i) => {
+      const osc = ctx.createOscillator(), g = ctx.createGain();
+      osc.type = isMajor ? 'triangle' : 'sine';
+      osc.frequency.setValueAtTime(freq, now + i * 0.085);
+      g.gain.setValueAtTime(0.0001, now + i * 0.085);
+      g.gain.exponentialRampToValueAtTime(isMajor ? 0.11 : 0.08, now + i * 0.085 + 0.025);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.085 + (isMajor ? 0.42 : 0.28));
+      osc.connect(g); g.connect(ctx.destination);
+      osc.start(now + i * 0.085); osc.stop(now + i * 0.085 + 0.46);
+    });
+    setTimeout(() => { try { ctx.close(); } catch (_) {} }, 1200);
+  } catch (_) {}
+}
+const achQueue = [];
+let achShowing = false, achBannerTimer = null;
+function queueAchievementAlert(ev) {
+  if (!ev) return;
+  achQueue.push(ev);
+  if (!achShowing) pumpAchievementQueue();
+}
+function pumpAchievementQueue() {
+  if (!achQueue.length) { achShowing = false; return; }
+  achShowing = true;
+  const ev = achQueue.shift();
+  const isSpot = ev.kind === 'rank' || ev.kind === 'set' || ev.secret || ev.tier === 'gold' || ev.tier === 'platinum' || ev.tier === 'obsidian';
+  playUnlockChime(isSpot);
+  if (isSpot && !modalOpen() && !rcState.open) {
+    burstConfetti(ev.tier === 'obsidian' || ev.kind === 'set' ? 'supernova' : undefined);
+    const crestCls = 'ach-crest ' + (ev.kind === 'set' ? 't-set' : ev.tier ? 't-' + ev.tier : 't-gold');
+    const kicker = ev.kind === 'rank' ? 'RANK PROMOTION' : ev.kind === 'set' ? 'COLLECTIBLE SET COMPLETE!' : ev.secret ? 'CLASSIFIED SECRET UNLOCKED!' : (String(ev.tier || 'gold').toUpperCase() + ' TROPHY UNLOCKED!');
+    const body = h('div', { class: 'ach-spot' },
+      h('div', { class: crestCls }, ico(ev.ic || 'trophy', 34)),
+      h('div', { class: 'rc-kicker', text: kicker }),
+      h('div', { class: 'text-xl font-bold', text: ev.title }),
+      ev.desc ? h('p', { class: 'text-xs mut', style: 'max-width:34ch', text: ev.desc }) : null,
+      ev.xp ? anBadge('+' + ev.xp + ' XP', 'acc') : null,
+      ev.rewardText ? h('div', { class: 'sub text-xs font-semibold w-full', style: 'border-color:var(--goodb);color:var(--good)', text: '🎁 Unlocked: ' + ev.rewardText }) : null);
+    modal('', body, [
+      { t: 'Open Vault', f: () => { closeM(); aSec = 'quests'; trophyCat = ev.kind === 'set' ? 'sets' : ev.secret ? 'secrets' : 'feats'; tab = 'analytics'; render(); riseApp(); setTimeout(() => { achShowing = false; pumpAchievementQueue(); }, 250); return false; } },
+      { t: achQueue.length ? 'Next (' + achQueue.length + ')' : 'Awesome', c: 'p', f: () => { setTimeout(() => { achShowing = false; pumpAchievementQueue(); }, 220); } }
+    ]);
+    return;
+  }
+  // Sleek non-blocking top Slide-Down Console Achievement Banner
+  clearTimeout(achBannerTimer);
+  const old = document.getElementById('ach-ban'); if (old) old.remove();
+  const tierCls = ev.tier ? ' t-' + ev.tier : ' t-gold';
+  const ban = h('div', { id: 'ach-ban', class: 'ach-banner' + tierCls, role: 'status', 'aria-live': 'polite', onclick: () => {
+    clearTimeout(achBannerTimer); ban.remove();
+    aSec = 'quests'; trophyCat = ev.kind === 'set' ? 'sets' : ev.secret ? 'secrets' : 'ladders'; tab = 'analytics'; render(); riseApp();
+    setTimeout(() => { achShowing = false; pumpAchievementQueue(); }, 200);
+  } },
+    h('span', { class: 'tr-ico', style: 'width:38px;height:38px;border-radius:12px;color:var(--acct);border-color:color-mix(in srgb,var(--acc) 60%,var(--line))' }, ico(ev.ic || 'award', 19)),
+    h('div', { class: 'min-w-0 flex-1' },
+      h('div', { class: 'flex items-center gap-1.5 text-xs' },
+        h('span', { class: 'rc-kicker', text: ev.kind === 'set' ? 'SET COMPLETE' : ev.secret ? 'SECRET UNLOCKED' : 'ACHIEVEMENT UNLOCKED' }),
+        ev.tier ? h('span', { class: 'tier-pill ' + ev.tier, text: ev.tier }) : null),
+      h('div', { class: 'text-sm font-bold truncate', text: ev.title }),
+      h('div', { class: 'text-xs mut truncate', text: (ev.rewardText ? '🎁 ' + ev.rewardText : ev.desc || '') + (ev.xp ? ' · +' + ev.xp + ' XP' : '') })));
+  document.body.append(ban);
+  achBannerTimer = setTimeout(() => {
+    ban.remove();
+    setTimeout(() => { achShowing = false; pumpAchievementQueue(); }, 180);
+  }, 4600);
+}
+function snapshotAwardState() {
+  if (!stateReady || !state) return null;
+  const tr = computeRecordsAndTrophies(), xp = computeXP();
+  return {
+    lv: xp.cur.lv,
+    unlocked: new Set(tr.badges.filter(b => b.done).map(b => b.id)),
+    sets: new Set(tr.sets.filter(s => s.done).map(s => s.id))
+  };
+}
+function checkAndNotifyAwards(pre) {
+  if (!stateReady || !state || locked() || csApplyingRemote) return { newBadges: [], newSets: [], rankedUp: false };
+  recordPermanentAwards();
+  const tr = computeRecordsAndTrophies(), xp = computeXP();
+  if (!pre) return { newBadges: [], newSets: [], rankedUp: false };
+  const newBadges = tr.badges.filter(b => b.done && !pre.unlocked.has(b.id));
+  const newSets = tr.sets.filter(s => s.done && !pre.sets.has(s.id));
+  const rankedUp = xp.cur.lv > pre.lv;
+
+  // Queue unlocks cleanly (Rank-Up -> Completed Sets -> New Trophies)
+  if (rankedUp) {
+    const colUnlock = [5, 10, 15, 20].includes(xp.cur.lv);
+    queueAchievementAlert({ kind: 'rank', tier: xp.cur.lv >= 15 ? 'obsidian' : 'gold', ic: 'crown', title: 'Lv ' + xp.cur.lv + ' · ' + xp.cur.title, desc: xp.total.toLocaleString() + ' total XP reached!', rewardText: colUnlock ? 'New Collector Dark Theme unlocked in Settings!' : null });
+  }
+  for (const s of newSets) {
+    queueAchievementAlert({ kind: 'set', tier: 'obsidian', ic: s.ic, title: s.name, desc: s.desc, xp: s.bonusXP, rewardText: s.rewardTitle });
+  }
+  for (const b of newBadges) {
+    let soloReward = null;
+    if (b.id === 'sec_bouncer') soloReward = 'Pact Strip Aegis Glow unlocked!';
+    else if (b.tier === 'obsidian') soloReward = 'Obsidian Sovereign Theme + Obsidian Crown Crest unlocked!';
+    else if (b.tier === 'platinum' && !tr.badges.some(x => x.done && x.tier === 'platinum' && x.id !== b.id)) soloReward = 'Supernova Confetti Style unlocked!';
+    else if (b.tier === 'gold' && !tr.badges.some(x => x.done && x.tier === 'gold' && x.id !== b.id)) soloReward = 'Gold & Platinum Foil Confetti unlocked!';
+    queueAchievementAlert({ kind: 'trophy', tier: b.tier, secret: !!b.secret, ic: b.ic, title: b.name, desc: b.desc, xp: b.xp, rewardText: soloReward });
+  }
+  return { newBadges, newSets, rankedUp };
+}
 
 function computePaperMastery(S) {
   S = S || stats();
-  const actCh = state.chapters.filter(c => !c.archived);
+  const actCh = state.chapters.filter(c => !c.archived), br = brandCfg();
   const rows = coreSubjs().map(s => {
     const mins = S.sub.get(s.id) || 0, hrs = mins / 60;
     const chs = actCh.filter(c => c.subjectId === s.id);
     const msDone = chs.reduce((a, c) => a + chapMsDone(c), 0);
     const revN = chs.reduce((a, c) => a + c.rev.length, 0);
     const mks = state.mocks.filter(m => m.subjectId === s.id);
-    const mockXP = mks.reduce((a, m) => { const p = pctOf(m); return a + 60 + (p >= 60 ? 80 : p >= 50 ? 40 : 0); }, 0);
+    const mockXP = mks.reduce((a, m) => { const p = pctOf(m); return a + 60 + (p >= br.exemptPct ? 80 : p >= br.aggPct ? 40 : 0); }, 0);
     const xp = Math.round(mins / 6) + msDone * 25 + revN * 40 + mockXP;
     let cur = PAPER_LVLS[0], next = null;
     for (let i = 0; i < PAPER_LVLS.length; i++) {
@@ -5596,7 +5968,8 @@ function computePaperMastery(S) {
 }
 
 function computeDailyMissions() {
-  const tStr = today(), cfg = motCfg(), S = stats(), bl = computeBacklog(S);
+  const tStr = today(), cfg = motCfg(), S = stats(), bl = computeBacklog(S), br = brandCfg();
+  const exS = br.examStart !== null ? br.examStart : 14, exE = br.examEnd !== null ? br.examEnd : 17;
   const todayLogs = state.logs.filter(l => l.date === tStr);
   const todaySubMins = new Map();
   let todayFoc4 = 0, todayExamMins = 0, todayUnbrk = false;
@@ -5611,7 +5984,7 @@ function computeDailyMissions() {
         let pos = sSec, rem = dSec;
         while (rem > 0) {
           const hr = Math.floor(pos / 3600) % 24, step = Math.min(rem, 3600 - (pos % 3600));
-          if (hr >= 14 && hr < 17) todayExamMins += (step / 60) * sc;
+          if (hr >= exS && hr < exE) todayExamMins += (step / 60) * sc;
           pos = (pos + step) % 86400; rem -= step;
         }
       }
@@ -5621,13 +5994,12 @@ function computeDailyMissions() {
         let pos = timeToMin(l.startTime), rem = sp, sc = lm / sp;
         while (rem > 0) {
           const hr = Math.floor(pos / 60) % 24, step = Math.min(rem, 60 - (pos % 60));
-          if (hr >= 14 && hr < 17) todayExamMins += step * sc;
+          if (hr >= exS && hr < exE) todayExamMins += step * sc;
           pos = (pos + step) % 1440; rem -= step;
         }
       }
     }
   }
-  // Mission 1: Paper Balance — least-studied paper in last 7 days (excluding today so goal stays stable all day)
   const w7Start = addDays(tStr, -7), yestStr = addDays(tStr, -1);
   const sub7 = new Map(coreSubjs().map(s => [s.id, 0]));
   for (const l of state.logs) if (l.date >= w7Start && l.date <= yestStr && sub7.has(l.subjectId)) sub7.set(l.subjectId, sub7.get(l.subjectId) + logMins(l));
@@ -5636,12 +6008,10 @@ function computeDailyMissions() {
   const weakSub = subjInfo(weakSid), m1Cur = todaySubMins.get(weakSid) || 0, m1Goal = 45;
   const m1 = {
     id: 'dm_bal', xp: 30,
-    title: 'Paper Balance · ' + weakSub.name.split(' ')[0],
-    sub: 'Log 45m on ' + weakSub.name + ' (lightest paper past 7d) · ' + fmtHM(m1Cur) + ' / 45m',
+    title: 'Subject Balance · ' + weakSub.name.split(' ')[0],
+    sub: 'Log 45m on ' + weakSub.name + ' (lightest past 7d) · ' + fmtHM(m1Cur) + ' / 45m',
     pct: Math.min(100, Math.round(m1Cur / m1Goal * 100)), done: metMin(m1Cur, m1Goal)
   };
-
-  // Mission 2: High-Impact Action (Overdue Revision > Active Backlog > Hard Chapter > Deep Focus)
   const actCh = state.chapters.filter(c => !c.archived);
   const tn = dayNum(tStr), rDays = revDays();
   const revTodayN = actCh.reduce((a, c) => a + (c.rev.some(r => r.date === tStr) ? 1 : 0), 0);
@@ -5650,77 +6020,30 @@ function computeDailyMissions() {
   const hardSet = new Set(hardOpen.map(c => c.id));
   const hardMinsToday = todayLogs.filter(l => l.chapterId && hardSet.has(l.chapterId)).reduce((a, l) => a + logMins(l), 0);
   let m2;
-  if (dueCh.length > 0 || revTodayN > 0) {
-    const sample = dueCh[0] ? dueCh[0].name : '';
-    m2 = {
-      id: 'dm_rev', xp: 30,
-      title: 'Revision Rescue',
-      sub: revTodayN > 0 ? 'Revised ' + revTodayN + ' chapter' + (revTodayN === 1 ? '' : 's') + ' today!' : 'Revise 1 overdue chapter today' + (sample ? ' (e.g. ' + sample + ')' : ''),
-      pct: revTodayN > 0 ? 100 : 0, done: revTodayN > 0
-    };
+  if (dueCh.length || revTodayN > 0) {
+    m2 = { id: 'dm_rev', xp: 35, title: 'Memory Guard · Revise 1 Chapter', sub: revTodayN > 0 ? 'Revised ' + revTodayN + ' chapter' + (revTodayN === 1 ? '' : 's') + ' today ✓' : dueCh.length + ' due · tap Revision tab to lock one in', pct: revTodayN > 0 ? 100 : 0, done: revTodayN > 0 };
   } else if (bl.active.length > 0) {
-    const otMin = bl.todaySurplusSec / 60, otGoal = 20;
-    m2 = {
-      id: 'dm_bl', xp: 30,
-      title: 'Backlog Chip-Away',
-      sub: 'Log +20m overtime above today’s target · ' + fmtHM(otMin) + ' / 20m',
-      pct: Math.min(100, Math.round(otMin / otGoal * 100)), done: metMin(otMin, otGoal)
-    };
+    const paidToday = Math.round(bl.todaySurplusSec / 60);
+    m2 = { id: 'dm_bl', xp: 35, title: 'Backlog Chip · +15m Overtime', sub: 'Log 15m above today’s target to chip ' + fmtH(bl.totalRemSec / 60) + ' debt (' + paidToday + '/15m)', pct: Math.min(100, Math.round(paidToday / 15 * 100)), done: paidToday >= 15 };
   } else if (hardOpen.length > 0) {
-    m2 = {
-      id: 'dm_boss', xp: 30,
-      title: 'Tackle a Hard Chapter',
-      sub: 'Log 30m on any Hard / Med-Hard chapter today · ' + fmtHM(hardMinsToday) + ' / 30m',
-      pct: Math.min(100, Math.round(hardMinsToday / 30 * 100)), done: metMin(hardMinsToday, 30)
-    };
+    m2 = { id: 'dm_boss', xp: 35, title: 'Boss Attack · 30m Hard Chapter', sub: 'Attack any Hard/Med-Hard chapter · ' + fmtHM(hardMinsToday) + ' / 30m', pct: Math.min(100, Math.round(hardMinsToday / 30 * 100)), done: metMin(hardMinsToday, 30) };
   } else {
-    m2 = {
-      id: 'dm_unb', xp: 30,
-      title: 'Unbroken Focus Block',
-      sub: todayUnbrk ? 'Completed a clean 45m+ zero-break session!' : 'Finish one 45m+ session with zero pauses/breaks',
-      pct: todayUnbrk ? 100 : Math.min(95, Math.round((S.date.get(tStr) || 0) / 45 * 100)), done: todayUnbrk
-    };
+    m2 = { id: 'dm_foc', xp: 30, title: 'Deep Focus · 2× 4★+ Sessions', sub: todayFoc4 + ' / 2 focused sessions logged today', pct: Math.min(100, Math.round(todayFoc4 / 2 * 100)), done: todayFoc4 >= 2 };
   }
-
-  // Mission 3: Execution — Must-Do To-Do Sweep (if Must-Dos exist today) OR 4★+ / 2–5 PM Exam Slot
-  const todayMusts = todosForDate(tStr).filter(t => (t.pri || 'normal') === 'must');
-  const mustDoneN = todayMusts.filter(t => t.done).length;
+  const todayTodos = todosForDate(tStr), musts = todayTodos.filter(t => (t.pri || 'normal') === 'must');
+  const mustDone = musts.filter(t => t.done).length;
   let m3;
-  if (todayMusts.length > 0) {
-    const ok = mustDoneN === todayMusts.length;
-    m3 = {
-      id: 'dm_todo', xp: 30,
-      title: 'Must-Do Checklist Sweep',
-      sub: ok ? 'All ' + todayMusts.length + ' Must-Do tasks crushed today!' : 'Finish all Must-Do To-Dos today · ' + mustDoneN + '/' + todayMusts.length + ' done',
-      pct: Math.round(mustDoneN / todayMusts.length * 100), done: ok
-    };
+  if (musts.length > 0) {
+    m3 = { id: 'dm_must', xp: 35, title: 'Must-Do Sweep (' + mustDone + '/' + musts.length + ')', sub: mustDone === musts.length ? 'Every Must-Do crushed today ✓' : 'Finish all ' + musts.length + ' Must-Do task' + (musts.length === 1 ? '' : 's') + ' in To-Do tab', pct: Math.round(mustDone / musts.length * 100), done: mustDone === musts.length };
+  } else if (br.examStart !== null && todayExamMins > 0 || new Date().getHours() < exE) {
+    m3 = { id: 'dm_exam', xp: 30, title: examWinShort(br) + ' Window · 60m', sub: 'Train inside your exam window · ' + fmtHM(todayExamMins) + ' / 60m', pct: Math.min(100, Math.round(todayExamMins / 60 * 100)), done: metMin(todayExamMins, 60) };
   } else {
-    const ok = todayFoc4 >= 1 && (todayExamMins >= 30 || todayFoc4 >= 2);
-    const pct3 = ok ? 100 : Math.min(99, Math.round((Math.min(1, todayFoc4) * 50) + (Math.max(Math.min(30, todayExamMins) / 30, todayFoc4 >= 2 ? 1 : 0) * 50)));
-    m3 = {
-      id: 'dm_foc', xp: 30,
-      title: 'Sharp Focus / Exam-Window Push',
-      sub: ok ? 'Locked in! (' + todayFoc4 + ' at 4★+' + (todayExamMins >= 30 ? ' · ' + fmtHM(todayExamMins) + ' in 2–5 PM' : '') + ')' : 'Log 2 sessions at 4★+ focus (or 1 at 4★+ plus 30m in 2–5 PM)',
-      pct: pct3, done: ok
-    };
+    m3 = { id: 'dm_unbrk', xp: 30, title: 'Unbroken 45m Block', sub: todayUnbrk ? '45m+ zero-break deep block done ✓' : 'Complete a 45m+ session with zero pauses/breaks', pct: todayUnbrk ? 100 : 0, done: todayUnbrk };
   }
   const missions = [m1, m2, m3];
-  const doneCount = missions.filter(m => m.done).length;
-  // Mission Streak: consecutive days with solid execution (target met or ≥45m AND at least one 4★+ session or revision or Must-Do sweep)
-  const dayFoc4Set = new Set(state.logs.filter(l => l.focus >= 4).map(l => l.date));
-  const dayRevSet = new Set();
-  for (const c of actCh) for (const r of c.rev) dayRevSet.add(r.date);
-  let mStreak = 0, curD = tStr;
-  const isExecDay = ds => {
-    const m = S.date.get(ds) || 0;
-    const hitTime = dayMetStreak(ds, m) || m >= 45;
-    const tdM = todosForDate(ds).filter(t => (t.pri || 'normal') === 'must');
-    const hitQuality = dayFoc4Set.has(ds) || dayRevSet.has(ds) || (tdM.length > 0 && tdM.every(t => t.done));
-    return hitTime && hitQuality;
-  };
-  if (!isExecDay(curD)) curD = addDays(curD, -1);
-  for (let i = 0; i < 365; i++) { if (isExecDay(curD)) { mStreak++; curD = addDays(curD, -1); } else break; }
-  return { missions, doneCount, missionXP: doneCount * 30, mStreak };
+  const doneN = missions.filter(m => m.done).length;
+  const missionXP = missions.reduce((a, m) => a + (m.done ? m.xp : 0), 0);
+  return { missions, doneN, missionXP };
 }
 
 function computeWeeklyReportCard(S) {
@@ -5742,7 +6065,6 @@ function computeWeeklyReportCard(S) {
     const endCap = isCur ? tStr : we;
     const wLogs = logsByWeek.get(ws) || [];
     const wkMins = wLogs.reduce((a, l) => a + logMins(l), 0);
-    // Compute planned quota for that week (explicit weeklyTarget, else sum of Sun-Sat targets, else 18h baseline)
     let schedSum = 0, reqDays = 0, hitDays = 0, elapsedDays = 0;
     for (let ds = ws; ds <= we; ds = addDays(ds, 1)) {
       const dtg = targetForDate(ds);
@@ -5750,7 +6072,7 @@ function computeWeeklyReportCard(S) {
       if (ds <= endCap) {
         elapsedDays++;
         const m = S.date.get(ds) || 0;
-        if (dtg === 0) continue; // Rest day doesn't penalize consistency
+        if (dtg === 0) continue;
         reqDays++;
         if (dayMetStreak(ds, m) || repSet.has(ds)) hitDays++;
       }
@@ -5761,27 +6083,25 @@ function computeWeeklyReportCard(S) {
     const consRatio = reqDays > 0 ? Math.min(1, hitDays / reqDays) : (wkMins > 0 ? 1 : 0);
     const focAvg = wkMins > 0 ? wLogs.reduce((a, l) => a + logMins(l) * l.focus, 0) / wkMins : 0;
     const focRatio = wkMins > 0 ? Math.max(0, Math.min(1, (focAvg - 2.2) / 2.3)) : 0;
-    // Must-Do execution in that week
     const wkTodos = (state.settings.todos || []).filter(t => t.date >= ws && t.date <= endCap && (t.pri || 'normal') === 'must');
     const hasMust = wkTodos.length > 0;
-    const mustRatio = hasMust ? wkTodos.filter(t => t.done).length / wkTodos.length : null;
-    const score = wkMins === 0 && !hasMust ? 0 : Math.round(
-      hasMust
-        ? (volRatio * 40 + consRatio * 30 + focRatio * 20 + mustRatio * 10)
-        : (volRatio * 44 + consRatio * 34 + focRatio * 22)
-    );
+    const mustDone = wkTodos.filter(t => t.done).length, mustRatio = hasMust ? mustDone / wkTodos.length : null;
+    const score = wkMins === 0 && !hasMust ? 0 : Math.round(hasMust ? (volRatio * 40 + consRatio * 30 + focRatio * 20 + mustRatio * 10) : (volRatio * 44 + consRatio * 34 + focRatio * 22));
     const grade = score >= 90 ? 'S' : score >= 80 ? 'A+' : score >= 70 ? 'A' : score >= 55 ? 'B' : 'C';
     const gCls = grade === 'S' ? 'gS' : grade === 'A+' ? 'gAp' : grade === 'A' ? 'gA' : grade === 'B' ? 'gB' : 'gC';
-    weeks.push({ ws, we, isCur, wkMins, baseQuota, score, grade, gCls, hitDays, reqDays, focAvg, mustDone: hasMust ? wkTodos.filter(t => t.done).length : 0, mustTot: wkTodos.length });
+    weeks.push({ ws, we, isCur, wkMins, baseQuota, effQuota, score, grade, gCls, hitDays, reqDays, focAvg, mustDone, mustTot: wkTodos.length });
   }
   return weeks;
 }
 
 function computeRecordsAndTrophies() {
-  const S = stats(), st = streakInfo(S, true), cfg = motCfg(), bl = computeBacklog(S), repSet = allRepairedSet(S, true);
+  const S = stats(), st = streakInfo(S, true), cfg = motCfg(), bl = computeBacklog(S), repSet = allRepairedSet(S, true), br = brandCfg(), aud = computeAuditSummary(S);
+  const te = trophyEventsOf(), tStr = today();
+  const exS = br.examStart !== null ? br.examStart : 14, exE = br.examEnd !== null ? br.examEnd : 17;
+
   // Best day, best Sun-Sat week, best month
   let bestDay = { d: '', m: 0 }, bestWeek = { w: '', m: 0 }, bestMonth = { mo: '', m: 0 };
-  const sunWeeks = new Map();
+  const sunWeeks = new Map(), daySubsMap = new Map(), dayFocMap = new Map(), dayDawnMins = new Map();
   for (const [d, m] of S.date) {
     if (m > bestDay.m) bestDay = { d, m };
     const ws = weekStartSun(d); sunWeeks.set(ws, (sunWeeks.get(ws) || 0) + m);
@@ -5789,47 +6109,105 @@ function computeRecordsAndTrophies() {
   for (const [w, m] of sunWeeks) if (m > bestWeek.m) bestWeek = { w, m };
   for (const [mo, m] of S.month) if (m > bestMonth.m) bestMonth = { mo, m };
 
-  // Scan all logs chronologically for Focus, 2-5 PM exam hours, Unbroken blocks & Early Bird
+  // Chronological scan for Focus, Exam-Window, Unbroken, Midnight Oil, Dawn Patrol, Surgical Precision, Full Spectrum
   const chrono = [...state.logs].sort((a, b) => a.date.localeCompare(b.date) || (a.startTime || '').localeCompare(b.startTime || '') || a.created.localeCompare(b.created));
-  let curF = 0, bestF = 0, fiveStars = 0, examMins = 0, maxUnbrkMin = 0, earlySessions = 0;
+  let curF = 0, bestF = 0, laserFoc = 0, examMins = 0, maxUnbrkMin = 0, midnightOil = 0, curSurg = 0, bestSurg = 0;
   for (const l of chrono) {
-    const lm = logMins(l);
+    const lm = logMins(l), unbrk = logBreakSec(l) < 60;
     if (l.focus >= 4) { curF++; if (curF > bestF) bestF = curF; } else curF = 0;
-    if (l.focus === 5) fiveStars++;
-    if (logBreakSec(l) < 60 && lm > maxUnbrkMin) maxUnbrkMin = lm;
-    if (isTime(l.startTime) && Number(l.startTime.slice(0, 2)) < 7 && Number(l.startTime.slice(0, 2)) >= 4) earlySessions++;
+    if (l.focus >= 4.5) laserFoc++;
+    if (unbrk && lm > maxUnbrkMin) maxUnbrkMin = lm;
+    if (unbrk && l.focus === 5) { curSurg++; if (curSurg > bestSurg) bestSurg = curSurg; } else curSurg = 0;
+    if (!daySubsMap.has(l.date)) daySubsMap.set(l.date, new Set());
+    daySubsMap.get(l.date).add(l.subjectId);
+    const fo = dayFocMap.get(l.date) || { s: 0, n: 0 }; fo.s += l.focus; fo.n++; dayFocMap.set(l.date, fo);
+    if (isTime(l.startTime) && isTime(l.endTime) && l.endTime < l.startTime) midnightOil = 1;
     if (logClockCheck(l).ok && hasSegs(l)) {
       const segTot = l.segs.reduce((a, p) => a + p[1], 0), sc = segTot > 0 ? (logSecs(l) / segTot) : 1;
       for (const [sSec, dSec] of l.segs) {
         let pos = sSec, rem = dSec;
         while (rem > 0) {
-          const hr = Math.floor(pos / 3600) % 24, step = Math.min(rem, 3600 - (pos % 3600));
-          if (hr >= 14 && hr < 17) examMins += (step / 60) * sc;
+          const hr = Math.floor(pos / 3600) % 24, step = Math.min(rem, 3600 - (pos % 3600)), eff = (step / 60) * sc;
+          if (hr >= exS && hr < exE) examMins += eff;
+          if (hr >= 4 && hr < 8) dayDawnMins.set(l.date, (dayDawnMins.get(l.date) || 0) + eff);
           pos = (pos + step) % 86400; rem -= step;
         }
       }
     } else if (logClockCheck(l).ok && isTime(l.startTime) && isTime(l.endTime)) {
       const sp = spanMin(l.startTime, l.endTime, logSecs(l));
       if (sp > 0) {
-        let pos = timeToMin(l.startTime), rem = sp;
-        const sc = lm / sp;
+        let pos = timeToMin(l.startTime), rem = sp, sc = lm / sp;
         while (rem > 0) {
-          const hr = Math.floor(pos / 60) % 24, step = Math.min(rem, 60 - (pos % 60));
-          if (hr >= 14 && hr < 17) examMins += step * sc;
+          const hr = Math.floor(pos / 60) % 24, step = Math.min(rem, 60 - (pos % 60)), eff = step * sc;
+          if (hr >= exS && hr < exE) examMins += eff;
+          if (hr >= 4 && hr < 8) dayDawnMins.set(l.date, (dayDawnMins.get(l.date) || 0) + eff);
           pos = (pos + step) % 1440; rem -= step;
         }
       }
     }
   }
+  const dawnPatrol = [...dayDawnMins.values()].some(m => m >= 120) ? 1 : 0;
+  let fullSpectrum = 0;
+  for (const [d, subs] of daySubsMap) {
+    const fo = dayFocMap.get(d);
+    if (subs.size >= 4 && fo && fo.n && (fo.s / fo.n) >= 3.5) { fullSpectrum = 1; break; }
+  }
 
-  // Mock diagnostics: top score, distinct exemption papers, Group I/II ICAI pass, +10% comeback
+  // Day-Profile Feats & Secret Comeback / Weekend Sweep / Bouncer / Ghost Debt / Phoenix / Own Your Mess
+  const dpCfg = dayProfileCfg();
+  let holSlay = 0, halfCap = 0, curClsRun = 0, bestClsRun = 0, wkndSweep = 0, silentComeback = 0;
+  const sortedLogDays = [...S.date.keys()].sort();
+  let zeroGap = 0;
+  if (sortedLogDays.length) {
+    for (let ds = sortedLogDays[0]; ds <= tStr; ds = addDays(ds, 1)) {
+      const m = S.date.get(ds) || 0, pid = dayProfileOf(ds), dtg = targetForDate(ds);
+      const fo = dayFocMap.get(ds), dFoc = fo && fo.n ? fo.s / fo.n : 0;
+      if (pid === 'holiday' && dpCfg.holiday > 0 && m >= dpCfg.holiday * 0.95) holSlay++;
+      if (pid === 'half' && dpCfg.half > 0 && m >= dpCfg.half * 0.90) halfCap++;
+      if (pid === 'class' && dtg && dtg > 0) {
+        if (metMin(m, dtg)) { curClsRun++; if (curClsRun > bestClsRun) bestClsRun = curClsRun; }
+        else if (ds < tStr) curClsRun = 0;
+      }
+      if (m <= 0) zeroGap++;
+      else {
+        if (zeroGap >= 3 && dtg && dtg > 0 && metMin(m, dtg) && dFoc >= 4.5) silentComeback = 1;
+        zeroGap = 0;
+      }
+      // Weekend Sweep: Saturday + Sunday of same weekend both >= 90% of their profile benchmark
+      if (dowOf(ds) === 6) {
+        const sunD = addDays(ds, 1);
+        const satB = dayProfileMeta(dayProfileOf(ds)).mins, sunB = dayProfileMeta(dayProfileOf(sunD)).mins;
+        if (satB > 0 && sunB > 0 && m >= satB * 0.9 && (S.date.get(sunD) || 0) >= sunB * 0.9) wkndSweep = 1;
+      }
+    }
+  }
+  const bouncerRespected = te.bouncerDates.some(ds => {
+    const tg = targetForDate(ds), m = S.date.get(ds) || 0;
+    return tg && tg > 0 && metMin(m, tg) && !aud.entries.some(a => !a.reclaimed && a.date === ds);
+  }) ? 1 : 0;
+  const phoenixDone = ((te.phoenixLow || aud.totalPenaltyPts >= 15) && aud.integrityPct === 100 && aud.recoveredPts >= 10) ? 1 : 0;
+  const ownMessDone = aud.entries.some(a => a.kind === 'forgive' && a.reclaimed && bl.clearedDates.has(a.date)) ? 1 : 0;
+  const peakDebtMin = Math.max(te.ghostPeakMin || 0, Math.round(bl.totalRemSec / 60), bl.cleared.reduce((a, b) => a + Math.round(b.dueMin || 0), 0));
+  const ghostDebtDone = (peakDebtMin >= 180 && bl.active.length === 0 && aud.totalForgivenMin === 0 && bl.cleared.length > 0) ? 1 : 0;
+  const ironMonthDone = (aud.bestCleanDays >= 30 && aud.integrityPct === 100) ? 1 : 0;
+
+  // Consecutive S-Rank Weeks
+  const allWksSorted = [...sunWeeks.keys()].sort();
+  let curS = 0, bestS = 0;
+  for (const ws of allWksSorted) {
+    if (ws >= weekStartSun(tStr)) continue;
+    const wg = computeWeekGradeFor(ws, S, cfg, repSet);
+    if (wg.grade === 'S') { curS++; if (curS > bestS) bestS = curS; } else curS = 0;
+  }
+
+  // Mocks (respecting workspace passPct / aggPct / exemptPct!)
   let topMock = null, maxComeback = 0;
   const exPapers = new Set(), mocksBySub = new Map();
   const sMocks = sortedMocks();
   for (const m of sMocks) {
     const p = pctOf(m);
     if (!topMock || p > topMock.p) topMock = { p, m };
-    if (p >= 60 && (SUBJ.get(m.subjectId) || {}).core) exPapers.add(m.subjectId);
+    if (p >= br.exemptPct && (SUBJ.get(m.subjectId) || {}).core) exPapers.add(m.subjectId);
     if (!mocksBySub.has(m.subjectId)) mocksBySub.set(m.subjectId, []);
     mocksBySub.get(m.subjectId).push(p);
   }
@@ -5837,16 +6215,18 @@ function computeRecordsAndTrophies() {
     let low = Infinity;
     for (const p of arr) { if (p - low > maxComeback) maxComeback = Math.round(p - low); if (p < low) low = p; }
   }
+  const simSubjOk = s => s.builtin || br.simIncludeCustom;
   const grpPass = grpName => {
-    const subs = [...SUBJ.values()].filter(s => s.group === grpName);
+    const subs = [...SUBJ.values()].filter(s => s.group === grpName && simSubjOk(s));
+    if (!subs.length) return 0;
     const lates = subs.map(s => { const a = mocksBySub.get(s.id); return a && a.length ? a[a.length - 1] : null; });
     if (lates.some(v => v === null)) return 0;
     const avg = lates.reduce((a, b) => a + b, 0) / lates.length;
-    return lates.every(v => v >= 40) && avg >= 50 ? 1 : 0;
+    return lates.every(v => v >= br.passPct) && avg >= br.aggPct ? 1 : 0;
   };
   const grp1Clear = grpPass('Group I'), grp2Clear = grpPass('Group II');
 
-  // Syllabus, Boss Chapters, Fear Conquered, Revisions & Zero-Overdue
+  // Syllabus, Bosses, Fear Conquered, Revisions & To-Dos
   const actCh = state.chapters.filter(c => !c.archived);
   const coreActCh = actCh.filter(c => (SUBJ.get(c.subjectId) || {}).core);
   const chDone = actCh.filter(c => chapDone(c)).length;
@@ -5857,32 +6237,17 @@ function computeRecordsAndTrophies() {
   let fearConq = 0;
   for (const c of actCh) {
     let sawHard = false;
-    for (const h0 of (c.dh || [])) {
+    for (const h0 of cleanDiffHist(c.dh)) {
       if (h0.level === 'Hard' || h0.level === 'Med-Hard') sawHard = true;
       else if (sawHard && (h0.level === 'Easy' || h0.level === 'Easy-Med' || h0.level === 'Medium')) { fearConq++; break; }
     }
   }
   const totRevs = actCh.reduce((a, c) => a + c.rev.length, 0);
   const maxChRev = actCh.reduce((mx, c) => Math.max(mx, c.rev.length), 0);
-  const tn = dayNum(today()), rDays = revDays();
+  const tn = dayNum(tStr), rDays = revDays();
   const dueNow = actCh.filter(c => chapDone(c) && (c.rev.length ? tn - dayNum(c.rev[c.rev.length - 1].date) : Infinity) >= rDays).length;
   const zeroOverdue = chDone >= 3 && dueNow === 0 ? 1 : 0;
-
-  // Weekly Quotas, Clean Weeks, Backlog Auto-Repairs & To-Do Execution
   const wkHits = cfg.weeklyTarget ? [...sunWeeks.values()].filter(m => metMin(m, cfg.weeklyTarget)).length : 0;
-  const debtDateSet = new Set(bl.debts.map(d => d.date));
-  let cleanWeeks = 0;
-  const curWs = weekStartSun(today());
-  for (const ws of sunWeeks.keys()) {
-    if (ws >= curWs) continue; // only completed Sun-Sat weeks
-    let hits = 0, hadDebt = false;
-    for (let i = 0; i < 7; i++) {
-      const ds = addDays(ws, i);
-      if (debtDateSet.has(ds)) hadDebt = true;
-      if (dayMetStreak(ds, S.date.get(ds) || 0)) hits++;
-    }
-    if (!hadDebt && hits >= 5) cleanWeeks++;
-  }
   const todosAll = Array.isArray(state.settings.todos) ? state.settings.todos : [];
   const mustByDate = new Map();
   let procKilled = 0;
@@ -5897,106 +6262,242 @@ function computeRecordsAndTrophies() {
   for (const o of mustByDate.values()) if (o.tot > 0 && o.done === o.tot) mustSweepDays++;
 
   const hrs = S.total / 60, exHrs = Math.round(examMins / 60 * 10) / 10, repN = repSet.size;
-  const mkB = (id, cat, tier, xp, name, desc, cur, goal, unit, ic) => ({
+  const exWinLbl = br.examStart !== null ? examWinShort(br) : '2–5 PM';
+  const mkB = (id, cat, tier, xp, name, desc, cur, goal, unit, ic, extra = {}) => ({
     id, cat, tier, xp, name, desc,
     cur: Math.min(cur, goal), raw: cur, goal,
     pct: Math.min(100, Math.round(cur / Math.max(1, goal) * 100)),
-    done: cur >= goal, unit, ic
+    done: cur >= goal, unit, ic, ...extra
   });
-  const badges = [
-    // Volume & Streaks
-    mkB('h1', 'volume', 'bronze', 40, 'First Hour', 'Log 1 hour of study', Math.round(hrs * 10) / 10, 1, 'h', 'clock'),
-    mkB('h25', 'volume', 'bronze', 75, 'Momentum Builder', 'Reach 25 total hours', Math.floor(hrs), 25, 'h', 'clock'),
-    mkB('h100', 'volume', 'silver', 150, 'Century Club', 'Reach 100 total hours', Math.floor(hrs), 100, 'h', 'trophy'),
-    mkB('h250', 'volume', 'silver', 250, 'Quarter-Thousand', 'Reach 250 total hours', Math.floor(hrs), 250, 'h', 'trophy'),
-    mkB('h500', 'volume', 'gold', 400, 'Half-Thousand', 'Reach 500 total hours', Math.floor(hrs), 500, 'h', 'crown'),
-    mkB('h1000', 'volume', 'platinum', 750, '1,000-Hour Titan', 'Reach 1,000 total hours', Math.floor(hrs), 1000, 'h', 'crown'),
-    mkB('s3', 'volume', 'bronze', 40, '3-Day Spark', 'Hit a 3-day study streak', st.best, 3, 'd', 'flame'),
-    mkB('s7', 'volume', 'bronze', 80, '7-Day Flame', 'Hit a 7-day study streak', st.best, 7, 'd', 'flame'),
-    mkB('s21', 'volume', 'silver', 175, '21-Day Habit', 'Hit a 21-day study streak', st.best, 21, 'd', 'flame'),
-    mkB('s50', 'volume', 'gold', 350, 'Iron Discipline', 'Hit a 50-day study streak', st.best, 50, 'd', 'flame'),
-    mkB('s100', 'volume', 'platinum', 650, 'Centurion Chain', 'Hit a 100-day study streak', st.best, 100, 'd', 'flame'),
-    mkB('day8', 'volume', 'gold', 200, 'Marathon Day', 'Log 8+ hours in a single day', Math.round(bestDay.m / 60 * 10) / 10, 8, 'h', 'zap'),
-    // Boss Slayers & Syllabus Mastery
-    mkB('ch1', 'boss', 'bronze', 40, 'Chapter Finisher', 'Complete all configured milestones on 1 chapter', chDone, 1, ' ch', 'check'),
-    mkB('ch15', 'boss', 'silver', 150, 'Syllabus Grinder', 'Complete all configured milestones on 15 chapters', chDone, 15, ' ch', 'check'),
-    mkB('ch40', 'boss', 'gold', 300, 'Syllabus Architect', 'Complete all configured milestones on 40 chapters', chDone, 40, ' ch', 'layers'),
-    mkB('sy25', 'boss', 'bronze', 100, 'Quarter Syllabus', 'Reach 25% overall syllabus completion', sylPct, 25, '%', 'layers'),
-    mkB('sy50', 'boss', 'silver', 225, 'Halfway Summit', 'Reach 50% overall syllabus completion', sylPct, 50, '%', 'layers'),
-    mkB('sy100', 'boss', 'platinum', 750, 'Full Syllabus Clear', 'Reach 100% overall syllabus completion', sylPct, 100, '%', 'crown'),
-    mkB('sub1', 'boss', 'gold', 250, 'Paper Conqueror', 'Complete 100% of 1 CA Inter paper', fullSubjs, 1, ' paper', 'award'),
-    mkB('sub3', 'boss', 'platinum', 550, 'Group Conqueror', 'Complete 100% of 3 CA Inter papers', fullSubjs, 3, ' papers', 'crown'),
-    mkB('boss1', 'boss', 'bronze', 75, 'Boss Slayer I', 'Finish all configured milestones on 1 Hard / Med-Hard chapter', bossDone, 1, ' boss', 'shield'),
-    mkB('boss5', 'boss', 'silver', 175, 'Boss Slayer II', 'Finish all configured milestones on 5 Hard / Med-Hard chapters', bossDone, 5, ' bosses', 'shield'),
-    mkB('boss15', 'boss', 'gold', 350, 'Boss Slayer III', 'Finish all configured milestones on 15 Hard / Med-Hard chapters', bossDone, 15, ' bosses', 'trophy'),
-    mkB('fear1', 'boss', 'silver', 150, 'Fear Conquered', 'Downgrade a Hard/Med-Hard chapter to Medium/Easy after mastering it', fearConq, 1, ' ch', 'sparkles'),
-    // ICAI Exam & Mocks
-    mkB('mk1', 'exam', 'bronze', 50, 'First Mock Attempt', 'Log your first mock test', state.mocks.length, 1, ' mock', 'target'),
-    mkB('mk5', 'exam', 'silver', 150, 'Test Series Regular', 'Log 5 mock tests', state.mocks.length, 5, ' mocks', 'target'),
-    mkB('mk15', 'exam', 'gold', 300, 'Mock Veteran', 'Log 15 mock tests', state.mocks.length, 15, ' mocks', 'trophy'),
-    mkB('ex60', 'exam', 'silver', 175, 'Exemption Scorer', 'Score 60%+ in any mock test', topMock ? Math.floor(topMock.p) : 0, 60, '%', 'award'),
-    mkB('mk75', 'exam', 'gold', 300, 'Distinction Shot', 'Score 75%+ in any mock test', topMock ? Math.floor(topMock.p) : 0, 75, '%', 'crown'),
-    mkB('exhat', 'exam', 'platinum', 550, 'Exemption Hat-Trick', 'Score 60%+ in 3 different CA Inter papers', exPapers.size, 3, ' papers', 'crown'),
-    mkB('grp1', 'exam', 'gold', 400, 'Group I Aggregate Clear', 'Latest Group I mocks: ≥40% in each paper & ≥50% avg', grp1Clear, 1, ' clear', 'award'),
-    mkB('grp2', 'exam', 'gold', 400, 'Group II Aggregate Clear', 'Latest Group II mocks: ≥40% in each paper & ≥50% avg', grp2Clear, 1, ' clear', 'award'),
-    mkB('come10', 'exam', 'silver', 175, 'Comeback Score', 'Improve a paper’s mock score by +10% or more', maxComeback, 10, '%', 'zap'),
-    // Revisions & Memory
-    mkB('rev1', 'revision', 'bronze', 40, 'First Revision', 'Log your first chapter revision', totRevs, 1, ' rev', 'sparkles'),
-    mkB('rev10', 'revision', 'bronze', 100, 'Revision Pro', 'Log 10 total chapter revisions', totRevs, 10, ' rev', 'sparkles'),
-    mkB('rev25', 'revision', 'silver', 175, 'Retention Engine', 'Log 25 total chapter revisions', totRevs, 25, ' rev', 'sparkles'),
-    mkB('rev50', 'revision', 'gold', 300, 'Memory Vault', 'Log 50 total chapter revisions', totRevs, 50, ' rev', 'trophy'),
-    mkB('rev100', 'revision', 'platinum', 550, 'Revision Grandmaster', 'Log 100 total chapter revisions', totRevs, 100, ' rev', 'crown'),
-    mkB('rev3x', 'revision', 'silver', 150, 'Triple Recall', 'Revise any single chapter 3 times', maxChRev, 3, '×', 'sparkles'),
-    mkB('rev5x', 'revision', 'gold', 275, 'Exam-Proof Recall', 'Revise any single chapter 5 times', maxChRev, 5, '×', 'crown'),
-    mkB('revzero', 'revision', 'silver', 150, 'Zero-Overdue Sweep', 'Have 3+ completed chapters with 0 overdue for revision', zeroOverdue, 1, ' sweep', 'check'),
-    // Deep Work & Focus
-    mkB('f5', 'focus', 'silver', 150, 'Deep Work Mode', 'Log 10 sessions at 5★ focus', fiveStars, 10, ' sess', 'zap'),
-    mkB('f25', 'focus', 'gold', 300, 'Laser Focus', 'Log 25 sessions at 5★ focus', fiveStars, 25, ' sess', 'zap'),
-    mkB('frun5', 'focus', 'bronze', 80, 'Flow State', '5 consecutive sessions at 4★+ focus', bestF, 5, ' run', 'flame'),
-    mkB('frun15', 'focus', 'gold', 250, 'Unshakeable Mind', '15 consecutive sessions at 4★+ focus', bestF, 15, ' run', 'crown'),
-    mkB('unbrk60', 'focus', 'bronze', 75, 'Unbroken Hour', 'Log a 60m+ session with zero pauses/breaks', Math.floor(maxUnbrkMin), 60, 'm', 'clock'),
-    mkB('unbrk90', 'focus', 'silver', 150, '90-Min Deep Block', 'Log a 90m+ session with zero pauses/breaks', Math.floor(maxUnbrkMin), 90, 'm', 'clock'),
-    mkB('unbrk180', 'focus', 'platinum', 450, '3-Hour Exam Stamina', 'Log a 180m+ session with zero pauses/breaks', Math.floor(maxUnbrkMin), 180, 'm', 'crown'),
-    mkB('early5', 'focus', 'silver', 140, 'Early Bird', 'Start 5 study sessions before 7:00 AM', earlySessions, 5, ' sess', 'clock'),
-    mkB('ex10', 'focus', 'bronze', 100, '2–5 PM Exam Warrior I', 'Log 10h inside ICAI exam hours (2–5 PM)', exHrs, 10, 'h', 'clock'),
-    mkB('ex30', 'focus', 'silver', 225, '2–5 PM Exam Warrior II', 'Log 30h inside ICAI exam hours (2–5 PM)', exHrs, 30, 'h', 'trophy'),
-    mkB('ex75', 'focus', 'gold', 400, '2–5 PM Exam Warrior III', 'Log 75h inside ICAI exam hours (2–5 PM)', exHrs, 75, 'h', 'crown'),
-    // Execution, Backlog & To-Do Discipline
-    mkB('wk1', 'execution', 'bronze', 80, 'Weekly Crusher I', 'Hit your Sun–Sat Weekly Quota 1 week', wkHits, 1, ' wk', 'target'),
-    mkB('wk5', 'execution', 'silver', 200, 'Weekly Crusher II', 'Hit your Sun–Sat Weekly Quota 5 weeks', wkHits, 5, ' wks', 'target'),
-    mkB('wk12', 'execution', 'gold', 400, 'Weekly Crusher III', 'Hit your Sun–Sat Weekly Quota 12 weeks', wkHits, 12, ' wks', 'trophy'),
-    mkB('rep1', 'execution', 'bronze', 80, 'Debt Destroyer I', 'Pay off backlog to auto-repair 1 missed day', repN, 1, ' repair', 'shield'),
-    mkB('rep5', 'execution', 'silver', 200, 'Debt Destroyer II', 'Auto-repair 5 missed days via backlog payoff', repN, 5, ' repairs', 'shield'),
-    mkB('rep10', 'execution', 'gold', 350, 'Debt Destroyer III', 'Auto-repair 10 missed days via backlog payoff', repN, 10, ' repairs', 'shield'),
-    mkB('clnwk', 'execution', 'silver', 175, 'Clean Week', 'Finish a full Sun–Sat week with 0 backlog & ≥5 target days', cleanWeeks, 1, ' wk', 'check'),
-    mkB('td5', 'execution', 'bronze', 90, 'Must-Do Sweeper I', 'Finish 100% of Must-Do To-Dos on 5 days', mustSweepDays, 5, 'd', 'listCheck'),
-    mkB('td15', 'execution', 'silver', 200, 'Must-Do Sweeper II', 'Finish 100% of Must-Do To-Dos on 15 days', mustSweepDays, 15, 'd', 'listCheck'),
-    mkB('td30', 'execution', 'gold', 350, 'Must-Do Sweeper III', 'Finish 100% of Must-Do To-Dos on 30 days', mustSweepDays, 30, 'd', 'crown'),
-    mkB('prockill', 'execution', 'bronze', 75, 'Procrastination Killer', 'Complete a To-Do task that was rolled over 2+ times', procKilled, 1, ' task', 'zap')
+
+  // LAYER 1: 12 Evolving 5-Tier Ladders (60 unlocks!)
+  const ladders = [
+    { id: 'lad_hrs', name: 'Deep Hours', sub: 'Lifetime study hours logged', ic: 'clock', rungs: [
+      mkB('h1', 'ladders', 'bronze', 40, 'First Hour', 'Log 1 hour of study', Math.round(hrs * 10) / 10, 1, 'h', 'clock', { lad: 'lad_hrs' }),
+      mkB('h25', 'ladders', 'silver', 85, 'Momentum Builder', 'Reach 25 total hours', Math.floor(hrs), 25, 'h', 'clock', { lad: 'lad_hrs' }),
+      mkB('h100', 'ladders', 'gold', 180, 'Century Club', 'Reach 100 total hours', Math.floor(hrs), 100, 'h', 'trophy', { lad: 'lad_hrs' }),
+      mkB('h500', 'ladders', 'platinum', 420, 'Half-Thousand', 'Reach 500 total hours', Math.floor(hrs), 500, 'h', 'crown', { lad: 'lad_hrs' }),
+      mkB('h1000', 'ladders', 'obsidian', 800, '1,000-Hour Titan', 'Reach 1,000 total hours', Math.floor(hrs), 1000, 'h', 'crown', { lad: 'lad_hrs' })
+    ] },
+    { id: 'lad_stk', name: 'Iron Streak', sub: 'Longest consecutive streak chain', ic: 'flame', rungs: [
+      mkB('s3', 'ladders', 'bronze', 40, '3-Day Spark', 'Hit a 3-day study streak', st.best, 3, 'd', 'flame', { lad: 'lad_stk' }),
+      mkB('s7', 'ladders', 'silver', 90, '7-Day Flame', 'Hit a 7-day study streak', st.best, 7, 'd', 'flame', { lad: 'lad_stk' }),
+      mkB('s21', 'ladders', 'gold', 200, '21-Day Habit', 'Hit a 21-day study streak', st.best, 21, 'd', 'flame', { lad: 'lad_stk' }),
+      mkB('s50', 'ladders', 'platinum', 400, 'Iron Discipline', 'Hit a 50-day study streak', st.best, 50, 'd', 'flame', { lad: 'lad_stk' }),
+      mkB('s120', 'ladders', 'obsidian', 750, 'Eternal Flame', 'Hit a 120-day study streak', st.best, 120, 'd', 'crown', { lad: 'lad_stk' })
+    ] },
+    { id: 'lad_cln', name: 'Clean Integrity', sub: 'Best streak with zero cuts or waivers', ic: 'shield', rungs: [
+      mkB('cln7', 'ladders', 'bronze', 80, 'Clean Week', '7 clean days without shortcuts', aud.bestCleanDays, 7, 'd', 'shield', { lad: 'lad_cln' }),
+      mkB('cln21', 'ladders', 'silver', 175, 'Clean Habit', '21 clean days without shortcuts', aud.bestCleanDays, 21, 'd', 'shield', { lad: 'lad_cln' }),
+      mkB('cln45', 'ladders', 'gold', 325, 'Unbent Will', '45 clean days without shortcuts', aud.bestCleanDays, 45, 'd', 'shield', { lad: 'lad_cln' }),
+      mkB('cln90', 'ladders', 'platinum', 550, 'Quarter of Iron', '90 clean days without shortcuts', aud.bestCleanDays, 90, 'd', 'crown', { lad: 'lad_cln' }),
+      mkB('cln180', 'ladders', 'obsidian', 900, 'Stainless Legend', '180 clean days without shortcuts', aud.bestCleanDays, 180, 'd', 'gem', { lad: 'lad_cln' })
+    ] },
+    { id: 'lad_rep', name: 'Debt Crusher', sub: 'Missed days auto-repaired via overtime', ic: 'shield', rungs: [
+      mkB('rep1', 'ladders', 'bronze', 80, 'Debt Destroyer I', 'Auto-repair 1 missed day', repN, 1, 'd', 'shield', { lad: 'lad_rep' }),
+      mkB('rep3', 'ladders', 'silver', 160, 'Debt Destroyer II', 'Auto-repair 3 missed days', repN, 3, 'd', 'shield', { lad: 'lad_rep' }),
+      mkB('rep7', 'ladders', 'gold', 300, 'Debt Destroyer III', 'Auto-repair 7 missed days', repN, 7, 'd', 'shield', { lad: 'lad_rep' }),
+      mkB('rep15', 'ladders', 'platinum', 500, 'Overtime Enforcer', 'Auto-repair 15 missed days', repN, 15, 'd', 'trophy', { lad: 'lad_rep' }),
+      mkB('rep30', 'ladders', 'obsidian', 800, 'Zero-Excuses Titan', 'Auto-repair 30 missed days', repN, 30, 'd', 'gem', { lad: 'lad_rep' })
+    ] },
+    { id: 'lad_syl', name: 'Syllabus Cleared', sub: 'Chapters with all configured milestones done', ic: 'layers', rungs: [
+      mkB('ch1', 'ladders', 'bronze', 40, 'Chapter Finisher', 'Finish 1 full chapter', chDone, 1, ' ch', 'check', { lad: 'lad_syl' }),
+      mkB('ch10', 'ladders', 'silver', 130, 'Syllabus Grinder', 'Finish 10 full chapters', chDone, 10, ' ch', 'check', { lad: 'lad_syl' }),
+      mkB('ch25', 'ladders', 'gold', 260, 'Syllabus Architect', 'Finish 25 full chapters', chDone, 25, ' ch', 'layers', { lad: 'lad_syl' }),
+      mkB('ch50', 'ladders', 'platinum', 480, 'Master Completer', 'Finish 50 full chapters', chDone, 50, ' ch', 'layers', { lad: 'lad_syl' }),
+      mkB('sy100', 'ladders', 'obsidian', 850, 'Full Syllabus Clear', 'Reach 100% primary syllabus completion', sylPct, 100, '%', 'crown', { lad: 'lad_syl' })
+    ] },
+    { id: 'lad_boss', name: 'Boss Slayer', sub: 'Hard & Med-Hard chapters conquered', ic: 'trophy', rungs: [
+      mkB('boss1', 'ladders', 'bronze', 75, 'Boss Slayer I', 'Conquer 1 Hard / Med-Hard chapter', bossDone, 1, ' ch', 'shield', { lad: 'lad_boss' }),
+      mkB('boss5', 'ladders', 'silver', 175, 'Boss Slayer II', 'Conquer 5 Hard / Med-Hard chapters', bossDone, 5, ' ch', 'shield', { lad: 'lad_boss' }),
+      mkB('boss12', 'ladders', 'gold', 320, 'Boss Slayer III', 'Conquer 12 Hard / Med-Hard chapters', bossDone, 12, ' ch', 'trophy', { lad: 'lad_boss' }),
+      mkB('boss25', 'ladders', 'platinum', 520, 'Dragon Tamer', 'Conquer 25 Hard / Med-Hard chapters', bossDone, 25, ' ch', 'crown', { lad: 'lad_boss' }),
+      mkB('boss40', 'ladders', 'obsidian', 800, 'Apex Slayer', 'Conquer 40 Hard / Med-Hard chapters', bossDone, 40, ' ch', 'gem', { lad: 'lad_boss' })
+    ] },
+    { id: 'lad_rev', name: 'Memory Vault', sub: 'Total chapter revisions logged', ic: 'sparkles', rungs: [
+      mkB('rev1', 'ladders', 'bronze', 40, 'First Revision', 'Log 1 chapter revision', totRevs, 1, ' rev', 'sparkles', { lad: 'lad_rev' }),
+      mkB('rev10', 'ladders', 'silver', 110, 'Revision Pro', 'Log 10 chapter revisions', totRevs, 10, ' rev', 'sparkles', { lad: 'lad_rev' }),
+      mkB('rev35', 'ladders', 'gold', 240, 'Retention Engine', 'Log 35 chapter revisions', totRevs, 35, ' rev', 'sparkles', { lad: 'lad_rev' }),
+      mkB('rev80', 'ladders', 'platinum', 450, 'Memory Architect', 'Log 80 chapter revisions', totRevs, 80, ' rev', 'trophy', { lad: 'lad_rev' }),
+      mkB('rev200', 'ladders', 'obsidian', 800, 'Photographic Vault', 'Log 200 chapter revisions', totRevs, 200, ' rev', 'gem', { lad: 'lad_rev' })
+    ] },
+    { id: 'lad_exw', name: 'Exam-Window Warrior', sub: 'Hours trained inside ' + exWinLbl, ic: 'clock', rungs: [
+      mkB('ex10', 'ladders', 'bronze', 100, 'Window Warrior I', 'Log 10h inside ' + exWinLbl, exHrs, 10, 'h', 'clock', { lad: 'lad_exw' }),
+      mkB('ex30', 'ladders', 'silver', 200, 'Window Warrior II', 'Log 30h inside ' + exWinLbl, exHrs, 30, 'h', 'clock', { lad: 'lad_exw' }),
+      mkB('ex75', 'ladders', 'gold', 360, 'Window Warrior III', 'Log 75h inside ' + exWinLbl, exHrs, 75, 'h', 'trophy', { lad: 'lad_exw' }),
+      mkB('ex150', 'ladders', 'platinum', 580, 'Hall Conditioning', 'Log 150h inside ' + exWinLbl, exHrs, 150, 'h', 'crown', { lad: 'lad_exw' }),
+      mkB('ex300', 'ladders', 'obsidian', 900, 'Exam-Slot Master', 'Log 300h inside ' + exWinLbl, exHrs, 300, 'h', 'gem', { lad: 'lad_exw' })
+    ] },
+    { id: 'lad_foc', name: 'Laser Focus', sub: 'Sessions rated 4.5★ or 5★', ic: 'zap', rungs: [
+      mkB('lf5', 'ladders', 'bronze', 70, 'Sharp Mind', 'Log 5 sessions at 4.5★+ focus', laserFoc, 5, ' sess', 'zap', { lad: 'lad_foc' }),
+      mkB('lf20', 'ladders', 'silver', 160, 'Deep Work Mode', 'Log 20 sessions at 4.5★+ focus', laserFoc, 20, ' sess', 'zap', { lad: 'lad_foc' }),
+      mkB('lf60', 'ladders', 'gold', 300, 'Laser Focus', 'Log 60 sessions at 4.5★+ focus', laserFoc, 60, ' sess', 'zap', { lad: 'lad_foc' }),
+      mkB('lf150', 'ladders', 'platinum', 520, 'Zen Machine', 'Log 150 sessions at 4.5★+ focus', laserFoc, 150, ' sess', 'crown', { lad: 'lad_foc' }),
+      mkB('lf350', 'ladders', 'obsidian', 850, 'Pure Flow State', 'Log 350 sessions at 4.5★+ focus', laserFoc, 350, ' sess', 'gem', { lad: 'lad_foc' })
+    ] },
+    { id: 'lad_mk', name: 'Mock Veteran', sub: 'Full & chapter mock tests logged', ic: 'target', rungs: [
+      mkB('mk1', 'ladders', 'bronze', 50, 'First Mock', 'Log your first mock test', state.mocks.length, 1, ' mock', 'target', { lad: 'lad_mk' }),
+      mkB('mk5', 'ladders', 'silver', 140, 'Test Regular', 'Log 5 mock tests', state.mocks.length, 5, ' mocks', 'target', { lad: 'lad_mk' }),
+      mkB('mk12', 'ladders', 'gold', 280, 'Mock Veteran', 'Log 12 mock tests', state.mocks.length, 12, ' mocks', 'trophy', { lad: 'lad_mk' }),
+      mkB('mk25', 'ladders', 'platinum', 480, 'Battle Hardened', 'Log 25 mock tests', state.mocks.length, 25, ' mocks', 'crown', { lad: 'lad_mk' }),
+      mkB('mk50', 'ladders', 'obsidian', 800, 'Mock Legend', 'Log 50 mock tests', state.mocks.length, 50, ' mocks', 'gem', { lad: 'lad_mk' })
+    ] },
+    { id: 'lad_wk', name: 'Weekly Crusher', sub: 'Sun–Sat weekly quotas hit', ic: 'calendar', rungs: [
+      mkB('wk1', 'ladders', 'bronze', 80, 'Weekly Crusher I', 'Hit your weekly quota 1 week', wkHits, 1, ' wk', 'target', { lad: 'lad_wk' }),
+      mkB('wk4', 'ladders', 'silver', 180, 'Weekly Crusher II', 'Hit your weekly quota 4 weeks', wkHits, 4, ' wks', 'target', { lad: 'lad_wk' }),
+      mkB('wk10', 'ladders', 'gold', 340, 'Weekly Crusher III', 'Hit your weekly quota 10 weeks', wkHits, 10, ' wks', 'trophy', { lad: 'lad_wk' }),
+      mkB('wk20', 'ladders', 'platinum', 560, 'Quarter Dominator', 'Hit your weekly quota 20 weeks', wkHits, 20, ' wks', 'crown', { lad: 'lad_wk' }),
+      mkB('wk35', 'ladders', 'obsidian', 850, 'Season Overlord', 'Hit your weekly quota 35 weeks', wkHits, 35, ' wks', 'gem', { lad: 'lad_wk' })
+    ] },
+    { id: 'lad_td', name: 'Must-Do Sweeper', sub: 'Days with 100% Must-Do tasks crushed', ic: 'listCheck', rungs: [
+      mkB('td3', 'ladders', 'bronze', 75, 'Must-Do Sweeper I', 'Sweep Must-Dos on 3 days', mustSweepDays, 3, 'd', 'listCheck', { lad: 'lad_td' }),
+      mkB('td10', 'ladders', 'silver', 175, 'Must-Do Sweeper II', 'Sweep Must-Dos on 10 days', mustSweepDays, 10, 'd', 'listCheck', { lad: 'lad_td' }),
+      mkB('td25', 'ladders', 'gold', 325, 'Must-Do Sweeper III', 'Sweep Must-Dos on 25 days', mustSweepDays, 25, 'd', 'trophy', { lad: 'lad_td' }),
+      mkB('td50', 'ladders', 'platinum', 550, 'Execution Engine', 'Sweep Must-Dos on 50 days', mustSweepDays, 50, 'd', 'crown', { lad: 'lad_td' }),
+      mkB('td100', 'ladders', 'obsidian', 850, 'Zero-Drop Executor', 'Sweep Must-Dos on 100 days', mustSweepDays, 100, 'd', 'gem', { lad: 'lad_td' })
+    ] }
   ];
+
+  // LAYER 2: 27 Feats of Discipline (Non-grindable prestige hunts!)
+  const feats = [
+    mkB('day8', 'feats', 'gold', 220, 'Marathon Day', 'Log 8+ hours in a single day', Math.round(bestDay.m / 60 * 10) / 10, 8, 'h', 'zap'),
+    mkB('day11', 'feats', 'obsidian', 600, 'Ultra Marathon', 'Log 11+ hours in a single day', Math.round(bestDay.m / 60 * 10) / 10, 11, 'h', 'gem'),
+    mkB('unbrk90', 'feats', 'silver', 160, '90-Min Deep Block', 'Log a 90m+ session with zero breaks', Math.floor(maxUnbrkMin), 90, 'm', 'clock'),
+    mkB('unbrk180', 'feats', 'platinum', 450, '3-Hour Exam Stamina', 'Log a 180m+ session with zero breaks', Math.floor(maxUnbrkMin), 180, 'm', 'crown'),
+    mkB('frun5', 'feats', 'bronze', 80, 'Flow State', '5 consecutive sessions at 4★+ focus', bestF, 5, ' run', 'flame'),
+    mkB('frun15', 'feats', 'gold', 260, 'Unshakeable Mind', '15 consecutive sessions at 4★+ focus', bestF, 15, ' run', 'crown'),
+    mkB('hol5', 'feats', 'gold', 300, 'Holiday Slayer', 'Hit ≥95% of your Full Holiday benchmark on 5 holidays', holSlay, 5, ' hols', 'sparkles'),
+    mkB('half5', 'feats', 'silver', 175, 'Half-Day Capitalizer', 'Hit ≥90% of your Half Day benchmark on 5 half days', halfCap, 5, ' days', 'zap'),
+    mkB('cls10', 'feats', 'gold', 280, 'Class-Day Machine', 'Hit base target on 10 consecutive Full Class days', bestClsRun, 10, 'd', 'shield'),
+    mkB('srank3', 'feats', 'platinum', 500, 'S-Rank Hat Trick', 'Earn 3 consecutive S-rank weeks on your Weekly Report Card', bestS, 3, ' wks', 'crown'),
+    mkB('phoenix', 'feats', 'platinum', 500, 'The Phoenix', 'Drop below 85% Integrity and earn back to 100% cleanly', phoenixDone, 1, ' rise', 'flame'),
+    mkB('ownmess', 'feats', 'gold', 300, 'Own Your Mess', 'Reclaim a forgiven debt via “Own it” & clear it with overtime', ownMessDone, 1, ' clear', 'shield'),
+    mkB('iron30', 'feats', 'platinum', 480, 'Iron Month', '30 consecutive clean days with 100% Integrity', ironMonthDone, 1, ' mo', 'shield'),
+    mkB('ex60', 'feats', 'silver', 175, 'Exemption Scorer', 'Score ' + br.exemptPct + '%+ in any mock test', topMock ? Math.floor(topMock.p) : 0, br.exemptPct, '%', 'award'),
+    mkB('mk75', 'feats', 'gold', 300, 'Distinction Shot', 'Score 75%+ in any mock test', topMock ? Math.floor(topMock.p) : 0, 75, '%', 'crown'),
+    mkB('exhat', 'feats', 'platinum', 550, 'Exemption Hat-Trick', 'Score ' + br.exemptPct + '%+ in 3 different primary subjects', exPapers.size, 3, ' subj', 'crown'),
+    mkB('grp1', 'feats', 'gold', 400, br.group1 + ' Aggregate Clear', 'Latest ' + br.group1 + ' mocks: ≥' + br.passPct + '% each & ≥' + br.aggPct + '% avg', grp1Clear, 1, ' clear', 'award'),
+    mkB('grp2', 'feats', 'gold', 400, br.group2 + ' Aggregate Clear', 'Latest ' + br.group2 + ' mocks: ≥' + br.passPct + '% each & ≥' + br.aggPct + '% avg', grp2Clear, 1, ' clear', 'award'),
+    mkB('come10', 'feats', 'silver', 175, 'Comeback Score', 'Improve a subject’s mock score by +10% or more', maxComeback, 10, '%', 'zap'),
+    mkB('come20', 'feats', 'gold', 325, 'Comeback King', 'Improve a subject’s mock score by +20% or more', maxComeback, 20, '%', 'crown'),
+    mkB('sub1', 'feats', 'gold', 250, 'Subject Conqueror', 'Complete 100% of 1 primary subject', fullSubjs, 1, ' subj', 'award'),
+    mkB('sub3', 'feats', 'platinum', 550, 'Tri-Subject Conqueror', 'Complete 100% of 3 primary subjects', fullSubjs, 3, ' subj', 'crown'),
+    mkB('fear1', 'feats', 'silver', 150, 'Fear Conquered', 'Downgrade 1 Hard/Med-Hard chapter to Medium/Easy', fearConq, 1, ' ch', 'sparkles'),
+    mkB('fear5', 'feats', 'gold', 325, 'Fearless', 'Downgrade 5 Hard/Med-Hard chapters to Medium/Easy', fearConq, 5, ' ch', 'crown'),
+    mkB('rev5x', 'feats', 'gold', 275, 'Exam-Proof Recall', 'Revise any single chapter 5 times', maxChRev, 5, '×', 'crown'),
+    mkB('revzero', 'feats', 'silver', 150, 'Zero-Overdue Sweep', 'Have 3+ completed chapters with 0 overdue revisions', zeroOverdue, 1, ' sweep', 'check'),
+    mkB('prockill', 'feats', 'bronze', 80, 'Procrastination Killer', 'Complete a To-Do task rolled over 2+ times', procKilled, 1, ' task', 'zap')
+  ];
+
+  // LAYER 3: 10 Classified Secret / Mystery Trophies (??? until unlocked!)
+  const secrets = [
+    mkB('sec_bouncer', 'secrets', 'gold', 275, 'Bouncer Respected', 'Cancelled a Forgive/Cut after seeing your Pact, then hit 100% of that day’s target', bouncerRespected, 1, '', 'shield', { secret: true, hint: 'Walk away from a shortcut when your Pact confronts you, then finish the day.' }),
+    mkB('sec_ghost', 'secrets', 'platinum', 450, 'Ghost Debt', 'Accumulated 3h+ backlog debt and wiped it all to 0m without forgiving a minute', ghostDebtDone, 1, '', 'shield', { secret: true, hint: 'Face a heavy ledger head-on and clear every last minute through overtime.' }),
+    mkB('sec_buzzer', 'secrets', 'silver', 175, 'Buzzer Beater', 'Locked your daily target after 11:15 PM to save an active 3d+ streak', te.buzzerSaved ? 1 : 0, 1, '', 'clock', { secret: true, hint: 'Rescue a streak in the final 45 minutes before midnight.' }),
+    mkB('sec_midnight', 'secrets', 'silver', 150, 'Midnight Oil', 'Logged a study block that crossed midnight', midnightOil, 1, '', 'clock', { secret: true, hint: 'Keep the clock running from one calendar date into the next.' }),
+    mkB('sec_dawn', 'secrets', 'silver', 150, 'Dawn Patrol', 'Logged 2+ hours of study before 8:00 AM on a single day', dawnPatrol, 1, '', 'sparkles', { secret: true, hint: 'Win two solid hours before most people have finished breakfast.' }),
+    mkB('sec_spectrum', 'secrets', 'silver', 175, 'Full Spectrum', 'Studied 4+ different subjects in one day with ≥3.5★ average focus', fullSpectrum, 1, '', 'layers', { secret: true, hint: 'Touch four distinct subjects in a single focused day.' }),
+    mkB('sec_weekend', 'secrets', 'gold', 250, 'Weekend Sweep', 'Hit ≥90% of benchmark on both Saturday and Sunday of the same weekend', wkndSweep, 1, '', 'trophy', { secret: true, hint: 'Dominate both halves of a single weekend.' }),
+    mkB('sec_comeback', 'secrets', 'gold', 250, 'Silent Comeback', 'Returned after 3+ zero-study days with a full target-hit day at 4.5★+ focus', silentComeback, 1, '', 'flame', { secret: true, hint: 'After a multi-day silence, return with pure precision.' }),
+    mkB('sec_surgical', 'secrets', 'gold', 275, 'Surgical Precision', 'Completed 3 consecutive zero-break sessions rated 5.0★', bestSurg >= 3 ? 1 : 0, 1, '', 'zap', { secret: true, hint: 'Three flawless, uninterrupted blocks in a row.' }),
+    mkB('sec_centurion', 'secrets', 'platinum', 500, 'The Centurion Log', 'Logged study sessions on 100 distinct calendar days', S.days.size >= 100 ? 1 : 0, 1, '', 'crown', { secret: true, hint: 'Show up across one hundred separate days on the calendar.' })
+  ];
+
+  const allCoreBadges = [...ladders.flatMap(l => l.rungs), ...feats, ...secrets];
+
+  // Hydrate persisted unlocks (including seamless migration from any legacy v12 IDs!)
   const persistedTr = (state && state.settings && state.settings.unlockedTrophies && typeof state.settings.unlockedTrophies === 'object') ? state.settings.unlockedTrophies : {};
-  for (const b of badges) {
+  const legacyMapHit = new Set();
+  for (const [oldId, newId] of Object.entries(LEGACY_TR_MAP)) {
+    if (persistedTr[oldId]) legacyMapHit.add(newId);
+  }
+  for (const b of allCoreBadges) {
     const rec = persistedTr[b.id];
     if (rec && typeof rec === 'object') {
       b.done = true; b.pct = 100; b.cur = b.goal; b.unlockedAt = rec.at || null;
       if (Number.isInteger(rec.xp)) b.xp = rec.xp;
+    } else if (legacyMapHit.has(b.id)) {
+      b.done = true; b.pct = 100; b.cur = b.goal;
     }
   }
-  const trophyXP = badges.filter(b => b.done).reduce((a, b) => a + b.xp, 0);
-  return { records: { bestDay, bestWeek, bestMonth, bestStreak: st.best, bestFocusRun: bestF, topMock }, badges, trophyXP, mustSweepDays };
+
+  // LAYER 4: Meta Vault Mastery Trophy (Obsidian Sovereign at 75%+ unlocked!)
+  const coreUnlockedN = allCoreBadges.filter(b => b.done).length;
+  const vaultNeed = Math.ceil(allCoreBadges.length * 0.75);
+  const metaBadge = mkB('vault_sov', 'feats', 'obsidian', 1000, 'Obsidian Sovereign', 'Unlock 75%+ of the entire Trophy Vault (' + vaultNeed + ' trophies)', coreUnlockedN, vaultNeed, ' tr', 'gem');
+  if (persistedTr.vault_sov && typeof persistedTr.vault_sov === 'object') {
+    metaBadge.done = true; metaBadge.pct = 100; metaBadge.cur = metaBadge.goal; metaBadge.unlockedAt = persistedTr.vault_sov.at || null;
+  }
+
+  const badges = [...allCoreBadges, metaBadge];
+  const badgeMap = new Map(badges.map(b => [b.id, b]));
+  const unlockedSecretsN = secrets.filter(b => b.done).length;
+
+  // Evaluate Collectible Vault Sets!
+  const sets = COLLECTIBLE_SETS.map(s => {
+    if (s.reqSecretCount) {
+      const cur = Math.min(unlockedSecretsN, s.reqSecretCount), done = unlockedSecretsN >= s.reqSecretCount;
+      return { ...s, cur, tot: s.reqSecretCount, pct: Math.round(cur / s.reqSecretCount * 100), done, items: secrets.slice(0, 3).map((b, i) => ({ id: 'sec' + i, name: i < unlockedSecretsN ? (secrets.filter(x => x.done)[i].name) : 'Secret #' + (i + 1), done: i < unlockedSecretsN })) };
+    }
+    const items = s.reqs.map(id => { const b = badgeMap.get(id); return { id, name: b ? b.name : id, done: !!(b && b.done), tier: b ? b.tier : 'bronze' }; });
+    const cur = items.filter(x => x.done).length, tot = items.length, done = cur === tot;
+    return { ...s, cur, tot, pct: Math.round(cur / Math.max(1, tot) * 100), done, items };
+  });
+
+  // Compute total Trophy + Set Bonus XP (preserving any extra legacy XP if user had older IDs)
+  let trophyXP = badges.filter(b => b.done).reduce((a, b) => a + b.xp, 0);
+  const setBonusXP = sets.filter(s => s.done).reduce((a, s) => a + s.bonusXP, 0);
+  trophyXP += setBonusXP;
+
+  const hasGold = badges.some(b => b.done && (b.tier === 'gold' || b.tier === 'platinum' || b.tier === 'obsidian'));
+  const hasPlat = badges.some(b => b.done && (b.tier === 'platinum' || b.tier === 'obsidian'));
+  const hasObs = badges.some(b => b.done && b.tier === 'obsidian');
+
+  return {
+    records: { bestDay, bestWeek, bestMonth, bestStreak: st.best, bestFocusRun: bestF, topMock },
+    badges, badgeMap, ladders, feats: [...feats, metaBadge], secrets, sets,
+    trophyXP, setBonusXP, mustSweepDays, unlockedSecretsN,
+    hasGold, hasPlat, hasObs,
+    bouncerUnlocked: !!(badgeMap.get('sec_bouncer') && badgeMap.get('sec_bouncer').done)
+  };
+}
+
+function isThemeUnlocked(k) {
+  const T = THEMES[k]; if (!T) return false;
+  if (!T.unlockLv && !T.unlockSet && !T.unlockObs) return true;
+  const xp = computeXP(), tr = computeRecordsAndTrophies();
+  if (T.unlockLv) return xp.cur.lv >= T.unlockLv;
+  if (T.unlockObs) return xp.cur.lv >= 20 || tr.hasObs;
+  if (T.unlockSet) return tr.sets.some(s => s.id === T.unlockSet && s.done);
+  return false;
+}
+function isCrestUnlocked(cid, tr) {
+  if (cid === 'none') return true;
+  tr = tr || computeRecordsAndTrophies();
+  const c = CREST_FRAMES.find(x => x.id === cid); if (!c) return false;
+  if (c.obsAlso && tr.hasObs) return true;
+  return tr.sets.some(s => s.id === c.setId && s.done);
 }
 
 function recordPermanentAwards() {
   if (!stateReady || !state || locked()) return 0;
+  const S = stats(), aud = computeAuditSummary(S), bl = computeBacklog(S);
   const tr = computeRecordsAndTrophies(), dm = computeDailyMissions(), tStr = today();
   const curTr = (state.settings.unlockedTrophies && typeof state.settings.unlockedTrophies === 'object') ? state.settings.unlockedTrophies : {};
   const curMs = (state.settings.missionAwards && typeof state.settings.missionAwards === 'object') ? state.settings.missionAwards : {};
+  const curTe = trophyEventsOf();
   const addTr = tr.badges.filter(b => b.done && !curTr[b.id]);
   const addMs = dm.missions.filter(m => m.done && !curMs[tStr + '|' + m.id]);
-  if (!addTr.length && !addMs.length) return 0;
+  const needPhoenix = aud.integrityPct < 85 && !curTe.phoenixLow;
+  const curDebtMin = Math.round(bl.totalRemSec / 60);
+  const needGhost = curDebtMin >= 180 && curDebtMin > curTe.ghostPeakMin;
+  if (!addTr.length && !addMs.length && !needPhoenix && !needGhost) return 0;
   commit(d => {
     if (!d.settings.unlockedTrophies || typeof d.settings.unlockedTrophies !== 'object') d.settings.unlockedTrophies = {};
     if (!d.settings.missionAwards || typeof d.settings.missionAwards !== 'object') d.settings.missionAwards = {};
+    if (!d.settings.trophyEvents || typeof d.settings.trophyEvents !== 'object') d.settings.trophyEvents = {};
+    if (needPhoenix) d.settings.trophyEvents.phoenixLow = true;
+    if (needGhost) d.settings.trophyEvents.ghostPeakMin = curDebtMin;
     const now = nowISO();
     for (const b of addTr) if (!d.settings.unlockedTrophies[b.id]) d.settings.unlockedTrophies[b.id] = { at: now, xp: b.xp };
     for (const m of addMs) { const k = tStr + '|' + m.id; if (!d.settings.missionAwards[k]) d.settings.missionAwards[k] = m.xp; }
@@ -6007,13 +6508,13 @@ function recordPermanentAwards() {
 }
 
 function computeXP() {
-  const S = stats(), cfg = motCfg(), tr = computeRecordsAndTrophies(), dm = computeDailyMissions(), tStr = today();
+  const S = stats(), cfg = motCfg(), tr = computeRecordsAndTrophies(), dm = computeDailyMissions(), tStr = today(), br = brandCfg();
   const studyXP = Math.round(S.total / 6); // 10 XP / hour
   const focN = state.logs.filter(l => l.focus >= 4).length, focusXP = focN * 5;
   const msDone = state.chapters.filter(c => !c.archived).reduce((a, c) => a + chapMsDone(c), 0), msXP = msDone * 25;
   const revN = state.chapters.filter(c => !c.archived).reduce((a, c) => a + c.rev.length, 0), revXP = revN * 40;
   let mockXP = 0;
-  for (const m of state.mocks) { const p = pctOf(m); mockXP += 60 + (p >= 60 ? 80 : p >= 50 ? 40 : 0); }
+  for (const m of state.mocks) { const p = pctOf(m); mockXP += 60 + (p >= br.exemptPct ? 80 : p >= br.aggPct ? 40 : 0); }
   const trophyXP = tr.trophyXP;
   const mMap = (state.settings && state.settings.missionAwards && typeof state.settings.missionAwards === 'object') ? state.settings.missionAwards : {};
   let persistedMissionXP = 0;
@@ -6022,9 +6523,10 @@ function computeXP() {
   for (const m of dm.missions) if (m.done && !mMap[tStr + '|' + m.id]) unrecordedTodayXP += m.xp;
   const execXP = tr.mustSweepDays * 35 + persistedMissionXP + unrecordedTodayXP;
   const total = studyXP + focusXP + msXP + revXP + mockXP + trophyXP + execXP;
-  let cur = RANKS[0], next = null;
-  for (let i = 0; i < RANKS.length; i++) {
-    if (total >= RANKS[i].xp) { cur = RANKS[i]; next = RANKS[i + 1] || null; }
+  const rk = activeRanks();
+  let cur = rk[0], next = null;
+  for (let i = 0; i < rk.length; i++) {
+    if (total >= rk[i].xp) { cur = rk[i]; next = rk[i + 1] || null; }
   }
   const pct = next ? Math.min(100, Math.round((total - cur.xp) / (next.xp - cur.xp) * 100)) : 100;
   return { total, cur, next, pct, parts: { studyXP, focusXP, msXP, revXP, mockXP, trophyXP, execXP, focN, msDone, revN, mockN: state.mocks.length }, cfg };
@@ -6154,10 +6656,21 @@ function weeklyReportCard() {
       h('span', { text: 'S ≥90 · A+ ≥80 · A ≥70 · B ≥55' })));
 }
 
+function showcaseStripEl(tr, compact) {
+  const pinned = Array.isArray(state.settings.pinnedTrophies) ? state.settings.pinnedTrophies : [];
+  const items = pinned.map(id => tr.badgeMap.get(id)).filter(b => b && b.done);
+  if (!items.length) return null;
+  return h('div', { class: 'show-row' }, items.map(b =>
+    h('span', { class: 'show-crest t-' + b.tier, title: b.name + ' (' + b.tier + '): ' + b.desc },
+      ico(b.ic, compact ? 11 : 13),
+      h('span', { text: b.name }))));
+}
 function rankAndRecordsCard() {
-  const xp = computeXP(), { records } = computeRecordsAndTrophies();
-  const nextUnlock = [5, 10, 15].find(lv => xp.cur.lv < lv);
-  const unlockHint = nextUnlock ? ' · Collector dark theme unlocks at Lv ' + nextUnlock : ' · All 3 Collector themes unlocked in Settings!';
+  const xp = computeXP(), tr = computeRecordsAndTrophies(), { records } = tr;
+  const nextUnlock = [5, 10, 15, 20].find(lv => xp.cur.lv < lv);
+  const unlockHint = nextUnlock ? ' · Collector theme at Lv ' + nextUnlock : ' · All Rank themes unlocked!';
+  const flairTxt = (uiReady && ui.flair) ? ui.flair : '';
+  const showEl = showcaseStripEl(tr, false);
   const pr = (lbl, val, sub) => h('div', { class: 'pr-tile' },
     h('div', { class: 'text-xs mut', text: lbl }),
     h('div', { class: 'text-lg font-bold num', text: val }),
@@ -6169,9 +6682,11 @@ function rankAndRecordsCard() {
         h('div', { class: 'min-w-0' },
           h('div', { class: 'flex flex-wrap items-center gap-2' },
             h('h2', { class: 'font-semibold', text: 'Lv ' + xp.cur.lv + ' / 20 · ' + xp.cur.title }),
+            flairTxt ? h('span', { class: 'flair-pill', text: flairTxt }) : null,
             anBadge(xp.total.toLocaleString() + ' XP', 'acc')),
-          h('p', { class: 'text-xs mut num mt-0.5', text: (xp.next ? (xp.next.xp - xp.total).toLocaleString() + ' XP to Lv ' + xp.next.lv + ' (' + xp.next.title + ')' : 'Max Rank Lv 20 achieved! Pure CA Inter mastery.') + unlockHint }))),
-      h('div', { class: 'text-xs mut num', text: 'Activity XP + Locked Trophy & Mission Ledger' })),
+          h('p', { class: 'text-xs mut num mt-0.5', text: (xp.next ? (xp.next.xp - xp.total).toLocaleString() + ' XP to Lv ' + xp.next.lv + ' (' + xp.next.title + ')' : 'Max Rank Lv 20 achieved! Grandmaster status.') + unlockHint }))),
+      h('div', { class: 'text-xs mut num', text: 'Activity XP + Locked Trophy & Set Ledger' })),
+    showEl ? h('div', { class: 'grid gap-1' }, h('span', { class: 'text-xs mut font-semibold', text: 'EQUIPPED SHOWCASE' }), showEl) : null,
     bar(xp.pct, 'var(--warn)', 'XP progress to next rank'),
     h('div', { class: 'flex flex-wrap gap-2 text-xs mut num' },
       anBadge('Hours +' + xp.parts.studyXP, 'mut'),
@@ -6179,7 +6694,7 @@ function rankAndRecordsCard() {
       anBadge('Milestones +' + xp.parts.msXP, 'mut'),
       anBadge('Revisions +' + xp.parts.revXP, 'mut'),
       anBadge('Mocks +' + xp.parts.mockXP, 'mut'),
-      anBadge('Trophies +' + xp.parts.trophyXP, 'good'),
+      anBadge('Trophies & Sets +' + xp.parts.trophyXP, 'good'),
       anBadge('Missions & Must-Dos +' + xp.parts.execXP, 'acc')),
     h('div', { class: 'grid gap-2 pt-2', style: 'border-top:1px solid var(--line)' },
       h('h3', { class: 'text-sm font-semibold', text: 'Personal Bests (Compete Against Yourself)' }),
@@ -6198,54 +6713,186 @@ function rankAndRecordsCard() {
 }
 
 function trophyShelfCard() {
-  const { badges, trophyXP } = computeRecordsAndTrophies();
-  const totalUnlocked = badges.filter(b => b.done).length;
-  const nearLocked = badges.filter(b => !b.done).sort((a, b) => b.pct - a.pct || a.xp - b.xp).slice(0, 3);
-  const filtered = trophyCat === 'all' ? badges : badges.filter(b => b.cat === trophyCat);
-  const unlocked = filtered.filter(b => b.done), lockedB = filtered.filter(b => !b.done).sort((a, b) => b.pct - a.pct);
-  const shown = trophyAll || trophyCat !== 'all' ? [...unlocked, ...lockedB] : [...unlocked.slice(0, 9), ...lockedB.slice(0, Math.max(6, 12 - Math.min(9, unlocked.length)))];
-  return h('section', { class: 'card p-4 sm:p-5 grid gap-3.5', 'aria-label': 'Permanent lifetime milestones' },
-    h('div', { class: 'flex flex-wrap items-center justify-between gap-2' },
-      h('div', {},
-        h('h2', { class: 'font-semibold ico-row' }, h('span', { style: 'color:var(--good)' }, ico('award', 17)), h('span', { text: 'Trophy Cabinet (' + badges.length + ' Tiered Milestones)' })),
-        h('p', { class: 'text-xs mut mt-0.5', text: 'Bronze → Silver → Gold → Platinum achievements tied to real CA Inter exam habits. Each unlock awards permanent XP.' })),
+  const tr = computeRecordsAndTrophies();
+  const { badges, ladders, feats, secrets, sets, trophyXP, hasGold, hasPlat, hasObs } = tr;
+  const totalUnlocked = badges.filter(b => b.done).length, vaultPct = Math.round(totalUnlocked / Math.max(1, badges.length) * 100);
+  const setsDone = sets.filter(s => s.done).length;
+  const pinnedSet = new Set(Array.isArray(state.settings.pinnedTrophies) ? state.settings.pinnedTrophies : []);
+  const huntId = state.settings.huntTrophy || null;
+  // Next-Up Radar: closest locked ladder rungs + feats (never spoils secret trophies!)
+  const nextRungs = ladders.map(l => l.rungs.find(r => !r.done)).filter(Boolean);
+  const nearLocked = [...nextRungs, ...feats.filter(f => !f.done)].sort((a, b) => b.pct - a.pct || a.xp - b.xp).slice(0, 3);
+
+  const tierCol = t => t === 'obsidian' ? '#e879f9' : t === 'platinum' ? '#38bdf8' : t === 'gold' ? '#fbbf24' : t === 'silver' ? '#cbd5e1' : '#f59e0b';
+  const fmtEarned = b => b.unlockedAt ? 'Earned ' + fmtDate(b.unlockedAt.slice(0, 10)).replace(/^\w+, /, '') : 'Earned ✓';
+
+  const mkTrophyCard = (b, isSecret) => {
+    if (isSecret && !b.done) {
+      return h('div', { class: 'tr-card secret-locked' },
+        h('div', { class: 'flex items-start gap-2.5' },
+          h('span', { class: 'tr-ico', 'aria-hidden': 'true' }, ico('lock', 15)),
+          h('div', { class: 'min-w-0 flex-1' },
+            h('div', { class: 'flex items-center justify-between gap-1 text-xs' },
+              h('span', { class: 'font-semibold', text: 'CLASSIFIED · ???' }),
+              h('span', { class: 'tier-pill ' + b.tier, text: b.tier })),
+            h('div', { class: 'text-xs mut mt-0.5', text: 'Hint: ' + (b.hint || 'Hidden feat of discipline.') }))),
+        h('div', { class: 'flex items-center justify-between text-xs mut num' },
+          h('span', { text: 'Secret Trophy' }),
+          h('span', { text: '+' + b.xp + ' XP' })));
+    }
+    const isPin = pinnedSet.has(b.id), isHunt = huntId === b.id;
+    return h('div', { class: 'tr-card t-' + b.tier + ' ' + (b.done ? 'on' : 'off') },
+      h('div', { class: 'flex items-start gap-2.5' },
+        h('span', { class: 'tr-ico', 'aria-hidden': 'true' }, ico(b.ic, 15)),
+        h('div', { class: 'min-w-0 flex-1' },
+          h('div', { class: 'flex flex-wrap items-center justify-between gap-1 text-xs' },
+            h('span', { class: 'font-semibold break-words', text: b.name }),
+            h('span', { class: 'tier-pill ' + b.tier, text: b.tier })),
+          h('div', { class: 'text-xs mut mt-0.5', text: b.desc }))),
+      bar(b.pct, b.done ? tierCol(b.tier) : 'var(--acc)', b.name),
+      h('div', { class: 'flex flex-wrap items-center justify-between gap-1.5 text-xs mut num' },
+        h('span', { text: b.done ? fmtEarned(b) : b.cur + ' / ' + b.goal + b.unit }),
+        h('div', { class: 'flex items-center gap-1.5' },
+          h('span', { style: b.done ? 'color:var(--good)' : '', text: (b.done ? '✓ ' : '') + '+' + b.xp + ' XP' }),
+          b.done
+            ? h('button', { type: 'button', class: 'btn s', style: 'min-height:24px;padding:.08rem .42rem;font-size:.68rem' + (isPin ? ';border-color:var(--acc);background:var(--accs)' : ''), 'data-act': 'trpin', 'data-id': b.id, text: isPin ? 'Pinned ★' : 'Pin' })
+            : (!isSecret ? h('button', { type: 'button', class: 'btn s', style: 'min-height:24px;padding:.08rem .42rem;font-size:.68rem' + (isHunt ? ';border-color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent)' : ''), 'data-act': 'trhunt', 'data-id': b.id, text: isHunt ? 'Hunting 🎯' : 'Hunt' }) : null))));
+  };
+
+  let bodyEl;
+  if (trophyCat === 'ladders') {
+    bodyEl = h('div', { class: 'grid sm:grid-cols-2 gap-3' }, ladders.map(lad => {
+      const doneR = lad.rungs.filter(r => r.done), curTier = doneR.length ? doneR[doneR.length - 1] : null;
+      const nextR = lad.rungs.find(r => !r.done) || null, isMax = !nextR, isExp = ladOpen.has(lad.id);
+      const dispR = nextR || curTier;
+      const isHunt = nextR && huntId === nextR.id;
+      return h('div', { class: 'lad-card' + (isMax ? ' maxed' : doneR.length ? ' lit' : '') },
+        h('div', { class: 'flex items-start justify-between gap-2' },
+          h('div', { class: 'flex items-start gap-2.5 min-w-0' },
+            h('span', { class: 'tr-ico', style: curTier ? 'color:' + tierCol(curTier.tier) + ';border-color:color-mix(in srgb,' + tierCol(curTier.tier) + ' 60%,var(--line))' : '' }, ico(lad.ic, 16)),
+            h('div', { class: 'min-w-0' },
+              h('div', { class: 'flex flex-wrap items-center gap-1.5 text-sm font-semibold' },
+                h('span', { text: lad.name }),
+                curTier ? h('span', { class: 'tier-pill ' + curTier.tier, text: curTier.tier }) : h('span', { class: 'tier-pill', text: 'Unranked' })),
+              h('div', { class: 'text-xs mut', text: lad.sub }))),
+          h('span', { class: 'text-xs font-semibold num mut shrink-0', text: doneR.length + ' / 5' })),
+        h('div', { class: 'lad-pips', title: 'Bronze · Silver · Gold · Platinum · Obsidian' }, lad.rungs.map(r =>
+          h('span', { class: 'lad-pip' + (r.done ? ' on p-' + r.tier : ''), title: r.name + ' (' + r.goal + r.unit + '): ' + (r.done ? 'Earned' : r.pct + '%') }))),
+        bar(dispR.pct, isMax ? '#e879f9' : 'var(--acc)', lad.name),
+        h('div', { class: 'flex flex-wrap items-center justify-between gap-1.5 text-xs mut num' },
+          h('span', { text: isMax ? 'MAX OBSIDIAN ACHIEVED ✓' : 'Next (' + nextR.tier + '): ' + nextR.cur + ' / ' + nextR.goal + nextR.unit + ' (+' + nextR.xp + ' XP)' }),
+          h('div', { class: 'flex items-center gap-1.5' },
+            nextR ? h('button', { type: 'button', class: 'btn s', style: 'min-height:24px;padding:.08rem .42rem;font-size:.68rem' + (isHunt ? ';border-color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent)' : ''), 'data-act': 'trhunt', 'data-id': nextR.id, text: isHunt ? 'Hunting 🎯' : 'Hunt' }) : null,
+            h('button', { type: 'button', class: 'btn s', style: 'min-height:24px;padding:.08rem .42rem;font-size:.68rem', 'data-act': 'ladtog', 'data-id': lad.id, text: isExp ? 'Hide 5' : 'All 5 ▾' }))),
+        isExp ? h('div', { class: 'grid gap-1.5 pt-2', style: 'border-top:1px solid var(--line)' }, lad.rungs.map(r => {
+          const isPin = pinnedSet.has(r.id);
+          return h('div', { class: 'flex flex-wrap items-center justify-between gap-1.5 text-xs' },
+            h('span', { class: 'flex items-center gap-1.5 min-w-0' },
+              h('span', { class: 'tier-pill ' + r.tier, text: r.tier.slice(0, 3) }),
+              h('span', { class: 'truncate' + (r.done ? ' font-semibold' : ' mut'), text: r.name + ' (' + r.goal + r.unit + ')' })),
+            h('span', { class: 'flex items-center gap-1.5 num shrink-0' },
+              h('span', { class: 'mut', text: r.done ? '✓ +' + r.xp : r.pct + '%' }),
+              r.done ? h('button', { type: 'button', class: 'btn s', style: 'min-height:22px;padding:.04rem .36rem;font-size:.66rem' + (isPin ? ';border-color:var(--acc);background:var(--accs)' : ''), 'data-act': 'trpin', 'data-id': r.id, text: isPin ? '★' : 'Pin' }) : null));
+        })) : null);
+    }));
+  } else if (trophyCat === 'feats') {
+    const fSorted = [...feats.filter(f => f.done), ...feats.filter(f => !f.done).sort((a, b) => b.pct - a.pct)];
+    bodyEl = h('div', { class: 'grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5' }, fSorted.map(b => mkTrophyCard(b, false)));
+  } else if (trophyCat === 'secrets') {
+    const sSorted = [...secrets.filter(s => s.done), ...secrets.filter(s => !s.done)];
+    bodyEl = h('div', { class: 'grid gap-2.5' },
+      h('p', { class: 'text-xs mut', text: '10 hidden feats of discipline. Unlock any 3 to complete the Shadow Vault collectible set and unlock the Aether Void theme + Obsidian Crown crest.' }),
+      h('div', { class: 'grid sm:grid-cols-2 gap-2.5' }, sSorted.map(b => mkTrophyCard(b, true))));
+  } else if (trophyCat === 'sets') {
+    // Collectibles & Sets + Equippable Perks Studio!
+    const unlockedFlairs = ['', ...sets.filter(s => s.done && s.flair).map(s => s.flair), ...(hasObs ? ['Sovereign'] : [])];
+    const unlockedAccents = sets.filter(s => s.done && s.accent).map(s => ({ ...s.accent, setName: s.name }));
+    bodyEl = h('div', { class: 'grid gap-4' },
+      h('div', { class: 'grid sm:grid-cols-2 gap-3' }, sets.map(s =>
+        h('div', { class: 'set-card' + (s.done ? ' done' : '') },
+          h('div', { class: 'flex items-start justify-between gap-2' },
+            h('div', { class: 'flex items-start gap-2.5 min-w-0' },
+              h('span', { class: 'tr-ico', style: s.done ? 'color:var(--good);border-color:var(--goodb);background:color-mix(in srgb,var(--good) 16%,var(--sub))' : '' }, ico(s.ic, 16)),
+              h('div', { class: 'min-w-0' },
+                h('div', { class: 'font-semibold text-sm', text: s.name }),
+                h('div', { class: 'text-xs mut', text: s.desc }))),
+            anBadge(s.done ? 'COMPLETE ✓' : s.cur + '/' + s.tot, s.done ? 'good' : 'mut')),
+          h('div', { class: 'relic-row' }, s.items.map(it =>
+            h('span', { class: 'relic-chip' + (it.done ? ' on' : '') },
+              h('span', { text: it.done ? '◆' : '◇' }),
+              h('span', { text: it.name })))),
+          bar(s.pct, s.done ? 'var(--good)' : 'var(--acc)', s.name),
+          h('div', { class: 'sub flex flex-wrap items-center justify-between gap-2 text-xs' },
+            h('span', { class: 'min-w-0' }, h('b', { style: s.done ? 'color:var(--good)' : '', text: s.done ? '🎁 Unlocked: ' : '🔒 Set Reward: ' }), s.rewardTitle + ' · +' + s.bonusXP + ' XP'),
+            s.done ? h('button', { type: 'button', class: 'btn s p', 'data-act': 'setequip', 'data-id': s.id, text: 'Equip Reward' }) : null)))),
+      // Equippable Cosmetics & Individual Perks Bar
+      h('div', { class: 'sub grid gap-3 text-xs' },
+        h('div', { class: 'font-semibold text-sm flex items-center gap-1.5' }, ico('gem', 15), h('span', { text: 'Equippable Collectibles & Unlocked Perks' })),
+        h('div', { class: 'grid gap-1.5' },
+          h('span', { class: 'mut font-semibold', text: 'HEADER CREST FRAME (AURAS AROUND YOUR APP LOGO)' }),
+          h('div', { class: 'flex flex-wrap gap-1.5' }, CREST_FRAMES.map(c => {
+            const ok = isCrestUnlocked(c.id, tr), on = (ui.crest || 'none') === c.id;
+            return h('button', { type: 'button', disabled: !ok, class: 'rew-chip' + (on ? ' on' : '') + (ok ? '' : ' locked'), 'data-act': 'uicrest', 'data-id': c.id, title: ok ? 'Equip ' + c.name : 'Unlock via ' + c.reqText, text: (ok ? '' : '🔒 ') + c.name });
+          }))),
+        h('div', { class: 'grid gap-1.5' },
+          h('span', { class: 'mut font-semibold', text: 'RANK TITLE FLAIR' }),
+          h('div', { class: 'flex flex-wrap gap-1.5' }, [...new Set(unlockedFlairs)].map(fl =>
+            h('button', { type: 'button', class: 'rew-chip' + ((ui.flair || '') === fl ? ' on' : ''), 'data-act': 'uiflair', 'data-id': fl, text: fl || 'None' })))),
+        h('div', { class: 'grid gap-1.5' },
+          h('span', { class: 'mut font-semibold', text: 'CONFETTI STYLE (INDIVIDUAL GOLD / PLATINUM PERKS)' }),
+          h('div', { class: 'flex flex-wrap gap-1.5' },
+            [['subject', 'Subject Colours', true, 'Default'], ['foil', 'Gold & Platinum Foil', hasGold, 'Any 1st Gold Trophy'], ['supernova', 'Supernova Burst', hasPlat, 'Any 1st Platinum Trophy']].map(([id, nm, ok, req]) =>
+              h('button', { type: 'button', disabled: !ok, class: 'rew-chip' + ((ui.cfStyle || 'subject') === id ? ' on' : '') + (ok ? '' : ' locked'), 'data-act': 'uicfstyle', 'data-id': id, title: ok ? 'Equip ' + nm : 'Unlock: ' + req, text: (ok ? '' : '🔒 ') + nm })))),
+        unlockedAccents.length ? h('div', { class: 'grid gap-1.5' },
+          h('span', { class: 'mut font-semibold', text: 'UNLOCKED EXCLUSIVE SET ACCENTS' }),
+          h('div', { class: 'flex flex-wrap gap-1.5' }, unlockedAccents.map(ac =>
+            h('button', { type: 'button', class: 'rew-chip' + (ui.acc === ac.hex ? ' on' : ''), 'data-act': 'uiacc', 'data-id': ac.hex },
+              h('span', { style: 'width:10px;height:10px;border-radius:99px;background:' + ac.hex }),
+              h('span', { text: ac.name }))))) : null));
+  } else {
+    // Timeline of earned unlocks
+    const earned = badges.filter(b => b.done).sort((a, b) => (b.unlockedAt || '').localeCompare(a.unlockedAt || '') || b.xp - a.xp);
+    bodyEl = earned.length
+      ? h('div', { class: 'grid gap-2' }, earned.map(b =>
+          h('div', { class: 'sub flex flex-wrap items-center justify-between gap-2 text-xs' },
+            h('div', { class: 'flex items-center gap-2.5 min-w-0' },
+              h('span', { class: 'tr-ico', style: 'color:' + tierCol(b.tier) }, ico(b.ic, 14)),
+              h('div', { class: 'min-w-0' },
+                h('div', { class: 'font-semibold flex flex-wrap items-center gap-1.5' }, h('span', { text: b.name }), h('span', { class: 'tier-pill ' + b.tier, text: b.tier }), b.secret ? anBadge('Secret', 'acc') : null),
+                h('div', { class: 'mut truncate', text: b.desc }))),
+            h('span', { class: 'mut num shrink-0', text: fmtEarned(b) + ' · +' + b.xp + ' XP' }))))
+      : h('p', { class: 'text-sm mut', text: 'No trophies unlocked yet — log your first study session to start your timeline!' });
+  }
+
+  return h('section', { id: 'trophy-vault', class: 'card p-4 sm:p-5 grid gap-3.5', 'aria-label': 'Trophy Vault and Collectibles' },
+    h('div', { class: 'flex flex-wrap items-center justify-between gap-3' },
+      h('div', { class: 'flex items-center gap-3 min-w-0' },
+        ring(vaultPct, vaultPct >= 75 ? '#e879f9' : 'var(--good)', 56, 'Trophy Vault completion'),
+        h('div', { class: 'min-w-0' },
+          h('h2', { class: 'font-semibold ico-row' }, h('span', { style: 'color:var(--good)' }, ico('award', 17)), h('span', { text: 'Trophy Vault & Collectibles (' + totalUnlocked + '/' + badges.length + ')' })),
+          h('p', { class: 'text-xs mut mt-0.5', text: '12 Evolving Ladders · 27 Feats · 10 Classified Secrets · ' + setsDone + '/' + sets.length + ' Collectible Sets completed.' }))),
       h('div', { class: 'flex flex-wrap gap-1.5' },
-        anBadge('+' + trophyXP.toLocaleString() + ' Trophy XP', 'acc'),
-        anBadge(totalUnlocked + ' / ' + badges.length + ' unlocked', totalUnlocked > 0 ? 'good' : 'mut'))),
-    // Almost Unlocked Radar
+        anBadge('+' + trophyXP.toLocaleString() + ' Vault XP', 'acc'),
+        anBadge(setsDone + '/' + sets.length + ' Sets', setsDone > 0 ? 'good' : 'mut'))),
+    // Next-Up Radar with 1-tap Hunt!
     nearLocked.length ? h('div', { class: 'grid gap-2' },
-      h('div', { class: 'text-xs font-semibold tracking-widest mut', text: 'ALMOST UNLOCKED RADAR' }),
-      h('div', { class: 'grid sm:grid-cols-3 gap-2.5' }, nearLocked.map(b =>
-        h('div', { class: 'radar-card' },
+      h('div', { class: 'text-xs font-semibold tracking-widest mut', text: 'NEXT UP · ALMOST UNLOCKED' }),
+      h('div', { class: 'grid sm:grid-cols-3 gap-2.5' }, nearLocked.map(b => {
+        const isHunt = huntId === b.id;
+        return h('div', { class: 'radar-card' },
           h('div', { class: 'flex items-center justify-between gap-1.5 text-xs' },
             h('span', { class: 'font-semibold truncate', text: b.name }),
             h('span', { class: 'tier-pill ' + b.tier, text: b.tier })),
           h('div', { class: 'text-xs mut', text: b.desc }),
           bar(b.pct, 'var(--acc)', b.name),
           h('div', { class: 'flex items-center justify-between text-xs mut num' },
-            h('span', { text: b.cur + ' / ' + b.goal + b.unit }),
-            h('span', { style: 'color:var(--acct)', text: '+' + b.xp + ' XP' })))))) : null,
-    // Category Filter Pills
-    h('div', { class: 'flex flex-wrap gap-1.5', role: 'group', 'aria-label': 'Filter trophies by category' }, TROPHY_CATS.map(([k, lbl]) => {
-      const catList = k === 'all' ? badges : badges.filter(b => b.cat === k);
-      const catDone = catList.filter(b => b.done).length;
-      return h('button', { type: 'button', class: 'btn s', style: trophyCat === k ? 'border-color:var(--acc);background:var(--accs)' : '', 'aria-pressed': String(trophyCat === k), 'data-act': 'trcat', 'data-id': k, text: lbl + ' (' + catDone + '/' + catList.length + ')' });
-    })),
-    // Trophy Grid
-    h('div', { class: 'grid sm:grid-cols-2 lg:grid-cols-3 gap-2.5' }, shown.map(b =>
-      h('div', { class: 'tr-card t-' + b.tier + ' ' + (b.done ? 'on' : 'off') },
-        h('div', { class: 'flex items-start gap-2.5' },
-          h('span', { class: 'tr-ico', 'aria-hidden': 'true' }, ico(b.ic, 15)),
-          h('div', { class: 'min-w-0 flex-1' },
-            h('div', { class: 'flex flex-wrap items-center justify-between gap-1 text-xs' },
-              h('span', { class: 'font-semibold break-words', text: b.name }),
-              h('span', { class: 'tier-pill ' + b.tier, text: b.tier })),
-            h('div', { class: 'text-xs mut mt-0.5', text: b.desc }))),
-        bar(b.pct, b.done ? (b.tier === 'platinum' ? '#38bdf8' : b.tier === 'gold' ? '#fbbf24' : 'var(--good)') : 'var(--acc)', b.name),
-        h('div', { class: 'flex items-center justify-between gap-1 text-xs mut num' },
-          h('span', { text: b.done ? 'Earned (' + b.raw + b.unit + ')' : b.cur + ' / ' + b.goal + b.unit }),
-          h('span', { style: b.done ? 'color:var(--good)' : '', text: (b.done ? '✓ ' : '') + '+' + b.xp + ' XP' }))))),
-    trophyCat === 'all' && (badges.length > shown.length || trophyAll) ? h('button', { type: 'button', class: 'btn s', text: trophyAll ? 'Show compact cabinet' : 'Show all ' + badges.length + ' trophies', 'data-act': 'trall' }) : null);
+            h('span', { text: b.cur + ' / ' + b.goal + b.unit + ' · +' + b.xp + ' XP' }),
+            h('button', { type: 'button', class: 'btn s', style: 'min-height:22px;padding:.05rem .4rem;font-size:.68rem' + (isHunt ? ';border-color:var(--warn);background:color-mix(in srgb,var(--warn) 14%,transparent)' : ''), 'data-act': 'trhunt', 'data-id': b.id, text: isHunt ? 'Hunting 🎯' : 'Hunt' })));
+      }))) : null,
+    // Vault Tabs
+    h('div', { class: 'flex flex-wrap gap-1.5', role: 'group', 'aria-label': 'Trophy Vault views' }, TROPHY_CATS.map(([k, lbl]) =>
+      h('button', { type: 'button', class: 'btn s', style: trophyCat === k ? 'border-color:var(--acc);background:var(--accs)' : '', 'aria-pressed': String(trophyCat === k), 'data-act': 'trcat', 'data-id': k, text: lbl }))),
+    bodyEl);
 }
 
 
@@ -7025,6 +7672,9 @@ function downloadRecapPNG(d) {
     }
     // Footer stamp
     ctx.fillStyle = mut; ctx.font = '600 19px Inter,system-ui,sans-serif';
+    const pinNames = (Array.isArray(state.settings.pinnedTrophies) ? state.settings.pinnedTrophies : []).map(id => d.trAll.badgeMap && d.trAll.badgeMap.get(id)).filter(b => b && b.done).map(b => '★ ' + b.name).join('  ');
+    if (pinNames) { ctx.fillStyle = acc; ctx.font = '700 20px Inter,system-ui,sans-serif'; ctx.fillText(pinNames.slice(0, 72), 88, H - 114); }
+    ctx.fillStyle = mut; ctx.font = '600 19px Inter,system-ui,sans-serif';
     ctx.fillText('Generated offline · ' + d.xp.total.toLocaleString() + ' XP · ' + d.trAll.badges.filter(b => b.done).length + '/' + d.trAll.badges.length + ' Trophies', 88, H - 82);
     const a = document.createElement('a');
     a.download = ('Recap_' + d.tier + '_' + d.key + '.png').replace(/[^a-zA-Z0-9._-]/g, '_');
@@ -7343,6 +7993,10 @@ const THEMES = {
   obsidian: { n: 'Obsidian Gold', bg: '#08090c', unlockLv: 5, pal: { card: '#121318', card2: '#1b1d24', line: '#332c1d', txt: '#f5f0e1', mut: '#b5ab94', sub: '#0d0e12', trk: '#060709' } },
   cyber: { n: 'Cyber Slate', bg: '#060d14', unlockLv: 10, pal: { card: '#0d1924', card2: '#142536', line: '#1f3b54', txt: '#e4f4ff', mut: '#8ab4cf', sub: '#09131c', trk: '#04090e' } },
   royal: { n: 'Imperial Velvet', bg: '#0b0716', unlockLv: 15, pal: { card: '#150f29', card2: '#20173d', line: '#3b2b6b', txt: '#f2ecff', mut: '#b5a6db', sub: '#100b20', trk: '#070410' } },
+  jade: { n: 'Monolith Jade', bg: '#06110e', unlockSet: 'set_deepwork', unlockHint: 'Deep-Work Artifacts Set', pal: { card: '#0d1e19', card2: '#132b24', line: '#1f453a', txt: '#e6f7f1', mut: '#8ab8aa', sub: '#091612', trk: '#040b09' } },
+  solaris: { n: 'Solaris Noir', bg: '#110c06', unlockSet: 'set_regalia', unlockHint: 'Exam Hall Regalia Set', pal: { card: '#1c140b', card2: '#291e10', line: '#4a351c', txt: '#fbf2e3', mut: '#c4ab87', sub: '#150f08', trk: '#0a0704' } },
+  aether: { n: 'Aether Void', bg: '#070511', unlockSet: 'set_shadow', unlockHint: 'Shadow Vault (3 Secrets)', pal: { card: '#100c22', card2: '#181233', line: '#31245e', txt: '#f1ebff', mut: '#a89bd4', sub: '#0b0818', trk: '#04030a' } },
+  sovereign: { n: 'Obsidian Sovereign', bg: '#050608', unlockObs: true, unlockHint: 'Lv 20 or 1st Obsidian Trophy', pal: { card: '#0e1015', card2: '#161922', line: '#332b3d', txt: '#f8f5ff', mut: '#b3a9c4', sub: '#090a0e', trk: '#030406' } },
   paper: { n: 'Paper', bg: '#f4f5f9' }, white: { n: 'Pure white', bg: '#ffffff' }, cream: { n: 'Cream', bg: '#faf4e6' }, mint: { n: 'Mint', bg: '#edf6f0' }, lavender: { n: 'Lavender', bg: '#f2effa' }, sky: { n: 'Sky', bg: '#edf4fb' }, rose: { n: 'Rose', bg: '#fbeff1' }
 };
 const ACCENTS = [['Indigo', '#7c83ff'], ['Violet', '#a78bfa'], ['Sky', '#38bdf8'], ['Emerald', '#34d399'], ['Lime', '#a3e635'], ['Amber', '#fbbf24'], ['Orange', '#fb923c'], ['Rose', '#f472b6']];
@@ -7383,7 +8037,7 @@ const UI_CFG_DEFAULT = () => ({
   skin: 'studio', backdrop: 'mesh', navMode: 'pills', banner: true, barStyle: 'segmented',
   theme: 'midnight', acc: '#7c83ff', fs: 16, bgc: '#0b1020', txtc: null,
   font: 'inter', hfont: 'jakarta', density: 'normal', surface: 'soft', radius: 'rounded', width: 'centered',
-  motion: true, confetti: true, revDays: 21,
+  motion: true, confetti: true, sound: true, crest: 'none', flair: '', cfStyle: 'subject', revDays: 21,
   scols: { ...DEF_SUBJ_COLS }, dcols: { ...DEF_DIFF_COLS }
 });
 function cleanUICfg(r) {
@@ -7407,6 +8061,10 @@ function cleanUICfg(r) {
   if (WIDTHS.some(z => z[0] === r.width)) o.width = r.width;
   if (typeof r.motion === 'boolean') o.motion = r.motion;
   if (typeof r.confetti === 'boolean') o.confetti = r.confetti;
+  if (typeof r.sound === 'boolean') o.sound = r.sound;
+  if (['none', 'aegis', 'laurel', 'prism', 'obsidian'].includes(r.crest)) o.crest = r.crest;
+  if (typeof r.flair === 'string') o.flair = r.flair.slice(0, 20);
+  if (['subject', 'foil', 'supernova'].includes(r.cfStyle)) o.cfStyle = r.cfStyle;
   if (Number.isInteger(r.revDays) && r.revDays >= 1 && r.revDays <= 180) o.revDays = r.revDays;
   if (r.scols && typeof r.scols === 'object') for (const id of Object.keys(DEF_SUBJ_COLS)) { const c = normHex(r.scols[id]); if (c) o.scols[id] = c; }
   if (r.dcols && typeof r.dcols === 'object') for (const lv of LEVELS) { const c = normHex(r.dcols[lv]); if (c) o.dcols[lv] = c; }
@@ -7484,6 +8142,11 @@ function applyUI() {
   doc.setAttribute('data-motion', ui.motion ? 'on' : 'off');
   rs.fontSize = ui.fs + 'px'; curPal = P; inkCache.clear();
   const tc = document.querySelector('meta[name="theme-color"]'); if (tc) tc.setAttribute('content', P.bg);
+  const bmk = document.getElementById('brand-badge');
+  if (bmk) {
+    bmk.classList.remove('cr-aegis', 'cr-laurel', 'cr-prism', 'cr-obsidian');
+    if (ui.crest && ui.crest !== 'none') bmk.classList.add('cr-' + ui.crest);
+  }
   for (const [id, s] of SUBJ.entries()) if (!s.custom) s.col = ui.scols[id] || DEF_SUBJ_COLS[id] || s.col;
   for (const lv of LEVELS) DCOL[lv] = ui.dcols[lv] || DEF_DIFF_COLS[lv];
   syncNavHost();
@@ -7550,7 +8213,8 @@ function renderSettings() {
     return h('button', { type: 'button', 'aria-pressed': String(on), 'aria-label': T.n + ' theme', 'data-act': 'uitheme', 'data-id': k, class: 'flex items-center gap-2 p-2 text-sm', style: 'background:' + P.card + ';color:' + P.txt + ';border:2px solid ' + (on ? ui.acc : P.line) + ';border-radius:var(--rad-ctrl,10px);cursor:pointer' },
       h('span', { class: 'inline-block rounded-full shrink-0', style: 'width:14px;height:14px;background:' + P.bg + ';border:1px solid ' + P.line }), h('span', { class: 'truncate', text: T.n }));
   };
-  const keys = Object.keys(THEMES), darkK = keys.filter(k => !THEMES[k].unlockLv && !lightBg(THEMES[k].bg)), lightK = keys.filter(k => !THEMES[k].unlockLv && lightBg(THEMES[k].bg)), colK = keys.filter(k => !!THEMES[k].unlockLv);
+  const isColT = k => !!(THEMES[k].unlockLv || THEMES[k].unlockSet || THEMES[k].unlockObs);
+  const keys = Object.keys(THEMES), darkK = keys.filter(k => !isColT(k) && !lightBg(THEMES[k].bg)), lightK = keys.filter(k => !isColT(k) && lightBg(THEMES[k].bg)), colK = keys.filter(isColT);
   uiPaint = focusSel => {
     const ci = contrastInfo();
     contrastEl = h('p', { class: 'text-xs num', style: 'color:' + ci.col, role: 'status', text: ci.text });
@@ -7931,14 +8595,15 @@ function renderSettings() {
           (() => {
             const curLv = computeXP().cur.lv;
             return h('div', { class: 'grid gap-1.5 mt-1' },
-              h('p', { class: 'text-xs mut', text: 'Collector Dark Themes (Unlock by Ranking Up · You are Lv ' + curLv + ')' }),
-              h('div', { class: 'grid sm:grid-cols-3 gap-2' }, colK.map(k => {
-                const T = THEMES[k], P = paletteFor(T.bg, null, T.pal), unlocked = curLv >= T.unlockLv, on = ui.theme === k;
-                return h('button', { type: 'button', disabled: !unlocked, 'aria-pressed': String(on), 'data-act': 'uitheme', 'data-id': k, class: 'col-tile' + (unlocked ? '' : ' locked'), style: 'background:' + P.card + ';color:' + P.txt + ';border:2px solid ' + (on ? ui.acc : P.line) },
+              h('p', { class: 'text-xs mut', text: 'Collector Dark Themes (Unlock via Rank, Collectible Sets, or Obsidian Trophies · Lv ' + curLv + ')' }),
+              h('div', { class: 'grid sm:grid-cols-2 lg:grid-cols-3 gap-2' }, colK.map(k => {
+                const T = THEMES[k], P = paletteFor(T.bg, null, T.pal), unlocked = isThemeUnlocked(k), on = ui.theme === k;
+                const tagTxt = unlocked ? (on ? 'ACTIVE' : 'UNLOCKED ✓') : (T.unlockLv ? '🔒 LV ' + T.unlockLv : T.unlockObs ? '🔒 OBSIDIAN' : '🔒 SET');
+                return h('button', { type: 'button', disabled: !unlocked, 'aria-pressed': String(on), 'data-act': 'uitheme', 'data-id': k, title: T.unlockHint || ('Rank Lv ' + T.unlockLv), class: 'col-tile' + (unlocked ? '' : ' locked'), style: 'background:' + P.card + ';color:' + P.txt + ';border:2px solid ' + (on ? ui.acc : P.line) },
                   h('span', { class: 'flex items-center gap-2 min-w-0' },
                     h('span', { class: 'inline-block rounded-full shrink-0', style: 'width:13px;height:13px;background:' + P.bg + ';border:1px solid ' + P.line }),
                     h('span', { class: 'truncate font-medium', text: T.n })),
-                  h('span', { class: 'attempt-pill shrink-0', style: 'font-size:.62rem;padding:.04rem .38rem', text: unlocked ? (on ? 'ACTIVE' : 'LV ' + T.unlockLv + ' ✓') : '🔒 LV ' + T.unlockLv }));
+                  h('span', { class: 'attempt-pill shrink-0', style: 'font-size:.62rem;padding:.04rem .38rem', text: tagTxt }));
               })));
           })(),
           pickRow('Custom background', 'ui-bg', bgNow, v => { ui.theme = 'custom'; ui.bgc = v; }),
@@ -7955,8 +8620,10 @@ function renderSettings() {
           h('div', { class: 'flex flex-wrap gap-2' }, RADII.map(([k, n]) => h('button', { type: 'button', class: 'btn s', style: pressed(ui.radius === k), 'aria-pressed': String(ui.radius === k), 'data-act': 'uiradius', 'data-id': k, text: n })))),
         h('div', { class: 'grid gap-2 pt-2', style: 'border-top:1px solid var(--line)' }, h('h4', { class: 'text-sm font-medium', text: 'Motion & celebrations' }),
           swRow('Page & UI animations', 'Sliding nav pill, card transitions, ring draw, and smooth scrolling.', ui.motion, 'uimotion'),
-          swRow('Celebration confetti', 'Confetti burst when you finish all configured milestones of a chapter or subject.', ui.confetti, 'uiconfetti',
-            ui.confetti ? h('button', { type: 'button', class: 'btn s', text: 'Test', 'data-act': 'uitestcf', 'aria-label': 'Test confetti burst' }) : null)))),
+          swRow('Celebration confetti', 'Confetti burst on major milestones, target locks & Gold+ trophy unlocks.', ui.confetti, 'uiconfetti',
+            ui.confetti ? h('button', { type: 'button', class: 'btn s', text: 'Test', 'data-act': 'uitestcf', 'aria-label': 'Test confetti burst' }) : null),
+          swRow('Achievement unlock chime', 'Soft synthesized offline chord when a trophy, collectible set, or rank unlocks.', ui.sound !== false, 'uisound',
+            ui.sound !== false ? h('button', { type: 'button', class: 'btn s', text: 'Test', 'data-act': 'uitestsnd', 'aria-label': 'Test unlock chime' }) : null)))),
       mkSec('set-typo', card('Typography & layout', 'Pair separate heading and body fonts, tune text scale, spacing density, and page width.',
         h('div', { class: 'grid gap-2' }, h('h4', { class: 'text-sm font-medium', text: 'Heading font' }),
           h('div', { class: 'flex flex-wrap gap-2' }, Object.entries(HFONTS).map(([k, f]) => h('button', { type: 'button', class: 'btn s', style: pressed(ui.hfont === k) + (f.fam ? ';font-family:' + f.fam : ''), 'aria-pressed': String(ui.hfont === k), 'data-act': 'uihfont', 'data-id': k, text: f.n })))),
@@ -8523,7 +9190,22 @@ function renderTarget() {
         h('span', { text: metMin(wkMins, wt) ? '✓ Quota crushed! (+' + fmtHM(wkMins - wt) + ')' : daysLeftWk + 'd left · need ' + fmtAvg((wt - wkMins) / daysLeftWk) + '/day' }))) : null,
     h('p', { class: 'text-sm ico-row num flex-wrap' },
       h('span', { style: 'color:var(--warn)' }, ico('flame', 15)),
-      h('span', { text: 'Streak: ' + st.cur + 'd · Best: ' + st.best + 'd' + (fl ? ' · Show-up: ' + st.softCur + 'd' : '') + ' · Backlog: ' + (bl.totalRemSec ? fmtH(bl.totalRemSec / 60) + ' (' + bl.active.length + 'd)' : '0m') }))
+      h('span', { text: 'Streak: ' + st.cur + 'd · Best: ' + st.best + 'd' + (fl ? ' · Show-up: ' + st.softCur + 'd' : '') + ' · Backlog: ' + (bl.totalRemSec ? fmtH(bl.totalRemSec / 60) + ' (' + bl.active.length + 'd)' : '0m') })),
+    (() => {
+      const hid = state.settings.huntTrophy; if (!hid) return null;
+      const b = computeRecordsAndTrophies().badgeMap.get(hid);
+      if (!b || b.done) return null;
+      return h('div', { class: 'hunt-strip text-xs' },
+        h('div', { class: 'flex flex-wrap items-center justify-between gap-2' },
+          h('span', { class: 'font-semibold flex items-center gap-1.5 min-w-0' },
+            h('span', { style: 'color:var(--warn)' }, ico('target', 13)),
+            h('span', { class: 'truncate', text: 'Hunting: ' + b.name + ' (' + b.cur + '/' + b.goal + b.unit + ')' }),
+            h('span', { class: 'tier-pill ' + b.tier, text: b.tier })),
+          h('div', { class: 'flex items-center gap-1.5 shrink-0' },
+            h('span', { class: 'mut num', text: '+' + b.xp + ' XP' }),
+            h('button', { type: 'button', class: 'btn s', style: 'min-height:22px;padding:.04rem .38rem;font-size:.66rem', 'data-act': 'trhunt', 'data-id': b.id, title: 'Clear active hunt', text: '✕' }))),
+        bar(b.pct, 'var(--acc)', 'Hunting ' + b.name));
+    })()
   ].filter(Boolean));
 }
 
@@ -8539,7 +9221,7 @@ function revRow(c) {
 function revDateModal(id) {
   const c = state.chapters.find(x => x.id === id); if (!c) return;
   const inp = h('input', { type: 'date', class: 'inp', max: today(), value: today(), 'aria-label': 'Revision date' }), err = h('p', { class: 'text-sm mt-2', style: 'color:var(--bad)', role: 'alert' });
-  modal('Revised on…', h('div', {}, h('p', { class: 'text-sm mut mb-2', text: c.name }), inp, err), [{ t: 'Cancel' }, { t: 'Save', c: 'p', f: () => { const e = markRevised(id, inp.value); if (e) { err.textContent = e; return false; } render(); } }]);
+  modal('Revised on…', h('div', {}, h('p', { class: 'text-sm mut mb-2', text: c.name }), inp, err), [{ t: 'Cancel' }, { t: 'Save', c: 'p', f: () => { const preA = snapshotAwardState(), e = markRevised(id, inp.value); if (e) { err.textContent = e; return false; } closeM(); checkAndNotifyAwards(preA); render(); return false; } }]);
 }
 let revAll = false;
 function revHistModal(id) { // full dated timeline for one chapter, with removal of a wrongly dated entry
@@ -8641,7 +9323,7 @@ function refreshMocks() {
 }
 function renderMocks() {
   const fsel = h('select', { class: 'inp', style: 'width:auto', 'aria-label': 'Filter tests by subject', onchange: e => { mFil = e.target.value; refreshMocks(); } }, subjOptGroups('All subjects')); fsel.value = mFil;
-  mount(h('div', { class: 'grid gap-6' }, h('section', { class: 'card p-4 sm:p-5' }, h('h2', { class: 'font-semibold mb-3', text: 'Log a mock / test' }), mockForm({ date: today(), subjectId: '', total: 100 }, x => { const e = addMock(x); if (!e) refreshMocks(); return e; }, 'Add test', true)),
+  mount(h('div', { class: 'grid gap-6' }, h('section', { class: 'card p-4 sm:p-5' }, h('h2', { class: 'font-semibold mb-3', text: 'Log a mock / test' }), mockForm({ date: today(), subjectId: '', total: 100 }, x => { const preA = snapshotAwardState(), e = addMock(x); if (!e) { checkAndNotifyAwards(preA); refreshMocks(); } return e; }, 'Add test', true)),
     h('section', { class: 'grid gap-3' }, h('h2', { class: 'text-sm font-semibold tracking-widest mut', text: 'SCORE TRENDS' }), h('div', { id: 'msum', class: 'grid gap-3 md:grid-cols-2' })),
     h('section', { class: 'grid gap-3' }, h('div', { class: 'flex flex-wrap items-center justify-between gap-2' }, h('h2', { class: 'text-sm font-semibold tracking-widest mut', text: 'HISTORY' }), fsel), h('div', { id: 'mhist', class: 'grid gap-3 md:grid-cols-2' }))));
   refreshMocks();
@@ -9185,6 +9867,22 @@ function mergeBackup(cur, inc) { // returns { d, rep } or { err }. Never deletes
       }
     }
   }
+  if (Array.isArray(inc.settings.pinnedTrophies) && inc.settings.pinnedTrophies.length && (!Array.isArray(d.settings.pinnedTrophies) || !d.settings.pinnedTrophies.length)) {
+    d.settings.pinnedTrophies = inc.settings.pinnedTrophies.slice(0, 3); rep.any = true;
+  }
+  if (inc.settings.huntTrophy && !d.settings.huntTrophy) { d.settings.huntTrophy = inc.settings.huntTrophy; rep.any = true; }
+  if (inc.settings.trophyEvents && typeof inc.settings.trophyEvents === 'object' && !Array.isArray(inc.settings.trophyEvents)) {
+    if (!d.settings.trophyEvents || typeof d.settings.trophyEvents !== 'object') d.settings.trophyEvents = {};
+    const te = d.settings.trophyEvents, ite = inc.settings.trophyEvents;
+    if (Array.isArray(ite.bouncerDates)) {
+      const bs = new Set(Array.isArray(te.bouncerDates) ? te.bouncerDates : []);
+      for (const x of ite.bouncerDates) if (isDate(x) && !bs.has(x)) { bs.add(x); rep.any = true; }
+      te.bouncerDates = [...bs].sort().slice(-100);
+    }
+    if (ite.phoenixLow && !te.phoenixLow) { te.phoenixLow = true; rep.any = true; }
+    if (typeof ite.ghostPeakMin === 'number' && ite.ghostPeakMin > (te.ghostPeakMin || 0)) { te.ghostPeakMin = ite.ghostPeakMin; rep.any = true; }
+    if (ite.buzzerSaved && !te.buzzerSaved) { te.buzzerSaved = true; rep.any = true; }
+  }
   if (Array.isArray(inc.settings.customPhases) && inc.settings.customPhases.length) {
     ensureMotFields(d.settings);
     const cpIds = new Set(d.settings.customPhases.map(x => x.id)), cpNames = new Set(d.settings.customPhases.map(x => norm(x.name)));
@@ -9357,13 +10055,28 @@ function ring(p, col, size, label) {
     mk('circle', { class: 'ring-fill', cx: size / 2, cy: size / 2, r, fill: 'none', stroke: strokeVal, 'stroke-width': sw, 'stroke-linecap': 'round', 'stroke-dasharray': c.toFixed(2), 'stroke-dashoffset': (c * (1 - p / 100)).toFixed(2), transform: 'rotate(-90 ' + size / 2 + ' ' + size / 2 + ')', style: '--c:' + c.toFixed(2) + ';--ring-c:' + col }), txt);
   return svg;
 }
+function burstConfetti(overrideStyle) {
+  if (!ui.confetti || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  const st = overrideStyle || ui.cfStyle || 'subject';
+  const box = h('div', { 'aria-hidden': 'true', style: 'position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:88' });
+  const cols = st === 'foil' ? ['#fbbf24', '#fde68a', '#e2e8f0', '#38bdf8', '#f59e0b']
+    : st === 'supernova' ? ['#e879f9', '#38bdf8', '#fbbf24', '#34d399', '#ff5c8a', '#ffffff']
+    : [...SUBJ.values()].map(s => s.col);
+  const cnt = st === 'supernova' ? 54 : 38;
+  for (let i = 0; i < cnt; i++) {
+    const q = h('span', { class: 'confetti' });
+    q.style.left = Math.random() * 100 + '%';
+    q.style.background = cols[i % cols.length];
+    if (st === 'supernova') { q.style.width = '9px'; q.style.height = '13px'; }
+    q.style.animationDelay = Math.random() * 0.35 + 's';
+    q.style.setProperty('--dx', Math.round(Math.random() * 150 - 75) + 'px');
+    box.append(q);
+  }
+  document.body.append(box); setTimeout(() => box.remove(), 2400);
+}
 function celebrate(msg) {
-  toast(msg, null);
-  if (!ui.confetti || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return; // respect user toggle & reduced-motion
-  const box = h('div', { 'aria-hidden': 'true', style: 'position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:60' });
-  const cols = [...SUBJ.values()].map(s => s.col);
-  for (let i = 0; i < 36; i++) { const q = h('span', { class: 'confetti' }); q.style.left = Math.random() * 100 + '%'; q.style.background = cols[i % cols.length]; q.style.animationDelay = Math.random() * 0.3 + 's'; q.style.setProperty('--dx', Math.round(Math.random() * 120 - 60) + 'px'); box.append(q); }
-  document.body.append(box); setTimeout(() => box.remove(), 2300);
+  if (msg) toast(msg, null);
+  burstConfetti();
 }
 
 /* ===== CSV export ===== */
@@ -9418,7 +10131,7 @@ const actions = {
   },
   goaudit: () => { aSec = 'habits'; tab = 'analytics'; render(); riseApp(); setTimeout(() => { const el = $('#audit-card'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 80); },
   dhdel: s => { const [cid, dt, single] = String(s).split('|'); if (!fail(deleteDifficulty(cid, dt))) { render(); diffModal(single === '1' ? cid : ''); toast('Deleted difficulty entry from ' + fmtDate(dt).replace(/^\w+, /, '') + '.', null); } },
-  revtoday: id => { if (!fail(markRevised(id, today()))) { recordPermanentAwards(); render(); } }, revdate: id => revDateModal(id), revhist: id => revHistModal(id), revall: () => { revAll = !revAll; renderRevision(); },
+  revtoday: id => { const preA = snapshotAwardState(); if (!fail(markRevised(id, today()))) { checkAndNotifyAwards(preA); render(); } }, revdate: id => revDateModal(id), revhist: id => revHistModal(id), revall: () => { revAll = !revAll; renderRevision(); },
   asec: v => { aSec = v; renderAnalytics(); refocus('[data-act=asec][data-id="' + v + '"]'); },
   simmode: v => { simMode = v; renderAnalytics(); refocus('[data-act=simmode][data-id="' + v + '"]'); },
   negall: () => { neglectAll = !neglectAll; renderAnalytics(); },
@@ -9525,8 +10238,28 @@ const actions = {
   cssync: () => cloudSync('manual'),
   csauto: () => { cs.autoSync = !cs.autoSync; saveCloud(); if (uiPaint) uiPaint('[data-act=csauto]'); toast(cs.autoSync ? 'Auto-sync enabled.' : 'Auto-sync paused (manual Sync Now still works).', null); },
   cstheme: () => { cs.syncTheme = !cs.syncTheme; if (cs.syncTheme) cs.themeDirty = true; saveCloud(); if (uiPaint) uiPaint('[data-act=cstheme]'); toast(cs.syncTheme ? 'Theme & look will sync with your private Gist.' : 'Theme & look kept local to this device.', null); },
-  trall: () => { trophyAll = !trophyAll; renderAnalytics(); },
   trcat: c => { trophyCat = c; renderAnalytics(); refocus('[data-act=trcat][data-id="' + c + '"]'); },
+  trpin: id => { const e = togglePinnedTrophy(id); if (e) toast(e, null); else { render(); toast('Updated Showcase badges!', null); } },
+  trhunt: id => { const was = state.settings.huntTrophy === id; const e = setHuntTrophy(id); if (e) warn(e); else { render(); toast(was ? 'Cleared active trophy hunt.' : 'Pinned to Daily Log as your Active Hunt!', null); } },
+  ladtog: id => { ladOpen.has(id) ? ladOpen.delete(id) : ladOpen.add(id); renderAnalytics(); },
+  setequip: id => {
+    const tr = computeRecordsAndTrophies(), s = tr.sets.find(x => x.id === id);
+    if (!s || !s.done) return;
+    const patch = {};
+    if (s.theme) patch.theme = s.theme;
+    if (s.accent) patch.acc = s.accent.hex;
+    if (s.rewardKind === 'crest') patch.crest = s.rewardVal;
+    if (s.crestExtra) patch.crest = s.crestExtra;
+    if (s.flair) patch.flair = s.flair;
+    uiSet(patch);
+    render();
+    toast('Equipped ' + s.name + ' rewards (' + s.rewardTitle + ')!', null);
+  },
+  uicrest: v => { if (!isCrestUnlocked(v)) { toast('Complete its Collectible Set to unlock this Crest Frame!', null); return; } uiSet({ crest: v }); render(); toast('Header Crest updated!', null); },
+  uiflair: v => { uiSet({ flair: v || '' }); render(); toast(v ? 'Equipped “' + v + '” flair!' : 'Cleared title flair.', null); },
+  uicfstyle: v => { uiSet({ cfStyle: v }); burstConfetti(v); render(); toast('Confetti style set to ' + v + '!', null); },
+  uisound: () => { const nxt = !(ui.sound !== false); uiSet({ sound: nxt }, '[data-act=uisound]'); if (nxt) playUnlockChime(false); },
+  uitestsnd: () => playUnlockChime(true),
   vopen: id => viewModal(id || null),
   vclear: id => { if (id) delete vSubj[id]; else vGlobal = { ...VDEF }; saveView(); renderSyllabus(); },
   uiskin: v => { const patch = { skin: v }; if (v === 'glass' && ui.backdrop === 'clean') patch.backdrop = 'mesh'; if (v === 'editorial' && ui.hfont === 'jakarta') patch.hfont = 'playfair'; uiSet(patch, '[data-act=uiskin][data-id="' + v + '"]'); },
@@ -9535,7 +10268,7 @@ const actions = {
   uibar: v => uiSet({ barStyle: v }, '[data-act=uibar][data-id="' + v + '"]'),
   uibanner: () => uiSet({ banner: !ui.banner }, '[data-act=uibanner]'),
   uiacc: v => uiSet({ acc: v }, '[data-act=uiacc][data-id="' + v + '"]'),
-  uitheme: v => { const T = THEMES[v]; if (!T) return; if (T.unlockLv && computeXP().cur.lv < T.unlockLv) { toast('Reach Lv ' + T.unlockLv + ' to unlock the ' + T.n + ' Collector Theme!', null); return; } const keep = ui.txtc && contrast(ui.txtc, T.bg) >= 3; uiSet({ theme: v, txtc: keep ? ui.txtc : null }, '[data-act=uitheme][data-id="' + v + '"]'); },
+  uitheme: v => { const T = THEMES[v]; if (!T) return; if (!isThemeUnlocked(v)) { toast('Unlock via ' + (T.unlockHint || ('Rank Lv ' + T.unlockLv)) + ' to equip ' + T.n + '!', null); return; } const keep = ui.txtc && contrast(ui.txtc, T.bg) >= 3; uiSet({ theme: v, txtc: keep ? ui.txtc : null }, '[data-act=uitheme][data-id="' + v + '"]'); },
   uitxtauto: () => uiSet({ txtc: null }, '[data-act=uitxtauto]'),
   uisize: v => uiSet({ fs: Number(v) }, '[data-act=uisize][data-id="' + v + '"]'),
   uihfont: v => uiSet({ hfont: v }, '[data-act=uihfont][data-id="' + v + '"]'),
@@ -9570,10 +10303,10 @@ function initializeApp() {
   });
   document.addEventListener('click', e => { const t = e.target.closest('[data-act]'); if (t && t.type !== 'checkbox' && actions[t.dataset.act]) actions[t.dataset.act](t.dataset.id); });
   document.addEventListener('change', e => { const t = e.target; if (t.dataset && t.dataset.act === 'chgroup') { fail(setChapterGroup([t.dataset.id], t.value || null)); renderSyllabus(); refocus('select[data-act=chgroup][data-id="' + t.dataset.id + '"]'); return; }
-    if (t.dataset && t.dataset.act === 'diff') { fail(setDifficulty(t.dataset.id, t.value || null)); renderSyllabus(); refocus('select[data-act=diff][data-id="' + t.dataset.id + '"]'); return; }
+    if (t.dataset && t.dataset.act === 'diff') { const preA = snapshotAwardState(); if (!fail(setDifficulty(t.dataset.id, t.value || null))) checkAndNotifyAwards(preA); renderSyllabus(); refocus('select[data-act=diff][data-id="' + t.dataset.id + '"]'); return; }
     if (t.dataset && t.dataset.act === 'ms') {
       const c0 = state.chapters.find(c => c.id === t.dataset.id), was = !!c0 && chapDone(c0), sWas = c0 && subjectStat(c0.subjectId).status;
-      const e2 = setMilestone(t.dataset.id, +t.dataset.i, t.checked); fail(e2); if (!e2) recordPermanentAwards(); renderExam(); renderSyllabus(); refocus('input[data-act=ms][data-id="' + t.dataset.id + '"][data-i="' + t.dataset.i + '"]'); { const cb = document.querySelector('input[data-act=ms][data-id="' + t.dataset.id + '"][data-i="' + t.dataset.i + '"]'), lb = cb && cb.closest('label'); if (lb && t.checked && !e2) lb.classList.add('tick'); }
+      const preA = snapshotAwardState(); const e2 = setMilestone(t.dataset.id, +t.dataset.i, t.checked); fail(e2); if (!e2) checkAndNotifyAwards(preA); renderExam(); renderSyllabus(); refocus('input[data-act=ms][data-id="' + t.dataset.id + '"][data-i="' + t.dataset.i + '"]'); { const cb = document.querySelector('input[data-act=ms][data-id="' + t.dataset.id + '"][data-i="' + t.dataset.i + '"]'), lb = cb && cb.closest('label'); if (lb && t.checked && !e2) lb.classList.add('tick'); }
       if (!e2 && c0 && !was) { const c1 = state.chapters.find(c => c.id === c0.id); if (chapDone(c1)) celebrate(subjectStat(c1.subjectId).status === 'Completed' && sWas !== 'Completed' ? 'Subject complete: ' + subjInfo(c1.subjectId).name + '!' : 'Chapter complete: ' + c1.name); }
     } }); // re-render reverts the box if the save failed
   $('#tabs').addEventListener('keydown', e => { const L = TABS.length, i = TABS.indexOf(tab), k = { ArrowRight: (i + 1) % L, ArrowLeft: (i + L - 1) % L, Home: 0, End: L - 1 }[e.key]; if (k === undefined) return; e.preventDefault(); tab = TABS[k]; render(); $('#tab-' + tab).focus(); });
