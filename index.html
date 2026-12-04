@@ -803,6 +803,20 @@ function hasExplicitDayType(ds, st) {
   st = st || (stateReady && state && state.settings) || {};
   return !!(st.dayTypes && typeof st.dayTypes === 'object' && Object.prototype.hasOwnProperty.call(st.dayTypes, ds) && validDayProfileSet(st).has(st.dayTypes[ds]));
 }
+function weekProfileSummary(ws, endCap) {
+  const cap = endCap || addDays(ws, 6), counts = new Map();
+  let benchMin = 0, days = 0;
+  for (let i = 0; i < 7; i++) {
+    const ds = addDays(ws, i);
+    if (ds > cap) break;
+    days++;
+    const pid = dayProfileOf(ds), m = dayProfileMeta(pid);
+    counts.set(pid, (counts.get(pid) || 0) + 1);
+    benchMin += (m.mins || 0);
+  }
+  const parts = [...counts.entries()].sort((a, b) => b[1] - a[1]).map(([pid, n]) => n + ' ' + dayProfileMeta(pid).short);
+  return { days, benchMin, mixText: parts.join(', '), counts };
+}
 function normMsList(raw) {
   if (!Array.isArray(raw) || !raw.length) return DEFAULT_MS.map(x => ({ ...x }));
   const out = [];
@@ -3011,10 +3025,10 @@ function dayProfileModal(ds, preselectPid) {
   const curTgt = targetForDate(ds) || 0, basePid = weekDayTypesOf()[dowOf(ds)];
   const allPids = allDayProfileIds();
   let selPid = (preselectPid && allPids.includes(preselectPid)) ? preselectPid : curPid;
-  let syncTgt = true, cutTag = 'schedule';
+  let syncTgt = (selPid === 'rest' && curTgt > 0), userTouchedSync = false, cutTag = 'schedule';
   const initM = (selPid === curPid && curTgt > 0) ? curTgt : dayProfileMeta(selPid).mins;
-  const dh = h('input', { type: 'number', class: 'inp num', min: '0', max: '24', step: '1', inputmode: 'numeric', value: String(Math.floor(initM / 60)), 'aria-label': 'Target hours for this day', style: 'min-height:36px;padding:.2rem .45rem' });
-  const dm = h('input', { type: 'number', class: 'inp num', min: '0', max: '59', step: '1', inputmode: 'numeric', value: String(initM % 60), 'aria-label': 'Target minutes for this day', style: 'min-height:36px;padding:.2rem .45rem' });
+  const dh = h('input', { type: 'number', class: 'inp num', min: '0', max: '24', step: '1', inputmode: 'numeric', value: String(Math.floor(initM / 60)), 'aria-label': 'Override hours for this day', style: 'min-height:36px;padding:.2rem .45rem' });
+  const dm = h('input', { type: 'number', class: 'inp num', min: '0', max: '59', step: '1', inputmode: 'numeric', value: String(initM % 60), 'aria-label': 'Override minutes for this day', style: 'min-height:36px;padding:.2rem .45rem' });
   const setHm = mins => { dh.value = String(Math.floor(mins / 60)); dm.value = String(mins % 60); };
   const readHm = () => {
     const n = el => el.value.trim() === '' ? 0 : Number(el.value), hv = n(dh), mv = n(dm), tot = hv * 60 + mv;
@@ -3022,13 +3036,13 @@ function dayProfileModal(ds, preselectPid) {
     return tot;
   };
   const cutNote = h('input', { class: 'inp', maxlength: 160, placeholder: 'e.g. Extra class announced / Unwell / Travel…', 'aria-label': 'Reason for lowering target' });
-  const syncCk = h('input', { type: 'checkbox', checked: true });
+  const syncCk = h('input', { type: 'checkbox', checked: syncTgt });
   const impactBox = h('div', { class: 'grid gap-2' });
   const errEl = h('p', { class: 'text-xs', style: 'color:var(--bad)', role: 'alert' });
-  const rstDefBtn = h('button', { type: 'button', class: 'btn s', text: 'Reset to default', onclick: () => { setHm(dayProfileMeta(selPid).mins); paint(); } });
+  const rstDefBtn = h('button', { type: 'button', class: 'btn s', text: 'Reset to benchmark', onclick: () => { setHm(dayProfileMeta(selPid).mins); paint(); } });
   const tgtBox = h('div', { class: 'sub grid gap-2' },
     h('div', { class: 'flex flex-wrap items-center justify-between gap-2' },
-      h('span', { class: 'font-semibold', text: 'Target for this day (editable on the spot)' }),
+      h('span', { class: 'font-semibold', text: 'Optional target override for this day' }),
       rstDefBtn),
     h('div', { class: 'grid grid-cols-2 gap-2.5' },
       h('label', { class: 'grid gap-1' }, h('span', { class: 'mut', text: 'Hours (0–24)' }), dh),
@@ -3041,10 +3055,15 @@ function dayProfileModal(ds, preselectPid) {
   const tileBtns = allPids.map(pid => {
     const m = dayProfileMeta(pid);
     const desc = pid === 'class' ? 'Standard coaching / college day' : pid === 'half' ? 'Cancelled class / light schedule' : pid === 'holiday' ? 'Zero classes · full self-study day' : pid === 'exam' ? 'Customisable built-in profile' : pid === 'rest' ? 'Planned recovery · no backlog' : 'Custom profile · badge ' + m.badge;
-    const b = h('button', { type: 'button', class: 'dp-tile', onclick: () => { selPid = pid; setHm(m.mins); paint(); } },
+    const b = h('button', { type: 'button', class: 'dp-tile', onclick: () => {
+      selPid = pid;
+      setHm(m.mins);
+      if (!userTouchedSync) { syncTgt = (pid === 'rest'); syncCk.checked = syncTgt; }
+      paint();
+    } },
       h('div', { class: 'flex items-center justify-between gap-2 text-xs font-semibold' },
         h('span', { class: 'flex items-center gap-1.5 min-w-0' }, h('span', { class: 'dp-dot', style: 'background:' + m.col }), h('span', { class: 'truncate', text: m.name })),
-        h('span', { class: 'mut num shrink-0', text: m.mins > 0 ? fmtH(m.mins) : '0h' })),
+        h('span', { class: 'mut num shrink-0', text: m.mins > 0 ? fmtH(m.mins) + ' bench' : '0h' })),
       h('div', { class: 'text-xs mut truncate', text: desc }));
     return [pid, b];
   });
@@ -3054,15 +3073,15 @@ function dayProfileModal(ds, preselectPid) {
     tgtBox.style.display = syncTgt ? 'grid' : 'none';
     const nextTgt = readHm();
     rstDefBtn.style.display = (nextTgt !== null && nextTgt !== m.mins) ? '' : 'none';
-    rstDefBtn.textContent = 'Use ' + m.short + ' default (' + (m.mins ? fmtH(m.mins) : '0h') + ')';
+    rstDefBtn.textContent = 'Use ' + m.short + ' benchmark (' + (m.mins ? fmtH(m.mins) : '0h') + ')';
     errEl.textContent = '';
     if (!syncTgt) {
-      impactBox.replaceChildren(h('div', { class: 'sub text-xs mut', text: 'Label-only mode: tags ' + fmtDate(ds).replace(/^\w+, /, '') + ' as ' + m.name + ' for Analytics bifurcation without changing its ' + (curTgt > 0 ? fmtH(curTgt) : '0h') + ' target or backlog.' }));
+      impactBox.replaceChildren(h('div', { class: 'sub text-xs', style: 'border-color:var(--goodb);color:var(--good)', text: 'Analytics tag only: marks ' + fmtDate(ds).replace(/^\w+, /, '') + ' as ' + m.name + (m.mins > 0 ? ' (' + fmtH(m.mins) + ' Analytics benchmark)' : '') + ' while keeping your ' + (curTgt > 0 ? fmtH(curTgt) : '0h') + ' main target & Backlog overtime 100% intact.' }));
     } else if (nextTgt === null) {
       impactBox.replaceChildren();
       errEl.textContent = 'Enter whole hours (0–24) and minutes (0–59), max 24h.';
     } else if (nextTgt > curTgt) {
-      impactBox.replaceChildren(h('div', { class: 'sub text-xs', style: 'border-color:var(--goodb);color:var(--good)', text: 'Raising capacity (' + fmtH(curTgt) + ' → ' + fmtH(nextTgt) + ') · 0 Integrity penalty. Overtime now measures cleanly above ' + fmtH(nextTgt) + '.' }));
+      impactBox.replaceChildren(h('div', { class: 'sub text-xs mut', text: 'Overriding target (' + fmtH(curTgt) + ' → ' + fmtH(nextTgt) + ') · 0 Integrity penalty. Note: Backlog overtime for this date will count above ' + fmtH(nextTgt) + ' instead of ' + fmtH(curTgt) + '.' }));
     } else if (nextTgt < curTgt && curTgt > 0) {
       if (isFut) {
         impactBox.replaceChildren(h('div', { class: 'sub text-xs', style: 'border-color:var(--goodb);color:var(--good)', text: 'Planned ahead (' + fmtH(curTgt) + ' → ' + (nextTgt > 0 ? fmtH(nextTgt) : '0h') + ') · 0 Integrity penalty & Clean Days stay intact.' }));
@@ -3079,7 +3098,7 @@ function dayProfileModal(ds, preselectPid) {
     }
   };
   dh.addEventListener('input', paint); dm.addEventListener('input', paint);
-  syncCk.addEventListener('change', () => { syncTgt = syncCk.checked; paint(); });
+  syncCk.addEventListener('change', () => { userTouchedSync = true; syncTgt = syncCk.checked; paint(); });
   paint();
   const refreshAfter = msg => {
     if (tab === 'log') { renderExam(); renderTarget(); renderStreakCal(); renderQuestsBox(); }
@@ -3093,7 +3112,7 @@ function dayProfileModal(ds, preselectPid) {
         customDayProfilesOf().length < 10 ? h('button', { type: 'button', class: 'btn s', text: '+ Custom profile', onclick: () => customDayProfileModal(null, newId => dayProfileModal(ds, newId)) }) : null,
         isExplicit ? h('button', { type: 'button', class: 'btn s', text: 'Revert', onclick: () => { const r = setDayProfilesBatch([ds], null, { syncTarget: syncTgt }); if (!r.err) { closeM(); refreshAfter('Reverted ' + fmtDate(ds).replace(/^\w+, /, '') + ' to weekday default.'); } else warn(r.err); } }) : null)),
     h('div', { class: 'grid sm:grid-cols-2 gap-2' }, tileBtns.map(([, b]) => b)),
-    h('label', { class: 'flex items-center gap-2 cursor-pointer font-medium' }, syncCk, h('span', { text: 'Set target for this day (uncheck for Analytics label only)' })),
+    h('label', { class: 'flex items-center gap-2 cursor-pointer font-medium' }, syncCk, h('span', { text: 'Also override target for this day (off = keeps your base weekday target & Backlog overtime intact)' })),
     tgtBox,
     impactBox,
     errEl),
@@ -3102,7 +3121,7 @@ function dayProfileModal(ds, preselectPid) {
     if (syncTgt && customMins === null) { errEl.textContent = 'Enter whole hours (0–24) and minutes (0–59), max 24h.'; return false; }
     const r = setDayProfilesBatch([ds], selPid, { syncTarget: syncTgt, customMins, tag: cutTag, reason: cutNote.value });
     if (r.err) { errEl.textContent = r.err; return false; }
-    refreshAfter(fmtDate(ds).replace(/^\w+, /, '') + ' → ' + dayProfileMeta(selPid).name + (syncTgt ? ' (' + (customMins ? fmtH(customMins) : 'Rest') + ')' : ' (label only)') + '.');
+    refreshAfter(fmtDate(ds).replace(/^\w+, /, '') + ' → ' + dayProfileMeta(selPid).name + (syncTgt ? ' (target ' + (customMins ? fmtH(customMins) : 'Rest') + ')' : ' (Analytics tag · base target kept)') + '.');
   } }]);
 }
 function bulkDayProfileModal(prefillFrom) {
@@ -3110,9 +3129,9 @@ function bulkDayProfileModal(prefillFrom) {
   const fInp = h('input', { type: 'date', class: 'inp num', value: prefillFrom || tStr, 'aria-label': 'From date' });
   const tInp = h('input', { type: 'date', class: 'inp num', value: addDays(prefillFrom || tStr, 6), 'aria-label': 'To date' });
   const wdOn = [true, true, true, true, true, true, true];
-  let selPid = 'holiday', syncTgt = true, cutTag = 'schedule';
+  let selPid = 'holiday', syncTgt = false, userTouchedSync = false, cutTag = 'schedule';
   const cutNote = h('input', { class: 'inp', maxlength: 160, placeholder: 'Honest note for any past/today target reductions…', 'aria-label': 'Reason' });
-  const syncCk = h('input', { type: 'checkbox', checked: true });
+  const syncCk = h('input', { type: 'checkbox', checked: false });
   const initM = dayProfileMeta(selPid).mins;
   const bh = h('input', { type: 'number', class: 'inp num', min: '0', max: '24', step: '1', inputmode: 'numeric', value: String(Math.floor(initM / 60)), 'aria-label': 'Target hours per day', style: 'min-height:36px;padding:.2rem .45rem' });
   const bm = h('input', { type: 'number', class: 'inp num', min: '0', max: '59', step: '1', inputmode: 'numeric', value: String(initM % 60), 'aria-label': 'Target minutes per day', style: 'min-height:36px;padding:.2rem .45rem' });
@@ -3123,7 +3142,7 @@ function bulkDayProfileModal(prefillFrom) {
     return tot;
   };
   const tgtWrap = h('div', { class: 'sub grid grid-cols-2 gap-2.5' },
-    h('label', { class: 'grid gap-1' }, h('span', { class: 'mut', text: 'Target hours / day (editable)' }), bh),
+    h('label', { class: 'grid gap-1' }, h('span', { class: 'mut', text: 'Override hours / day (optional)' }), bh),
     h('label', { class: 'grid gap-1' }, h('span', { class: 'mut', text: 'Minutes (0–59)' }), bm));
   const errEl = h('p', { class: 'text-xs', style: 'color:var(--bad)', role: 'alert' });
   const sumEl = h('div', { class: 'grid gap-2' });
@@ -3133,10 +3152,15 @@ function bulkDayProfileModal(prefillFrom) {
     return b;
   });
   const profSel = h('select', { class: 'inp', 'aria-label': 'Day profile to apply' },
-    allDayProfileIds().map(pid => { const m = dayProfileMeta(pid); return h('option', { value: pid, text: m.name + ' (' + (m.mins ? fmtH(m.mins) : '0h Rest') + ')' }); }),
+    allDayProfileIds().map(pid => { const m = dayProfileMeta(pid); return h('option', { value: pid, text: m.name + ' (' + (m.mins ? fmtH(m.mins) + ' benchmark' : '0h Rest') + ')' }); }),
     h('option', { value: '__clear', text: 'Clear custom tags (revert to weekday defaults)' }));
   profSel.value = selPid;
-  profSel.addEventListener('change', () => { selPid = profSel.value; if (selPid !== '__clear') setHm(dayProfileMeta(selPid).mins); paint(); });
+  profSel.addEventListener('change', () => {
+    selPid = profSel.value;
+    if (selPid !== '__clear') setHm(dayProfileMeta(selPid).mins);
+    if (!userTouchedSync) { syncTgt = (selPid === 'rest'); syncCk.checked = syncTgt; }
+    paint();
+  });
 
   const cutTagBtns = AUDIT_TAGS.map(([k, lbl]) => [k, h('button', { type: 'button', class: 'btn s', text: lbl, onclick: () => { cutTag = k; paintTags(); } })]);
   const paintTags = () => cutTagBtns.forEach(([k, b]) => {
@@ -3166,7 +3190,8 @@ function bulkDayProfileModal(prefillFrom) {
     if (syncTgt && selPid !== '__clear' && nt !== null) {
       for (const ds of dates) if (ds <= tStr && (targetForDate(ds) || 0) > nt) cutsPast++;
     }
-    const kids = [h('div', { class: 'sub text-xs num', text: dates.length + ' day' + (dates.length === 1 ? '' : 's') + ' selected (' + futN + ' future planned · ' + pastN + ' today/past)' + (nt !== null ? ' · ' + (nt ? fmtH(nt) + '/day' : '0h Rest') : '') })];
+    const modeNote = !syncTgt ? ' · Analytics tag only (main targets & Backlog untouched)' : (nt !== null ? ' · Override target: ' + (nt ? fmtH(nt) + '/day' : '0h Rest') : '');
+    const kids = [h('div', { class: 'sub text-xs num', text: dates.length + ' day' + (dates.length === 1 ? '' : 's') + ' selected (' + futN + ' future · ' + pastN + ' today/past)' + modeNote })];
     if (cutsPast > 0) {
       kids.push(pactBreakerBox('cut'),
         h('div', { class: 'sub grid gap-2 text-xs', style: 'border-color:color-mix(in srgb,var(--warn) 55%,var(--line))' },
@@ -3178,7 +3203,7 @@ function bulkDayProfileModal(prefillFrom) {
   };
   fInp.addEventListener('change', paint); tInp.addEventListener('change', paint);
   bh.addEventListener('input', paint); bm.addEventListener('input', paint);
-  syncCk.addEventListener('change', () => { syncTgt = syncCk.checked; paint(); });
+  syncCk.addEventListener('change', () => { userTouchedSync = true; syncTgt = syncCk.checked; paint(); });
   paint();
 
   modal('Bulk tag date range', h('div', { class: 'grid gap-3 text-xs' },
@@ -3194,7 +3219,7 @@ function bulkDayProfileModal(prefillFrom) {
           h('button', { type: 'button', class: 'btn s', text: 'Wknd', onclick: () => { wdOn.forEach((_, i) => wdOn[i] = i === 0 || i === 6); paint(); } }))),
       h('div', { class: 'flex flex-wrap gap-1' }, wdBtns)),
     h('label', { class: 'grid gap-1' }, h('span', { class: 'mut font-medium', text: 'Day profile' }), profSel),
-    h('label', { class: 'flex items-center gap-2 cursor-pointer font-medium' }, syncCk, h('span', { text: 'Set target per day (uncheck for Analytics label only)' })),
+    h('label', { class: 'flex items-center gap-2 cursor-pointer font-medium' }, syncCk, h('span', { text: 'Also override targets for these dates (off = keeps main weekday targets & Backlog intact)' })),
     tgtWrap,
     sumEl, errEl),
   [{ t: 'Cancel' }, { t: 'Apply to range', c: 'p', f: () => {
@@ -3207,7 +3232,7 @@ function bulkDayProfileModal(prefillFrom) {
     if (r.err) { errEl.textContent = r.err; return false; }
     if (tab === 'log') { renderExam(); renderTarget(); renderStreakCal(); renderQuestsBox(); }
     else render();
-    toast((pid ? 'Tagged ' + r.count + ' day' + (r.count === 1 ? '' : 's') + ' as ' + dayProfileMeta(pid).name + (syncTgt ? ' (' + (customMins ? fmtH(customMins) : 'Rest') + ')' : '') : 'Reverted ' + r.count + ' day' + (r.count === 1 ? '' : 's') + ' to defaults') + (r.planned ? ' (' + r.planned + ' planned ahead · 0 penalty)' : '') + '.', null);
+    toast((pid ? 'Tagged ' + r.count + ' day' + (r.count === 1 ? '' : 's') + ' as ' + dayProfileMeta(pid).name + (syncTgt ? ' (target ' + (customMins ? fmtH(customMins) : 'Rest') + ')' : ' (Analytics tag)') : 'Reverted ' + r.count + ' day' + (r.count === 1 ? '' : 's') + ' to defaults') + (r.planned ? ' (' + r.planned + ' planned ahead · 0 penalty)' : '') + '.', null);
   } }]);
 }
 function deleteTargetTimelineEntry(fromDate) {
@@ -4977,27 +5002,29 @@ function icaiSimCard() {
   return card(h('div', { class: activeGrps.length === 2 ? 'grid md:grid-cols-2 gap-3' : 'grid gap-3' }, activeGrps.map(groupBox)), bothBanner);
 }
 
-// 3. Honest Consistency & Sun–Sat Weekday Rhythm (with Raw Hours vs % of Target Toggle!)
+// 3. Honest Consistency & Sun–Sat Weekday Rhythm (Raw hrs · % of Target · % of Benchmark!)
 function rhythmCard(logs, S, rg) {
   let spanDays = 0;
-  const wNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], wTot = [0, 0, 0, 0, 0, 0, 0], wCnt = [0, 0, 0, 0, 0, 0, 0], wTgtSum = [0, 0, 0, 0, 0, 0, 0], wTgtStud = [0, 0, 0, 0, 0, 0, 0];
-  let tgHits = 0, tgDays = 0, bestDay = { d: '', m: 0 };
+  const wNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'], wTot = [0, 0, 0, 0, 0, 0, 0], wCnt = [0, 0, 0, 0, 0, 0, 0], wTgtSum = [0, 0, 0, 0, 0, 0, 0], wTgtStud = [0, 0, 0, 0, 0, 0, 0], wBenchSum = [0, 0, 0, 0, 0, 0, 0], wBenchStud = [0, 0, 0, 0, 0, 0, 0];
+  let tgHits = 0, tgDays = 0, benchDays = 0, bestDay = { d: '', m: 0 };
   for (let ds = rg.start; ds <= rg.end; ds = addDays(ds, 1)) {
-    if (R.dtype && dayProfileOf(ds) !== R.dtype) continue;
+    const pid = dayProfileOf(ds);
+    if (R.dtype && pid !== R.dtype) continue;
     spanDays++;
-    const dw = dowOf(ds), m = S.date.get(ds) || 0, dtg = targetForDate(ds);
+    const dw = dowOf(ds), m = S.date.get(ds) || 0, dtg = targetForDate(ds), bm = dayProfileMeta(pid).mins || 0;
     wCnt[dw]++; wTot[dw] += m;
     if (dtg && dtg > 0) {
       tgDays++; wTgtSum[dw] += dtg; wTgtStud[dw] += m;
       if (metMin(m, dtg)) tgHits++;
     }
+    if (bm > 0) { benchDays++; wBenchSum[dw] += bm; wBenchStud[dw] += m; }
     if (m > bestDay.m) bestDay = { d: ds, m };
   }
   spanDays = Math.max(1, spanDays);
   const calAvg = S.total / spanDays, actAvg = S.days.size ? S.total / S.days.size : 0;
   const consistPct = Math.round(S.days.size / spanDays * 100);
-  const hasTg = hasAnyTarget() && tgDays > 0;
-  const effMode = (rhythmMode === 'pct' && hasTg) ? 'pct' : 'hrs';
+  const hasTg = hasAnyTarget() && tgDays > 0, hasBench = benchDays > 0;
+  const effMode = (rhythmMode === 'pct' && hasTg) ? 'pct' : (rhythmMode === 'bench' && hasBench) ? 'bench' : 'hrs';
   const sortedD = [...S.date.keys()].sort();
   let maxGap = 0;
   if (sortedD.length && !R.dtype) {
@@ -5007,20 +5034,24 @@ function rhythmCard(logs, S, rg) {
   const wData = wNames.map((n, i) => {
     const avgMin = wCnt[i] ? wTot[i] / wCnt[i] : 0;
     const pctVal = wTgtSum[i] > 0 ? Math.round(wTgtStud[i] / wTgtSum[i] * 100) : 0;
-    return { label: n, val: effMode === 'pct' ? pctVal : avgMin, avgMin, pctVal, cnt: wCnt[i], tot: wTot[i], tgtSum: wTgtSum[i] };
+    const benchVal = wBenchSum[i] > 0 ? Math.round(wBenchStud[i] / wBenchSum[i] * 100) : 0;
+    return { label: n, val: effMode === 'pct' ? pctVal : effMode === 'bench' ? benchVal : avgMin, avgMin, pctVal, benchVal, cnt: wCnt[i], tot: wTot[i], tgtSum: wTgtSum[i], benchSum: wBenchSum[i] };
   });
-  const ranked = [...wData].filter(x => effMode === 'pct' ? x.tgtSum > 0 : x.cnt > 0).sort((a, b) => b.val - a.val);
+  const ranked = [...wData].filter(x => effMode === 'pct' ? x.tgtSum > 0 : effMode === 'bench' ? x.benchSum > 0 : x.cnt > 0).sort((a, b) => b.val - a.val);
   const strong = ranked[0], weak = ranked[ranked.length - 1];
+  const isPctMode = effMode === 'pct' || effMode === 'bench';
   const items = wData.map(w => ({
     label: w.label, val: w.val,
-    col: effMode === 'pct'
-      ? (w.pctVal >= 100 ? 'var(--good)' : w.pctVal >= 75 ? 'var(--acc)' : w.pctVal > 0 ? 'var(--warn)' : 'var(--line)')
+    col: isPctMode
+      ? (w.val >= 100 ? 'var(--good)' : w.val >= 75 ? 'var(--acc)' : w.val > 0 ? 'var(--warn)' : 'var(--line)')
       : (strong && w.label === strong.label && w.val > 0 ? 'var(--good)' : weak && w.label === weak.label && strong && strong.val > weak.val ? 'var(--warn)' : 'var(--acc)'),
     hi: strong && w.label === strong.label && w.val > 0,
-    topLabel: effMode === 'pct' ? (w.tgtSum > 0 ? w.pctVal + '%' : '') : (w.val >= 60 ? (w.val / 60).toFixed(1) + 'h' : w.val > 0 ? Math.round(w.val) + 'm' : ''),
+    topLabel: effMode === 'pct' ? (w.tgtSum > 0 ? w.pctVal + '%' : '') : effMode === 'bench' ? (w.benchSum > 0 ? w.benchVal + '%' : '') : (w.val >= 60 ? (w.val / 60).toFixed(1) + 'h' : w.val > 0 ? Math.round(w.val) + 'm' : ''),
     tip: effMode === 'pct'
-      ? w.label + ': ' + w.pctVal + '% of target (' + fmtH(w.tot) + ' / ' + fmtH(w.tgtSum) + ' across ' + w.cnt + ' day' + (w.cnt === 1 ? '' : 's') + ')'
-      : w.label + ': avg ' + fmtAvg(w.avgMin) + ' (' + fmtH(w.tot) + ' across ' + w.cnt + ' ' + w.label + (w.cnt === 1 ? '' : 's') + ')'
+      ? w.label + ': ' + w.pctVal + '% of base target (' + fmtH(w.tot) + ' / ' + fmtH(w.tgtSum) + ' across ' + w.cnt + ' day' + (w.cnt === 1 ? '' : 's') + ')'
+      : effMode === 'bench'
+        ? w.label + ': ' + w.benchVal + '% of Day-Profile benchmark (' + fmtH(w.tot) + ' / ' + fmtH(w.benchSum) + ' across ' + w.cnt + ' day' + (w.cnt === 1 ? '' : 's') + ')'
+        : w.label + ': avg ' + fmtAvg(w.avgMin) + ' (' + fmtH(w.tot) + ' across ' + w.cnt + ' ' + w.label + (w.cnt === 1 ? '' : 's') + ')'
   }));
   const kpi = (t, v, s2) => h('div', { class: 'sub' }, h('div', { class: 'text-xs mut', text: t }), h('div', { class: 'text-lg font-semibold num mt-0.5', text: v }), s2 ? h('div', { class: 'text-xs mut num mt-0.5', text: s2 }) : null);
   const foot = h('div', { class: 'grid gap-3' },
@@ -5030,28 +5061,33 @@ function rhythmCard(logs, S, rg) {
       hasTg ? kpi('Daily target hit rate', Math.round(tgHits / tgDays * 100) + '%', tgHits + '/' + tgDays + ' target days hit')
         : kpi('Longest break', maxGap + ' day' + (maxGap === 1 ? '' : 's'), 'Max consecutive off-days'),
       kpi('Best single day', bestDay.m ? fmtH(bestDay.m) : '—', bestDay.d ? fmtDate(bestDay.d).replace(/^\w+, /, '') + ' · ' + dayProfileMeta(dayProfileOf(bestDay.d)).short : '')),
-    strong && weak && strong.val > 0 ? h('p', { class: 'text-xs mut', text: effMode === 'pct'
-      ? 'Capacity-normalised view: a 3h/3h Class Day and 5h/5h Half Day both score 100%, removing false guilt from schedule shifts. Strongest: ' + strong.label + ' (' + strong.pctVal + '%)' + (weak.label !== strong.label ? ' · Lightest: ' + weak.label + ' (' + weak.pctVal + '%).' : '.')
-      : 'Strongest day: ' + strong.label + ' (' + fmtAvg(strong.avgMin) + ' avg)' + (weak.label !== strong.label ? ' · Lightest day: ' + weak.label + ' (' + fmtAvg(weak.avgMin) + ' avg)' : '') + '. Switch to % of Target above to compare Class & Half Days fairly.' }) : null);
+    strong && weak && strong.val > 0 ? h('p', { class: 'text-xs mut', text: effMode === 'bench'
+      ? 'Benchmark-normalised view: compares actual study against each day’s Day Profile capacity (Class vs Half Day vs Holiday) without touching your main targets or Backlog. Strongest: ' + strong.label + ' (' + strong.benchVal + '%)' + (weak.label !== strong.label ? ' · Lightest: ' + weak.label + ' (' + weak.benchVal + '%).' : '.')
+      : effMode === 'pct'
+        ? 'Main target view: % of your base weekday target achieved per weekday. Strongest: ' + strong.label + ' (' + strong.pctVal + '%)' + (weak.label !== strong.label ? ' · Lightest: ' + weak.label + ' (' + weak.pctVal + '%).' : '.')
+        : 'Strongest day: ' + strong.label + ' (' + fmtAvg(strong.avgMin) + ' avg)' + (weak.label !== strong.label ? ' · Lightest day: ' + weak.label + ' (' + fmtAvg(weak.avgMin) + ' avg)' : '') + '. Switch to % Bench above to judge Class vs Half Days fairly.' }) : null);
   const headCtrl = h('div', { class: 'flex flex-wrap items-center gap-1.5' },
-    hasTg ? h('div', { class: 'an-pills', role: 'group', 'aria-label': 'Weekday chart metric' },
+    (hasTg || hasBench) ? h('div', { class: 'an-pills', role: 'group', 'aria-label': 'Weekday chart metric' },
       h('button', { type: 'button', class: 'an-pill', 'aria-pressed': String(effMode === 'hrs'), 'data-act': 'rhmode', 'data-id': 'hrs', text: 'Raw hrs' }),
-      h('button', { type: 'button', class: 'an-pill', 'aria-pressed': String(effMode === 'pct'), 'data-act': 'rhmode', 'data-id': 'pct', text: '% of Target' })) : null,
+      hasTg ? h('button', { type: 'button', class: 'an-pill', 'aria-pressed': String(effMode === 'pct'), 'data-act': 'rhmode', 'data-id': 'pct', text: '% Target' }) : null,
+      hasBench ? h('button', { type: 'button', class: 'an-pill', 'aria-pressed': String(effMode === 'bench'), 'data-act': 'rhmode', 'data-id': 'bench', text: '% Bench' }) : null) : null,
     anBadge(consistPct + '% consistent', consistPct >= 75 ? 'good' : consistPct >= 50 ? 'warn' : 'bad'));
   return svgBarChart('Consistency & Weekday Rhythm',
-    effMode === 'pct'
-      ? 'Fair % of daily target achieved per weekday across ' + spanDays + (R.dtype ? ' ' + dayProfileMeta(R.dtype).name : '') + ' day(s).'
-      : 'True daily average per weekday across ' + spanDays + (R.dtype ? ' ' + dayProfileMeta(R.dtype).name : '') + ' day(s) (including 0-study days).',
+    effMode === 'bench'
+      ? 'Fair % of Day-Profile capacity benchmark achieved per weekday across ' + spanDays + (R.dtype ? ' ' + dayProfileMeta(R.dtype).name : '') + ' day(s).'
+      : effMode === 'pct'
+        ? 'Fair % of your main daily target achieved per weekday across ' + spanDays + (R.dtype ? ' ' + dayProfileMeta(R.dtype).name : '') + ' day(s).'
+        : 'True daily average per weekday across ' + spanDays + (R.dtype ? ' ' + dayProfileMeta(R.dtype).name : '') + ' day(s) (including 0-study days).',
     items, {
-      fmtY: v => effMode === 'pct' ? Math.round(v) + '%' : (v >= 60 ? (v / 60).toFixed(1) + 'h' : Math.round(v) + 'm'),
-      refLine: effMode === 'pct' ? 100 : calAvg,
-      refLabel: effMode === 'pct' ? '100% target' : ('Avg ' + fmtAvg(calAvg) + '/d'),
+      fmtY: v => isPctMode ? Math.round(v) + '%' : (v >= 60 ? (v / 60).toFixed(1) + 'h' : Math.round(v) + 'm'),
+      refLine: isPctMode ? 100 : calAvg,
+      refLabel: effMode === 'bench' ? '100% bench' : effMode === 'pct' ? '100% target' : ('Avg ' + fmtAvg(calAvg) + '/d'),
       badge: headCtrl,
       foot
     });
 }
 
-// 3b. Capacity-Aware Day-Type Breakdown Card (Bifurcates Full Class vs Half Day vs Full Holiday vs College/Exam vs Rest)
+// 3b. Capacity-Aware Day-Type Breakdown Card (Read-Only Analytics Benchmarks — decoupled from Backlog!)
 function dayTypeBreakdownCard(rg) {
   const allRangeLogs = state.logs.filter(l => l.date >= rg.from && l.date <= rg.to && logFiltNoDt(l));
   const byDayMin = new Map(), byDayFoc = new Map();
@@ -5061,10 +5097,10 @@ function dayTypeBreakdownCard(rg) {
     const fo = byDayFoc.get(l.date) || { s: 0, n: 0 }; fo.s += l.focus; fo.n++; byDayFoc.set(l.date, fo);
   }
   const allPids = allDayProfileIds();
-  const buckets = Object.fromEntries(allPids.map(pid => [pid, { pid, m: dayProfileMeta(pid), days: 0, active: 0, mins: 0, tgDays: 0, tgHits: 0, tgSum: 0, focS: 0, focN: 0, best: { d: '', m: 0 } }]));
+  const buckets = Object.fromEntries(allPids.map(pid => [pid, { pid, m: dayProfileMeta(pid), days: 0, active: 0, mins: 0, tgDays: 0, tgHits: 0, tgSum: 0, benchSum: 0, focS: 0, focN: 0, best: { d: '', m: 0 } }]));
   for (let ds = rg.start; ds <= rg.end; ds = addDays(ds, 1)) {
     const pid = dayProfileOf(ds), b = buckets[pid] || buckets.class, dm = byDayMin.get(ds) || 0, dtg = targetForDate(ds);
-    b.days++; b.mins += dm;
+    b.days++; b.mins += dm; b.benchSum += (b.m.mins || 0);
     if (dm > 0) b.active++;
     if (dm > b.best.m) b.best = { d: ds, m: dm };
     if (dtg && dtg > 0) { b.tgDays++; b.tgSum += dtg; if (metMin(dm, dtg)) b.tgHits++; }
@@ -5075,26 +5111,27 @@ function dayTypeBreakdownCard(rg) {
 
   let insight = null;
   const cl = buckets.class, ho = buckets.holiday, hf = buckets.half;
-  const clHit = cl.tgDays >= 3 ? Math.round(cl.tgHits / cl.tgDays * 100) : null;
-  const hoHit = ho.tgDays >= 2 ? Math.round(ho.tgHits / ho.tgDays * 100) : null;
-  const hfHit = hf.tgDays >= 2 ? Math.round(hf.tgHits / hf.tgDays * 100) : null;
-  if (clHit !== null && hoHit !== null && clHit - hoHit >= 18) {
-    insight = 'Holiday efficiency gap: you hit ' + clHit + '% of targets on Full Class days vs ' + hoHit + '% on Full Holidays. Unstructured free days are your biggest upside — pre-block them in Timetable.';
-  } else if (clHit !== null && hoHit !== null && hoHit - clHit >= 18) {
-    insight = 'Strong holiday momentum (' + hoHit + '% hit) vs ' + clHit + '% on Full Class days — consider trimming class-day friction or checking if your Full Class default target is realistic.';
-  } else if (hfHit !== null && hf.days >= 2) {
-    insight = 'Half Days average ' + fmtAvg(hf.mins / hf.days) + '/day (' + hfHit + '% target hit) — separated cleanly so cancelled-class days never distort your normal class-day averages.';
+  const clEff = cl.days >= 3 && cl.benchSum > 0 ? Math.round(cl.mins / cl.benchSum * 100) : null;
+  const hoEff = ho.days >= 2 && ho.benchSum > 0 ? Math.round(ho.mins / ho.benchSum * 100) : null;
+  const hfEff = hf.days >= 2 && hf.benchSum > 0 ? Math.round(hf.mins / hf.benchSum * 100) : null;
+  if (clEff !== null && hoEff !== null && clEff - hoEff >= 18) {
+    insight = 'Holiday efficiency gap: you achieve ' + clEff + '% of benchmark on Full Class days (' + fmtAvg(cl.mins / cl.days) + '/d) vs ' + hoEff + '% on Full Holidays (' + fmtAvg(ho.mins / ho.days) + '/d). Unstructured free days are your biggest upside — pre-block them in Timetable.';
+  } else if (clEff !== null && hoEff !== null && hoEff - clEff >= 18) {
+    insight = 'Strong holiday momentum (' + hoEff + '% of ' + fmtH(ho.m.mins) + ' benchmark) vs ' + clEff + '% on Full Class days — you thrive with open blocks; consider reducing class-day friction.';
+  } else if (hfEff !== null && hf.days >= 2) {
+    insight = 'Half Days average ' + fmtAvg(hf.mins / hf.days) + '/day (' + hfEff + '% of ' + fmtH(hf.m.mins) + ' benchmark) — kept separate so cancelled-class days never distort normal class-day stats or steal Backlog overtime.';
   }
 
   return h('section', { class: 'card p-4 sm:p-5 grid gap-3.5', 'aria-label': 'Day-type performance breakdown' },
     h('div', { class: 'flex flex-wrap items-center justify-between gap-2' },
       h('div', {},
         h('h2', { class: 'font-semibold ico-row' }, h('span', { style: 'color:var(--acct)' }, ico('calendar', 17)), h('span', { text: 'Day-Type Performance Bifurcation' })),
-        h('p', { class: 'text-xs mut mt-0.5', text: 'Compares Full Class, Half Day, Full Holiday, Custom & Rest days separately so apples stay with apples. Tap any profile to filter all charts.' })),
+        h('p', { class: 'text-xs mut mt-0.5', text: 'Judges each day type against its own Analytics benchmark while keeping your main weekday target & Backlog completely separate. Tap any row to filter all charts.' })),
       R.dtype ? h('button', { type: 'button', class: 'btn s', text: 'Show all day types', onclick: () => { R.dtype = ''; renderAnalytics(); } }) : anBadge(nonZero.length + ' profiles', 'mut')),
     insight ? h('div', { class: 'sub text-xs flex items-start gap-2' }, h('span', { style: 'color:var(--warn);margin-top:1px' }, ico('sparkles', 14)), h('span', { text: insight })) : null,
     h('div', { class: 'grid gap-2' }, nonZero.map(b => {
       const avg = b.days ? b.mins / b.days : 0;
+      const benchPct = b.benchSum > 0 ? Math.round(b.mins / b.benchSum * 100) : null;
       const hitPct = b.tgDays ? Math.round(b.tgHits / b.tgDays * 100) : null;
       const avgFoc = b.focN ? (b.focS / b.focN).toFixed(1) + '★' : '—';
       const isAct = R.dtype === b.pid;
@@ -5106,10 +5143,10 @@ function dayTypeBreakdownCard(rg) {
             h('span', { class: 'mut text-xs font-normal num', text: '(' + b.days + 'd · ' + b.active + ' active)' })),
           h('div', { class: 'flex flex-wrap items-center gap-1.5 num' },
             h('span', { class: 'font-bold text-sm', text: fmtAvg(avg) + '/d' }),
-            hitPct !== null ? anBadge(hitPct + '% hit', hitPct >= 80 ? 'good' : hitPct >= 55 ? 'warn' : 'bad') : anBadge(b.pid === 'rest' ? 'Rest' : 'No target', 'mut'))),
+            benchPct !== null ? anBadge(benchPct + '% of ' + fmtH(b.m.mins), benchPct >= 85 ? 'good' : benchPct >= 60 ? 'warn' : 'bad') : anBadge(b.pid === 'rest' ? 'Rest' : 'No bench', 'mut'))),
         bar(Math.min(100, avg / maxAvg * 100), b.m.col, b.m.name + ' average'),
         h('div', { class: 'flex flex-wrap items-center justify-between gap-2 text-xs mut num' },
-          h('span', { text: 'Total: ' + fmtH(b.mins) + (b.tgSum ? ' / ' + fmtH(b.tgSum) + ' target (' + Math.round(b.mins / b.tgSum * 100) + '%)' : '') }),
+          h('span', { text: 'Total: ' + fmtH(b.mins) + (hitPct !== null ? ' · Base target hit: ' + hitPct + '%' : '') }),
           h('span', { text: 'Focus: ' + avgFoc + (b.best.m ? ' · Best: ' + fmtH(b.best.m) : '') })));
     })));
 }
@@ -6104,14 +6141,16 @@ function weeklyReportCard() {
       h('div', { class: 'flex flex-wrap gap-1.5' },
         sCount > 0 ? anBadge(sCount + '× S-Rank', 'good') : null,
         anBadge('This week: ' + cur.grade + ' (' + cur.score + '/100)', cur.score >= 80 ? 'good' : cur.score >= 65 ? 'acc' : 'warn'))),
-    h('div', { class: 'wk-grade-strip' }, weeks.map(w =>
-      h('div', { class: 'gr-tile ' + w.gCls, title: 'Week of ' + fmtDate(w.ws) + ': ' + w.score + '/100 · ' + fmtH(w.wkMins) + ' · ' + w.hitDays + '/' + w.reqDays + ' target days' + (w.focAvg ? ' · ' + w.focAvg.toFixed(1) + '★ avg' : '') },
+    h('div', { class: 'wk-grade-strip' }, weeks.map(w => {
+      const wCap = weekProfileSummary(w.ws, w.isCur ? today() : addDays(w.ws, 6));
+      return h('div', { class: 'gr-tile ' + w.gCls, title: 'Week of ' + fmtDate(w.ws) + ': ' + w.score + '/100 · ' + fmtH(w.wkMins) + ' · ' + w.hitDays + '/' + w.reqDays + ' target days' + (w.focAvg ? ' · ' + w.focAvg.toFixed(1) + '★ avg' : '') + (wCap.mixText ? ' · Mix: ' + wCap.mixText + ' (bench ' + fmtH(wCap.benchMin) + ')' : '') },
         h('span', { class: 'text-xs mut num', text: w.isCur ? 'This wk' : fmtDate(w.ws).replace(/^\w+, /, '').replace(/ \d{4}$/, '') }),
         h('span', { class: 'gr-letter', text: w.grade }),
         h('span', { class: 'text-xs font-semibold num', text: w.score + '/100' }),
-        h('span', { class: 'text-xs mut num', text: fmtH(w.wkMins) })))),
+        h('span', { class: 'text-xs mut num', text: fmtH(w.wkMins) }));
+    })),
     h('div', { class: 'sub flex flex-wrap items-center justify-between gap-2 text-xs mut num' },
-      h('span', { text: 'Current week breakdown: ' + fmtHM(cur.wkMins) + ' studied · ' + cur.hitDays + '/' + cur.reqDays + ' target days hit' + (cur.focAvg ? ' · ' + cur.focAvg.toFixed(1) + '★ avg focus' : '') + (cur.mustTot ? ' · Must-Do ' + cur.mustDone + '/' + cur.mustTot : '') }),
+      (() => { const wCap = weekProfileSummary(cur.ws, today()); return h('span', { text: 'This week: ' + fmtHM(cur.wkMins) + ' · ' + cur.hitDays + '/' + cur.reqDays + ' target days' + (wCap.mixText ? ' · ' + wCap.mixText + (wCap.benchMin ? ' (' + Math.round(cur.wkMins / wCap.benchMin * 100) + '% of ' + fmtH(wCap.benchMin) + ' bench)' : '') : '') + (cur.focAvg ? ' · ' + cur.focAvg.toFixed(1) + '★' : '') }); })(),
       h('span', { text: 'S ≥90 · A+ ≥80 · A ≥70 · B ≥55' })));
 }
 
@@ -7253,7 +7292,9 @@ function renderAnalytics() {
     for (let i = wn - 1; i >= 0; i--) {
       const k = addDays(we, -7 * i), m = S.week.get(k) || 0; wkSum += m;
       const dt = new Date(+k.slice(0, 4), +k.slice(5, 7) - 1, +k.slice(8));
-      wkItems.push({ label: 'Week of ' + fmtDate(k).replace(/^\w+, /, ''), short: dt.getDate() + ' ' + dt.toLocaleDateString(undefined, { month: 'short' }), val: m, hi: i === 0, topLabel: m >= 60 ? (m / 60).toFixed(1) + 'h' : m > 0 ? calCompactH(m) : '', tip: 'Week of ' + fmtDate(k).replace(/^\w+, /, '') + ': ' + fmtHM(m) });
+      const wCap = i === 0 ? weekProfileSummary(k, today()) : weekProfileSummary(k);
+      const bPct = wCap.benchMin > 0 ? ' · ' + Math.round(m / wCap.benchMin * 100) + '% of ' + fmtH(wCap.benchMin) + ' bench' : '';
+      wkItems.push({ label: 'Week of ' + fmtDate(k).replace(/^\w+, /, ''), short: dt.getDate() + ' ' + dt.toLocaleDateString(undefined, { month: 'short' }), val: m, hi: i === 0, topLabel: m >= 60 ? (m / 60).toFixed(1) + 'h' : m > 0 ? calCompactH(m) : '', tip: 'Week of ' + fmtDate(k).replace(/^\w+, /, '') + ': ' + fmtHM(m) + bPct + (wCap.mixText ? ' (' + wCap.mixText + ')' : '') });
     }
     const wkAvg = wkSum / wkItems.length;
     const mKeys = [...S.month.keys()].sort().slice(-12);
@@ -7625,7 +7666,7 @@ function renderSettings() {
               p.custom ? h('button', { type: 'button', class: 'btn s d ph-del', 'data-act': 'motcdel', 'data-id': p.id, title: 'Delete custom preset “' + p.name + '”', 'aria-label': 'Delete custom preset ' + p.name, text: '×' }) : null)))),
         h('div', { class: 'grid gap-2.5 pt-2 text-xs', style: 'border-top:1px solid var(--line)' },
           h('div', { class: 'flex flex-wrap items-center justify-between gap-2' },
-            h('h4', { class: 'text-sm font-medium', text: 'Custom Weekday Targets (Sun–Sat)' }),
+            h('h4', { class: 'text-sm font-medium', text: 'Main Weekday Target Schedule (Drives Streaks & Backlog)' }),
             h('div', { class: 'flex flex-wrap gap-1.5' },
               h('button', { type: 'button', class: 'btn s', text: 'Copy Mon → Mon–Sat', onclick: () => copyDays(1, [2, 3, 4, 5, 6]) }),
               h('button', { type: 'button', class: 'btn s', text: 'Copy Mon → All 7d', onclick: () => copyDays(1, [0, 2, 3, 4, 5, 6]) }))),
@@ -7670,11 +7711,11 @@ function renderSettings() {
           const custDps = customDayProfilesOf();
           return h('div', { class: 'grid gap-2.5 pt-2 text-xs', style: 'border-top:1px solid var(--line)' },
             h('div', { class: 'flex flex-wrap items-center justify-between gap-2' },
-              h('h4', { class: 'text-sm font-medium', text: 'Day Profiles & Default Capacities (' + (5 + custDps.length) + ' Active)' }),
+              h('h4', { class: 'text-sm font-medium', text: 'Day Profiles & Analytics Benchmarks (' + (5 + custDps.length) + ' Active)' }),
               h('div', { class: 'flex flex-wrap gap-1.5' },
                 h('button', { type: 'button', class: 'btn s p', 'data-act': 'cdpadd' }, ico('plus', 13), 'Custom Profile'),
                 h('button', { type: 'button', class: 'btn s', 'data-act': 'calrange', text: 'Bulk Range…' }))),
-            h('p', { class: 'mut', text: 'Used when switching Today or painting calendar dates (Full Class, Half Day, Full Holiday, Custom 5th, Rest). Changing defaults never alters past days.' }),
+            h('p', { class: 'mut', text: 'Read-only Analytics benchmarks for judging how well you used each type of day (Full Class, Half Day, Holiday, etc.). Tagging a day never overwrites your Main Weekday Targets or steals Backlog overtime unless you explicitly opt in.' }),
             h('div', { class: 'dp-cfg-grid' }, dpInps.map(x =>
               h('div', { class: 'sub flex flex-wrap items-center justify-between gap-2' },
                 h('span', { class: 'font-semibold flex items-center gap-1.5' }, h('span', { class: 'dp-dot', style: 'background:' + x.m.col }), h('span', { text: x.m.name })),
@@ -8108,7 +8149,7 @@ function streakInfo(S, useRepairs = true) {
 }
 /* ===== Interactive Monthly Streak Calendar (Sun–Sat + Repaired Shields + Show-Up Floor + Saver Vault) ===== */
 const _nowD = new Date();
-let calY = _nowD.getFullYear(), calM = _nowD.getMonth(), calSel = '', calDir = '', calPopDate = '', calPaintMode = false, calPaintBrush = 'half', calPaintSync = true, calPaintMins = null;
+let calY = _nowD.getFullYear(), calM = _nowD.getMonth(), calSel = '', calDir = '', calPopDate = '', calPaintMode = false, calPaintBrush = 'half', calPaintSync = false, calPaintMins = null;
 const calPaintDates = new Set();
 function calCompactH(m) {
   const ts = Math.round((m || 0) * 60);
@@ -8411,12 +8452,12 @@ function streakCalCard(logsOverride) {
             h('button', { type: 'button', class: 'btn s p', disabled: !calPaintDates.size, text: 'Apply (' + calPaintDates.size + ')', onclick: calApplyPaint }))),
         h('div', { class: 'flex flex-wrap gap-1.5' },
           brushes.map(([k, m]) =>
-            h('button', { type: 'button', class: 'btn s', style: calPaintBrush === k ? 'border-color:var(--acc);background:var(--accs)' : '', onclick: () => { calPaintBrush = k; calPaintMins = k === '__clear' ? null : m.mins; if (tab === 'log') renderStreakCal(); else renderAnalytics(); } },
+            h('button', { type: 'button', class: 'btn s', style: calPaintBrush === k ? 'border-color:var(--acc);background:var(--accs)' : '', onclick: () => { calPaintBrush = k; calPaintMins = k === '__clear' ? null : m.mins; calPaintSync = (k === 'rest'); if (tab === 'log') renderStreakCal(); else renderAnalytics(); } },
               h('span', { class: 'dp-dot', style: 'background:' + m.col }),
               h('span', { text: m.name }))),
           customDayProfilesOf().length < 10 ? h('button', { type: 'button', class: 'btn s', text: '+ Custom', onclick: () => customDayProfileModal(null, id => { calPaintBrush = id; calPaintMins = dayProfileMeta(id).mins; if (tab === 'log') renderStreakCal(); else renderAnalytics(); }) }) : null),
         h('div', { class: 'flex flex-wrap items-center justify-between gap-2' },
-          h('label', { class: 'flex items-center gap-2 cursor-pointer mut' }, syncBox, h('span', { text: 'Set target per day (future cuts = 0 penalty)' })),
+          h('label', { class: 'flex items-center gap-2 cursor-pointer mut' }, syncBox, h('span', { text: 'Also override targets (off = Analytics tag only, keeps main targets & Backlog intact)' })),
           calPaintSync && calPaintBrush !== '__clear' ? h('div', { class: 'flex items-center gap-1 num' }, h('span', { class: 'mut', text: 'Target:' }), ph, 'h', pm, 'm') : null));
     })() : null,
     vaultBar,
@@ -9437,12 +9478,12 @@ const actions = {
   },
   caltgt: d => dayTargetModal(d),
   calprof: d => dayProfileModal(d),
-  calpaint: () => { calPaintMode = !calPaintMode; if (!calPaintMode) { calPaintDates.clear(); calPaintMins = null; } if (tab === 'log') renderStreakCal(); else renderAnalytics(); },
+  calpaint: () => { calPaintMode = !calPaintMode; if (!calPaintMode) { calPaintDates.clear(); calPaintMins = null; calPaintSync = false; } if (tab === 'log') renderStreakCal(); else renderAnalytics(); },
   cdpadd: () => customDayProfileModal(null),
   cdpedit: id => customDayProfileModal(id),
   cdpdel: id => delCustomDayProfileModal(id),
   calrange: () => bulkDayProfileModal(calSel || today()),
-  rhmode: v => { if (v === 'hrs' || v === 'pct') { rhythmMode = v; renderAnalytics(); refocus('[data-act=rhmode][data-id="' + v + '"]'); } },
+  rhmode: v => { if (v === 'hrs' || v === 'pct' || v === 'bench') { rhythmMode = v; renderAnalytics(); refocus('[data-act=rhmode][data-id="' + v + '"]'); } },
   calunrep: d => doUnrepairDay(d),
   blforgive: d => forgiveDebtModal(d),
   blunforgive: d => { const e = unforgiveBacklogDay(d); if (e) { warn(e); return; } if (tab === 'log') { renderExam(); renderTarget(); renderStreakCal(); } else render(); toast('Restored ' + fmtDate(d).replace(/^\w+, /, '') + ' to Backlog Ledger.', null); },
