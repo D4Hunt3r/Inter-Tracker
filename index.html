@@ -488,7 +488,7 @@ select.inp{text-overflow:ellipsis}
 .rew-chip{display:inline-flex;align-items:center;gap:.35rem;padding:.34rem .62rem;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:.75rem;cursor:pointer;transition:border-color .15s,background .15s}
 .rew-chip.on{border-color:var(--acc);background:var(--accs);font-weight:600}
 .rew-chip.locked{opacity:.48;cursor:not-allowed}
-/* ---- v13.1 Desk Companion & Quartermaster's Exchange (Shop) ---- */
+/* ---- v13.2 Wick Desk Companion (3 Evolving Companions + 5-Tier Workshop) & Quartermaster's Exchange ---- */
 .shard-chip{cursor:pointer;border-color:color-mix(in srgb,#38bdf8 52%,var(--line));background:linear-gradient(125deg,color-mix(in srgb,#38bdf8 13%,var(--sub)),color-mix(in srgb,var(--acc) 10%,var(--sub)))!important;color:var(--txt);transition:border-color .15s,transform .12s}
 .shard-chip:hover{border-color:#38bdf8;transform:translateY(-1px)}
 .bud-wrap{display:flex;align-items:center;gap:.72rem;padding:.58rem .72rem;border-radius:var(--rad-sub,12px);border:1px solid color-mix(in srgb,var(--acc) 28%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 8%,var(--sub)),var(--sub));position:relative}
@@ -497,31 +497,107 @@ select.inp{text-overflow:ellipsis}
 .bud-wrap.m-studying{border-color:color-mix(in srgb,var(--acc) 55%,var(--line))}
 .bud-svg-btn{padding:0;border:0;background:none;cursor:pointer;flex-shrink:0;border-radius:12px;overflow:hidden;display:block;line-height:0;transition:transform .16s}
 .bud-svg-btn:hover{transform:scale(1.03)}
-.bud-svg{display:block;border-radius:12px;background:color-mix(in srgb,var(--card) 85%,var(--bg));border:1px solid color-mix(in srgb,var(--line) 85%,transparent)}
-.bud-bubble{position:relative;padding:.44rem .62rem;border-radius:11px;border:1px solid var(--line);background:var(--card);font-size:.76rem;line-height:1.35;color:var(--txt)}
-.bud-pop{animation:budPop .38s cubic-bezier(.22,1.25,.36,1)}
-@keyframes budPop{0%{transform:scale(1)}40%{transform:scale(1.09) translateY(-4px)}100%{transform:scale(1)}}
-/* Pure GPU transform/opacity buddy animations (auto-paused when reduced-motion or tab hidden!) */
-.bud-head{transform-origin:90px 76px;animation:budBreath 4.2s ease-in-out infinite}
-.bud-mood-studying .bud-head{animation:budStudy 2.8s ease-in-out infinite}
-.bud-mood-idle .bud-head{animation:budIdle 5.5s ease-in-out infinite}
-.bud-mood-momentum .bud-head{animation:budHappy 2.6s ease-in-out infinite}
-.bud-mood-debt .bud-head{animation:budBreath 3.4s ease-in-out infinite}
-.bud-eyes{transform-origin:90px 67px;animation:budBlink 5.8s ease-in-out infinite}
-.bud-steam{animation:budSteam 3.2s ease-in-out infinite}
-.bud-sand{animation:budSand 2.2s ease-in-out infinite}
-.bud-halo{transform-origin:90px 26px;animation:budHalo 3.6s ease-in-out infinite}
-.bud-star{animation:budTwinkle 3.8s ease-in-out infinite}
-@keyframes budBreath{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
-@keyframes budStudy{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(1.8px) rotate(-1.6deg)}}
-@keyframes budIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(2.5px)}}
-@keyframes budHappy{0%,100%{transform:translateY(0)}50%{transform:translateY(-3.2px)}}
-@keyframes budBlink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
-@keyframes budSteam{0%,100%{opacity:.22;transform:translateY(2px)}50%{opacity:.78;transform:translateY(-4px)}}
-@keyframes budSand{0%,100%{opacity:.55}50%{opacity:1}}
-@keyframes budHalo{0%,100%{transform:translateY(0);opacity:.78}50%{transform:translateY(-2.5px);opacity:1}}
-@keyframes budTwinkle{0%,100%{opacity:.3}50%{opacity:.95}}
-html[data-motion="off"] .bud-head,html[data-motion="off"] .bud-eyes,html[data-motion="off"] .bud-steam,html[data-motion="off"] .bud-sand,html[data-motion="off"] .bud-halo,html[data-motion="off"] .bud-star,body.tab-hidden .bud-head,body.tab-hidden .bud-eyes,body.tab-hidden .bud-steam,body.tab-hidden .bud-sand,body.tab-hidden .bud-halo,body.tab-hidden .bud-star{animation:none!important}
+.bud-bubble{position:relative;padding:.44rem .62rem;border-radius:11px;border:1px solid var(--line);background:var(--card);font-size:.76rem;line-height:1.35;color:var(--txt);transition:opacity .18s}
+.bud-bubble-fade{animation:budBubFade .26s ease-out}
+@keyframes budBubFade{0%{opacity:.25;transform:translateY(2px)}100%{opacity:1;transform:none}}
+/* Wick Desk Buddy GPU-safe CSS (all classes & keyframes prefixed bud-; --bi uses var(--txt) for all 22 dark/light themes!) */
+.bud-svg{--bi:var(--txt);display:block;width:100%;height:auto;border-radius:12px;background:color-mix(in srgb,var(--card) 85%,var(--bg));border:1px solid color-mix(in srgb,var(--line) 85%,transparent);cursor:pointer;-webkit-tap-highlight-color:transparent;user-select:none}
+.bud-svg *{transform-box:view-box}
+.bud-body{transform-origin:80px 134px;animation:bud-breathe 4.6s ease-in-out infinite}
+.bud-m-studying .bud-body{animation-duration:6.5s}
+.bud-m-steady .bud-char{transform-origin:80px 134px;animation:bud-sway 7s ease-in-out infinite}
+.bud-eye{animation:bud-blink 5.2s infinite}
+.bud-m-studying .bud-eye{animation-duration:8s}
+.bud-flame{transform-origin:80px 74px;animation:bud-flicker 2.6s ease-in-out infinite}
+.bud-m-studying .bud-flame{animation-duration:4.2s}
+.bud-glow{animation:bud-glowp 4.5s ease-in-out infinite}
+.bud-spin{transform-origin:80px 100px;animation:bud-rot 40s linear infinite}
+.bud-orbit{transform-origin:80px 100px;animation:bud-rot 16s linear infinite}
+.bud-armL,.bud-armR{transform-origin:53px 105px}.bud-armR{transform-origin:107px 105px}
+.bud-m-studying .bud-armR{animation:bud-write 2.4s ease-in-out infinite}
+.bud-m-paused .bud-armL{animation:bud-stl 5s ease-in-out infinite}
+.bud-m-paused .bud-armR{animation:bud-str 5s ease-in-out infinite}
+.bud-m-steady .bud-armR,.bud-m-shopMode .bud-armR{animation:bud-wave 8s ease-in-out infinite}
+.bud-flip{transform-origin:80px 123px;animation:bud-flipk 13s ease-in-out infinite}
+.bud-z{animation:bud-zz 3.6s ease-in infinite;opacity:0}
+.bud-star{animation:bud-twk 2.4s ease-in-out infinite}
+.bud-tw{animation:bud-twk 3.4s ease-in-out infinite}
+.bud-steam{animation:bud-steamk 3s ease-out infinite;opacity:0}
+.bud-sway{transform-origin:16px 114px;animation:bud-sway2 5s ease-in-out infinite}
+.bud-hand{transform-origin:138px 26px;animation:bud-rot 60s linear infinite}
+.bud-wh{transform-origin:46px 118px;animation:bud-rot 12s linear infinite}
+.bud-pop{opacity:0;font:700 13px system-ui,sans-serif;fill:var(--acct)}
+.bud-cf{opacity:0}
+.bud-poking .bud-char{animation:bud-hop .5s ease-out}
+.bud-poking .bud-eye{animation:bud-surp .5s ease-out}
+.bud-poking .bud-pop{animation:bud-popup .95s ease-out}
+.bud-cel .bud-char{animation:bud-hop .6s ease-out 2}
+.bud-cel .bud-cf{animation:bud-conf 1.5s ease-out forwards}
+.bud-cel .bud-flame{animation:bud-flicker .35s ease-in-out 4}
+@keyframes bud-breathe{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.018)}}
+@keyframes bud-sway{0%,100%{transform:rotate(-1.2deg)}50%{transform:rotate(1.2deg)}}
+@keyframes bud-blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}
+@keyframes bud-flicker{0%,100%{transform:scale(1,1)}30%{transform:scale(.94,1.07)}60%{transform:scale(1.04,.96)}}
+@keyframes bud-glowp{0%,100%{opacity:.55}50%{opacity:.95}}
+@keyframes bud-rot{to{transform:rotate(360deg)}}
+@keyframes bud-write{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(4deg)}}
+@keyframes bud-stl{0%,100%{transform:rotate(0)}50%{transform:rotate(-35deg)}}
+@keyframes bud-str{0%,100%{transform:rotate(0)}50%{transform:rotate(35deg)}}
+@keyframes bud-wave{0%,86%,100%{transform:rotate(0)}90%{transform:rotate(-40deg)}94%{transform:rotate(-12deg)}97%{transform:rotate(-38deg)}}
+@keyframes bud-flipk{0%,80%,100%{transform:scaleX(1);opacity:0}84%{opacity:1;transform:scaleX(.2)}92%{transform:scaleX(-1);opacity:1}96%{opacity:0;transform:scaleX(-1)}}
+@keyframes bud-zz{0%{transform:translate(0,6px) scale(.6);opacity:0}30%{opacity:.9}100%{transform:translate(8px,-14px) scale(1.1);opacity:0}}
+@keyframes bud-twk{0%,100%{transform:scale(.35);opacity:.2}50%{transform:scale(1);opacity:1}}
+@keyframes bud-steamk{0%{transform:translateY(4px);opacity:0}40%{opacity:.7}100%{transform:translateY(-10px);opacity:0}}
+@keyframes bud-sway2{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes bud-hop{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-9px) scale(1.04,.97)}70%{transform:translateY(0) scale(.97,1.04)}100%{transform:none}}
+@keyframes bud-surp{0%,100%{transform:scale(1)}30%{transform:scale(1.25,1.3)}}
+@keyframes bud-popup{0%{transform:translateY(6px) scale(.4);opacity:0}25%{opacity:1}100%{transform:translateY(-16px) scale(1.25);opacity:0}}
+@keyframes bud-conf{0%{transform:translate(0,0) rotate(0);opacity:1}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--r));opacity:0}}
+.bud-ma,.bud-mb,.bud-en,.bud-eh{transition:opacity .15s}
+.bud-mb,.bud-eh{opacity:0}
+.bud-m-studying .bud-ma,.bud-m-steady .bud-ma{animation:bud-smA 19s infinite}
+.bud-m-studying .bud-mb,.bud-m-steady .bud-mb{animation:bud-smB 19s infinite}
+.bud-poking .bud-ma,.bud-cel .bud-ma,.bud-poking .bud-en,.bud-cel .bud-en{opacity:0;animation:none}
+.bud-poking .bud-mb,.bud-cel .bud-mb,.bud-poking .bud-eh,.bud-cel .bud-eh{opacity:1;animation:none}
+.bud-ember{opacity:0;animation:bud-emb 5s ease-out infinite}
+.bud-wingL{transform-origin:54px 98px;animation:bud-flapL 5s ease-in-out infinite}
+.bud-wingR{transform-origin:106px 98px;animation:bud-flapR 5s ease-in-out infinite}
+.bud-dust{opacity:0;animation:bud-dst 7s ease-in-out infinite}
+.bud-bob{animation:bud-bobk 4s ease-in-out infinite}
+@keyframes bud-smA{0%,90%,100%{opacity:1}92%,97%{opacity:0}}
+@keyframes bud-smB{0%,90%,100%{opacity:0}92%,97%{opacity:1}}
+@keyframes bud-emb{0%{transform:translateY(0) scale(1);opacity:0}20%{opacity:.9}100%{transform:translateY(-24px) scale(.3);opacity:0}}
+@keyframes bud-flapL{0%,100%{transform:rotate(0)}50%{transform:rotate(-5deg)}}
+@keyframes bud-flapR{0%,100%{transform:rotate(0)}50%{transform:rotate(5deg)}}
+@keyframes bud-dst{0%{transform:translate(0,6px);opacity:0}30%{opacity:.7}100%{transform:translate(6px,-18px);opacity:0}}
+@keyframes bud-bobk{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.bud-antL{transform-origin:72px 78px;animation:bud-ant 4s ease-in-out infinite}
+.bud-antR{transform-origin:88px 78px;animation:bud-ant 4s ease-in-out .6s infinite}
+@keyframes bud-ant{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+.bud-tail{transform-origin:80px 120px;animation:bud-sway2 6s ease-in-out infinite}
+.bud-earL{transform-origin:60px 84px;animation:bud-earl 7s infinite}
+.bud-earR{transform-origin:100px 84px;animation:bud-earr 7s 1.4s infinite}
+@keyframes bud-earl{0%,88%,100%{transform:rotate(0)}92%{transform:rotate(-9deg)}96%{transform:rotate(2deg)}}
+@keyframes bud-earr{0%,88%,100%{transform:rotate(0)}92%{transform:rotate(9deg)}96%{transform:rotate(-2deg)}}
+.bud-c-moth .bud-wingL{animation:bud-mfl 3.8s ease-in-out infinite}
+.bud-c-moth .bud-wingR{animation:bud-mfr 3.8s ease-in-out infinite}
+.bud-c-moth.bud-m-studying .bud-wingL,.bud-c-moth.bud-m-studying .bud-wingR{animation-duration:7s}
+@keyframes bud-mfl{0%,100%{transform:rotate(4deg)}50%{transform:rotate(-10deg) scaleX(.94)}}
+@keyframes bud-mfr{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(10deg) scaleX(.94)}}
+/* v13.2.1 Prestige Aura, Atmospheric Backdrops & Desk Prop GPU Animations */
+.bud-rain{animation:bud-raink 1.7s linear infinite;opacity:0}
+.bud-aur{animation:bud-aurk 7.5s ease-in-out infinite}
+.bud-halo{transform-origin:80px 21px;animation:bud-halok 3.6s ease-in-out infinite}
+.bud-aegis{transform-origin:80px 100px;animation:bud-rot 26s linear infinite reverse}
+.bud-sand{animation:bud-sandk 2s ease-in-out infinite}
+.bud-glint{transform-origin:136px 134px;animation:bud-glintk 4.8s ease-in-out infinite;opacity:0}
+@keyframes bud-raink{0%{transform:translate(3px,-6px);opacity:0}25%{opacity:.78}85%{opacity:.65}100%{transform:translate(-6px,16px);opacity:0}}
+@keyframes bud-aurk{0%,100%{transform:translateX(-4px) scaleY(1);opacity:.55}50%{transform:translateX(5px) scaleY(1.08);opacity:.92}}
+@keyframes bud-halok{0%,100%{transform:translateY(0);opacity:.82}50%{transform:translateY(-2.4px);opacity:1}}
+@keyframes bud-sandk{0%,100%{opacity:.45}50%{opacity:1}}
+@keyframes bud-glintk{0%,76%,100%{opacity:0;transform:scale(.6)}86%{opacity:.95;transform:scale(1.12)}}
+html[data-motion="off"] .bud-svg *,body.tab-hidden .bud-svg *{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.bud-svg *{animation-play-state:paused!important}}
 /* Unlockable Live Timer Clock Faces */
 .tm-clock.cf-retro{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;text-shadow:0 0 18px color-mix(in srgb,var(--acc) 55%,transparent)}
 .tm-clock.cf-mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500;letter-spacing:.05em}
@@ -833,35 +909,63 @@ const SHOP_DEF = () => ({
   ],
   coupons: [],
   buddy: {
-    name: 'Ollie',
-    form: 'owl',
-    headgear: 'none',
-    props: [],
-    backdrop: 'none',
+    name: 'Wick',
+    form: 'wick',
+    equipped: [],
     quiet: false,
     showInTimer: true
   }
 });
+const LEGACY_BUD_OWNED = {
+  form_cat: 'comp_moth', hg_specs: 'ew_glasses', hg_cap: 'hd_band', hg_laurel: 'hd_laurel',
+  hg_phones: 'hd_phones', hg_halo: 'au_obsidian',
+  prop_chai: 'pr_mug', prop_plant: 'pr_plant', prop_lamp: 'pr_lamp', prop_books: 'pr_books',
+  prop_hour: 'pr_hourglass', prop_troph: 'pr_trophy',
+  bg_stars: 'bd_window', bg_rain: 'bd_rain', bg_aurora: 'bd_aurora'
+};
+const LEGACY_BUD_FORM = { owl: 'wick', cat: 'moth', scholar: 'fox' };
 function shopCfg(st) {
   st = st || (stateReady && state && state.settings) || {};
   const d = SHOP_DEF(), r = (st.shop && typeof st.shop === 'object' && !Array.isArray(st.shop)) ? st.shop : {};
   const rb = (r.buddy && typeof r.buddy === 'object' && !Array.isArray(r.buddy)) ? r.buddy : {};
-  const validForms = ['owl', 'cat', 'scholar'];
-  const validHg = ['none', 'specs', 'headphones', 'cap', 'crown_laurel', 'halo'];
-  const validProps = ['chai', 'lamp', 'plant', 'books', 'hourglass', 'trophy_mini'];
-  const validBg = ['none', 'starfield', 'rain_win', 'aurora'];
+  const validForms = ['wick', 'moth', 'fox'];
+  const validEq = ['bd_window', 'bd_shelf', 'bd_rain', 'bd_aurora', 'pr_plant', 'pr_mug', 'pr_clock', 'pr_lamp', 'pr_books', 'pr_hourglass', 'pr_trophy', 'ew_glasses', 'nk_scarf', 'hd_band', 'hd_phones', 'hd_laurel', 'au_ironclad', 'au_obsidian'];
+  const rawOwned = Array.isArray(r.owned) ? r.owned.filter(x => typeof x === 'string' && x.length <= 40) : [];
+  const ownedSet = new Set(rawOwned);
+  for (const oid of rawOwned) if (LEGACY_BUD_OWNED[oid]) ownedSet.add(LEGACY_BUD_OWNED[oid]);
+  // Migrate legacy v13.1 form & gear slots smoothly if equipped[] isn't set yet
+  let form = validForms.includes(rb.form) ? rb.form : (LEGACY_BUD_FORM[rb.form] || d.buddy.form);
+  let equipped = [];
+  if (Array.isArray(rb.equipped)) {
+    equipped = [...new Set(rb.equipped.filter(x => validEq.includes(x)))];
+  } else {
+    const legEq = [];
+    if (rb.backdrop === 'starfield') legEq.push('bd_window');
+    else if (rb.backdrop === 'rain_win') legEq.push('bd_rain');
+    else if (rb.backdrop === 'aurora') legEq.push('bd_aurora');
+    if (rb.headgear === 'specs') legEq.push('ew_glasses');
+    else if (rb.headgear === 'cap') legEq.push('hd_band');
+    else if (rb.headgear === 'headphones') legEq.push('hd_phones');
+    else if (rb.headgear === 'crown_laurel') legEq.push('hd_laurel');
+    else if (rb.headgear === 'halo') legEq.push('au_obsidian');
+    if (Array.isArray(rb.props)) {
+      const pm = { chai: 'pr_mug', plant: 'pr_plant', lamp: 'pr_lamp', books: 'pr_books', hourglass: 'pr_hourglass', trophy_mini: 'pr_trophy' };
+      for (const p of rb.props) if (pm[p]) legEq.push(pm[p]);
+    }
+    equipped = [...new Set(legEq)];
+  }
+  const rawName = (typeof rb.name === 'string' && rb.name.trim()) ? rb.name.trim().slice(0, 20) : '';
+  const bName = (!rawName || (rawName === 'Ollie' && !Array.isArray(rb.equipped))) ? d.buddy.name : rawName;
   return {
-    owned: Array.isArray(r.owned) ? [...new Set(r.owned.filter(x => typeof x === 'string' && x.length <= 40))] : [],
+    owned: [...ownedSet],
     spentShards: (Number.isInteger(r.spentShards) && r.spentShards >= 0) ? r.spentShards : 0,
     shieldMonths: Array.isArray(r.shieldMonths) ? [...new Set(r.shieldMonths.filter(x => typeof x === 'string' && /^\d{4}-\d{2}$/.test(x)))] : [],
     rewards: Array.isArray(r.rewards) ? r.rewards.filter(x => x && typeof x.id === 'string' && typeof x.name === 'string' && Number.isInteger(x.cost) && x.cost >= 10).slice(0, 20) : d.rewards.map(x => ({ ...x })),
     coupons: Array.isArray(r.coupons) ? r.coupons.filter(x => x && typeof x.id === 'string' && typeof x.name === 'string').slice(-40) : [],
     buddy: {
-      name: (typeof rb.name === 'string' && rb.name.trim()) ? rb.name.trim().slice(0, 20) : d.buddy.name,
-      form: validForms.includes(rb.form) ? rb.form : d.buddy.form,
-      headgear: validHg.includes(rb.headgear) ? rb.headgear : d.buddy.headgear,
-      props: Array.isArray(rb.props) ? [...new Set(rb.props.filter(x => validProps.includes(x)))].slice(0, 3) : [],
-      backdrop: validBg.includes(rb.backdrop) ? rb.backdrop : d.buddy.backdrop,
+      name: bName,
+      form,
+      equipped,
       quiet: typeof rb.quiet === 'boolean' ? rb.quiet : false,
       showInTimer: typeof rb.showInTimer === 'boolean' ? rb.showInTimer : true
     }
@@ -5975,6 +6079,7 @@ function pumpAchievementQueue() {
   const ev = achQueue.shift();
   const isSpot = ev.kind === 'rank' || ev.kind === 'set' || ev.secret || ev.tier === 'gold' || ev.tier === 'platinum' || ev.tier === 'obsidian';
   playUnlockChime(isSpot);
+  if (typeof triggerBuddyCelebrate === 'function') triggerBuddyCelebrate();
   if (isSpot && !modalOpen() && !rcState.open) {
     burstConfetti(ev.tier === 'obsidian' || ev.kind === 'set' ? 'supernova' : undefined);
     const crestCls = 'ach-crest ' + (ev.kind === 'set' ? 't-set' : ev.tier ? 't-' + ev.tier : 't-gold');
@@ -7013,27 +7118,33 @@ function trophyShelfCard() {
 
 /* ===== v13.1 Desk Companion (3 Forms + Modular Gear + Live-Data Dialogue), Offline Focus Audio & Quartermaster's Exchange (Shop) ===== */
 const SHOP_CATALOG = [
-  // --- Buddy Forms ---
-  { id: 'form_owl',   cat: 'buddy', slot: 'form', val: 'owl',     name: 'Midnight Owl',    desc: 'Your default night-watch study partner.', cost: 0, free: true },
-  { id: 'form_cat',   cat: 'buddy', slot: 'form', val: 'cat',     name: 'Desk Cat',        desc: 'Curled tail, sharp focus & quiet desk energy.', cost: 300, reqLv: 8, reqLabel: 'Lv 8 or 300 ◈' },
-  { id: 'form_sch',   cat: 'buddy', slot: 'form', val: 'scholar', name: 'Hooded Scholar',  desc: 'Luminous eyes beneath the archivist cowl.', cost: 450, reqLv: 13, reqSet: 'set_ironclad', reqLabel: 'Lv 13, Ironclad Set, or 450 ◈' },
-  // --- Buddy Headgear (1 equipped) ---
-  { id: 'hg_specs',   cat: 'buddy', slot: 'headgear', val: 'specs',        name: 'Round Scholar Specs',  desc: 'Classic gold-rimmed study glasses.', cost: 160, reqLv: 5, reqLabel: 'Lv 5 or 160 ◈' },
-  { id: 'hg_cap',     cat: 'buddy', slot: 'headgear', val: 'cap',          name: 'Study Grind Cap',      desc: 'Locked-in backwards cap for long blocks.', cost: 210, reqBadge: 's21', reqLabel: '21-Day Habit or 210 ◈' },
-  { id: 'hg_phones',  cat: 'buddy', slot: 'headgear', val: 'headphones',   name: 'Studio Headphones',    desc: 'Blocks out every distraction.', cost: 280, reqBadge: 'lf60', reqLabel: 'Laser Focus (45×) or 280 ◈' },
-  { id: 'hg_laurel',  cat: 'buddy', slot: 'headgear', val: 'crown_laurel', name: 'Golden Laurel Crown',  desc: 'Prestige headgear worn by masters of the syllabus.', prestige: true, reqSet: 'set_codex', reqLabel: 'Scholar’s Codex Set' },
-  { id: 'hg_halo',    cat: 'buddy', slot: 'headgear', val: 'halo',         name: 'Obsidian Halo',        desc: 'Floating luminous ring of endgame discipline.', prestige: true, reqObs: true, reqLabel: '1st Obsidian Trophy' },
-  // --- Desk Props (equip up to 3!) ---
-  { id: 'prop_chai',  cat: 'buddy', slot: 'prop', val: 'chai',        name: 'Steaming Chai Mug',     desc: 'Gentle rising steam right on the desk.', cost: 140, reqBadge: 'h25', reqLabel: 'Momentum Builder (25h) or 140 ◈' },
-  { id: 'prop_plant', cat: 'buddy', slot: 'prop', val: 'plant',       name: 'Mini Desk Succulent',   desc: 'A calm touch of green for long stretches.', cost: 180, reqBadge: 'cln21', reqLabel: 'Clean Habit (21d) or 180 ◈' },
-  { id: 'prop_lamp',  cat: 'buddy', slot: 'prop', val: 'lamp',        name: 'Brass Desk Lamp',       desc: 'Warm light cone that glows brighter after 10 PM.', cost: 220, reqBadge: 'sec_dawn', reqLabel: 'Dawn Patrol or 220 ◈' },
-  { id: 'prop_books', cat: 'buddy', slot: 'prop', val: 'books',       name: 'Stacked Reference Tomes', desc: 'Colourful stack of conquered textbooks.', cost: 280, reqBadge: 'ch25', reqLabel: 'Syllabus Architect (25 ch) or 280 ◈' },
-  { id: 'prop_hour',  cat: 'buddy', slot: 'prop', val: 'hourglass',   name: 'Sand Hourglass',        desc: 'Pulses softly while your Study Timer is ticking.', cost: 320, reqBadge: 'unbrk180', reqLabel: '3-Hour Exam Stamina or 320 ◈' },
-  { id: 'prop_troph', cat: 'buddy', slot: 'prop', val: 'trophy_mini', name: 'Golden Desk Trophy',    desc: 'Gleaming miniature chalice earned through sustained excellence.', prestige: true, reqGoldCount: 5, reqLabel: '5 Gold+ Trophies' },
-  // --- Desk Backdrops (1 equipped) ---
-  { id: 'bg_stars',   cat: 'buddy', slot: 'backdrop', val: 'starfield', name: 'Starlight Window',   desc: 'Quiet crescent moon & twinkling night sky.', cost: 280, reqLabel: '280 ◈' },
-  { id: 'bg_rain',    cat: 'buddy', slot: 'backdrop', val: 'rain_win',  name: 'Rainy Windowpane',   desc: 'Cozy angled rain streaks behind the desk.', cost: 360, reqSet: 'set_deepwork', reqLabel: 'Deep-Work Set or 360 ◈' },
-  { id: 'bg_aurora',  cat: 'buddy', slot: 'backdrop', val: 'aurora',    name: 'Aether Aurora',      desc: 'Flowing violet-cyan shimmer in the sky.', prestige: true, reqSet: 'set_shadow', reqLabel: 'Shadow Vault Set' },
+  // --- Evolving Companions (4 Visual Stages: Lv 1 / 5 / 10 / 15) ---
+  { id: 'comp_wick',  cat: 'buddy', slot: 'form', val: 'wick', name: 'Wick · Flame Spirit', desc: 'Starter companion. Evolves: Spark → Ember → Beacon → Grandmaster.', cost: 0, free: true },
+  { id: 'comp_moth',  cat: 'buddy', slot: 'form', val: 'moth', name: 'Lumi · Lunar Moth', desc: 'Translucent flapping wings & stardust. Evolves to Moonweaver.', cost: 480, reqLv: 8, reqLabel: 'Lv 8 or 480 ◈' },
+  { id: 'comp_fox',   cat: 'buddy', slot: 'form', val: 'fox',  name: 'Kitsu · Nine-Tail Fox', desc: 'Prestige spirit fox. Grows 1 → 3 → 5 → 9 Celestial Tails by Lv 15.', prestige: true, reqSet: 'set_regalia', reqLabel: 'Exam Hall Regalia Set' },
+  // --- Desk Backdrops (Equip 1) ---
+  { id: 'bd_window',    cat: 'buddy', slot: 'bd', val: 'bd_window',    name: 'Skyline Window', desc: 'Warm sun by day; crescent moon & twinkling stars at night.', cost: 200, reqLabel: '200 ◈' },
+  { id: 'bd_shelf',     cat: 'buddy', slot: 'bd', val: 'bd_shelf',     name: 'Study Bookshelf', desc: 'Wall-mounted reference shelf in your theme colours.', cost: 180, reqLabel: '180 ◈' },
+  { id: 'bd_rain',      cat: 'buddy', slot: 'bd', val: 'bd_rain',      name: 'Rainy Windowpane', desc: 'Cozy animated rain streaks gliding down a framed studio window.', cost: 340, reqSet: 'set_deepwork', reqLabel: 'Deep-Work Set or 340 ◈' },
+  { id: 'bd_aurora',    cat: 'buddy', slot: 'bd', val: 'bd_aurora',    name: 'Aether Aurora', desc: 'Prestige twilight sky with drifting violet-cyan aurora ribbons.', prestige: true, reqSet: 'set_shadow', reqLabel: 'Shadow Vault Set' },
+  // --- Desk Props (Stack any or all 7 — zero overlap!) ---
+  { id: 'pr_mug',       cat: 'buddy', slot: 'pr', val: 'pr_mug',       name: 'Warm Chai / Tea Mug', desc: 'Steams gently during timer pauses and late-night sessions.', cost: 150, reqBadge: 'h25', reqLabel: 'Momentum Builder (25h) or 150 ◈' },
+  { id: 'pr_plant',     cat: 'buddy', slot: 'pr', val: 'pr_plant',     name: 'Desk Plant', desc: 'Gently swaying desk sprout; blooms at Workshop Tier 2.', cost: 160, reqBadge: 'cln21', reqLabel: 'Clean Habit (21d) or 160 ◈' },
+  { id: 'pr_books',     cat: 'buddy', slot: 'pr', val: 'pr_books',     name: 'Book Stack', desc: 'Neat stack of study tomes; gains gilded spines at Tier 2.', cost: 220, reqLv: 5, reqLabel: 'Lv 5 or 220 ◈' },
+  { id: 'pr_clock',     cat: 'buddy', slot: 'pr', val: 'pr_clock',     name: 'Wall Clock', desc: 'Minimal studio wall clock with a live sweeping hand.', cost: 240, reqLabel: '240 ◈' },
+  { id: 'pr_lamp',      cat: 'buddy', slot: 'pr', val: 'pr_lamp',      name: 'Desk Lamp', desc: 'Casts a soft focus glow while studying or at night; glows at Tier 3.', cost: 260, reqLv: 7, reqLabel: 'Lv 7 or 260 ◈' },
+  { id: 'pr_hourglass', cat: 'buddy', slot: 'pr', val: 'pr_hourglass', name: 'Sand Hourglass', desc: 'Foreground brass hourglass whose sand pulses live while studying.', cost: 320, reqBadge: 'unbrk180', reqLabel: '3-Hour Exam Stamina or 320 ◈' },
+  { id: 'pr_trophy',    cat: 'buddy', slot: 'pr', val: 'pr_trophy',    name: 'Golden Desk Chalice', desc: 'Prestige gleaming miniature trophy on the front-right desk.', prestige: true, reqGoldCount: 5, reqLabel: '5 Gold+ Trophies' },
+  // --- Wearables: Eyewear, Neck & Headgear (1 per slot) ---
+  { id: 'ew_glasses',   cat: 'buddy', slot: 'ew', val: 'ew_glasses',   name: 'Round Scholar Glasses', desc: 'Crisp round frames auto-fitted to Wick, Lumi & Kitsu.', cost: 260, reqLabel: '260 ◈' },
+  { id: 'nk_scarf',     cat: 'buddy', slot: 'nk', val: 'nk_scarf',     name: 'Ember Scarf', desc: 'Cozy accent-dyed scarf for long study blocks.', cost: 320, reqGoldCount: 5, reqLabel: '5 Gold+ Trophies or 320 ◈' },
+  { id: 'hd_band',      cat: 'buddy', slot: 'hd', val: 'hd_band',      name: 'Focus Headband', desc: 'Locked-in crimson study headband.', cost: 200, reqLabel: '200 ◈' },
+  { id: 'hd_phones',    cat: 'buddy', slot: 'hd', val: 'hd_phones',    name: 'Studio Headphones', desc: 'Over-ear deep-work cans that block out every distraction.', cost: 280, reqBadge: 'lf60', reqLabel: 'Laser Focus (45×) or 280 ◈' },
+  { id: 'hd_laurel',    cat: 'buddy', slot: 'hd', val: 'hd_laurel',    name: 'Scholar’s Laurel', desc: 'Prestige olive wreath earned strictly by mastering the syllabus.', prestige: true, reqSet: 'set_codex', reqLabel: 'Scholar’s Codex Set' },
+  // --- Prestige Auras & Halos (Equip 1 — Stacks with ALL wearables!) ---
+  { id: 'au_ironclad',  cat: 'buddy', slot: 'au', val: 'au_ironclad',  name: 'Crimson Aegis Rune', desc: 'Rotating crimson-amber accountability sigil behind your companion.', prestige: true, reqSet: 'set_ironclad', reqLabel: 'Ironclad Relics Set' },
+  { id: 'au_obsidian',  cat: 'buddy', slot: 'au', val: 'au_obsidian',  name: 'Obsidian Sovereign Halo', desc: 'Floating twin-ring violet-cyan halo of endgame mastery.', prestige: true, reqObs: true, reqLabel: '1st Obsidian Trophy' },
+  // --- Offline Focus Audio Soundscapes (Web Audio API, 0 KB MP3!) ---
   // --- Offline Focus Audio Soundscapes (Web Audio API, 0 KB MP3!) ---
   { id: 'aud_brown',  cat: 'audio', slot: 'audio', val: 'brown', name: 'Warm Brown Noise',  desc: 'Deep velvety low-pass noise for effortless focus.', cost: 200, reqBadge: 'unbrk90', reqLabel: '90-Min Block or 200 ◈' },
   { id: 'aud_rain',   cat: 'audio', slot: 'audio', val: 'rain',  name: 'Soft Rain Static',  desc: 'Gentle modulated rainfall ambience, 100% offline.', cost: 240, reqLabel: '240 ◈' },
@@ -7090,9 +7201,7 @@ function isShopItemUnlocked(it, sc, xp, tr) {
 function isShopItemEquipped(it, sc) {
   sc = sc || shopCfg();
   if (it.slot === 'form') return sc.buddy.form === it.val;
-  if (it.slot === 'headgear') return sc.buddy.headgear === it.val;
-  if (it.slot === 'prop') return sc.buddy.props.includes(it.val);
-  if (it.slot === 'backdrop') return sc.buddy.backdrop === it.val;
+  if (['bd', 'pr', 'ew', 'nk', 'hd', 'au'].includes(it.slot)) return sc.buddy.equipped.includes(it.val);
   if (it.slot === 'audio') return focusAudio.active === it.val;
   if (it.slot === 'clock') return (ui.clockStyle || 'classic') === it.val;
   if (it.slot === 'chime') return (ui.chimePack || 'classic') === it.val;
@@ -7131,16 +7240,19 @@ function equipShopItem(id) {
   if (it.slot === 'chime') { const nxt = ui.chimePack === it.val ? 'classic' : it.val; uiSet({ chimePack: nxt }); playUnlockChime(false, nxt); return null; }
   if (it.slot === 'audio') { toggleFocusAudio(it.val); return null; }
   const err = saveShopPatch(s => {
-    if (it.slot === 'form') s.buddy.form = it.val;
-    else if (it.slot === 'headgear') s.buddy.headgear = (s.buddy.headgear === it.val ? 'none' : it.val);
-    else if (it.slot === 'backdrop') s.buddy.backdrop = (s.buddy.backdrop === it.val ? 'none' : it.val);
-    else if (it.slot === 'prop') {
-      const idx = s.buddy.props.indexOf(it.val);
-      if (idx >= 0) s.buddy.props.splice(idx, 1);
-      else {
-        if (s.buddy.props.length >= 3) s.buddy.props.shift();
-        s.buddy.props.push(it.val);
-      }
+    if (it.slot === 'form') {
+      const prevDef = { wick: 'Wick', moth: 'Lumi', fox: 'Kitsu' }[s.buddy.form];
+      s.buddy.form = it.val;
+      if (!s.buddy.name || s.buddy.name === prevDef) s.buddy.name = { wick: 'Wick', moth: 'Lumi', fox: 'Kitsu' }[it.val] || 'Wick';
+    } else if (it.slot === 'pr') {
+      const idx = s.buddy.equipped.indexOf(it.val);
+      if (idx >= 0) s.buddy.equipped.splice(idx, 1);
+      else s.buddy.equipped.push(it.val);
+    } else if (['bd', 'ew', 'nk', 'hd', 'au'].includes(it.slot)) {
+      const wasOn = s.buddy.equipped.includes(it.val);
+      const slotIds = new Set(SHOP_CATALOG.filter(x => x.slot === it.slot).map(x => x.val));
+      s.buddy.equipped = s.buddy.equipped.filter(x => !slotIds.has(x));
+      if (!wasOn) s.buddy.equipped.push(it.val);
     }
   });
   if (!err && tab === 'log') renderTimerBox();
@@ -7214,8 +7326,295 @@ function toggleFocusAudio(kind) {
   }
 }
 
-/* ---- Modular Hand-Crafted SVG Desk Companion (3 Forms + Headgear + 6 Desk Props + 3 Backdrops) ---- */
-let buddyTapIdx = 0;
+/* ---- v13.2 Wick Desk Companion (3 Evolving Forms × 4 Stages + 5-Tier Workshop Desk + Live Dialogue) ---- */
+let budSvgUid = 0, buddyTapIdx = 0;
+const BUD_STAGES = {
+  wick: ['Spark', 'Ember', 'Beacon', 'Grandmaster'],
+  moth: ['Dustwing', 'Lantern Moth', 'Silk Veil', 'Moonweaver'],
+  fox:  ['One-Tail', 'Three-Tail', 'Five-Tail', 'Nine-Tail Celestial']
+};
+const BUD_WS = ['Plain desk', 'Desk mat', 'Trimmed', 'Warm-lit', 'Gilded'];
+const BUD_TIER_AT = [400, 1200, 2800, 5000]; // Lifetime Shards spent in Exchange -> Workshop Tier 1..4 (paced for 7.5-month arc)
+const budTier = sp => BUD_TIER_AT.reduce((n, v) => n + (sp >= v ? 1 : 0), 0);
+const budStage = lv => lv >= 15 ? 4 : lv >= 10 ? 3 : lv >= 5 ? 2 : 1;
+const budStar = (x, y, r, cls, d) => `<path class="${cls}" style="transform-origin:${x}px ${y}px;animation-delay:${d}s" d="M${x} ${y-r}L${x+r*.28} ${y-r*.28}L${x+r} ${y}L${x+r*.28} ${y+r*.28}L${x} ${y+r}L${x-r*.28} ${y+r*.28}L${x-r} ${y}L${x-r*.28} ${y-r*.28}Z" fill="var(--acct)"/>`;
+const BUD_WL = [[34,52,4],[24,62,4.6],[18,74,5],[24,85,4.4]];
+const budFeather = (bx, by, tx, ty, w) => {
+  const mx = (bx + tx) / 2, my = (by + ty) / 2, dx = tx - bx, dy = ty - by, l = Math.hypot(dx, dy), nx = -dy / l * w, ny = dx / l * w;
+  return `<path d="M${bx} ${by}Q${(mx+nx).toFixed(1)} ${(my+ny).toFixed(1)} ${tx} ${ty}Q${(mx-nx).toFixed(1)} ${(my-ny).toFixed(1)} ${bx} ${by}Z" fill="var(--acc)" fill-opacity=".24" stroke="var(--acct)" stroke-opacity=".55" stroke-width="1"/><path d="M${bx} ${by}L${tx} ${ty}" stroke="var(--acct)" stroke-opacity=".3" stroke-width=".7"/>`;
+};
+const budEye = (x, k, c) => {
+  const y = 98;
+  if (k === 'happy') return `<path d="M${x-4.2} ${y+1.5}Q${x} ${y-4.5} ${x+4.2} ${y+1.5}" fill="none" stroke="var(--bi)" stroke-width="2.3" stroke-linecap="round"/>`;
+  if (k === 'half') return `<ellipse cx="${x}" cy="${y+1.2}" rx="3.6" ry="2" fill="var(--bi)"/><path d="M${x-4.6} ${y-.6}h9.2" stroke="var(--bi)" stroke-width="1.7" stroke-linecap="round"/>`;
+  if (c === 'moth') return `<g class="bud-eye" style="transform-origin:${x}px ${y}px"><ellipse cx="${x}" cy="${y}" rx="4.6" ry="5.4" fill="var(--bi)"/><ellipse cx="${x}" cy="${y+.6}" rx="3" ry="3.6" fill="var(--acct)" fill-opacity=".6"/><circle cx="${x+1.5}" cy="${y-2}" r="1.7" fill="var(--card)"/><circle cx="${x-1.3}" cy="${y+2}" r=".9" fill="var(--card)" fill-opacity=".85"/></g>`;
+  if (c === 'fox') {
+    const q = x < 80 ? 1 : -1;
+    return `<g class="bud-eye" style="transform-origin:${x}px ${y}px"><path d="M${x-5*q} ${y-1.5}Q${x} ${y-5.5} ${x+5*q} ${y+1}Q${x} ${y+4} ${x-5*q} ${y-1.5}Z" fill="var(--bi)"/><ellipse cx="${x}" cy="${y-.2}" rx="2.5" ry="3" fill="var(--acc)"/><ellipse cx="${x}" cy="${y-.2}" rx="1" ry="2.4" fill="var(--bg)"/><circle cx="${x+1.2}" cy="${y-1.6}" r=".9" fill="var(--card)"/><path d="M${x-5*q} ${y-1.5}Q${x} ${y-5.5} ${x+5*q} ${y+1}" fill="none" stroke="var(--acc)" stroke-width="1.2" stroke-linecap="round"/></g>`;
+  }
+  return `<g class="bud-eye" style="transform-origin:${x}px ${y}px"><ellipse cx="${x}" cy="${y}" rx="3.4" ry="4.4" fill="var(--bi)"/><circle cx="${x+1.1}" cy="${y-1.7}" r="1.2" fill="var(--card2)"/></g>`;
+};
+const BUD_EYES = { studying: 'open', paused: 'open', idle: 'half', debt: 'open', momentum: 'happy', night: 'half', steady: 'open', shopMode: 'open' };
+const BUD_MOUTH = {
+  steady:   '<path d="M73 107.5Q80 115 87 107.5" fill="none" stroke="var(--bi)" stroke-width="2" stroke-linecap="round"/>',
+  studying: '<path d="M75.5 108.5Q80 112 84.5 108.5" fill="none" stroke="var(--bi)" stroke-width="2" stroke-linecap="round"/>',
+  paused:   '<ellipse cx="80" cy="109.5" rx="2.6" ry="2.4" fill="var(--bi)"/>',
+  idle:     '<path d="M77 109.5h6" stroke="var(--bi)" stroke-width="2" stroke-linecap="round"/>',
+  debt:     '<path d="M75 111Q80 107.5 85 111" fill="none" stroke="var(--bi)" stroke-width="2" stroke-linecap="round"/>',
+  momentum: '<path d="M72 106Q80 119 88 106Z" fill="var(--bi)"/>',
+  night:    '<path d="M75.5 108.5Q80 111.5 84.5 108.5" fill="none" stroke="var(--bi)" stroke-width="2" stroke-linecap="round"/>',
+  shopMode: '<path d="M73 106Q80 116 87 106Z" fill="var(--bi)"/>'
+};
+const budPD = (bx, by, tx, ty, w) => {
+  const mx = (bx + tx) / 2, my = (by + ty) / 2, dx = tx - bx, dy = ty - by, l = Math.hypot(dx, dy), nx = -dy / l * w, ny = dx / l * w;
+  return `M${bx} ${by}Q${(mx+nx).toFixed(1)} ${(my+ny).toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)}Q${(mx-nx).toFixed(1)} ${(my-ny).toFixed(1)} ${bx} ${by}Z`;
+};
+function budBody(c, st, g) {
+  let o = '', d = '';
+  if (c === 'moth') {
+    const N = 16, P = (a, r) => [80 + r * Math.cos(a), 104 + r * Math.sin(a)];
+    d = 'M49 104';
+    for (let i = 0; i < N; i++) {
+      const q = P(Math.PI + Math.PI * (i + .5) / N, 36), e = P(Math.PI + Math.PI * (i + 1) / N, 31);
+      d += `Q${q[0].toFixed(1)} ${q[1].toFixed(1)} ${e[0].toFixed(1)} ${e[1].toFixed(1)}`;
+    }
+    d += 'L111 136L49 136Z';
+    o += `<path d="${d}" fill="var(--card2)" stroke="var(--bi)" stroke-opacity=".8" stroke-width="2" stroke-linejoin="round"/>`;
+    o += `<path d="M60 121Q70 113 80 119Q90 113 100 121" fill="none" stroke="var(--bi)" stroke-opacity=".4" stroke-width="1.8" stroke-linecap="round"/>`;
+  } else {
+    d = 'M80 74C60 74 49 88 47 102L38 108L49 112L46 121C54 133 106 133 114 121L111 112L122 108L113 102C111 88 100 74 80 74Z';
+    o += `<path d="${d}" fill="var(--card2)" stroke="var(--bi)" stroke-opacity=".8" stroke-width="2.2" stroke-linejoin="round"/>`;
+    o += `<path d="M58 124Q70 117 80 122Q90 117 102 124" fill="none" stroke="var(--acct)" stroke-opacity=".55" stroke-width="1.8" stroke-linecap="round"/>`;
+    if (st >= 2) o += `<path d="M52 97Q57 104 63 105M108 97Q103 104 97 105" fill="none" stroke="var(--acc)" stroke-width="1.8" stroke-linecap="round"/>`;
+    if (st >= 3) o += `<path d="M50 104Q55 110 61 110M110 104Q105 110 99 110" fill="none" stroke="var(--acc)" stroke-opacity=".7" stroke-width="1.4" stroke-linecap="round"/>`;
+  }
+  if (st >= 2) o += `<path d="${d}" fill="url(#${g}bd)"/>`;
+  return o;
+}
+function budCrest(c, st, g) {
+  let o = '';
+  if (c === 'moth') {
+    const k = [.62, .8, 1, 1.14][st - 1];
+    const W = sd => `<g transform="${sd ? 'translate(160 0) scale(-1 1) ' : ''}translate(52 100) scale(${k}) translate(-52 -100)">`
+      + `<path d="M52 98C38 66 12 52 4 70C0 90 26 104 52 104Z" fill="url(#${g}wg)" stroke="var(--acct)" stroke-opacity=".75" stroke-width="1.3"/>`
+      + `<path d="M52 104C34 102 16 112 22 128C36 132 48 120 52 112Z" fill="url(#${g}wg)" fill-opacity=".8" stroke="var(--acct)" stroke-opacity=".65" stroke-width="1.2"/>`
+      + (st >= 2 ? `<circle cx="22" cy="78" r="7" fill="var(--acc)" fill-opacity=".55"/><circle cx="22" cy="78" r="3.6" fill="var(--bg)" fill-opacity=".8"/><circle cx="21" cy="77" r="1.4" fill="var(--acct)"/>` : '')
+      + (st >= 3 ? `<path d="M52 99L12 68M52 100L8 80M52 102L18 98M52 106L24 122" stroke="var(--acct)" stroke-opacity=".5" stroke-width=".9" fill="none"/><circle cx="36" cy="76" r="1.4" fill="var(--acct)"/><circle cx="26" cy="68" r="1.4" fill="var(--acct)"/><circle cx="16" cy="66" r="1.4" fill="var(--acct)"/><circle cx="9" cy="72" r="1.4" fill="var(--acct)"/><path class="bud-glow" d="M52 98C38 66 12 52 4 70C0 90 26 104 52 104Z" fill="url(#${g}gl)"/>` : '')
+      + `</g>`;
+    o += `<g class="bud-wingL">${W(0)}</g><g class="bud-wingR">${W(1)}</g>`;
+    if (st >= 2) o += [24, 136, 40, 120].map((x, i) => `<circle class="bud-dust" cx="${x}" cy="${100 + (i % 2) * 10}" r="1.4" fill="var(--acct)" style="animation-delay:${i * 1.4}s"/>`).join('');
+    if (st >= 4) o += budStar(10, 66, 3.4, 'bud-star', 0) + budStar(150, 66, 3.4, 'bud-star', 1) + budStar(18, 112, 2.6, 'bud-star', .6) + budStar(142, 112, 2.6, 'bud-star', 1.6);
+    const ant = sd => {
+      const m = sd ? 160 : 0, f = sd ? -1 : 1, X = x => m + f * x;
+      return `<g class="bud-ant${sd ? 'R' : 'L'}"><path d="M${X(72)} 77C${X(68)} 66 ${X(62)} 59 ${X(56)} 55" fill="none" stroke="var(--bi)" stroke-width="1.8" stroke-linecap="round"/>`
+        + (st >= 3 ? `<path d="M${X(67)} 68l${-5*f} -1M${X(63)} 62l${-5*f} -1M${X(70)} 72l${-4*f} 0" stroke="var(--bi)" stroke-width="1.2" stroke-linecap="round"/>` : '')
+        + (st >= 4 ? '' : `<circle cx="${X(56)}" cy="55" r="${st >= 2 ? 2.8 : 2}" fill="var(--acct)"/>`) + `</g>`;
+    };
+    o += ant(0) + ant(1);
+    if (st >= 4) o += budStar(56, 52, 4, 'bud-star', .3) + budStar(104, 52, 4, 'bud-star', 1.1);
+  } else {
+    const n = [1, 3, 5, 9][st - 1], W = n >= 5 ? 14 : 18;
+    const ang = n === 1 ? [-58] : [...Array(n)].map((_, i) => -76 + 152 * i / (n - 1));
+    ang.forEach((a, i) => {
+      const r = a * Math.PI / 180, L = 46 + ((i * 7) % 5) * 2.5 + (n === 9 ? 2 : 0), tx = 80 + L * Math.sin(r) * 1.05, ty = 122 - L * Math.cos(r);
+      o += `<g class="bud-tail" style="animation-delay:-${(i * .8).toFixed(1)}s"><path d="${budPD(80, 122, tx, ty, W)}" fill="var(--acc)" fill-opacity=".9" stroke="var(--acct)" stroke-width="1.2"/><path d="${budPD(80, 122, 80 + (tx - 80) * .82, 122 + (ty - 122) * .82, W * .5)}" fill="var(--acct)" fill-opacity=".5"/><circle cx="${tx.toFixed(1)}" cy="${ty.toFixed(1)}" r="${st >= 3 ? 3.6 : 2.8}" fill="${st >= 3 ? 'var(--acct)' : 'var(--card)'}"${st >= 3 ? ' class="bud-glow"' : ''}/></g>`;
+    });
+    o += `<g class="bud-earL"><path d="M54 86L46 54L74 76Z" fill="var(--card2)" stroke="var(--bi)" stroke-opacity=".8" stroke-width="2" stroke-linejoin="round"/><path d="M55 80L51 63L66 75Z" fill="var(--acc)" fill-opacity=".6"/></g>`
+       + `<g class="bud-earR"><path d="M106 86L114 54L86 76Z" fill="var(--card2)" stroke="var(--bi)" stroke-opacity=".8" stroke-width="2" stroke-linejoin="round"/><path d="M105 80L109 63L94 75Z" fill="var(--acc)" fill-opacity=".6"/></g>`;
+    if (st >= 3) o += `<g class="bud-bob"><circle cx="80" cy="50" r="13" fill="url(#${g}gl)"/><circle cx="80" cy="50" r="${st >= 4 ? 5.5 : 4}" fill="var(--acct)" stroke="var(--bi)" stroke-opacity=".6" stroke-width="1"/>${st >= 4 ? '<circle cx="80" cy="50" r="9.5" fill="none" stroke="var(--acct)" stroke-opacity=".6" stroke-width="1" stroke-dasharray="2 3"/>' : ''}</g>`;
+  }
+  return o;
+}
+function renderBuddySVG(mood, cfg, opts) {
+  opts = opts || {};
+  const shop = !!opts.shopMode || mood === 'shopMode';
+  mood = shop ? 'shopMode' : (BUD_EYES[mood] ? mood : 'steady');
+  const g = 'bd' + (++budSvgUid) + '_';
+  const eq = new Set((cfg && cfg.equipped) || []);
+  const st = budStage((cfg && cfg.level) || 1);
+  const night = mood === 'night' || (!shop && (new Date().getHours() >= 22 || new Date().getHours() < 5));
+  const stl = ['var(--acc)', 'var(--acct)'], dbt = ['var(--warn)', 'var(--bad)'];
+  const comp = ['moth', 'fox'].includes(cfg && cfg.companion) ? cfg.companion : 'wick';
+  const [c1, c2] = mood === 'debt' ? dbt : ({ moth: ['var(--acct)', 'var(--acc)'], fox: ['var(--warn)', 'var(--acc)'] }[comp] || stl);
+  const fs = [.8, .95, 1.1, 1.25][st - 1] * ({ idle: .65, debt: .85, studying: .9, momentum: 1.12 }[mood] || 1);
+  const glowOp = { momentum: .95, night: .8, idle: .35, debt: .4 }[mood] || .6;
+  const wt = budTier((cfg && cfg.spent) || 0);
+  const bLabel = String((cfg && cfg.name) || ({ wick: 'Wick', moth: 'Lumi', fox: 'Kitsu' }[comp])).replace(/["<>]/g, '');
+  const wAttr = opts.width ? ` style="width:${opts.width}px"` : '';
+  let s = `<svg class="bud-svg bud-m-${mood} bud-c-${comp}" viewBox="0 0 160 150"${wAttr} role="img" aria-label="${bLabel}, your study companion" xmlns="http://www.w3.org/2000/svg">`;
+  s += `<defs><radialGradient id="${g}gl"><stop offset="0" style="stop-color:${c1}" stop-opacity=".36"/><stop offset="1" style="stop-color:${c1}" stop-opacity="0"/></radialGradient>
+  <linearGradient id="${g}fl" x1="0" y1="1" x2="0" y2="0"><stop offset="0" style="stop-color:${c1}"/><stop offset="1" style="stop-color:${c2}"/></linearGradient><radialGradient id="${g}bd" cx=".35" cy=".25" r=".8"><stop offset="0" style="stop-color:var(--acct)" stop-opacity=".3"/><stop offset="1" style="stop-color:var(--acct)" stop-opacity="0"/></radialGradient><radialGradient id="${g}wl"><stop offset="0" style="stop-color:var(--acc)" stop-opacity=".24"/><stop offset="1" style="stop-color:var(--acc)" stop-opacity="0"/></radialGradient><linearGradient id="${g}wg" x1="1" y1="0" x2="0" y2="0"><stop offset="0" style="stop-color:var(--acct)" stop-opacity=".6"/><stop offset="1" style="stop-color:var(--acc)" stop-opacity=".1"/></linearGradient><linearGradient id="${g}au" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#c084fc" stop-opacity=".42"/><stop offset=".5" stop-color="#38bdf8" stop-opacity=".34"/><stop offset="1" stop-color="#34d399" stop-opacity=".28"/></linearGradient><clipPath id="${g}rw"><rect x="9" y="9" width="48" height="38" rx="2"/></clipPath></defs>`;
+
+  // Backdrop (hidden in shop counter)
+  if (!shop && eq.has('bd_window')) {
+    s += `<rect x="8" y="8" width="50" height="40" rx="3" fill="var(--trk)" stroke="var(--bi)" stroke-opacity=".6" stroke-width="2"/>`;
+    s += night
+      ? `<path d="M32 14a12 12 0 1 0 12 16a9.5 9.5 0 0 1-12-16z" fill="var(--acct)"/>${budStar(16, 18, 3, 'bud-tw', 0)}${budStar(50, 16, 2.5, 'bud-tw', 1.2)}${budStar(48, 38, 2, 'bud-tw', .6)}`
+      : `<circle cx="42" cy="22" r="6" fill="var(--warn)" opacity=".7"/>`;
+    s += `<path d="M33 8v40M8 28h50" stroke="var(--bi)" stroke-opacity=".5" stroke-width="1.5"/>`;
+  } else if (!shop && eq.has('bd_rain')) {
+    s += `<rect x="8" y="8" width="50" height="40" rx="3" fill="var(--trk)" stroke="var(--bi)" stroke-opacity=".65" stroke-width="2"/>`;
+    s += `<g clip-path="url(#${g}rw)">` + [[18,14,0],[30,12,.55],[44,15,1.1],[24,26,.3],[38,24,.85],[50,22,1.35]].map(([x, y, d]) =>
+      `<line class="bud-rain" style="animation-delay:${d}s" x1="${x}" y1="${y}" x2="${x - 4}" y2="${y + 10}" stroke="#38bdf8" stroke-width="1.35" stroke-linecap="round"/>`
+    ).join('') + `</g>`;
+    s += `<path d="M33 8v40M8 28h50" stroke="var(--bi)" stroke-opacity=".55" stroke-width="1.5"/>`;
+  } else if (!shop && eq.has('bd_aurora')) {
+    s += `<rect x="6" y="6" width="148" height="58" rx="8" fill="var(--trk)" fill-opacity=".68" stroke="var(--line)" stroke-opacity=".6" stroke-width="1.2"/>`;
+    s += `<path class="bud-aur" d="M8 38Q42 12 80 28T152 20V46Q114 58 76 42T8 52Z" fill="url(#${g}au)"/>`;
+    s += `<path class="bud-aur" style="animation-delay:-3.2s" d="M8 46Q48 26 92 38T152 30V56H8Z" fill="url(#${g}au)" opacity=".55"/>`;
+    s += budStar(20, 18, 2.8, 'bud-tw', 0) + budStar(54, 15, 2.2, 'bud-tw', 1.1) + budStar(110, 16, 2.6, 'bud-tw', .5) + budStar(140, 24, 2.1, 'bud-tw', 1.7);
+  } else if (!shop && eq.has('bd_shelf')) {
+    s += `<rect x="8" y="44" width="52" height="3" rx="1" fill="var(--bi)" opacity=".6"/>`;
+    [[10,10,'--acc'],[18,14,'--good'],[25,8,'--card2'],[31,12,'--acct'],[39,15,'--bad'],[47,9,'--card2']].forEach(b => {
+      s += `<rect x="${b[0]}" y="${44 - b[1]}" width="6" height="${b[1]}" fill="var(${b[2]})" stroke="var(--line)" opacity=".85"/>`;
+    });
+  } else if (!shop && night) {
+    s += `<path d="M32 14a12 12 0 1 0 12 16a9.5 9.5 0 0 1-12-16z" fill="var(--acct)" opacity=".85"/>`;
+  }
+  if (!shop && eq.has('pr_clock')) {
+    s += `<circle cx="138" cy="26" r="14" fill="var(--card)" stroke="var(--bi)" stroke-opacity=".7" stroke-width="2"/><path d="M138 26l5 3" stroke="var(--bi)" stroke-width="2" stroke-linecap="round"/><path class="bud-hand" d="M138 26V16" stroke="var(--acc)" stroke-width="1.6" stroke-linecap="round"/>`;
+  }
+
+  // Glow & Evolution Rings
+  s += `<circle class="bud-glow" cx="80" cy="64" r="${26 + st * 5}" fill="url(#${g}gl)" style="opacity:${glowOp}"/>`;
+  if (st >= 3) s += `<g class="bud-spin"><circle cx="80" cy="100" r="46" fill="none" stroke="var(--acc)" stroke-width="1.2" stroke-dasharray="3 7" opacity=".42"/></g>`;
+  if (eq.has('au_ironclad')) {
+    s += `<g class="bud-aegis"><circle cx="80" cy="100" r="52" fill="none" stroke="#f43f5e" stroke-opacity=".58" stroke-width="1.5" stroke-dasharray="7 5"/><circle cx="80" cy="100" r="41" fill="none" stroke="#fbbf24" stroke-opacity=".42" stroke-width="1" stroke-dasharray="2 8"/><path d="M80 46l3 4-3 4-3-4Z M80 146l3 4-3 4-3-4Z M26 100l4-3 4 3-4 3Z M126 100l4-3 4 3-4 3Z" fill="#f43f5e" fill-opacity=".8"/></g>`;
+  }
+  if (st >= 4) s += `<g class="bud-orbit"><circle cx="126" cy="100" r="2.6" fill="var(--acct)"/><circle cx="34" cy="100" r="2" fill="var(--acc)"/></g>`;
+  if (!shop && eq.has('pr_lamp') && (night || mood === 'studying' || mood === 'debt')) s += `<path d="M138 92L128 126H156L148 94Z" fill="var(--acc)" opacity=".12"/>`;
+
+  // Character
+  s += `<g class="bud-char">`;
+  if (eq.has('au_obsidian')) {
+    s += `<g class="bud-halo"><ellipse cx="80" cy="21" rx="23" ry="5.2" fill="none" stroke="#e879f9" stroke-width="2.4"/><ellipse cx="80" cy="21" rx="17" ry="3.2" fill="none" stroke="#38bdf8" stroke-opacity=".8" stroke-width="1.2" stroke-dasharray="5 4"/>${budStar(105, 19, 3.2, 'bud-tw', .4)}${budStar(55, 22, 2.4, 'bud-tw', 1.3)}</g>`;
+  }
+  if (comp !== 'wick') s += budCrest(comp, st, g);
+  if (comp === 'wick') {
+    if (st >= 4) s += `<g class="bud-wingL">${BUD_WL.map(f => budFeather(54, 98, f[0], f[1], f[2])).join('')}</g><g class="bud-wingR">${BUD_WL.map(f => budFeather(106, 98, 160 - f[0], f[1], f[2])).join('')}</g>`;
+    s += `<g transform="translate(80 74) scale(${fs.toFixed(2)}) translate(-80 -74)"><g class="bud-flame">`;
+    s += `<path d="M80 42C71 54 70 64 80 74C90 64 89 54 80 42Z" fill="url(#${g}fl)"/>`;
+    if (st >= 4) s += `<path d="M67 52C62 60 63 67 71 73C74 66 73 59 67 52Z" fill="url(#${g}fl)" opacity=".85"/><path d="M93 52C98 60 97 67 89 73C86 66 87 59 93 52Z" fill="url(#${g}fl)" opacity=".85"/>`;
+    s += `<path d="M80 57C76 62 76 68 80 72C84 68 84 62 80 57Z" fill="var(--card)" opacity=".75"/></g></g>`;
+  }
+  if (st >= 3) for (let i = 0; i < (st >= 4 ? 6 : 3); i++) s += `<circle class="bud-ember" cx="${[74,86,80,70,90,78][i]}" cy="58" r="1.6" style="animation-delay:${(i * .9).toFixed(1)}s" fill="var(--acct)"/>`;
+  s += `<g class="bud-body">`;
+  s += `<g class="bud-armL"><ellipse cx="53" cy="114" rx="6" ry="9" fill="var(--card2)" stroke="var(--bi)" stroke-opacity=".75" stroke-width="1.8"/></g>`;
+  s += `<g class="bud-armR"><ellipse cx="107" cy="114" rx="6" ry="9" fill="var(--card2)" stroke="var(--bi)" stroke-opacity=".75" stroke-width="1.8"/>${mood === 'studying' ? '<path d="M104 122l8-8" stroke="var(--acc)" stroke-width="2.4" stroke-linecap="round"/>' : ''}</g>`;
+  if (comp === 'wick') {
+    s += `<rect x="50" y="74" width="60" height="60" rx="26" fill="var(--card2)" stroke="var(--bi)" stroke-opacity=".8" stroke-width="2.2"/>`;
+    if (st >= 2) s += `<rect x="50" y="74" width="60" height="60" rx="26" fill="url(#${g}bd)"/><path d="M57 92Q60 81 73 77" fill="none" stroke="var(--acct)" stroke-opacity=".7" stroke-width="2" stroke-linecap="round"/>`;
+  } else s += budBody(comp, st, g);
+  if (st >= 2) s += `<circle cx="61" cy="106" r="4.5" fill="var(--acc)" opacity=".35"/><circle cx="99" cy="106" r="4.5" fill="var(--acc)" opacity=".35"/>`;
+  const ek = BUD_EYES[mood];
+  s += `<g transform="${{ wick: '', moth: 'translate(80 102) scale(1.12) translate(-80 -102)', fox: 'translate(80 103) scale(.96) translate(-80 -103)' }[comp]}">`;
+  if (comp === 'fox') s += '<ellipse cx="80" cy="108.5" rx="11" ry="7" fill="var(--card)" fill-opacity=".9"/><path d="M77.5 104.5h5L80 107.5Z" fill="var(--acc)"/>';
+  s += `<g class="bud-en">${budEye(69, ek, comp)}${budEye(91, ek, comp)}</g><g class="bud-eh">${budEye(69, 'happy', comp)}${budEye(91, 'happy', comp)}</g><g class="bud-ma">${BUD_MOUTH[mood]}</g><g class="bud-mb">${BUD_MOUTH.momentum}</g>`;
+  if (mood === 'debt') s += `<path class="bud-en" d="M62 89L75 92M98 89L85 92" stroke="var(--bi)" stroke-width="2" stroke-linecap="round"/>`;
+  if (eq.has('ew_glasses')) s += `<g fill="none" stroke="var(--bi)" stroke-width="1.7" opacity=".9"><circle cx="69" cy="98" r="7.6"/><circle cx="91" cy="98" r="7.6"/><path d="M76.6 98h6.8"/></g>`;
+  s += '</g>';
+  if (eq.has('nk_scarf')) s += `<path d="M53 115Q80 124 107 115V122Q80 131 53 122Z" fill="var(--acc)" stroke="var(--bi)" stroke-opacity=".6" stroke-width="1.4"/>`;
+  if (shop) s += `<path d="M58 91Q80 80 102 91L102 95Q80 86 58 95Z" fill="var(--good)" stroke="var(--bi)" stroke-opacity=".6" stroke-width="1.3"/>`;
+  else if (eq.has('hd_band')) s += `<path d="M53 88Q80 79 107 88" fill="none" stroke="var(--bad)" stroke-width="4.5" stroke-linecap="round"/>`;
+  else if (eq.has('hd_phones')) {
+    s += `<path d="M47 96C47 64 113 64 113 96" fill="none" stroke="var(--acc)" stroke-width="3.2" stroke-linecap="round"/>`
+      + `<rect x="42" y="89" width="7.5" height="15" rx="3.6" fill="var(--card)" stroke="var(--bi)" stroke-opacity=".8" stroke-width="1.5"/>`
+      + `<rect x="44.2" y="92" width="3" height="9" rx="1.4" fill="var(--acc)"/>`
+      + `<rect x="110.5" y="89" width="7.5" height="15" rx="3.6" fill="var(--card)" stroke="var(--bi)" stroke-opacity=".8" stroke-width="1.5"/>`
+      + `<rect x="112.8" y="92" width="3" height="9" rx="1.4" fill="var(--acc)"/>`;
+  }
+  else if (eq.has('hd_laurel')) {
+    [195, 208, 221, 234].forEach(a => {
+      [a, 540 - a].forEach(b => {
+        const r = b * Math.PI / 180, x = 80 + 32 * Math.cos(r), y = 100 + 32 * Math.sin(r);
+        s += `<ellipse cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" rx="5.4" ry="2.4" transform="rotate(${b + 90} ${x.toFixed(1)} ${y.toFixed(1)})" fill="var(--good)" stroke="var(--bi)" stroke-opacity=".5" stroke-width=".8"/>`;
+      });
+    });
+  }
+  if (st >= 3) s += `<path class="bud-glow" d="M80 80.5L83.5 84L80 87.5L76.5 84Z" fill="var(--acct)" stroke="var(--bi)" stroke-opacity=".6" stroke-width=".8"/>`;
+  s += `</g></g>`;
+
+  // Desk / Quartermaster Counter
+  if (shop) {
+    s += `<rect x="0" y="118" width="160" height="32" fill="var(--card2)" stroke="var(--line)" stroke-width="2"/><rect x="0" y="130" width="160" height="2" fill="var(--acc)" opacity=".6"/>`;
+    s += `<path d="M0 0H160V16Q150 24 140 16Q130 24 120 16Q110 24 100 16Q90 24 80 16Q70 24 60 16Q50 24 40 16Q30 24 20 16Q10 24 0 16Z" fill="var(--card2)" stroke="var(--line)" stroke-width="2"/>`;
+    for (let i = 0; i < 8; i += 2) s += `<path d="M${i * 20} 0h20v16q-10 8-20 0z" fill="var(--acc)" opacity=".85"/>`;
+    s += `<path d="M122 118l8-12l8 12l-8 7z" fill="var(--acc)" stroke="var(--bi)" stroke-opacity=".7" stroke-width="1.5"/><ellipse cx="30" cy="116" rx="12" ry="3" fill="var(--acct)" stroke="var(--bi)" stroke-opacity=".5"/><ellipse cx="30" cy="112" rx="12" ry="3" fill="var(--acc)" stroke="var(--bi)" stroke-opacity=".5"/>`;
+    if (wt >= 2) s += `<ellipse cx="52" cy="116" rx="9" ry="2.4" fill="var(--acct)" stroke="var(--bi)" stroke-opacity=".5"/><ellipse cx="52" cy="113" rx="9" ry="2.4" fill="var(--acc)" stroke="var(--bi)" stroke-opacity=".5"/>`;
+    if (wt >= 3) s += `<path d="M142 118l6-9l6 9l-6 5z" fill="var(--good)" stroke="var(--bi)" stroke-opacity=".7" stroke-width="1.5"/>`;
+    if (wt >= 4) s += `<rect x="0" y="118" width="160" height="2.5" fill="var(--acct)"/>`;
+  } else {
+    s += `<rect x="0" y="126" width="160" height="24" fill="var(--card)"/><path d="M0 126H160" stroke="var(--line)" stroke-width="2"/>`;
+    if (wt >= 1) s += `<rect x="44" y="127" width="72" height="19" rx="3" fill="var(--trk)" stroke="var(--line)" stroke-width="1.5"/>`;
+    if (wt >= 2) s += `<rect x="47" y="130" width="66" height="13" rx="2" fill="none" stroke="var(--acc)" stroke-opacity=".55" stroke-width="1" stroke-dasharray="4 2"/>`;
+    if (wt >= 3) s += `<ellipse cx="80" cy="128" rx="58" ry="7" fill="url(#${g}wl)"/>`;
+    if (wt >= 4) s += `<path d="M0 126H160" stroke="var(--acct)" stroke-width="2.4"/><path d="M0 128.5H160" stroke="var(--acc)" stroke-opacity=".5" stroke-width="1"/>`;
+    if (eq.has('pr_plant')) s += `<g class="bud-sway"><path d="M16 114Q7 102 11 92Q18 102 16 114Z M16 114Q25 104 22 94Q14 102 16 114Z" fill="var(--good)" stroke="var(--bi)" stroke-opacity=".5" stroke-width="1.2"/></g><rect x="8" y="114" width="16" height="12" rx="2" fill="var(--card2)" stroke="var(--bi)" stroke-opacity=".7" stroke-width="1.6"/>`;
+    if (eq.has('pr_mug')) {
+      s += `<rect x="26" y="113" width="13" height="13" rx="3" fill="var(--card2)" stroke="var(--bi)" stroke-opacity=".75" stroke-width="1.6"/><path d="M39 117h3a3 3 0 0 1 0 6h-3" fill="none" stroke="var(--bi)" stroke-opacity=".75" stroke-width="1.5"/>`;
+      if (mood === 'paused' || night) s += `<path class="bud-steam" d="M30 110q-2-3 0-6" fill="none" stroke="var(--mut)" stroke-width="1.4" stroke-linecap="round"/><path class="bud-steam" style="animation-delay:1.3s" d="M35 110q-2-3 0-6" fill="none" stroke="var(--mut)" stroke-width="1.4" stroke-linecap="round"/>`;
+    }
+    if (eq.has('pr_books')) s += `<rect x="116" y="120" width="18" height="6" fill="var(--acc)" stroke="var(--line)"/><rect x="118" y="114" width="16" height="6" fill="var(--card2)" stroke="var(--bi)" stroke-opacity=".6"/><rect x="116" y="108" width="14" height="6" fill="var(--good)" stroke="var(--line)" opacity=".9"/>`;
+    if (eq.has('pr_lamp')) s += `<ellipse cx="145" cy="125" rx="9" ry="2.5" fill="var(--card2)" stroke="var(--bi)" stroke-opacity=".6"/><path d="M145 125V100L139 88" fill="none" stroke="var(--bi)" stroke-opacity=".8" stroke-width="2.2" stroke-linecap="round"/><path d="M132 92L140 79L152 87L146 96Z" fill="var(--acc)" stroke="var(--bi)" stroke-opacity=".7" stroke-width="1.5"/>`;
+    if (wt >= 2 && eq.has('pr_books')) s += `<path d="M118 123h14M120 117h12" stroke="var(--acct)" stroke-width="1.2"/>`;
+    if (wt >= 2 && eq.has('pr_plant')) s += `<circle cx="11" cy="92" r="2.4" fill="var(--bad)"/><circle cx="22" cy="94" r="2.4" fill="var(--warn)"/>`;
+    if (wt >= 3 && eq.has('pr_lamp')) s += `<circle class="bud-glow" cx="142" cy="91" r="3" fill="var(--acct)"/>`;
+    if (wt >= 3) s += [0, 2.3, 4.6].map((d, i) => `<circle class="bud-dust" cx="${50 + i * 30}" cy="120" r="1.3" fill="var(--acct)" style="animation-delay:${d}s"/>`).join('');
+    if (wt >= 4) s += [[18, 72, 0], [146, 62, 1.3]].map(p => `<path class="bud-bob" style="animation-delay:${p[2]}s" d="M${p[0]} ${p[1]-4}L${p[0]+3} ${p[1]}L${p[0]} ${p[1]+4}L${p[0]-3} ${p[1]}Z" fill="var(--acc)" stroke="var(--acct)" stroke-width=".8"/>`).join('');
+    if (mood === 'studying') s += `<path d="M56 128L58 118L80 121L80 129Z" fill="var(--card2)" stroke="var(--bi)" stroke-opacity=".7" stroke-width="1.3"/><path d="M104 128L102 118L80 121L80 129Z" fill="var(--card2)" stroke="var(--bi)" stroke-opacity=".7" stroke-width="1.3"/><path d="M62 122l14 2M62 125l12 1.6M98 122l-14 2M98 125l-12 1.6" stroke="var(--mut)" stroke-width="1"/><path class="bud-flip" d="M80 121L101 118.5L101 126.5L80 129Z" fill="var(--card)" stroke="var(--bi)" stroke-opacity=".6" stroke-width="1"/>`;
+    if (eq.has('pr_hourglass')) {
+      const sCls = mood === 'studying' ? ' class="bud-sand"' : '';
+      s += `<g><line x1="14" y1="128.5" x2="28" y2="128.5" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/><line x1="14" y1="145.5" x2="28" y2="145.5" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/><path d="M16 129.5L26 129.5L21 137L26 144.5L16 144.5L21 137Z" fill="var(--sub)" stroke="var(--bi)" stroke-opacity=".65" stroke-width="1.1"/><polygon${sCls} points="17.5,131 24.5,131 21,136.5" fill="#38bdf8" fill-opacity=".75"/><polygon${sCls} points="21,138 25,144 17,144" fill="#fbbf24" fill-opacity=".9"/></g>`;
+    }
+    if (eq.has('pr_trophy')) {
+      s += `<g><path d="M130 129H142V134.5A6 6 0 0 1 130 134.5Z" fill="#fbbf24" stroke="var(--bi)" stroke-opacity=".55" stroke-width="1"/><path d="M130 130.5H127.5A2.2 2.2 0 0 0 129.8 134.5M142 130.5H144.5A2.2 2.2 0 0 1 142.2 134.5" fill="none" stroke="#f59e0b" stroke-width="1.3"/><rect x="134.7" y="140" width="2.6" height="3.5" fill="#d97706"/><rect x="131.5" y="143.5" width="9" height="2.4" rx="1" fill="#fbbf24"/><path class="bud-glint" d="M136 126l1.2 2.8 2.8 1.2-2.8 1.2-1.2 2.8-1.2-2.8-2.8-1.2 2.8-1.2Z" fill="#ffffff"/></g>`;
+    }
+  }
+
+  // Mood extras + Poke & Celebrate layers
+  if (mood === 'debt') s += `<g class="bud-wh"><circle cx="46" cy="118" r="5" fill="var(--card)" stroke="var(--bi)" stroke-width="1.4"/><path d="M46 118V114" stroke="var(--bad)" stroke-width="1.3" stroke-linecap="round"/></g>`;
+  if (mood === 'idle') s += [0, 1.2, 2.4].map((d, i) => `<text class="bud-z" x="${106 + i * 3}" y="${70 - i * 3}" style="animation-delay:${d}s" font-size="${9 + i * 2}" font-family="system-ui" font-weight="700" fill="var(--mut)">z</text>`).join('');
+  if (mood === 'momentum') s += budStar(46, 64, 5, 'bud-star', 0) + budStar(116, 60, 4, 'bud-star', .8) + budStar(124, 80, 3.4, 'bud-star', 1.5) + budStar(38, 88, 3, 'bud-star', .4);
+  s += `<text class="bud-pop" x="112" y="66" text-anchor="middle">♥</text>`;
+  const cols = ['--acc', '--good', '--acct', '--bad', '--warn'];
+  for (let i = 0; i < 12; i++) {
+    const a = i / 12 * Math.PI * 2, d = 38 + (i % 3) * 10;
+    s += `<rect class="bud-cf" x="78" y="68" width="4" height="6" rx="1" fill="var(${cols[i % 5]})" style="--dx:${(Math.cos(a) * d).toFixed(0)}px;--dy:${(Math.sin(a) * d - 12).toFixed(0)}px;--r:${i * 47}deg;animation-delay:${(i % 4) * .05}s"/>`;
+  }
+  s += `</svg>`;
+  const wrap = document.createElement('div');
+  wrap.innerHTML = s;
+  return wrap.firstElementChild;
+}
+const budRestart = (svg, cls, ms) => {
+  if (!svg) return;
+  svg.classList.remove(cls);
+  void svg.getBoundingClientRect();
+  svg.classList.add(cls);
+  clearTimeout(svg['_t' + cls]);
+  svg['_t' + cls] = setTimeout(() => svg.classList.remove(cls), ms);
+};
+function budPoke(svg) {
+  if (!svg) return;
+  const p = svg.querySelector('.bud-pop');
+  if (p) p.textContent = ['♥', '♪', '✦', '!'][Math.floor(Math.random() * 4)];
+  budRestart(svg, 'bud-poking', 1000);
+}
+function budCelebrate(svg) { budRestart(svg, 'bud-cel', 1700); }
+function triggerBuddyCelebrate() {
+  document.querySelectorAll('.bud-svg').forEach(svg => budCelebrate(svg));
+}
+function buddyRenderCfg(sc, xp) {
+  sc = sc || shopCfg();
+  xp = xp || computeXP();
+  return { companion: sc.buddy.form, level: xp.cur.lv, spent: sc.spentShards, equipped: sc.buddy.equipped, name: sc.buddy.name };
+}
+function buddyStageLabel(sc, xp) {
+  sc = sc || shopCfg();
+  xp = xp || computeXP();
+  const list = BUD_STAGES[sc.buddy.form] || BUD_STAGES.wick;
+  return list[budStage(xp.cur.lv) - 1] || list[0];
+}
 function computeBuddyMood(S) {
   S = S || stats();
   const tStr = today(), td = S.date.get(tStr) || 0, tg = targetForDate(tStr);
@@ -7232,8 +7631,7 @@ function buddyDialogue(mood, S, isShop) {
   S = S || stats();
   const tStr = today(), td = S.date.get(tStr) || 0, tg = targetForDate(tStr);
   const bl = computeBacklog(S), aud = computeAuditSummary(S), st = streakInfo(S, true), sh = computeShards(S);
-  const bName = shopCfg().buddy.name, hr = new Date().getHours();
-  // Find lightly-studied primary subject over last 7 days
+  const sc = shopCfg(), bName = sc.buddy.name, hr = new Date().getHours();
   const w7 = addDays(tStr, -7), s7 = new Map(coreSubjs().map(s => [s.id, 0]));
   for (const l of state.logs) if (l.date >= w7 && s7.has(l.subjectId)) s7.set(l.subjectId, s7.get(l.subjectId) + logMins(l));
   let weakNm = ''; let minM = Infinity;
@@ -7242,297 +7640,91 @@ function buddyDialogue(mood, S, isShop) {
   if (isShop) {
     if (bl.active.length > 0) pool = [
       fmtH(bl.totalRemSec / 60) + ' debt on the ledger and you’re window-shopping. Bold.',
-      'You’ve got ◈ ' + sh.balance + ' Shards — clear a little overtime first and I’ll open the good shelf.',
-      'Welcome to the Exchange! Remember: Prestige gear is earned in the Vault, never bought.'
+      'Holding ◈ ' + sh.balance + ' Shards — clear a little overtime and let the desk shine.',
+      'Shards never cost you XP or Rank. Prestige rewards stay strictly earned in the Vault.'
     ];
     else if (tg && tg > 0 && metMin(td, tg)) pool = [
       'Target locked and 0m backlog — browse freely, you earned every Shard (◈ ' + sh.balance + ').',
-      'Clean ledger, ' + aud.integrityPct + '% Integrity. Cash in a real-life break coupon or upgrade my desk!',
-      '◈ ' + sh.balance + ' Shards ready. Gear you equip shows up right beside your Study Timer.'
+      'Clean ledger, ' + aud.integrityPct + '% Integrity. Cash in a break coupon or upgrade the workshop!',
+      'Every Shard you spend upgrades our Workshop Desk tier (' + BUD_WS[budTier(sc.spentShards)] + ').'
     ];
     else pool = [
       'Welcome to the Exchange! You hold ◈ ' + sh.balance + ' Focus Shards.',
       'Dual-path gear unlocks free via Ranks & Trophies — or grab it early with Shards.',
-      'Tip: Price your favorite YouTube or gaming breaks as Real-Life Rewards so breaks stay guilt-free.'
+      'Tip: Price your favorite YouTube or gaming breaks as Real-Life Rewards so rest stays guilt-free.'
     ];
   } else if (mood === 'studying') {
     const mins = Math.floor(tmElapsed() / 60000);
     pool = [
-      mins >= 45 ? mins + 'm deep in the zone. Don’t break the rhythm now.' : 'Clock’s rolling. Quiet grind — I’ve got the desk covered.',
-      'No tab-hopping. Let’s finish this block cleanly and bank those Shards.',
-      tg && tg > 0 && !metMin(td + mins, tg) ? fmtH(Math.max(1, tg - td - mins)) + ' left to lock today’s target. Stay steady.' : 'Pure overtime minutes flowing into the ledger.'
+      mins >= 45 ? mins + 'm deep in the zone. Pages turning — stay with it.' : 'Pages turning. Quiet grind — I’ve got the desk covered.',
+      (td > 0 ? fmtHM(td) + ' already banked today. ' : '') + 'No tab-hopping, just clean blocks.',
+      tg && tg > 0 && !metMin(td + mins, tg) ? fmtH(Math.max(1, tg - td - mins)) + ' left to lock today’s target. Steady hands.' : 'Pure overtime minutes flowing into the ledger.'
     ];
   } else if (mood === 'paused') {
     pool = [
-      'Quick breather? Stretch, drink water, then jump back before momentum cools.',
-      'Paused at ' + fmtClock(tmElapsed()) + '. Don’t let a 3-minute break turn into 30.'
+      'Stretch. Water. Then jump back before momentum cools.',
+      'Paused at ' + fmtClock(tmElapsed()) + '. A quick breather is fine — just don’t let it grow.'
     ];
   } else if (mood === 'debt') {
     pool = [
-      bl.active.length ? fmtH(bl.totalRemSec / 60) + ' backlog waiting. One focused block starts wiping it.' : 'Integrity at ' + aud.integrityPct + '% — clean target days will earn it right back.',
-      'No shortcuts today. Stack real minutes and let the ledger turn green.',
-      weakNm ? weakNm + ' has been quiet this week — solid place to chip away.' : 'Start the timer. Future you will thank you tonight.'
+      bl.active.length ? fmtH(bl.totalRemSec / 60) + ' of backlog waiting. Integrity at ' + aud.integrityPct + '%.' : 'Integrity at ' + aud.integrityPct + '% — clean target days earn it right back.',
+      'The ledger doesn’t forget. One focused block, then another.',
+      weakNm ? weakNm + ' has been quiet this week — solid place to chip away.' : 'No shortcuts today. Lock in.'
     ];
   } else if (mood === 'momentum') {
     pool = [
-      tg && metMin(td, tg) ? 'Today’s target locked (' + fmtHM(td) + '). Everything from here is pure bonus.' : st.cur + '-day streak & ' + aud.cleanDays + ' clean days. Quiet work compounds.',
-      'Holding ◈ ' + sh.balance + ' Shards — earned a guilt-free break or a new desk upgrade yet?',
+      tg && metMin(td, tg) ? 'Target hit (' + fmtHM(td) + '). ' + aud.cleanDays + ' clean days — savour it.' : st.cur + '-day streak & ' + aud.cleanDays + ' clean days. Quiet work compounds.',
+      'Proud of you. Holding ◈ ' + sh.balance + ' Shards — spend a few guilt-free.',
       'Integrity ' + aud.integrityPct + '%. Keep the rhythm calm and repeatable.'
     ];
   } else if (mood === 'night') {
     pool = [
-      hr < 5 ? 'Grinding past midnight? Respect — just protect tomorrow’s sleep too.' : 'Late-night lamp is on. Wrap one crisp revision block and call it a win.',
-      tg && tg > 0 && !metMin(td, tg) ? fmtH(tg - td) + ' left before midnight to lock the day.' : 'Quiet hours, sharp mind. Let’s finish clean.'
+      hr < 5 ? 'Midnight oil: make it count — just protect tomorrow’s sleep too.' : 'Late hour. Short blocks, steady hands.',
+      tg && tg > 0 && !metMin(td, tg) ? fmtH(tg - td) + ' left before midnight to lock the day.' : 'Quiet hours, sharp mind. Don’t burn out.'
     ];
   } else if (mood === 'idle') {
     pool = [
-      hr < 9 ? 'Up early! Lock 30 minutes before the day gets noisy.' : '0m logged so far with ' + fmtH(tg) + ' waiting. Just start 10 minutes.',
+      hr < 9 ? 'Up early! Lock 25 minutes before the day gets noisy.' : '0m logged so far. ' + fmtH(tg) + ' is waiting — five minutes counts.',
       weakNm ? weakNm + ' hasn’t gotten much love lately — open with a quick block there?' : bName + ' is ready at the desk whenever you hit Start.'
     ];
   } else {
     pool = [
-      td > 0 && tg && tg > 0 ? fmtHM(td) + ' down, ' + fmtH(Math.max(0, tg - td)) + ' to go for today.' : 'Clean slate, ' + aud.integrityPct + '% Integrity. Hit Start when ready.',
+      td > 0 && tg && tg > 0 ? fmtHM(td) + ' down, ' + fmtH(Math.max(0, tg - td)) + ' to go for today.' : 'Desk is set, ' + aud.integrityPct + '% Integrity. Your move.',
       weakNm ? 'Lightest primary subject this week: ' + weakNm + '. Good candidate for the next block.' : '◈ ' + sh.balance + ' Shards in the pouch — tap Shop anytime.'
     ];
   }
   return pool[buddyTapIdx % pool.length];
 }
-function renderBuddySVG(mood, opts = {}) {
-  const sc = shopCfg(), b = sc.buddy, isShop = !!opts.shopMode;
-  const w = opts.width || 116, h0 = Math.round(w * 0.8);
-  const NS = 'http://www.w3.org/2000/svg';
-  const mk = (tag, attrs, kids) => {
-    const el = document.createElementNS(NS, tag);
-    for (const [k, v] of Object.entries(attrs || {})) if (v !== null && v !== undefined) el.setAttribute(k, String(v));
-    if (kids) for (const k of kids) if (k) el.append(k);
-    return el;
-  };
-  const svg = mk('svg', { viewBox: '0 0 180 144', width: w, height: h0, class: 'bud-svg bud-mood-' + (isShop ? 'shop' : mood), role: 'img', 'aria-label': b.name + ' the study companion' });
-  const isNight = mood === 'night' || new Date().getHours() >= 22 || new Date().getHours() < 5;
-  const rimCol = mood === 'debt' ? 'var(--bad)' : mood === 'momentum' ? 'var(--good)' : 'var(--acc)';
-
-  // 1. Backdrop Layer
-  const bgKids = [mk('rect', { x: 0, y: 0, width: 180, height: 144, fill: 'var(--sub)' })];
-  if (b.backdrop === 'starfield') {
-    bgKids.push(
-      mk('rect', { x: 14, y: 10, width: 152, height: 84, rx: 10, fill: '#070b18', stroke: 'var(--line)', 'stroke-width': 1.2 }),
-      mk('path', { d: 'M144 22a9 9 0 1 0 9 11 7 7 0 1 1-9-11z', fill: '#fde68a', opacity: 0.9 }),
-      ...[[30, 24, 1.4], [52, 18, 1.1], [72, 28, 1.3], [116, 20, 1.5], [130, 36, 1.1], [36, 46, 1.1]].map(([cx, cy, r]) => mk('circle', { cx, cy, r, fill: '#e2e8f0', class: 'bud-star' }))
-    );
-  } else if (b.backdrop === 'rain_win') {
-    bgKids.push(
-      mk('rect', { x: 14, y: 10, width: 152, height: 84, rx: 10, fill: '#0a1624', stroke: 'var(--line)', 'stroke-width': 1.2 }),
-      mk('line', { x1: 90, y1: 10, x2: 90, y2: 94, stroke: 'var(--line)', 'stroke-width': 1.2, opacity: 0.6 }),
-      ...[[28, 20], [46, 36], [64, 18], [112, 22], [132, 34], [148, 18], [38, 56], [122, 54]].map(([x, y]) => mk('line', { x1: x, y1: y, x2: x - 5, y2: y + 11, stroke: '#38bdf8', 'stroke-width': 1.3, 'stroke-linecap': 'round', opacity: 0.55, class: 'bud-steam' }))
-    );
-  } else if (b.backdrop === 'aurora') {
-    bgKids.push(
-      mk('rect', { x: 14, y: 10, width: 152, height: 84, rx: 10, fill: '#080515', stroke: 'var(--line)', 'stroke-width': 1.2 }),
-      mk('path', { d: 'M16 46 Q55 18 96 38 T164 26 L164 56 Q120 68 84 52 T16 64 Z', fill: '#c084fc', opacity: 0.24, class: 'bud-halo' }),
-      mk('path', { d: 'M16 58 Q62 34 106 50 T164 40 L164 68 L16 68 Z', fill: '#38bdf8', opacity: 0.18 })
-    );
-  } else {
-    bgKids.push(mk('circle', { cx: 90, cy: 62, r: 54, fill: rimCol, opacity: 0.08 }));
-  }
-  svg.append(mk('g', {}, bgKids));
-
-  // Optional Brass Lamp warm cone behind character
-  if (b.props.includes('lamp')) {
-    svg.append(mk('polygon', { points: '34,64 10,118 76,118', fill: '#fbbf24', opacity: isNight ? 0.24 : 0.11 }));
-  }
-
-  // 2. Character Body + Animated Head Group (3 Forms!)
-  const headKids = [];
-  if (b.form === 'cat') {
-    // Desk Cat body + tail
-    svg.append(mk('path', { d: 'M126 110 C142 106 146 92 138 86', fill: 'none', stroke: 'var(--card2)', 'stroke-width': 6, 'stroke-linecap': 'round' }));
-    svg.append(mk('ellipse', { cx: 90, cy: 104, rx: 32, ry: 22, fill: 'var(--card2)', stroke: 'var(--line)', 'stroke-width': 1.8 }));
-    // Cat Head + Ears + Whiskers
-    headKids.push(
-      mk('polygon', { points: '64,62 60,36 80,50', fill: 'var(--card2)', stroke: 'var(--line)', 'stroke-width': 1.6, 'stroke-linejoin': 'round' }),
-      mk('polygon', { points: '116,62 120,36 100,50', fill: 'var(--card2)', stroke: 'var(--line)', 'stroke-width': 1.6, 'stroke-linejoin': 'round' }),
-      mk('polygon', { points: '65,57 63,43 75,51', fill: rimCol, opacity: 0.45 }),
-      mk('polygon', { points: '115,57 117,43 105,51', fill: rimCol, opacity: 0.45 }),
-      mk('ellipse', { cx: 90, cy: 68, rx: 28, ry: 23, fill: 'var(--card2)', stroke: 'var(--line)', 'stroke-width': 1.8 }),
-      mk('polygon', { points: '87,73 93,73 90,77', fill: '#fb7185' }),
-      mk('line', { x1: 54, y1: 70, x2: 67, y2: 72, stroke: 'var(--mut)', 'stroke-width': 1.2, opacity: 0.7 }),
-      mk('line', { x1: 54, y1: 76, x2: 67, y2: 75, stroke: 'var(--mut)', 'stroke-width': 1.2, opacity: 0.7 }),
-      mk('line', { x1: 126, y1: 70, x2: 113, y2: 72, stroke: 'var(--mut)', 'stroke-width': 1.2, opacity: 0.7 }),
-      mk('line', { x1: 126, y1: 76, x2: 113, y2: 75, stroke: 'var(--mut)', 'stroke-width': 1.2, opacity: 0.7 })
-    );
-  } else if (b.form === 'scholar') {
-    // Hooded Scholar cloak shoulders
-    svg.append(mk('path', { d: 'M52 118 C54 88 70 84 90 84 C110 84 126 88 128 118 Z', fill: 'var(--card2)', stroke: rimCol, 'stroke-width': 1.6 }));
-    svg.append(mk('path', { d: 'M82 88 L90 106 L98 88', fill: 'none', stroke: rimCol, 'stroke-width': 1.6, opacity: 0.75 }));
-    // Hood + shadowed face
-    headKids.push(
-      mk('path', { d: 'M60 76 C60 44 74 36 90 36 C106 36 120 44 120 76 C114 88 66 88 60 76 Z', fill: 'var(--card2)', stroke: rimCol, 'stroke-width': 1.8 }),
-      mk('ellipse', { cx: 90, cy: 67, rx: 20, ry: 17, fill: '#070a14', stroke: 'var(--line)', 'stroke-width': 1.2 })
-    );
-  } else {
-    // Midnight Owl body + belly plumage
-    svg.append(mk('ellipse', { cx: 90, cy: 102, rx: 33, ry: 25, fill: 'var(--card2)', stroke: 'var(--line)', 'stroke-width': 1.8 }));
-    svg.append(mk('ellipse', { cx: 90, cy: 106, rx: 19, ry: 15, fill: rimCol, opacity: 0.16 }));
-    // Owl Head + Ear Tufts + Beak
-    headKids.push(
-      mk('polygon', { points: '66,54 62,38 78,47', fill: 'var(--card2)', stroke: 'var(--line)', 'stroke-width': 1.6, 'stroke-linejoin': 'round' }),
-      mk('polygon', { points: '114,54 118,38 102,47', fill: 'var(--card2)', stroke: 'var(--line)', 'stroke-width': 1.6, 'stroke-linejoin': 'round' }),
-      mk('ellipse', { cx: 90, cy: 66, rx: 28, ry: 24, fill: 'var(--card2)', stroke: 'var(--line)', 'stroke-width': 1.8 }),
-      mk('circle', { cx: 79, cy: 66, r: 9.5, fill: 'var(--sub)', stroke: 'var(--line)', 'stroke-width': 1.2 }),
-      mk('circle', { cx: 101, cy: 66, r: 9.5, fill: 'var(--sub)', stroke: 'var(--line)', 'stroke-width': 1.2 }),
-      mk('polygon', { points: '86,71 94,71 90,78', fill: '#fbbf24' })
-    );
-  }
-
-  // Expressive Eyes by Mood!
-  const eyeCol = b.form === 'scholar' ? (mood === 'debt' ? '#fb7185' : '#38bdf8') : 'var(--txt)';
-  const eyeKids = [];
-  if (mood === 'momentum') {
-    eyeKids.push(
-      mk('path', { d: 'M74 67 Q79 61 84 67', fill: 'none', stroke: eyeCol, 'stroke-width': 2.4, 'stroke-linecap': 'round' }),
-      mk('path', { d: 'M96 67 Q101 61 106 67', fill: 'none', stroke: eyeCol, 'stroke-width': 2.4, 'stroke-linecap': 'round' })
-    );
-  } else if (mood === 'idle') {
-    eyeKids.push(
-      mk('line', { x1: 74, y1: 67, x2: 84, y2: 67, stroke: eyeCol, 'stroke-width': 2.2, 'stroke-linecap': 'round' }),
-      mk('line', { x1: 96, y1: 67, x2: 106, y2: 67, stroke: eyeCol, 'stroke-width': 2.2, 'stroke-linecap': 'round' })
-    );
-  } else {
-    const px = mood === 'debt' ? 1.8 : 0;
-    eyeKids.push(
-      mk('circle', { cx: 79 + px, cy: 66, r: 3.4, fill: eyeCol }),
-      mk('circle', { cx: 101 + px, cy: 66, r: 3.4, fill: eyeCol }),
-      mk('circle', { cx: 77.8 + px, cy: 64.8, r: 1.1, fill: '#ffffff', opacity: 0.85 }),
-      mk('circle', { cx: 99.8 + px, cy: 64.8, r: 1.1, fill: '#ffffff', opacity: 0.85 })
-    );
-    if (mood === 'debt') {
-      eyeKids.push(
-        mk('line', { x1: 73, y1: 59, x2: 85, y2: 62, stroke: 'var(--bad)', 'stroke-width': 2, 'stroke-linecap': 'round' }),
-        mk('line', { x1: 107, y1: 59, x2: 95, y2: 62, stroke: 'var(--bad)', 'stroke-width': 2, 'stroke-linecap': 'round' })
-      );
-    }
-  }
-  headKids.push(mk('g', { class: 'bud-eyes' }, eyeKids));
-
-  // 3. Headgear Layer (moves smoothly with head!)
-  if (b.headgear === 'specs') {
-    headKids.push(
-      mk('circle', { cx: 79, cy: 66, r: 7.8, fill: 'none', stroke: '#fbbf24', 'stroke-width': 1.8 }),
-      mk('circle', { cx: 101, cy: 66, r: 7.8, fill: 'none', stroke: '#fbbf24', 'stroke-width': 1.8 }),
-      mk('line', { x1: 86.8, y1: 66, x2: 93.2, y2: 66, stroke: '#fbbf24', 'stroke-width': 1.7 })
-    );
-  } else if (b.headgear === 'headphones') {
-    headKids.push(
-      mk('path', { d: 'M61 65 A29 29 0 0 1 119 65', fill: 'none', stroke: 'var(--acc)', 'stroke-width': 3.4, 'stroke-linecap': 'round' }),
-      mk('rect', { x: 56, y: 58, width: 8, height: 16, rx: 3.5, fill: 'var(--card)', stroke: 'var(--acc)', 'stroke-width': 1.8 }),
-      mk('rect', { x: 116, y: 58, width: 8, height: 16, rx: 3.5, fill: 'var(--card)', stroke: 'var(--acc)', 'stroke-width': 1.8 })
-    );
-  } else if (b.headgear === 'cap') {
-    headKids.push(
-      mk('path', { d: 'M64 49 C68 35 112 35 116 49 Z', fill: 'var(--acc)', stroke: 'var(--line)', 'stroke-width': 1.4 }),
-      mk('path', { d: 'M102 47 L128 50 L125 53 L98 50 Z', fill: 'var(--acct)' })
-    );
-  } else if (b.headgear === 'crown_laurel') {
-    headKids.push(
-      mk('path', { d: 'M66 47 Q90 36 114 47', fill: 'none', stroke: '#fbbf24', 'stroke-width': 2.4, 'stroke-linecap': 'round' }),
-      ...[72, 81, 90, 99, 108].map(x => mk('ellipse', { cx: x, cy: x === 90 ? 40 : 43, rx: 3.4, ry: 2, fill: '#fbbf24' }))
-    );
-  } else if (b.headgear === 'halo') {
-    headKids.push(mk('ellipse', { cx: 90, cy: 26, rx: 20, ry: 5, fill: 'none', stroke: '#e879f9', 'stroke-width': 2.6, class: 'bud-halo' }));
-  }
-  if (isShop) {
-    // Subtle Quartermaster green/accent shop visor brim
-    headKids.push(mk('path', { d: 'M66 51 Q90 45 114 51 L110 55 Q90 50 70 55 Z', fill: 'var(--good)', opacity: 0.78 }));
-  }
-  svg.append(mk('g', { class: 'bud-head' }, headKids));
-
-  // 4. Desk / Shop Counter Surface
-  svg.append(
-    mk('rect', { x: 0, y: 114, width: 180, height: 30, fill: 'var(--card)' }),
-    mk('line', { x1: 0, y1: 114, x2: 180, y2: 114, stroke: isShop ? 'var(--good)' : rimCol, 'stroke-width': 2, opacity: 0.65 })
-  );
-  if (isShop) {
-    svg.append(mk('rect', { x: 74, y: 120, width: 32, height: 16, rx: 5, fill: 'var(--sub)', stroke: '#38bdf8', 'stroke-width': 1.2 }));
-    const shT = mk('text', { x: 90, y: 131, 'text-anchor': 'middle', fill: '#38bdf8', 'font-size': 10, 'font-weight': 800 });
-    shT.textContent = '◈'; svg.append(shT);
-  } else {
-    // Open Study Notebook in front of buddy
-    svg.append(
-      mk('path', { d: 'M66 116 L90 119 L114 116 L118 128 L90 131 L62 128 Z', fill: 'var(--sub)', stroke: 'var(--line)', 'stroke-width': 1.3 }),
-      mk('line', { x1: 90, y1: 119, x2: 90, y2: 131, stroke: 'var(--line)', 'stroke-width': 1.1 })
-    );
-  }
-
-  // 5. Equipped Desk Props (up to 3 — clean non-overlapping positions!)
-  if (b.props.includes('lamp')) {
-    svg.append(mk('g', {}, [
-      mk('rect', { x: 16, y: 111, width: 18, height: 4, rx: 2, fill: '#d97706' }),
-      mk('path', { d: 'M25 111 L20 82 L34 65', fill: 'none', stroke: '#f59e0b', 'stroke-width': 2.6, 'stroke-linecap': 'round' }),
-      mk('path', { d: 'M28 60 L42 66 L36 74 L24 68 Z', fill: '#fbbf24' })
-    ]));
-  }
-  if (b.props.includes('books')) {
-    svg.append(mk('g', {}, [
-      mk('rect', { x: 12, y: 103, width: 34, height: 7, rx: 1.5, fill: '#38bdf8', opacity: 0.85 }),
-      mk('rect', { x: 16, y: 96, width: 28, height: 7, rx: 1.5, fill: '#a78bfa', opacity: 0.9 }),
-      mk('rect', { x: 14, y: 110, width: 32, height: 5, rx: 1.5, fill: '#34d399', opacity: 0.85 })
-    ]));
-  }
-  if (b.props.includes('plant')) {
-    svg.append(mk('g', {}, [
-      mk('polygon', { points: '42,115 56,115 54,104 44,104', fill: '#c2410c' }),
-      mk('ellipse', { cx: 49, cy: 100, rx: 5, ry: 7, fill: '#34d399' }),
-      mk('ellipse', { cx: 44, cy: 102, rx: 4, ry: 5, fill: '#10b981' }),
-      mk('ellipse', { cx: 54, cy: 102, rx: 4, ry: 5, fill: '#10b981' })
-    ]));
-  }
-  if (b.props.includes('chai')) {
-    svg.append(mk('g', {}, [
-      mk('rect', { x: 132, y: 100, width: 16, height: 15, rx: 3, fill: '#f59e0b', stroke: 'var(--line)', 'stroke-width': 1.2 }),
-      mk('path', { d: 'M148 103 C154 103 154 112 148 112', fill: 'none', stroke: '#f59e0b', 'stroke-width': 2 }),
-      mk('path', { d: 'M137 97 Q135 92 138 88', fill: 'none', stroke: 'var(--txt)', 'stroke-width': 1.3, 'stroke-linecap': 'round', class: 'bud-steam' }),
-      mk('path', { d: 'M143 96 Q145 91 142 87', fill: 'none', stroke: 'var(--txt)', 'stroke-width': 1.3, 'stroke-linecap': 'round', class: 'bud-steam' })
-    ]));
-  }
-  if (b.props.includes('hourglass')) {
-    const sandCls = mood === 'studying' ? 'bud-sand' : '';
-    svg.append(mk('g', {}, [
-      mk('line', { x1: 154, y1: 91, x2: 170, y2: 91, stroke: '#fbbf24', 'stroke-width': 2.2, 'stroke-linecap': 'round' }),
-      mk('line', { x1: 154, y1: 114, x2: 170, y2: 114, stroke: '#fbbf24', 'stroke-width': 2.2, 'stroke-linecap': 'round' }),
-      mk('polygon', { points: '156,92 168,92 162,102', fill: '#38bdf8', opacity: 0.65, class: sandCls }),
-      mk('polygon', { points: '162,103 168,113 156,113', fill: '#fbbf24', opacity: 0.85, class: sandCls })
-    ]));
-  }
-  if (b.props.includes('trophy_mini')) {
-    svg.append(mk('g', {}, [
-      mk('path', { d: 'M122 93 H134 V100 A6 6 0 0 1 122 100 Z', fill: '#fbbf24' }),
-      mk('rect', { x: 126.5, y: 105, width: 3, height: 6, fill: '#d97706' }),
-      mk('rect', { x: 123, y: 111, width: 10, height: 3.5, rx: 1, fill: '#fbbf24' })
-    ]));
-  }
-  return svg;
-}
-
 function buddyTimerCornerEl() {
   const sc = shopCfg();
   if (!sc.buddy.showInTimer) return null;
-  const S = stats(), mood = computeBuddyMood(S), line = buddyDialogue(mood, S, false), sh = computeShards(S);
-  const svgBtn = h('button', { type: 'button', class: 'bud-svg-btn', title: 'Tap ' + sc.buddy.name + ' for a reaction!', 'aria-label': 'Interact with ' + sc.buddy.name, onclick: () => {
+  const S = stats(), xp = computeXP(), mood = computeBuddyMood(S), line = buddyDialogue(mood, S, false), sh = computeShards(S);
+  const cfg = buddyRenderCfg(sc, xp), stLbl = buddyStageLabel(sc, xp), wsLbl = BUD_WS[budTier(sc.spentShards)];
+  const svgEl = renderBuddySVG(mood, cfg, { width: 112 });
+  const bubEl = !sc.buddy.quiet ? h('div', { class: 'bud-bubble', text: '“' + line + '”' }) : null;
+  const svgBtn = h('button', { type: 'button', class: 'bud-svg-btn', title: 'Tap ' + sc.buddy.name + ' (' + stLbl + ' · ' + wsLbl + ')', 'aria-label': 'Interact with ' + sc.buddy.name, onclick: () => {
     buddyTapIdx++;
-    if (tab === 'log') { renderTimerBox(); const el = document.querySelector('.bud-svg-btn'); if (el) { el.classList.remove('bud-pop'); void el.offsetWidth; el.classList.add('bud-pop'); } }
-  } }, renderBuddySVG(mood, { width: 108 }));
+    budPoke(svgEl);
+    if (bubEl) {
+      bubEl.textContent = '“' + buddyDialogue(computeBuddyMood(), null, false) + '”';
+      bubEl.classList.remove('bud-bubble-fade');
+      void bubEl.offsetWidth;
+      bubEl.classList.add('bud-bubble-fade');
+    }
+  } }, svgEl);
   const moodTag = mood === 'studying' ? 'DEEP WORK' : mood === 'paused' ? 'BREATHER' : mood === 'debt' ? 'LEDGER WATCH' : mood === 'momentum' ? 'IN MOMENTUM' : mood === 'night' ? 'NIGHT SHIFT' : 'AT THE DESK';
   return h('div', { class: 'bud-wrap m-' + mood },
     svgBtn,
     h('div', { class: 'grid gap-1.5 flex-1 min-w-0' },
       h('div', { class: 'flex flex-wrap items-center justify-between gap-1.5 text-xs' },
-        h('span', { class: 'font-semibold flex items-center gap-1.5' },
+        h('span', { class: 'font-semibold flex flex-wrap items-center gap-1.5' },
           h('span', { text: sc.buddy.name }),
+          h('span', { class: 'mut font-normal', text: '· ' + stLbl }),
           anBadge(moodTag, mood === 'debt' ? 'bad' : mood === 'momentum' ? 'good' : 'acc')),
         h('div', { class: 'flex items-center gap-1' },
-          h('button', { type: 'button', class: 'btn s', style: 'min-height:24px;padding:.08rem .42rem;font-size:.69rem', 'data-act': 'shopopen', 'data-id': 'buddy', title: 'Customize buddy, equip gear & open Shop' }, '◈ ' + sh.balance + ' · Shop'),
-          h('button', { type: 'button', class: 'btn s', style: 'min-height:24px;padding:.08rem .38rem;font-size:.69rem', 'data-act': 'budquiet', title: sc.buddy.quiet ? 'Show buddy speech bubble' : 'Quiet Mode (hide speech bubble)', text: sc.buddy.quiet ? '💬' : '🤫' }))),
-      !sc.buddy.quiet ? h('div', { class: 'bud-bubble', text: '“' + line + '”' }) : null));
+          h('button', { type: 'button', class: 'btn s', style: 'min-height:24px;padding:.08rem .42rem;font-size:.69rem', 'data-act': 'shopopen', 'data-id': 'buddy', title: 'Customize companion, equip gear & open Shop' }, '◈ ' + sh.balance + ' · Shop'),
+          h('button', { type: 'button', class: 'btn s', style: 'min-height:24px;padding:.08rem .38rem;font-size:.69rem', 'data-act': 'budquiet', title: sc.buddy.quiet ? 'Show speech bubble' : 'Quiet Mode (hide speech bubble)', text: sc.buddy.quiet ? '💬' : '🤫' }))),
+      bubEl));
 }
 
 function focusAudioBarEl() {
@@ -7583,7 +7775,7 @@ function addRealRewardModal() {
 }
 function renameBuddyModal() {
   const cur = shopCfg().buddy.name;
-  const inp = h('input', { class: 'inp', maxlength: 20, value: cur, placeholder: 'e.g. Ollie, Pixel, Archivist', 'aria-label': 'Buddy name' });
+  const inp = h('input', { class: 'inp', maxlength: 20, value: cur, placeholder: 'e.g. Wick, Lumi, Kitsu', 'aria-label': 'Buddy name' });
   modal('Rename study companion', h('div', { class: 'grid gap-2 text-xs' },
     h('label', { class: 'grid gap-1' }, h('span', { class: 'mut', text: 'Companion name (max 20 chars)' }), inp)),
   [{ t: 'Cancel' }, { t: 'Save name', c: 'p', f: () => {
@@ -7632,7 +7824,7 @@ function renderShopOverlay() {
     const cls = 'sh-item' + (eq ? ' eq' : unlocked ? ' owned' : it.prestige ? ' prestige' : '');
     let actBtn;
     if (unlocked) {
-      const lbl = it.slot === 'audio' ? (eq ? '■ Playing' : '▶ Play') : it.slot === 'chime' ? (eq ? 'Active ✓' : 'Equip & Test') : it.slot === 'prop' ? (eq ? 'On Desk ✓' : 'Place on Desk') : (eq ? 'Equipped ✓' : 'Equip');
+      const lbl = it.slot === 'audio' ? (eq ? '■ Playing' : '▶ Play') : it.slot === 'chime' ? (eq ? 'Active ✓' : 'Equip & Test') : it.slot === 'pr' ? (eq ? 'On Desk ✓' : 'Place on Desk') : (eq ? 'Equipped ✓' : 'Equip');
       actBtn = h('button', { type: 'button', class: 'btn s' + (eq ? '' : ' p'), onclick: () => { const e = equipShopItem(it.id); if (e) warn(e); else { renderShopOverlay(); renderExam(); } }, text: lbl });
     } else if (it.prestige) {
       actBtn = anBadge('🔒 ' + it.reqLabel, 'warn');
@@ -7649,21 +7841,32 @@ function renderShopOverlay() {
           h('div', { class: 'mut mt-0.5', text: it.desc })),
         it.prestige ? anBadge('PRESTIGE', 'warn') : unlocked ? anBadge('OWNED', 'good') : null),
       h('div', { class: 'flex flex-wrap items-center justify-between gap-2 text-xs mt-1' },
-        h('span', { class: 'mut num', text: unlocked ? (it.slot === 'prop' ? 'Desk prop (up to 3)' : 'Unlocked') : (it.reqLabel || ('◈ ' + it.cost)) }),
+        h('span', { class: 'mut num', text: unlocked ? (it.slot === 'pr' ? 'Desk prop (stackable)' : 'Unlocked') : (it.reqLabel || ('◈ ' + it.cost)) }),
         actBtn));
   };
 
   const sections = [];
-  // 1. Buddy Forms & Gear
+  // 1. Buddy Companions, Evolution & Desk Workshop
   if (showSec('buddy')) {
+    const wt = budTier(sc.spentShards), nextAt = BUD_TIER_AT[wt] || null, prevAt = wt > 0 ? BUD_TIER_AT[wt - 1] : 0;
+    const wtPct = nextAt ? Math.min(100, Math.round((sc.spentShards - prevAt) / (nextAt - prevAt) * 100)) : 100;
+    const curStN = budStage(xp.cur.lv), stLbl = buddyStageLabel(sc, xp);
+    const prIds = new Set(SHOP_CATALOG.filter(x => x.slot === 'pr').map(x => x.val));
+    const prOn = sc.buddy.equipped.filter(x => prIds.has(x)).length;
     const groups = [
-      ['Companion Forms (Switch Anytime)', SHOP_CATALOG.filter(x => x.slot === 'form')],
-      ['Headgear (Equip 1)', SHOP_CATALOG.filter(x => x.slot === 'headgear')],
-      ['Desk Props (Equip up to 3 · ' + sc.buddy.props.length + '/3 on desk)', SHOP_CATALOG.filter(x => x.slot === 'prop')],
-      ['Desk Window Backdrops (Equip 1)', SHOP_CATALOG.filter(x => x.slot === 'backdrop')]
+      ['Companions (Auto-Evolve at Lv 1 · 5 · 10 · 15)', SHOP_CATALOG.filter(x => x.slot === 'form')],
+      ['Desk Backdrops (Equip 1)', SHOP_CATALOG.filter(x => x.slot === 'bd')],
+      ['Desk Props (Stack any or all 7 · ' + prOn + '/7 on desk)', SHOP_CATALOG.filter(x => x.slot === 'pr')],
+      ['Wearables · Eyewear, Neck & Headgear (1 per slot)', SHOP_CATALOG.filter(x => ['ew', 'nk', 'hd'].includes(x.slot))],
+      ['Prestige Auras & Halos (Equip 1 · Stacks with all gear)', SHOP_CATALOG.filter(x => x.slot === 'au')]
     ];
     sections.push(h('div', { class: 'grid gap-3' },
-      h('div', { class: 'sh-sec-h' }, h('span', { text: '1 · Study Companion & Desk Gear' }), h('span', { class: 'mut font-normal', text: 'Shards · Ranks · Collectibles' })),
+      h('div', { class: 'sh-sec-h' }, h('span', { text: '1 · Evolving Companion & Desk Workshop' }), h('span', { class: 'mut font-normal', text: 'Stage ' + curStN + '/4 (' + stLbl + ')' })),
+      h('div', { class: 'sub grid gap-1.5 text-xs' },
+        h('div', { class: 'flex flex-wrap items-center justify-between gap-2' },
+          h('span', { class: 'font-semibold', text: 'Workshop Desk Tier ' + wt + '/4 · ' + BUD_WS[wt] }),
+          h('span', { class: 'mut num', text: nextAt ? 'Spend ◈ ' + (nextAt - sc.spentShards).toLocaleString() + ' more anywhere in Exchange → ' + BUD_WS[wt + 1] : 'Max Gilded Workshop unlocked ✓' })),
+        bar(wtPct, wt >= 4 ? '#fbbf24' : 'var(--acc)', 'Workshop Desk Tier')),
       groups.map(([gt, list]) => h('div', { class: 'grid gap-2' },
         h('div', { class: 'text-xs font-semibold mut', text: gt }),
         h('div', { class: 'sh-grid' }, list.map(mkCatalogCard))))));
@@ -7749,14 +7952,26 @@ function renderShopOverlay() {
         h('button', { type: 'button', class: 'btn s', style: 'min-height:30px;padding:.14rem .5rem;font-size:.74rem', onclick: renameBuddyModal, text: 'Rename ' + sc.buddy.name }),
         h('button', { type: 'button', class: 'btn s', style: 'min-height:30px;padding:.14rem .5rem;font-size:.74rem', onclick: () => { saveShopPatch(s => { s.buddy.showInTimer = !s.buddy.showInTimer; }); if (tab === 'log') renderTimerBox(); renderShopOverlay(); }, text: sc.buddy.showInTimer ? 'Timer Buddy: ON' : 'Timer Buddy: OFF' }),
         h('button', { type: 'button', class: 'btn s', 'aria-label': 'Close shop', text: '✕', onclick: closeShop }))),
-    h('div', { class: 'sh-counter' },
-      h('button', { type: 'button', class: 'bud-svg-btn', title: 'Tap ' + sc.buddy.name, onclick: () => { buddyTapIdx++; renderShopOverlay(); } }, renderBuddySVG(mood, { width: 128, shopMode: true })),
-      h('div', { class: 'grid gap-1.5 flex-1 min-w-0' },
-        h('div', { class: 'flex flex-wrap items-center justify-between gap-1.5 text-xs' },
-          h('span', { class: 'font-bold', text: sc.buddy.name + ' · Desk Quartermaster' }),
-          h('span', { class: 'mut num', text: 'Earned ◈ ' + sh.earned.toLocaleString() + ' · Spent ◈ ' + sh.spent.toLocaleString() })),
-        h('div', { class: 'bud-bubble', text: '“' + line + '”' }),
-        h('div', { class: 'text-xs mut num', text: 'Earn Shards: +5/hr · +15/target day · +10/25m+ 4.5★+ · +25/debt · +15–120/trophy · +80/set (spending never lowers XP or Rank!)' }))),
+    (() => {
+      const shSvg = renderBuddySVG('shopMode', buddyRenderCfg(sc, xp), { width: 132, shopMode: true });
+      const shBub = h('div', { class: 'bud-bubble', text: '“' + line + '”' });
+      const stLbl = buddyStageLabel(sc, xp), wsLbl = BUD_WS[budTier(sc.spentShards)];
+      return h('div', { class: 'sh-counter' },
+        h('button', { type: 'button', class: 'bud-svg-btn', title: 'Tap ' + sc.buddy.name, onclick: () => {
+          buddyTapIdx++;
+          budPoke(shSvg);
+          shBub.textContent = '“' + buddyDialogue(computeBuddyMood(), null, true) + '”';
+          shBub.classList.remove('bud-bubble-fade');
+          void shBub.offsetWidth;
+          shBub.classList.add('bud-bubble-fade');
+        } }, shSvg),
+        h('div', { class: 'grid gap-1.5 flex-1 min-w-0' },
+          h('div', { class: 'flex flex-wrap items-center justify-between gap-1.5 text-xs' },
+            h('span', { class: 'font-bold', text: sc.buddy.name + ' · ' + stLbl + ' · ' + wsLbl }),
+            h('span', { class: 'mut num', text: 'Earned ◈ ' + sh.earned.toLocaleString() + ' · Spent ◈ ' + sh.spent.toLocaleString() })),
+          shBub,
+          h('div', { class: 'text-xs mut num', text: 'Earn Shards: +5/hr · +15/target day · +10/25m+ 4.5★+ · +25/debt · +15–120/trophy · +80/set (spending upgrades your Workshop & never lowers XP/Rank!)' })));
+    })(),
     h('div', { class: 'flex flex-wrap gap-1.5', role: 'tablist', 'aria-label': 'Shop categories' }, tabs.map(([k, lbl]) =>
       h('button', { type: 'button', class: 'btn s rc-tier-btn' + (shState.tab === k ? ' p' : ''), onclick: () => { shState.tab = k; renderShopOverlay(); }, text: lbl }))),
     h('div', { class: 'sh-body' }, sections));
@@ -8550,7 +8765,7 @@ function downloadRecapPNG(d) {
     const pinNames = (Array.isArray(state.settings.pinnedTrophies) ? state.settings.pinnedTrophies : []).map(id => d.trAll.badgeMap && d.trAll.badgeMap.get(id)).filter(b => b && b.done).map(b => '★ ' + b.name).join('  ');
     if (pinNames) { ctx.fillStyle = acc; ctx.font = '700 20px Inter,system-ui,sans-serif'; ctx.fillText(pinNames.slice(0, 72), 88, H - 114); }
     ctx.fillStyle = mut; ctx.font = '600 19px Inter,system-ui,sans-serif';
-    const bInf = shopCfg().buddy; const bTag = bInf ? ' · Companion: ' + bInf.name + ' (' + bInf.form + ')' : '';
+    const bSc = shopCfg(); const bTag = bSc && bSc.buddy ? ' · Companion: ' + bSc.buddy.name + ' (' + buddyStageLabel(bSc, d.xp) + ')' : '';
     ctx.fillText('Generated offline · ' + d.xp.total.toLocaleString() + ' XP · ' + d.trAll.badges.filter(b => b.done).length + '/' + d.trAll.badges.length + ' Trophies' + bTag, 88, H - 82);
     const a = document.createElement('a');
     a.download = ('Recap_' + d.tier + '_' + d.key + '.png').replace(/[^a-zA-Z0-9._-]/g, '_');
@@ -10776,6 +10991,7 @@ function mergeBackup(cur, inc) { // returns { d, rep } or { err }. Never deletes
     if (incS.spentShards > curS.spentShards) { curS.spentShards = incS.spentShards; rep.any = true; }
     curS.shieldMonths = [...new Set([...curS.shieldMonths, ...incS.shieldMonths])].sort().slice(-36);
     if (!d.settings.shop) { curS.buddy = incS.buddy; curS.rewards = incS.rewards; curS.coupons = incS.coupons; rep.any = true; }
+    else if (!curS.buddy.equipped.length && incS.buddy.equipped.length) { curS.buddy.equipped = incS.buddy.equipped.slice(); rep.any = true; }
     d.settings.shop = curS;
   }
   if (Array.isArray(inc.settings.customPhases) && inc.settings.customPhases.length) {
@@ -10972,6 +11188,7 @@ function burstConfetti(overrideStyle) {
 function celebrate(msg) {
   if (msg) toast(msg, null);
   burstConfetti();
+  if (typeof triggerBuddyCelebrate === 'function') triggerBuddyCelebrate();
 }
 
 /* ===== CSV export ===== */
