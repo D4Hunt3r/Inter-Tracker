@@ -488,6 +488,58 @@ select.inp{text-overflow:ellipsis}
 .rew-chip{display:inline-flex;align-items:center;gap:.35rem;padding:.34rem .62rem;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--txt);font-size:.75rem;cursor:pointer;transition:border-color .15s,background .15s}
 .rew-chip.on{border-color:var(--acc);background:var(--accs);font-weight:600}
 .rew-chip.locked{opacity:.48;cursor:not-allowed}
+/* ---- v13.1 Desk Companion & Quartermaster's Exchange (Shop) ---- */
+.shard-chip{cursor:pointer;border-color:color-mix(in srgb,#38bdf8 52%,var(--line));background:linear-gradient(125deg,color-mix(in srgb,#38bdf8 13%,var(--sub)),color-mix(in srgb,var(--acc) 10%,var(--sub)))!important;color:var(--txt);transition:border-color .15s,transform .12s}
+.shard-chip:hover{border-color:#38bdf8;transform:translateY(-1px)}
+.bud-wrap{display:flex;align-items:center;gap:.72rem;padding:.58rem .72rem;border-radius:var(--rad-sub,12px);border:1px solid color-mix(in srgb,var(--acc) 28%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 8%,var(--sub)),var(--sub));position:relative}
+.bud-wrap.m-debt{border-color:color-mix(in srgb,var(--bad) 45%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--bad) 10%,var(--sub)),var(--sub))}
+.bud-wrap.m-momentum{border-color:color-mix(in srgb,var(--good) 45%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--good) 10%,var(--sub)),var(--sub))}
+.bud-wrap.m-studying{border-color:color-mix(in srgb,var(--acc) 55%,var(--line))}
+.bud-svg-btn{padding:0;border:0;background:none;cursor:pointer;flex-shrink:0;border-radius:12px;overflow:hidden;display:block;line-height:0;transition:transform .16s}
+.bud-svg-btn:hover{transform:scale(1.03)}
+.bud-svg{display:block;border-radius:12px;background:color-mix(in srgb,var(--card) 85%,var(--bg));border:1px solid color-mix(in srgb,var(--line) 85%,transparent)}
+.bud-bubble{position:relative;padding:.44rem .62rem;border-radius:11px;border:1px solid var(--line);background:var(--card);font-size:.76rem;line-height:1.35;color:var(--txt)}
+.bud-pop{animation:budPop .38s cubic-bezier(.22,1.25,.36,1)}
+@keyframes budPop{0%{transform:scale(1)}40%{transform:scale(1.09) translateY(-4px)}100%{transform:scale(1)}}
+/* Pure GPU transform/opacity buddy animations (auto-paused when reduced-motion or tab hidden!) */
+.bud-head{transform-origin:90px 76px;animation:budBreath 4.2s ease-in-out infinite}
+.bud-mood-studying .bud-head{animation:budStudy 2.8s ease-in-out infinite}
+.bud-mood-idle .bud-head{animation:budIdle 5.5s ease-in-out infinite}
+.bud-mood-momentum .bud-head{animation:budHappy 2.6s ease-in-out infinite}
+.bud-mood-debt .bud-head{animation:budBreath 3.4s ease-in-out infinite}
+.bud-eyes{transform-origin:90px 67px;animation:budBlink 5.8s ease-in-out infinite}
+.bud-steam{animation:budSteam 3.2s ease-in-out infinite}
+.bud-sand{animation:budSand 2.2s ease-in-out infinite}
+.bud-halo{transform-origin:90px 26px;animation:budHalo 3.6s ease-in-out infinite}
+.bud-star{animation:budTwinkle 3.8s ease-in-out infinite}
+@keyframes budBreath{0%,100%{transform:translateY(0)}50%{transform:translateY(-2px)}}
+@keyframes budStudy{0%,100%{transform:translateY(0) rotate(0deg)}50%{transform:translateY(1.8px) rotate(-1.6deg)}}
+@keyframes budIdle{0%,100%{transform:translateY(0)}50%{transform:translateY(2.5px)}}
+@keyframes budHappy{0%,100%{transform:translateY(0)}50%{transform:translateY(-3.2px)}}
+@keyframes budBlink{0%,92%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+@keyframes budSteam{0%,100%{opacity:.22;transform:translateY(2px)}50%{opacity:.78;transform:translateY(-4px)}}
+@keyframes budSand{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes budHalo{0%,100%{transform:translateY(0);opacity:.78}50%{transform:translateY(-2.5px);opacity:1}}
+@keyframes budTwinkle{0%,100%{opacity:.3}50%{opacity:.95}}
+html[data-motion="off"] .bud-head,html[data-motion="off"] .bud-eyes,html[data-motion="off"] .bud-steam,html[data-motion="off"] .bud-sand,html[data-motion="off"] .bud-halo,html[data-motion="off"] .bud-star,body.tab-hidden .bud-head,body.tab-hidden .bud-eyes,body.tab-hidden .bud-steam,body.tab-hidden .bud-sand,body.tab-hidden .bud-halo,body.tab-hidden .bud-star{animation:none!important}
+/* Unlockable Live Timer Clock Faces */
+.tm-clock.cf-retro{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;text-shadow:0 0 18px color-mix(in srgb,var(--acc) 55%,transparent)}
+.tm-clock.cf-mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:500;letter-spacing:.05em}
+.tm-clock.cf-zen{font-weight:300;letter-spacing:.14em;opacity:.92}
+.aud-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.45rem;padding:.42rem .62rem;border-radius:var(--rad-ctrl,10px);border:1px solid color-mix(in srgb,var(--acc) 30%,var(--line));background:color-mix(in srgb,var(--sub) 92%,var(--bg));font-size:.75rem}
+/* Quartermaster's Exchange (Shop) Full Modal Overlay */
+.sh-ov{position:fixed;inset:0;z-index:72;background:rgba(4,7,16,.84);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:max(.65rem,env(safe-area-inset-top)) .65rem max(.65rem,env(safe-area-inset-bottom));animation:fadein .16s ease-out}
+.sh-panel{width:100%;max-width:760px;max-height:92vh;display:flex;flex-direction:column;gap:.72rem;padding:.95rem 1rem;border-radius:20px;border:1px solid color-mix(in srgb,var(--acc) 35%,var(--line));background:linear-gradient(165deg,color-mix(in srgb,var(--acc) 9%,var(--card)),var(--card) 32%,var(--bg));box-shadow:0 28px 64px -18px rgba(0,0,0,.78);overflow:hidden}
+.sh-body{flex:1;overflow-y:auto;display:grid;gap:1rem;padding-right:2px}
+.sh-counter{display:flex;flex-wrap:wrap;align-items:center;gap:.85rem;padding:.72rem .85rem;border-radius:14px;border:1px solid color-mix(in srgb,var(--acc) 38%,var(--line));background:radial-gradient(circle at 15% 20%,color-mix(in srgb,var(--acc) 14%,transparent),transparent 55%),color-mix(in srgb,var(--sub) 94%,var(--card))}
+.sh-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+@media(max-width:560px){.sh-grid{grid-template-columns:1fr}.sh-panel{padding:.75rem;max-height:95vh}.bud-wrap{flex-direction:column;align-items:stretch}}
+.sh-item{display:grid;gap:.38rem;padding:.68rem .76rem;border-radius:var(--rad-sub,12px);border:1px solid var(--line);background:var(--sub);transition:border-color .15s}
+.sh-item.owned{border-color:color-mix(in srgb,var(--good) 45%,var(--line))}
+.sh-item.eq{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 11%,var(--sub))}
+.sh-item.prestige{border-color:color-mix(in srgb,#fbbf24 45%,var(--line))}
+.sh-sec-h{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding-bottom:.32rem;border-bottom:1px solid var(--line);font-size:.78rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--acct)}
+.coup-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.5rem;padding:.58rem .72rem;border-radius:11px;border:1px dashed color-mix(in srgb,var(--good) 58%,var(--line));background:color-mix(in srgb,var(--good) 8%,var(--sub))}
 .radar-card{display:grid;gap:.35rem;padding:.68rem .78rem;border-radius:var(--rad-sub,12px);border:1px dashed color-mix(in srgb,var(--acc) 55%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,var(--acc) 10%,var(--sub)),var(--sub))}
 .pm-card{display:grid;gap:.42rem;padding:.74rem .82rem;border-radius:var(--rad-sub,12px);border:1px solid var(--line);background:var(--sub)}
 .pm-card.weak{border-color:color-mix(in srgb,var(--warn) 55%,var(--line))}
@@ -768,6 +820,52 @@ function savePactImg(dataUrl) {
   } catch (_) {
     return 'Browser storage is full — could not save cover image. Your text Pact is still safe.';
   }
+}
+const SHOP_DEF = () => ({
+  owned: [],
+  spentShards: 0,
+  shieldMonths: [],
+  rewards: [
+    { id: 'rl_ep', name: '1 Episode / YouTube Break (45m)', cost: 90 },
+    { id: 'rl_game', name: '1 Hr Guilt-Free Gaming', cost: 200 },
+    { id: 'rl_treat', name: 'Order a Favorite Snack / Treat', cost: 360 },
+    { id: 'rl_movie', name: 'Full Movie Night', cost: 600 }
+  ],
+  coupons: [],
+  buddy: {
+    name: 'Ollie',
+    form: 'owl',
+    headgear: 'none',
+    props: [],
+    backdrop: 'none',
+    quiet: false,
+    showInTimer: true
+  }
+});
+function shopCfg(st) {
+  st = st || (stateReady && state && state.settings) || {};
+  const d = SHOP_DEF(), r = (st.shop && typeof st.shop === 'object' && !Array.isArray(st.shop)) ? st.shop : {};
+  const rb = (r.buddy && typeof r.buddy === 'object' && !Array.isArray(r.buddy)) ? r.buddy : {};
+  const validForms = ['owl', 'cat', 'scholar'];
+  const validHg = ['none', 'specs', 'headphones', 'cap', 'crown_laurel', 'halo'];
+  const validProps = ['chai', 'lamp', 'plant', 'books', 'hourglass', 'trophy_mini'];
+  const validBg = ['none', 'starfield', 'rain_win', 'aurora'];
+  return {
+    owned: Array.isArray(r.owned) ? [...new Set(r.owned.filter(x => typeof x === 'string' && x.length <= 40))] : [],
+    spentShards: (Number.isInteger(r.spentShards) && r.spentShards >= 0) ? r.spentShards : 0,
+    shieldMonths: Array.isArray(r.shieldMonths) ? [...new Set(r.shieldMonths.filter(x => typeof x === 'string' && /^\d{4}-\d{2}$/.test(x)))] : [],
+    rewards: Array.isArray(r.rewards) ? r.rewards.filter(x => x && typeof x.id === 'string' && typeof x.name === 'string' && Number.isInteger(x.cost) && x.cost >= 10).slice(0, 20) : d.rewards.map(x => ({ ...x })),
+    coupons: Array.isArray(r.coupons) ? r.coupons.filter(x => x && typeof x.id === 'string' && typeof x.name === 'string').slice(-40) : [],
+    buddy: {
+      name: (typeof rb.name === 'string' && rb.name.trim()) ? rb.name.trim().slice(0, 20) : d.buddy.name,
+      form: validForms.includes(rb.form) ? rb.form : d.buddy.form,
+      headgear: validHg.includes(rb.headgear) ? rb.headgear : d.buddy.headgear,
+      props: Array.isArray(rb.props) ? [...new Set(rb.props.filter(x => validProps.includes(x)))].slice(0, 3) : [],
+      backdrop: validBg.includes(rb.backdrop) ? rb.backdrop : d.buddy.backdrop,
+      quiet: typeof rb.quiet === 'boolean' ? rb.quiet : false,
+      showInTimer: typeof rb.showInTimer === 'boolean' ? rb.showInTimer : true
+    }
+  };
 }
 const AUDIT_TAGS = [
   ['medical', 'Sick / Health'],
@@ -1155,7 +1253,9 @@ const ICO_PATHS = {
   lock: [['rect', { x: 4, y: 11, width: 16, height: 10, rx: 2 }], ['path', { d: 'M8 11V7a4 4 0 0 1 8 0v4' }]],
   compass: [['circle', { cx: 12, cy: 12, r: 9 }], ['polygon', { points: '16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76' }]],
   gem: [['polygon', { points: '6 3 18 3 22 9 12 22 2 9 6 3' }], ['line', { x1: 2, x2: 22, y1: 9, y2: 9 }], ['polyline', { points: '12 22 8 9 12 3 16 9 12 22' }]],
-  volume: [['polygon', { points: '11 5 6 9 2 9 2 15 6 15 11 19 11 5' }], ['path', { d: 'M15.54 8.46a5 5 0 0 1 0 7.07' }], ['path', { d: 'M19.07 4.93a10 10 0 0 1 0 14.14' }]]
+  volume: [['polygon', { points: '11 5 6 9 2 9 2 15 6 15 11 19 11 5' }], ['path', { d: 'M15.54 8.46a5 5 0 0 1 0 7.07' }], ['path', { d: 'M19.07 4.93a10 10 0 0 1 0 14.14' }]],
+  store: [['path', { d: 'm2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7' }], ['path', { d: 'M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8' }], ['path', { d: 'M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4' }], ['path', { d: 'M2 7h20' }], ['path', { d: 'M22 7v3a2 2 0 0 1-2 2a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 16 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 12 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 8 12a2.7 2.7 0 0 1-1.59-.63.7.7 0 0 0-.82 0A2.7 2.7 0 0 1 4 12a2 2 0 0 1-2-2V7' }]],
+  headphones: [['path', { d: 'M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3' }]]
 };
 function ico(name, size = 15, cls = '') {
   const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
@@ -1205,7 +1305,7 @@ function setSS(s, detail = '') {
   if (ok) warn(); // a successful save clears obsolete warnings
 }
 function warn(msg) { $('#warn').replaceChildren(msg ? h('div', { class: 'p-3 rounded-xl text-sm', style: 'background:var(--badbg);border:1px solid var(--badb);color:var(--badt)', role: 'alert', text: msg }) : ''); }
-const blank = () => ({ schemaVersion: SCHEMA, chapters: [], logs: [], mocks: [], settings: { dailyTarget: null, lastExport: null, examDate: null, weeklyTarget: null, showUpFloor: null, recMin: 300, recDays: 3, recCap: 3, saverBank: 0, saverProg: [], saverCounted: [], repairedDays: [], targetHistory: [], dayTargets: {}, dayTypes: {}, dayProfileCfg: DAY_PROFILE_CFG_DEF(), customDayProfiles: [], weekDayTypes: WEEK_DAY_TYPES_DEF(), plannedDays: [], blBase: 1.25, blStep: 0.25, blCap: 2.0, blDays: 7, blRound: 5, blStart: null, forgivenDays: [], customPhases: [], customSubjects: [], subjOverrides: {}, brand: BRAND_DEF(), pact: PACT_DEF(), auditLog: [], unlockedTrophies: {}, missionAwards: {}, pinnedTrophies: [], huntTrophy: null, trophyEvents: {}, todos: [], ttTemplates: [], ttDays: {} }, trash: [], groups: [] });
+const blank = () => ({ schemaVersion: SCHEMA, chapters: [], logs: [], mocks: [], settings: { dailyTarget: null, lastExport: null, examDate: null, weeklyTarget: null, showUpFloor: null, recMin: 300, recDays: 3, recCap: 3, saverBank: 0, saverProg: [], saverCounted: [], repairedDays: [], targetHistory: [], dayTargets: {}, dayTypes: {}, dayProfileCfg: DAY_PROFILE_CFG_DEF(), customDayProfiles: [], weekDayTypes: WEEK_DAY_TYPES_DEF(), plannedDays: [], blBase: 1.25, blStep: 0.25, blCap: 2.0, blDays: 7, blRound: 5, blStart: null, forgivenDays: [], customPhases: [], customSubjects: [], subjOverrides: {}, brand: BRAND_DEF(), pact: PACT_DEF(), auditLog: [], unlockedTrophies: {}, missionAwards: {}, pinnedTrophies: [], huntTrophy: null, trophyEvents: {}, shop: SHOP_DEF(), todos: [], ttTemplates: [], ttDays: {} }, trash: [], groups: [] });
 function persist(d) { // returns error text or null; never claims success on failure
   try { localStorage.setItem(KEY, JSON.stringify(d)); setSS('saved'); updateBin(d); if (typeof csMarkDirty === 'function') csMarkDirty(false); return null; }
   catch (e) {
@@ -1674,6 +1774,7 @@ function validate(d, opt = {}) { // returns an error string, or null when valid
     }
     if (d.settings.huntTrophy != null && (typeof d.settings.huntTrophy !== 'string' || d.settings.huntTrophy.length > 40)) return 'Invalid active trophy hunt.';
     if (d.settings.trophyEvents != null && (typeof d.settings.trophyEvents !== 'object' || Array.isArray(d.settings.trophyEvents))) return 'Invalid trophy events.';
+    if (d.settings.shop != null && (typeof d.settings.shop !== 'object' || Array.isArray(d.settings.shop))) return 'Invalid shop data.';
   }
   const gmap = new Map(), gnames = new Set();
   for (const [i, g] of d.groups.entries()) { const w = 'Group #' + (i + 1) + ': ', e = groupErr(g, sids); if (e) return w + e; if (gmap.has(g.id)) return w + 'duplicate ID.'; const k = g.subjectId + '|' + (g.parentId || '') + '|' + norm(g.name); if (gnames.has(k)) return w + 'duplicate name in the same subject.'; gnames.add(k); gmap.set(g.id, g); }
@@ -4129,7 +4230,7 @@ function submitDailyLog(x, extraToast) {
 }
 // Daily summary (today / this week) + history refresh after any log change
 function sumText() { const S = stats(), t = today(), ws = weekStartSun(t), cfg = motCfg(); let wk = 0; for (const [d, m] of S.date) if (d >= ws && d <= t) wk += m; return 'Today: ' + fmtHM(S.date.get(t) || 0) + ' · This week (Sun–Sat): ' + fmtHM(wk) + (cfg.weeklyTarget ? ' / ' + fmtHM(cfg.weeklyTarget) : ''); }
-function refreshLog(popDate) { if (popDate) { calPopDate = popDate; calY = Number(popDate.slice(0, 4)); calM = Number(popDate.slice(5, 7)) - 1; calSel = popDate; calDir = ''; } const s = $('#dsum'); if (s) s.textContent = sumText(); renderExam(); renderTarget(); renderStreakCal(); renderQuestsBox(); renderBackupBar(); renderLogHistory(); }
+function refreshLog(popDate) { if (popDate) { calPopDate = popDate; calY = Number(popDate.slice(0, 4)); calM = Number(popDate.slice(5, 7)) - 1; calSel = popDate; calDir = ''; } const s = $('#dsum'); if (s) s.textContent = sumText(); renderExam(); renderTimerBox(); renderTarget(); renderStreakCal(); renderQuestsBox(); renderBackupBar(); renderLogHistory(); }
 
 /* ===== YPT-Style Live Study Timer (Real-Time Auto-Logging + Stopwatch + Pomodoro; own localStorage key) ===== */
 const TM_KEY = 'ca_inter_tracker_timer_v1', POMO_PRESETS = [25, 45, 50, 60, 90];
@@ -4380,7 +4481,7 @@ function renderTimerBox() {
       POMO_PRESETS.map(p => h('button', { type: 'button', class: 'btn s', style: tm.pomoMin === p ? 'border-color:var(--acc);background:var(--accs)' : '', 'aria-pressed': String(tm.pomoMin === p), 'data-act': 'tmpomo', 'data-id': String(p), text: p + ' min' }))) : null,
     h('div', { class: 'flex flex-wrap items-center justify-between gap-3' },
       h('div', { class: 'grid gap-1 min-w-0' },
-        h('div', { id: 'tm-disp', class: 'tm-clock' + (tm.running ? ' run' : ''), 'aria-live': 'off', text: '00:00' }),
+        h('div', { id: 'tm-disp', class: 'tm-clock' + (tm.running ? ' run' : '') + (ui.clockStyle && ui.clockStyle !== 'classic' ? ' cf-' + ui.clockStyle : ''), 'aria-live': 'off', text: '00:00' }),
         h('div', { id: 'tm-sub', class: 'text-xs mut num', text: '' }),
         (tm.running || hasTime) && pactCfg().showInTimer ? h('div', { class: 'tm-anchor', text: '“' + computePactState().line + '”' }) : null),
       h('div', { class: 'flex flex-wrap items-center gap-2' },
@@ -4388,6 +4489,8 @@ function renderTimerBox() {
         h('button', { type: 'button', id: 'tm-stoplog', class: 'btn p', disabled: !hasTime, 'data-act': 'tmstoplog', 'aria-label': 'Stop timer and log session automatically' }, ico('stop', 14), tm.subjectId ? 'Stop & Log' : 'Stop & Fill'),
         h('button', { type: 'button', id: 'tm-fill', class: 'btn s', disabled: !hasTime, 'data-act': 'tmfill', title: 'Fill times into form below to add remarks before saving' }, 'Fill form'),
         h('button', { type: 'button', class: 'btn s', disabled: !hasTime && !tm.running, 'data-act': 'tmreset', 'aria-label': 'Reset study timer' }, ico('reset', 14), 'Reset'))),
+    focusAudioBarEl(),
+    buddyTimerCornerEl(),
     h('div', { class: 'text-xs mut pt-1', style: 'border-top:1px solid color-mix(in srgb,var(--line) 65%,transparent)', text: 'No default focus rating — tapping Stop & Log prompts you to confirm your focus (1–5★) before saving.' }),
     tm.mode === 'pomo' ? h('div', { class: 'trk' }, h('div', { id: 'tm-bar', class: 'fill', style: 'width:0%;background:var(--acc)' })) : null));
   tmPaintLive();
@@ -5701,47 +5804,47 @@ function diffCard(S) {
 /* ===== v11.0 Gamification Engine: 20 Ranks, 59 Tiered Trophies, Paper Mastery, Smart Daily Missions & Weekly Report Card ===== */
 const RANKS_CA = [
   { lv: 1, title: 'Foundation Spark', xp: 0 },
-  { lv: 2, title: 'Ledger Apprentice', xp: 250 },
-  { lv: 3, title: 'Provisions Scout', xp: 650 },
-  { lv: 4, title: 'Journal Keeper', xp: 1200 },
-  { lv: 5, title: 'Audit Trail Seeker', xp: 2000 },
+  { lv: 2, title: 'Ledger Apprentice', xp: 220 },
+  { lv: 3, title: 'Provisions Scout', xp: 600 },
+  { lv: 4, title: 'Journal Keeper', xp: 1150 },
+  { lv: 5, title: 'Audit Trail Seeker', xp: 1950 },
   { lv: 6, title: 'Voucher Analyst', xp: 3100 },
-  { lv: 7, title: 'Balance Sheet Builder', xp: 4500 },
-  { lv: 8, title: 'Costing Tactician', xp: 6200 },
-  { lv: 9, title: 'Taxation Specialist', xp: 8200 },
-  { lv: 10, title: 'Exemption Hunter', xp: 10600 },
-  { lv: 11, title: 'Statutory Auditor', xp: 13400 },
-  { lv: 12, title: 'ICAI Strategist', xp: 16600 },
-  { lv: 13, title: 'Group I Contender', xp: 20200 },
-  { lv: 14, title: 'Group II Contender', xp: 24200 },
-  { lv: 15, title: 'Articleship Ready', xp: 28800 },
-  { lv: 16, title: 'Mock Test Veteran', xp: 34000 },
-  { lv: 17, title: 'Revision Architect', xp: 40000 },
-  { lv: 18, title: 'Both-Groups Finisher', xp: 46500 },
-  { lv: 19, title: 'AIR Contender', xp: 53500 },
-  { lv: 20, title: 'CA Inter Grandmaster', xp: 62000 }
+  { lv: 7, title: 'Balance Sheet Builder', xp: 4600 },
+  { lv: 8, title: 'Costing Tactician', xp: 6500 },
+  { lv: 9, title: 'Taxation Specialist', xp: 8900 },
+  { lv: 10, title: 'Exemption Hunter', xp: 11800 },
+  { lv: 11, title: 'Statutory Auditor', xp: 15200 },
+  { lv: 12, title: 'ICAI Strategist', xp: 19200 },
+  { lv: 13, title: 'Group I Contender', xp: 23800 },
+  { lv: 14, title: 'Group II Contender', xp: 28800 },
+  { lv: 15, title: 'Articleship Ready', xp: 34200 },
+  { lv: 16, title: 'Mock Test Veteran', xp: 40000 },
+  { lv: 17, title: 'Revision Architect', xp: 46200 },
+  { lv: 18, title: 'Both-Groups Finisher', xp: 52600 },
+  { lv: 19, title: 'AIR Contender', xp: 59200 },
+  { lv: 20, title: 'CA Inter Grandmaster', xp: 66000 }
 ];
 const RANKS_UNIV = [
   { lv: 1, title: 'Spark', xp: 0 },
-  { lv: 2, title: 'Apprentice', xp: 250 },
-  { lv: 3, title: 'Note Seeker', xp: 650 },
-  { lv: 4, title: 'Focus Keeper', xp: 1200 },
-  { lv: 5, title: 'Discipline Scout', xp: 2000 },
+  { lv: 2, title: 'Apprentice', xp: 220 },
+  { lv: 3, title: 'Note Seeker', xp: 600 },
+  { lv: 4, title: 'Focus Keeper', xp: 1150 },
+  { lv: 5, title: 'Discipline Scout', xp: 1950 },
   { lv: 6, title: 'Method Analyst', xp: 3100 },
-  { lv: 7, title: 'Concept Builder', xp: 4500 },
-  { lv: 8, title: 'Deep Tactician', xp: 6200 },
-  { lv: 9, title: 'Subject Specialist', xp: 8200 },
-  { lv: 10, title: 'Distinction Hunter', xp: 10600 },
-  { lv: 11, title: 'Senior Scholar', xp: 13400 },
-  { lv: 12, title: 'Master Strategist', xp: 16600 },
-  { lv: 13, title: 'Track Contender', xp: 20200 },
-  { lv: 14, title: 'Elite Contender', xp: 24200 },
-  { lv: 15, title: 'Exam Ready', xp: 28800 },
-  { lv: 16, title: 'Test Veteran', xp: 34000 },
-  { lv: 17, title: 'Memory Architect', xp: 40000 },
-  { lv: 18, title: 'Full-Course Finisher', xp: 46500 },
-  { lv: 19, title: 'Top Rank Contender', xp: 53500 },
-  { lv: 20, title: 'Study Grandmaster', xp: 62000 }
+  { lv: 7, title: 'Concept Builder', xp: 4600 },
+  { lv: 8, title: 'Deep Tactician', xp: 6500 },
+  { lv: 9, title: 'Subject Specialist', xp: 8900 },
+  { lv: 10, title: 'Distinction Hunter', xp: 11800 },
+  { lv: 11, title: 'Senior Scholar', xp: 15200 },
+  { lv: 12, title: 'Master Strategist', xp: 19200 },
+  { lv: 13, title: 'Track Contender', xp: 23800 },
+  { lv: 14, title: 'Elite Contender', xp: 28800 },
+  { lv: 15, title: 'Exam Ready', xp: 34200 },
+  { lv: 16, title: 'Test Veteran', xp: 40000 },
+  { lv: 17, title: 'Memory Architect', xp: 46200 },
+  { lv: 18, title: 'Full-Course Finisher', xp: 52600 },
+  { lv: 19, title: 'Top Rank Contender', xp: 59200 },
+  { lv: 20, title: 'Study Grandmaster', xp: 66000 }
 ];
 function activeRanks() {
   const b = brandCfg();
@@ -5765,17 +5868,17 @@ const TROPHY_CATS = [
 ];
 // Collectible Vault Sets — individual relics combine into Sets that unlock real equippable app cosmetics!
 const COLLECTIBLE_SETS = [
-  { id: 'set_ironclad', name: 'Ironclad Relics', desc: 'Forged from accountability, debt repayment & killing procrastination.', reqs: ['cln21', 'rep3', 'prockill'], bonusXP: 200,
+  { id: 'set_ironclad', name: 'Ironclad Relics', desc: 'Forged from clean integrity, class-day grit & Must-Do execution.', reqs: ['cln21', 'cls10', 'td10'], bonusXP: 300,
     rewardTitle: 'Crimson Aegis Crest + “Ironclad” Flair', rewardKind: 'crest', rewardVal: 'aegis', flair: 'Ironclad', accent: null, theme: null, ic: 'shield' },
-  { id: 'set_deepwork', name: 'Deep-Work Artifacts', desc: 'Earned through unbroken focus blocks and sustained flow states.', reqs: ['lf20', 'unbrk90', 'frun5'], bonusXP: 250,
+  { id: 'set_deepwork', name: 'Deep-Work Artifacts', desc: 'Earned through sustained 25m+ laser focus and unbroken deep blocks.', reqs: ['lf60', 'unbrk90', 'frun15'], bonusXP: 350,
     rewardTitle: 'Monolith Jade Theme + Electric Mint Accent', rewardKind: 'theme', rewardVal: 'jade', flair: 'Deep Monk', accent: { name: 'Electric Mint', hex: '#10f5a0' }, theme: 'jade', ic: 'zap' },
-  { id: 'set_codex', name: 'Scholar’s Codex', desc: 'Assembled by clearing chapters, slaying hard bosses & conquering fear.', reqs: ['ch10', 'boss5', 'rev10', 'fear1'], bonusXP: 300,
+  { id: 'set_codex', name: 'Scholar’s Codex', desc: 'Assembled by clearing chapters, slaying bosses, revising & conquering fear.', reqs: ['ch10', 'boss5', 'rev35', 'fear1'], bonusXP: 350,
     rewardTitle: 'Golden Laurel Crest + Champagne Gold Accent', rewardKind: 'crest', rewardVal: 'laurel', flair: 'Grand Scholar', accent: { name: 'Champagne Gold', hex: '#f6c453' }, theme: null, ic: 'layers' },
-  { id: 'set_regalia', name: 'Exam Hall Regalia', desc: 'Proves battle-readiness inside mocks and your target exam clock.', reqs: ['mk5', 'ex60', 'ex30'], bonusXP: 300,
+  { id: 'set_regalia', name: 'Exam Hall Regalia', desc: 'Proves battle-readiness inside mocks and your target exam clock.', reqs: ['mk5', 'ex60', 'ex30'], bonusXP: 350,
     rewardTitle: 'Solaris Noir Theme + Plasma Cyan Accent', rewardKind: 'theme', rewardVal: 'solaris', flair: 'Exam Ace', accent: { name: 'Plasma Cyan', hex: '#22d3ee' }, theme: 'solaris', ic: 'award' },
-  { id: 'set_tactician', name: 'Capacity Tactician', desc: 'Rewards consistent streaks, weekly quotas & capitalising on half days.', reqs: ['s21', 'wk4', 'half5'], bonusXP: 250,
+  { id: 'set_tactician', name: 'Capacity Tactician', desc: 'Rewards consistent streaks, weekly quotas & crushing full holidays.', reqs: ['s21', 'wk4', 'hol5'], bonusXP: 300,
     rewardTitle: 'Prismatic Pulse Crest + Hyper Coral Accent', rewardKind: 'crest', rewardVal: 'prism', flair: 'Tactician', accent: { name: 'Hyper Coral', hex: '#ff5c8a' }, theme: null, ic: 'calendar' },
-  { id: 'set_shadow', name: 'Shadow Vault', desc: 'Uncover any 3 Classified Secret Trophies hidden inside your tracker.', reqSecretCount: 3, reqs: [], bonusXP: 400,
+  { id: 'set_shadow', name: 'Shadow Vault', desc: 'Uncover any 3 Classified Secret Trophies hidden inside your tracker.', reqSecretCount: 3, reqs: [], bonusXP: 450,
     rewardTitle: 'Aether Void Theme + Obsidian Crown Crest + Astral Violet Accent', rewardKind: 'theme', rewardVal: 'aether', flair: 'Shadow Walker', accent: { name: 'Astral Violet', hex: '#c084fc' }, theme: 'aether', crestExtra: 'obsidian', ic: 'gem' }
 ];
 const CREST_FRAMES = [
@@ -5831,25 +5934,32 @@ function setHuntTrophy(tid) {
 }
 
 /* ===== v13.0 Synthesized Offline Unlock Chime & Tiered Celebration Queue ===== */
-function playUnlockChime(isMajor) {
+function playUnlockChime(isMajor, packOverride) {
   try {
-    if (uiReady && ui.sound === false) return;
+    if (!packOverride && uiReady && ui.sound === false) return;
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
-    const ctx = new AC();
-    const notes = isMajor ? [523.25, 659.25, 783.99, 1046.5] : [587.33, 739.99, 880.0];
-    const now = ctx.currentTime;
+    const pack = packOverride || (uiReady && ui.chimePack) || 'classic';
+    const ctx = new AC(), now = ctx.currentTime;
+    const notes = pack === 'bell'
+      ? (isMajor ? [783.99, 1046.5, 1318.5, 1567.98] : [880, 1174.66, 1318.5])
+      : pack === 'marimba'
+        ? (isMajor ? [392, 493.88, 587.33, 783.99] : [440, 554.37, 659.25])
+        : (isMajor ? [523.25, 659.25, 783.99, 1046.5] : [587.33, 739.99, 880.0]);
+    const wave = pack === 'bell' ? 'sine' : pack === 'marimba' ? 'triangle' : (isMajor ? 'triangle' : 'sine');
+    const step = pack === 'marimba' ? 0.072 : 0.085;
+    const dec = pack === 'bell' ? 0.52 : pack === 'marimba' ? 0.24 : (isMajor ? 0.42 : 0.28);
     notes.forEach((freq, i) => {
       const osc = ctx.createOscillator(), g = ctx.createGain();
-      osc.type = isMajor ? 'triangle' : 'sine';
-      osc.frequency.setValueAtTime(freq, now + i * 0.085);
-      g.gain.setValueAtTime(0.0001, now + i * 0.085);
-      g.gain.exponentialRampToValueAtTime(isMajor ? 0.11 : 0.08, now + i * 0.085 + 0.025);
-      g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.085 + (isMajor ? 0.42 : 0.28));
+      osc.type = wave;
+      osc.frequency.setValueAtTime(freq, now + i * step);
+      g.gain.setValueAtTime(0.0001, now + i * step);
+      g.gain.exponentialRampToValueAtTime(isMajor ? 0.11 : 0.085, now + i * step + 0.018);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + i * step + dec);
       osc.connect(g); g.connect(ctx.destination);
-      osc.start(now + i * 0.085); osc.stop(now + i * 0.085 + 0.46);
+      osc.start(now + i * step); osc.stop(now + i * step + dec + 0.05);
     });
-    setTimeout(() => { try { ctx.close(); } catch (_) {} }, 1200);
+    setTimeout(() => { try { ctx.close(); } catch (_) {} }, 1350);
   } catch (_) {}
 }
 const achQueue = [];
@@ -6114,10 +6224,12 @@ function computeRecordsAndTrophies() {
   let curF = 0, bestF = 0, laserFoc = 0, examMins = 0, maxUnbrkMin = 0, midnightOil = 0, curSurg = 0, bestSurg = 0;
   for (const l of chrono) {
     const lm = logMins(l), unbrk = logBreakSec(l) < 60;
-    if (l.focus >= 4) { curF++; if (curF > bestF) bestF = curF; } else curF = 0;
-    if (l.focus >= 4.5) laserFoc++;
+    if (lm >= 25) {
+      if (l.focus >= 4) { curF++; if (curF > bestF) bestF = curF; } else curF = 0;
+      if (l.focus >= 4.5) laserFoc++;
+      if (unbrk && l.focus === 5) { curSurg++; if (curSurg > bestSurg) bestSurg = curSurg; } else curSurg = 0;
+    }
     if (unbrk && lm > maxUnbrkMin) maxUnbrkMin = lm;
-    if (unbrk && l.focus === 5) { curSurg++; if (curSurg > bestSurg) bestSurg = curSurg; } else curSurg = 0;
     if (!daySubsMap.has(l.date)) daySubsMap.set(l.date, new Set());
     daySubsMap.get(l.date).add(l.subjectId);
     const fo = dayFocMap.get(l.date) || { s: 0, n: 0 }; fo.s += l.focus; fo.n++; dayFocMap.set(l.date, fo);
@@ -6276,96 +6388,96 @@ function computeRecordsAndTrophies() {
       mkB('h1', 'ladders', 'bronze', 40, 'First Hour', 'Log 1 hour of study', Math.round(hrs * 10) / 10, 1, 'h', 'clock', { lad: 'lad_hrs' }),
       mkB('h25', 'ladders', 'silver', 85, 'Momentum Builder', 'Reach 25 total hours', Math.floor(hrs), 25, 'h', 'clock', { lad: 'lad_hrs' }),
       mkB('h100', 'ladders', 'gold', 180, 'Century Club', 'Reach 100 total hours', Math.floor(hrs), 100, 'h', 'trophy', { lad: 'lad_hrs' }),
-      mkB('h500', 'ladders', 'platinum', 420, 'Half-Thousand', 'Reach 500 total hours', Math.floor(hrs), 500, 'h', 'crown', { lad: 'lad_hrs' }),
-      mkB('h1000', 'ladders', 'obsidian', 800, '1,000-Hour Titan', 'Reach 1,000 total hours', Math.floor(hrs), 1000, 'h', 'crown', { lad: 'lad_hrs' })
+      mkB('h500', 'ladders', 'platinum', 420, '350-Hour Veteran', 'Reach 350 total hours', Math.floor(hrs), 350, 'h', 'crown', { lad: 'lad_hrs' }),
+      mkB('h1000', 'ladders', 'obsidian', 800, '750-Hour Titan', 'Reach 750 total hours', Math.floor(hrs), 750, 'h', 'crown', { lad: 'lad_hrs' })
     ] },
     { id: 'lad_stk', name: 'Iron Streak', sub: 'Longest consecutive streak chain', ic: 'flame', rungs: [
       mkB('s3', 'ladders', 'bronze', 40, '3-Day Spark', 'Hit a 3-day study streak', st.best, 3, 'd', 'flame', { lad: 'lad_stk' }),
       mkB('s7', 'ladders', 'silver', 90, '7-Day Flame', 'Hit a 7-day study streak', st.best, 7, 'd', 'flame', { lad: 'lad_stk' }),
       mkB('s21', 'ladders', 'gold', 200, '21-Day Habit', 'Hit a 21-day study streak', st.best, 21, 'd', 'flame', { lad: 'lad_stk' }),
-      mkB('s50', 'ladders', 'platinum', 400, 'Iron Discipline', 'Hit a 50-day study streak', st.best, 50, 'd', 'flame', { lad: 'lad_stk' }),
-      mkB('s120', 'ladders', 'obsidian', 750, 'Eternal Flame', 'Hit a 120-day study streak', st.best, 120, 'd', 'crown', { lad: 'lad_stk' })
+      mkB('s50', 'ladders', 'platinum', 400, 'Iron Discipline', 'Hit a 45-day study streak', st.best, 45, 'd', 'flame', { lad: 'lad_stk' }),
+      mkB('s120', 'ladders', 'obsidian', 750, '90-Day Inferno', 'Hit a 90-day study streak', st.best, 90, 'd', 'crown', { lad: 'lad_stk' })
     ] },
     { id: 'lad_cln', name: 'Clean Integrity', sub: 'Best streak with zero cuts or waivers', ic: 'shield', rungs: [
       mkB('cln7', 'ladders', 'bronze', 80, 'Clean Week', '7 clean days without shortcuts', aud.bestCleanDays, 7, 'd', 'shield', { lad: 'lad_cln' }),
       mkB('cln21', 'ladders', 'silver', 175, 'Clean Habit', '21 clean days without shortcuts', aud.bestCleanDays, 21, 'd', 'shield', { lad: 'lad_cln' }),
       mkB('cln45', 'ladders', 'gold', 325, 'Unbent Will', '45 clean days without shortcuts', aud.bestCleanDays, 45, 'd', 'shield', { lad: 'lad_cln' }),
-      mkB('cln90', 'ladders', 'platinum', 550, 'Quarter of Iron', '90 clean days without shortcuts', aud.bestCleanDays, 90, 'd', 'crown', { lad: 'lad_cln' }),
-      mkB('cln180', 'ladders', 'obsidian', 900, 'Stainless Legend', '180 clean days without shortcuts', aud.bestCleanDays, 180, 'd', 'gem', { lad: 'lad_cln' })
+      mkB('cln90', 'ladders', 'platinum', 550, 'Iron Will', '75 clean days without shortcuts', aud.bestCleanDays, 75, 'd', 'crown', { lad: 'lad_cln' }),
+      mkB('cln180', 'ladders', 'obsidian', 900, 'Stainless Legend', '120 clean days without shortcuts', aud.bestCleanDays, 120, 'd', 'gem', { lad: 'lad_cln' })
     ] },
     { id: 'lad_rep', name: 'Debt Crusher', sub: 'Missed days auto-repaired via overtime', ic: 'shield', rungs: [
       mkB('rep1', 'ladders', 'bronze', 80, 'Debt Destroyer I', 'Auto-repair 1 missed day', repN, 1, 'd', 'shield', { lad: 'lad_rep' }),
       mkB('rep3', 'ladders', 'silver', 160, 'Debt Destroyer II', 'Auto-repair 3 missed days', repN, 3, 'd', 'shield', { lad: 'lad_rep' }),
       mkB('rep7', 'ladders', 'gold', 300, 'Debt Destroyer III', 'Auto-repair 7 missed days', repN, 7, 'd', 'shield', { lad: 'lad_rep' }),
-      mkB('rep15', 'ladders', 'platinum', 500, 'Overtime Enforcer', 'Auto-repair 15 missed days', repN, 15, 'd', 'trophy', { lad: 'lad_rep' }),
-      mkB('rep30', 'ladders', 'obsidian', 800, 'Zero-Excuses Titan', 'Auto-repair 30 missed days', repN, 30, 'd', 'gem', { lad: 'lad_rep' })
+      mkB('rep15', 'ladders', 'platinum', 500, 'Overtime Enforcer', 'Auto-repair 14 missed days', repN, 14, 'd', 'trophy', { lad: 'lad_rep' }),
+      mkB('rep30', 'ladders', 'obsidian', 800, 'Zero-Excuses Titan', 'Auto-repair 25 missed days', repN, 25, 'd', 'gem', { lad: 'lad_rep' })
     ] },
     { id: 'lad_syl', name: 'Syllabus Cleared', sub: 'Chapters with all configured milestones done', ic: 'layers', rungs: [
       mkB('ch1', 'ladders', 'bronze', 40, 'Chapter Finisher', 'Finish 1 full chapter', chDone, 1, ' ch', 'check', { lad: 'lad_syl' }),
       mkB('ch10', 'ladders', 'silver', 130, 'Syllabus Grinder', 'Finish 10 full chapters', chDone, 10, ' ch', 'check', { lad: 'lad_syl' }),
       mkB('ch25', 'ladders', 'gold', 260, 'Syllabus Architect', 'Finish 25 full chapters', chDone, 25, ' ch', 'layers', { lad: 'lad_syl' }),
-      mkB('ch50', 'ladders', 'platinum', 480, 'Master Completer', 'Finish 50 full chapters', chDone, 50, ' ch', 'layers', { lad: 'lad_syl' }),
+      mkB('ch50', 'ladders', 'platinum', 480, 'Master Completer', 'Finish 45 full chapters', chDone, 45, ' ch', 'layers', { lad: 'lad_syl' }),
       mkB('sy100', 'ladders', 'obsidian', 850, 'Full Syllabus Clear', 'Reach 100% primary syllabus completion', sylPct, 100, '%', 'crown', { lad: 'lad_syl' })
     ] },
     { id: 'lad_boss', name: 'Boss Slayer', sub: 'Hard & Med-Hard chapters conquered', ic: 'trophy', rungs: [
       mkB('boss1', 'ladders', 'bronze', 75, 'Boss Slayer I', 'Conquer 1 Hard / Med-Hard chapter', bossDone, 1, ' ch', 'shield', { lad: 'lad_boss' }),
       mkB('boss5', 'ladders', 'silver', 175, 'Boss Slayer II', 'Conquer 5 Hard / Med-Hard chapters', bossDone, 5, ' ch', 'shield', { lad: 'lad_boss' }),
-      mkB('boss12', 'ladders', 'gold', 320, 'Boss Slayer III', 'Conquer 12 Hard / Med-Hard chapters', bossDone, 12, ' ch', 'trophy', { lad: 'lad_boss' }),
-      mkB('boss25', 'ladders', 'platinum', 520, 'Dragon Tamer', 'Conquer 25 Hard / Med-Hard chapters', bossDone, 25, ' ch', 'crown', { lad: 'lad_boss' }),
-      mkB('boss40', 'ladders', 'obsidian', 800, 'Apex Slayer', 'Conquer 40 Hard / Med-Hard chapters', bossDone, 40, ' ch', 'gem', { lad: 'lad_boss' })
+      mkB('boss12', 'ladders', 'gold', 320, 'Boss Slayer III', 'Conquer 10 Hard / Med-Hard chapters', bossDone, 10, ' ch', 'trophy', { lad: 'lad_boss' }),
+      mkB('boss25', 'ladders', 'platinum', 520, 'Dragon Tamer', 'Conquer 20 Hard / Med-Hard chapters', bossDone, 20, ' ch', 'crown', { lad: 'lad_boss' }),
+      mkB('boss40', 'ladders', 'obsidian', 800, 'Apex Slayer', 'Conquer 30 Hard / Med-Hard chapters', bossDone, 30, ' ch', 'gem', { lad: 'lad_boss' })
     ] },
     { id: 'lad_rev', name: 'Memory Vault', sub: 'Total chapter revisions logged', ic: 'sparkles', rungs: [
       mkB('rev1', 'ladders', 'bronze', 40, 'First Revision', 'Log 1 chapter revision', totRevs, 1, ' rev', 'sparkles', { lad: 'lad_rev' }),
       mkB('rev10', 'ladders', 'silver', 110, 'Revision Pro', 'Log 10 chapter revisions', totRevs, 10, ' rev', 'sparkles', { lad: 'lad_rev' }),
-      mkB('rev35', 'ladders', 'gold', 240, 'Retention Engine', 'Log 35 chapter revisions', totRevs, 35, ' rev', 'sparkles', { lad: 'lad_rev' }),
-      mkB('rev80', 'ladders', 'platinum', 450, 'Memory Architect', 'Log 80 chapter revisions', totRevs, 80, ' rev', 'trophy', { lad: 'lad_rev' }),
-      mkB('rev200', 'ladders', 'obsidian', 800, 'Photographic Vault', 'Log 200 chapter revisions', totRevs, 200, ' rev', 'gem', { lad: 'lad_rev' })
+      mkB('rev35', 'ladders', 'gold', 240, 'Retention Engine', 'Log 30 chapter revisions', totRevs, 30, ' rev', 'sparkles', { lad: 'lad_rev' }),
+      mkB('rev80', 'ladders', 'platinum', 450, 'Memory Architect', 'Log 70 chapter revisions', totRevs, 70, ' rev', 'trophy', { lad: 'lad_rev' }),
+      mkB('rev200', 'ladders', 'obsidian', 800, 'Photographic Vault', 'Log 150 chapter revisions', totRevs, 150, ' rev', 'gem', { lad: 'lad_rev' })
     ] },
     { id: 'lad_exw', name: 'Exam-Window Warrior', sub: 'Hours trained inside ' + exWinLbl, ic: 'clock', rungs: [
       mkB('ex10', 'ladders', 'bronze', 100, 'Window Warrior I', 'Log 10h inside ' + exWinLbl, exHrs, 10, 'h', 'clock', { lad: 'lad_exw' }),
-      mkB('ex30', 'ladders', 'silver', 200, 'Window Warrior II', 'Log 30h inside ' + exWinLbl, exHrs, 30, 'h', 'clock', { lad: 'lad_exw' }),
-      mkB('ex75', 'ladders', 'gold', 360, 'Window Warrior III', 'Log 75h inside ' + exWinLbl, exHrs, 75, 'h', 'trophy', { lad: 'lad_exw' }),
-      mkB('ex150', 'ladders', 'platinum', 580, 'Hall Conditioning', 'Log 150h inside ' + exWinLbl, exHrs, 150, 'h', 'crown', { lad: 'lad_exw' }),
-      mkB('ex300', 'ladders', 'obsidian', 900, 'Exam-Slot Master', 'Log 300h inside ' + exWinLbl, exHrs, 300, 'h', 'gem', { lad: 'lad_exw' })
+      mkB('ex30', 'ladders', 'silver', 200, 'Window Warrior II', 'Log 25h inside ' + exWinLbl, exHrs, 25, 'h', 'clock', { lad: 'lad_exw' }),
+      mkB('ex75', 'ladders', 'gold', 360, 'Window Warrior III', 'Log 55h inside ' + exWinLbl, exHrs, 55, 'h', 'trophy', { lad: 'lad_exw' }),
+      mkB('ex150', 'ladders', 'platinum', 580, 'Hall Conditioning', 'Log 100h inside ' + exWinLbl, exHrs, 100, 'h', 'crown', { lad: 'lad_exw' }),
+      mkB('ex300', 'ladders', 'obsidian', 900, 'Exam-Slot Master', 'Log 160h inside ' + exWinLbl, exHrs, 160, 'h', 'gem', { lad: 'lad_exw' })
     ] },
-    { id: 'lad_foc', name: 'Laser Focus', sub: 'Sessions rated 4.5★ or 5★', ic: 'zap', rungs: [
-      mkB('lf5', 'ladders', 'bronze', 70, 'Sharp Mind', 'Log 5 sessions at 4.5★+ focus', laserFoc, 5, ' sess', 'zap', { lad: 'lad_foc' }),
-      mkB('lf20', 'ladders', 'silver', 160, 'Deep Work Mode', 'Log 20 sessions at 4.5★+ focus', laserFoc, 20, ' sess', 'zap', { lad: 'lad_foc' }),
-      mkB('lf60', 'ladders', 'gold', 300, 'Laser Focus', 'Log 60 sessions at 4.5★+ focus', laserFoc, 60, ' sess', 'zap', { lad: 'lad_foc' }),
-      mkB('lf150', 'ladders', 'platinum', 520, 'Zen Machine', 'Log 150 sessions at 4.5★+ focus', laserFoc, 150, ' sess', 'crown', { lad: 'lad_foc' }),
-      mkB('lf350', 'ladders', 'obsidian', 850, 'Pure Flow State', 'Log 350 sessions at 4.5★+ focus', laserFoc, 350, ' sess', 'gem', { lad: 'lad_foc' })
+    { id: 'lad_foc', name: 'Laser Focus', sub: '25m+ sessions rated 4.5★ or 5★', ic: 'zap', rungs: [
+      mkB('lf5', 'ladders', 'bronze', 70, 'Sharp Mind', 'Log 5 sessions (≥25m) at 4.5★+ focus', laserFoc, 5, ' sess', 'zap', { lad: 'lad_foc' }),
+      mkB('lf20', 'ladders', 'silver', 160, 'Deep Work Mode', 'Log 20 sessions (≥25m) at 4.5★+ focus', laserFoc, 20, ' sess', 'zap', { lad: 'lad_foc' }),
+      mkB('lf60', 'ladders', 'gold', 300, 'Laser Focus', 'Log 45 sessions (≥25m) at 4.5★+ focus', laserFoc, 45, ' sess', 'zap', { lad: 'lad_foc' }),
+      mkB('lf150', 'ladders', 'platinum', 520, 'Zen Machine', 'Log 100 sessions (≥25m) at 4.5★+ focus', laserFoc, 100, ' sess', 'crown', { lad: 'lad_foc' }),
+      mkB('lf350', 'ladders', 'obsidian', 850, 'Pure Flow State', 'Log 180 sessions (≥25m) at 4.5★+ focus', laserFoc, 180, ' sess', 'gem', { lad: 'lad_foc' })
     ] },
     { id: 'lad_mk', name: 'Mock Veteran', sub: 'Full & chapter mock tests logged', ic: 'target', rungs: [
       mkB('mk1', 'ladders', 'bronze', 50, 'First Mock', 'Log your first mock test', state.mocks.length, 1, ' mock', 'target', { lad: 'lad_mk' }),
       mkB('mk5', 'ladders', 'silver', 140, 'Test Regular', 'Log 5 mock tests', state.mocks.length, 5, ' mocks', 'target', { lad: 'lad_mk' }),
-      mkB('mk12', 'ladders', 'gold', 280, 'Mock Veteran', 'Log 12 mock tests', state.mocks.length, 12, ' mocks', 'trophy', { lad: 'lad_mk' }),
-      mkB('mk25', 'ladders', 'platinum', 480, 'Battle Hardened', 'Log 25 mock tests', state.mocks.length, 25, ' mocks', 'crown', { lad: 'lad_mk' }),
-      mkB('mk50', 'ladders', 'obsidian', 800, 'Mock Legend', 'Log 50 mock tests', state.mocks.length, 50, ' mocks', 'gem', { lad: 'lad_mk' })
+      mkB('mk12', 'ladders', 'gold', 280, 'Mock Veteran', 'Log 10 mock tests', state.mocks.length, 10, ' mocks', 'trophy', { lad: 'lad_mk' }),
+      mkB('mk25', 'ladders', 'platinum', 480, 'Battle Hardened', 'Log 18 mock tests', state.mocks.length, 18, ' mocks', 'crown', { lad: 'lad_mk' }),
+      mkB('mk50', 'ladders', 'obsidian', 800, 'Mock Legend', 'Log 28 mock tests', state.mocks.length, 28, ' mocks', 'gem', { lad: 'lad_mk' })
     ] },
     { id: 'lad_wk', name: 'Weekly Crusher', sub: 'Sun–Sat weekly quotas hit', ic: 'calendar', rungs: [
       mkB('wk1', 'ladders', 'bronze', 80, 'Weekly Crusher I', 'Hit your weekly quota 1 week', wkHits, 1, ' wk', 'target', { lad: 'lad_wk' }),
       mkB('wk4', 'ladders', 'silver', 180, 'Weekly Crusher II', 'Hit your weekly quota 4 weeks', wkHits, 4, ' wks', 'target', { lad: 'lad_wk' }),
-      mkB('wk10', 'ladders', 'gold', 340, 'Weekly Crusher III', 'Hit your weekly quota 10 weeks', wkHits, 10, ' wks', 'trophy', { lad: 'lad_wk' }),
-      mkB('wk20', 'ladders', 'platinum', 560, 'Quarter Dominator', 'Hit your weekly quota 20 weeks', wkHits, 20, ' wks', 'crown', { lad: 'lad_wk' }),
-      mkB('wk35', 'ladders', 'obsidian', 850, 'Season Overlord', 'Hit your weekly quota 35 weeks', wkHits, 35, ' wks', 'gem', { lad: 'lad_wk' })
+      mkB('wk10', 'ladders', 'gold', 340, 'Weekly Crusher III', 'Hit your weekly quota 9 weeks', wkHits, 9, ' wks', 'trophy', { lad: 'lad_wk' }),
+      mkB('wk20', 'ladders', 'platinum', 560, 'Quarter Dominator', 'Hit your weekly quota 16 weeks', wkHits, 16, ' wks', 'crown', { lad: 'lad_wk' }),
+      mkB('wk35', 'ladders', 'obsidian', 850, 'Season Overlord', 'Hit your weekly quota 24 weeks', wkHits, 24, ' wks', 'gem', { lad: 'lad_wk' })
     ] },
     { id: 'lad_td', name: 'Must-Do Sweeper', sub: 'Days with 100% Must-Do tasks crushed', ic: 'listCheck', rungs: [
       mkB('td3', 'ladders', 'bronze', 75, 'Must-Do Sweeper I', 'Sweep Must-Dos on 3 days', mustSweepDays, 3, 'd', 'listCheck', { lad: 'lad_td' }),
       mkB('td10', 'ladders', 'silver', 175, 'Must-Do Sweeper II', 'Sweep Must-Dos on 10 days', mustSweepDays, 10, 'd', 'listCheck', { lad: 'lad_td' }),
-      mkB('td25', 'ladders', 'gold', 325, 'Must-Do Sweeper III', 'Sweep Must-Dos on 25 days', mustSweepDays, 25, 'd', 'trophy', { lad: 'lad_td' }),
-      mkB('td50', 'ladders', 'platinum', 550, 'Execution Engine', 'Sweep Must-Dos on 50 days', mustSweepDays, 50, 'd', 'crown', { lad: 'lad_td' }),
-      mkB('td100', 'ladders', 'obsidian', 850, 'Zero-Drop Executor', 'Sweep Must-Dos on 100 days', mustSweepDays, 100, 'd', 'gem', { lad: 'lad_td' })
+      mkB('td25', 'ladders', 'gold', 325, 'Must-Do Sweeper III', 'Sweep Must-Dos on 22 days', mustSweepDays, 22, 'd', 'trophy', { lad: 'lad_td' }),
+      mkB('td50', 'ladders', 'platinum', 550, 'Execution Engine', 'Sweep Must-Dos on 45 days', mustSweepDays, 45, 'd', 'crown', { lad: 'lad_td' }),
+      mkB('td100', 'ladders', 'obsidian', 850, 'Zero-Drop Executor', 'Sweep Must-Dos on 80 days', mustSweepDays, 80, 'd', 'gem', { lad: 'lad_td' })
     ] }
   ];
 
   // LAYER 2: 27 Feats of Discipline (Non-grindable prestige hunts!)
   const feats = [
     mkB('day8', 'feats', 'gold', 220, 'Marathon Day', 'Log 8+ hours in a single day', Math.round(bestDay.m / 60 * 10) / 10, 8, 'h', 'zap'),
-    mkB('day11', 'feats', 'obsidian', 600, 'Ultra Marathon', 'Log 11+ hours in a single day', Math.round(bestDay.m / 60 * 10) / 10, 11, 'h', 'gem'),
+    mkB('day11', 'feats', 'platinum', 480, 'Ultra Marathon', 'Log 10+ hours in a single day', Math.round(bestDay.m / 60 * 10) / 10, 10, 'h', 'crown'),
     mkB('unbrk90', 'feats', 'silver', 160, '90-Min Deep Block', 'Log a 90m+ session with zero breaks', Math.floor(maxUnbrkMin), 90, 'm', 'clock'),
     mkB('unbrk180', 'feats', 'platinum', 450, '3-Hour Exam Stamina', 'Log a 180m+ session with zero breaks', Math.floor(maxUnbrkMin), 180, 'm', 'crown'),
-    mkB('frun5', 'feats', 'bronze', 80, 'Flow State', '5 consecutive sessions at 4★+ focus', bestF, 5, ' run', 'flame'),
-    mkB('frun15', 'feats', 'gold', 260, 'Unshakeable Mind', '15 consecutive sessions at 4★+ focus', bestF, 15, ' run', 'crown'),
+    mkB('frun5', 'feats', 'bronze', 80, 'Flow State', '5 consecutive 25m+ sessions at 4★+ focus', bestF, 5, ' run', 'flame'),
+    mkB('frun15', 'feats', 'gold', 260, 'Unshakeable Mind', '15 consecutive 25m+ sessions at 4★+ focus', bestF, 15, ' run', 'crown'),
     mkB('hol5', 'feats', 'gold', 300, 'Holiday Slayer', 'Hit ≥95% of your Full Holiday benchmark on 5 holidays', holSlay, 5, ' hols', 'sparkles'),
     mkB('half5', 'feats', 'silver', 175, 'Half-Day Capitalizer', 'Hit ≥90% of your Half Day benchmark on 5 half days', halfCap, 5, ' days', 'zap'),
     mkB('cls10', 'feats', 'gold', 280, 'Class-Day Machine', 'Hit base target on 10 consecutive Full Class days', bestClsRun, 10, 'd', 'shield'),
@@ -6399,7 +6511,7 @@ function computeRecordsAndTrophies() {
     mkB('sec_spectrum', 'secrets', 'silver', 175, 'Full Spectrum', 'Studied 4+ different subjects in one day with ≥3.5★ average focus', fullSpectrum, 1, '', 'layers', { secret: true, hint: 'Touch four distinct subjects in a single focused day.' }),
     mkB('sec_weekend', 'secrets', 'gold', 250, 'Weekend Sweep', 'Hit ≥90% of benchmark on both Saturday and Sunday of the same weekend', wkndSweep, 1, '', 'trophy', { secret: true, hint: 'Dominate both halves of a single weekend.' }),
     mkB('sec_comeback', 'secrets', 'gold', 250, 'Silent Comeback', 'Returned after 3+ zero-study days with a full target-hit day at 4.5★+ focus', silentComeback, 1, '', 'flame', { secret: true, hint: 'After a multi-day silence, return with pure precision.' }),
-    mkB('sec_surgical', 'secrets', 'gold', 275, 'Surgical Precision', 'Completed 3 consecutive zero-break sessions rated 5.0★', bestSurg >= 3 ? 1 : 0, 1, '', 'zap', { secret: true, hint: 'Three flawless, uninterrupted blocks in a row.' }),
+    mkB('sec_surgical', 'secrets', 'gold', 275, 'Surgical Precision', 'Completed 3 consecutive zero-break 25m+ sessions rated 5.0★', bestSurg >= 3 ? 1 : 0, 1, '', 'zap', { secret: true, hint: 'Three flawless, uninterrupted 25m+ blocks in a row.' }),
     mkB('sec_centurion', 'secrets', 'platinum', 500, 'The Centurion Log', 'Logged study sessions on 100 distinct calendar days', S.days.size >= 100 ? 1 : 0, 1, '', 'crown', { secret: true, hint: 'Show up across one hundred separate days on the calendar.' })
   ];
 
@@ -6423,8 +6535,8 @@ function computeRecordsAndTrophies() {
 
   // LAYER 4: Meta Vault Mastery Trophy (Obsidian Sovereign at 75%+ unlocked!)
   const coreUnlockedN = allCoreBadges.filter(b => b.done).length;
-  const vaultNeed = Math.ceil(allCoreBadges.length * 0.75);
-  const metaBadge = mkB('vault_sov', 'feats', 'obsidian', 1000, 'Obsidian Sovereign', 'Unlock 75%+ of the entire Trophy Vault (' + vaultNeed + ' trophies)', coreUnlockedN, vaultNeed, ' tr', 'gem');
+  const vaultNeed = Math.ceil(allCoreBadges.length * 0.70);
+  const metaBadge = mkB('vault_sov', 'feats', 'obsidian', 1000, 'Obsidian Sovereign', 'Unlock 70%+ of the entire Trophy Vault (' + vaultNeed + ' trophies)', coreUnlockedN, vaultNeed, ' tr', 'gem');
   if (persistedTr.vault_sov && typeof persistedTr.vault_sov === 'object') {
     metaBadge.done = true; metaBadge.pct = 100; metaBadge.cur = metaBadge.goal; metaBadge.unlockedAt = persistedTr.vault_sov.at || null;
   }
@@ -6449,7 +6561,8 @@ function computeRecordsAndTrophies() {
   const setBonusXP = sets.filter(s => s.done).reduce((a, s) => a + s.bonusXP, 0);
   trophyXP += setBonusXP;
 
-  const hasGold = badges.some(b => b.done && (b.tier === 'gold' || b.tier === 'platinum' || b.tier === 'obsidian'));
+  const goldCount = badges.filter(b => b.done && (b.tier === 'gold' || b.tier === 'platinum' || b.tier === 'obsidian')).length;
+  const hasGold = goldCount >= 1;
   const hasPlat = badges.some(b => b.done && (b.tier === 'platinum' || b.tier === 'obsidian'));
   const hasObs = badges.some(b => b.done && b.tier === 'obsidian');
 
@@ -6457,14 +6570,15 @@ function computeRecordsAndTrophies() {
     records: { bestDay, bestWeek, bestMonth, bestStreak: st.best, bestFocusRun: bestF, topMock },
     badges, badgeMap, ladders, feats: [...feats, metaBadge], secrets, sets,
     trophyXP, setBonusXP, mustSweepDays, unlockedSecretsN,
-    hasGold, hasPlat, hasObs,
+    goldCount, hasGold, hasPlat, hasObs,
     bouncerUnlocked: !!(badgeMap.get('sec_bouncer') && badgeMap.get('sec_bouncer').done)
   };
 }
 
 function isThemeUnlocked(k) {
   const T = THEMES[k]; if (!T) return false;
-  if (!T.unlockLv && !T.unlockSet && !T.unlockObs) return true;
+  if (!T.unlockLv && !T.unlockSet && !T.unlockObs && !T.unlockShop) return true;
+  if (T.unlockShop) return shopCfg().owned.includes(T.unlockShop);
   const xp = computeXP(), tr = computeRecordsAndTrophies();
   if (T.unlockLv) return xp.cur.lv >= T.unlockLv;
   if (T.unlockObs) return xp.cur.lv >= 20 || tr.hasObs;
@@ -6893,6 +7007,767 @@ function trophyShelfCard() {
     h('div', { class: 'flex flex-wrap gap-1.5', role: 'group', 'aria-label': 'Trophy Vault views' }, TROPHY_CATS.map(([k, lbl]) =>
       h('button', { type: 'button', class: 'btn s', style: trophyCat === k ? 'border-color:var(--acc);background:var(--accs)' : '', 'aria-pressed': String(trophyCat === k), 'data-act': 'trcat', 'data-id': k, text: lbl }))),
     bodyEl);
+}
+
+
+
+/* ===== v13.1 Desk Companion (3 Forms + Modular Gear + Live-Data Dialogue), Offline Focus Audio & Quartermaster's Exchange (Shop) ===== */
+const SHOP_CATALOG = [
+  // --- Buddy Forms ---
+  { id: 'form_owl',   cat: 'buddy', slot: 'form', val: 'owl',     name: 'Midnight Owl',    desc: 'Your default night-watch study partner.', cost: 0, free: true },
+  { id: 'form_cat',   cat: 'buddy', slot: 'form', val: 'cat',     name: 'Desk Cat',        desc: 'Curled tail, sharp focus & quiet desk energy.', cost: 300, reqLv: 8, reqLabel: 'Lv 8 or 300 ◈' },
+  { id: 'form_sch',   cat: 'buddy', slot: 'form', val: 'scholar', name: 'Hooded Scholar',  desc: 'Luminous eyes beneath the archivist cowl.', cost: 450, reqLv: 13, reqSet: 'set_ironclad', reqLabel: 'Lv 13, Ironclad Set, or 450 ◈' },
+  // --- Buddy Headgear (1 equipped) ---
+  { id: 'hg_specs',   cat: 'buddy', slot: 'headgear', val: 'specs',        name: 'Round Scholar Specs',  desc: 'Classic gold-rimmed study glasses.', cost: 160, reqLv: 5, reqLabel: 'Lv 5 or 160 ◈' },
+  { id: 'hg_cap',     cat: 'buddy', slot: 'headgear', val: 'cap',          name: 'Study Grind Cap',      desc: 'Locked-in backwards cap for long blocks.', cost: 210, reqBadge: 's21', reqLabel: '21-Day Habit or 210 ◈' },
+  { id: 'hg_phones',  cat: 'buddy', slot: 'headgear', val: 'headphones',   name: 'Studio Headphones',    desc: 'Blocks out every distraction.', cost: 280, reqBadge: 'lf60', reqLabel: 'Laser Focus (45×) or 280 ◈' },
+  { id: 'hg_laurel',  cat: 'buddy', slot: 'headgear', val: 'crown_laurel', name: 'Golden Laurel Crown',  desc: 'Prestige headgear worn by masters of the syllabus.', prestige: true, reqSet: 'set_codex', reqLabel: 'Scholar’s Codex Set' },
+  { id: 'hg_halo',    cat: 'buddy', slot: 'headgear', val: 'halo',         name: 'Obsidian Halo',        desc: 'Floating luminous ring of endgame discipline.', prestige: true, reqObs: true, reqLabel: '1st Obsidian Trophy' },
+  // --- Desk Props (equip up to 3!) ---
+  { id: 'prop_chai',  cat: 'buddy', slot: 'prop', val: 'chai',        name: 'Steaming Chai Mug',     desc: 'Gentle rising steam right on the desk.', cost: 140, reqBadge: 'h25', reqLabel: 'Momentum Builder (25h) or 140 ◈' },
+  { id: 'prop_plant', cat: 'buddy', slot: 'prop', val: 'plant',       name: 'Mini Desk Succulent',   desc: 'A calm touch of green for long stretches.', cost: 180, reqBadge: 'cln21', reqLabel: 'Clean Habit (21d) or 180 ◈' },
+  { id: 'prop_lamp',  cat: 'buddy', slot: 'prop', val: 'lamp',        name: 'Brass Desk Lamp',       desc: 'Warm light cone that glows brighter after 10 PM.', cost: 220, reqBadge: 'sec_dawn', reqLabel: 'Dawn Patrol or 220 ◈' },
+  { id: 'prop_books', cat: 'buddy', slot: 'prop', val: 'books',       name: 'Stacked Reference Tomes', desc: 'Colourful stack of conquered textbooks.', cost: 280, reqBadge: 'ch25', reqLabel: 'Syllabus Architect (25 ch) or 280 ◈' },
+  { id: 'prop_hour',  cat: 'buddy', slot: 'prop', val: 'hourglass',   name: 'Sand Hourglass',        desc: 'Pulses softly while your Study Timer is ticking.', cost: 320, reqBadge: 'unbrk180', reqLabel: '3-Hour Exam Stamina or 320 ◈' },
+  { id: 'prop_troph', cat: 'buddy', slot: 'prop', val: 'trophy_mini', name: 'Golden Desk Trophy',    desc: 'Gleaming miniature chalice earned through sustained excellence.', prestige: true, reqGoldCount: 5, reqLabel: '5 Gold+ Trophies' },
+  // --- Desk Backdrops (1 equipped) ---
+  { id: 'bg_stars',   cat: 'buddy', slot: 'backdrop', val: 'starfield', name: 'Starlight Window',   desc: 'Quiet crescent moon & twinkling night sky.', cost: 280, reqLabel: '280 ◈' },
+  { id: 'bg_rain',    cat: 'buddy', slot: 'backdrop', val: 'rain_win',  name: 'Rainy Windowpane',   desc: 'Cozy angled rain streaks behind the desk.', cost: 360, reqSet: 'set_deepwork', reqLabel: 'Deep-Work Set or 360 ◈' },
+  { id: 'bg_aurora',  cat: 'buddy', slot: 'backdrop', val: 'aurora',    name: 'Aether Aurora',      desc: 'Flowing violet-cyan shimmer in the sky.', prestige: true, reqSet: 'set_shadow', reqLabel: 'Shadow Vault Set' },
+  // --- Offline Focus Audio Soundscapes (Web Audio API, 0 KB MP3!) ---
+  { id: 'aud_brown',  cat: 'audio', slot: 'audio', val: 'brown', name: 'Warm Brown Noise',  desc: 'Deep velvety low-pass noise for effortless focus.', cost: 200, reqBadge: 'unbrk90', reqLabel: '90-Min Block or 200 ◈' },
+  { id: 'aud_rain',   cat: 'audio', slot: 'audio', val: 'rain',  name: 'Soft Rain Static',  desc: 'Gentle modulated rainfall ambience, 100% offline.', cost: 240, reqLabel: '240 ◈' },
+  { id: 'aud_hum',    cat: 'audio', slot: 'audio', val: 'hum',   name: 'Deep Focus Hum',    desc: 'Warm low harmonic drone (110Hz + 165Hz) at whisper volume.', cost: 280, reqLabel: '280 ◈' },
+  { id: 'aud_pulse',  cat: 'audio', slot: 'audio', val: 'pulse', name: 'Lo-Fi Study Pulse', desc: 'Subtle soft rhythmic pulse blended with warm noise.', cost: 320, reqBadge: 'frun15', reqLabel: 'Unshakeable Mind or 320 ◈' },
+  // --- Timer Clock Faces ---
+  { id: 'clk_mono',   cat: 'audio', slot: 'clock', val: 'mono',  name: 'Minimal Mono Clock', desc: 'Architectural clean monospace digits.', cost: 170, reqLv: 6, reqLabel: 'Lv 6 or 170 ◈' },
+  { id: 'clk_retro',  cat: 'audio', slot: 'clock', val: 'retro', name: 'Phosphor Glow Clock', desc: 'Crisp glowing LED monospace timer face.', cost: 220, reqLv: 9, reqLabel: 'Lv 9 or 220 ◈' },
+  { id: 'clk_zen',    cat: 'audio', slot: 'clock', val: 'zen',   name: 'Zen Wide Clock',      desc: 'Calm low-glare wide-tracked meditation display.', cost: 280, reqBadge: 's50', reqLabel: 'Iron Discipline (45d) or 280 ◈' },
+  // --- Unlock Chime Packs ---
+  { id: 'chm_bell',    cat: 'audio', slot: 'chime', val: 'bell',    name: 'Crystal Bell Chime',  desc: 'Bright shimmering crystalline unlock notes.', cost: 150, reqLabel: '150 ◈' },
+  { id: 'chm_marimba', cat: 'audio', slot: 'chime', val: 'marimba', name: 'Warm Marimba Chime',  desc: 'Cozy wooden studio arpeggio on unlocks.', cost: 170, reqLabel: '170 ◈' },
+  // --- Buyable Themes & Exclusive Shop Accents ---
+  { id: 'th_matcha',  cat: 'style', slot: 'theme', val: 'matcha',  name: 'Matcha Studio Theme',  desc: 'Deep botanical dark green workspace.', cost: 480, reqLabel: '480 ◈' },
+  { id: 'th_arctic',  cat: 'style', slot: 'theme', val: 'arctic',  name: 'Arctic Carbon Theme',  desc: 'Crisp steel-blue midnight palette.', cost: 480, reqLabel: '480 ◈' },
+  { id: 'th_crimson', cat: 'style', slot: 'theme', val: 'crimson', name: 'Crimson Velvet Theme', desc: 'Rich dark burgundy late-night aesthetic.', cost: 520, reqLabel: '520 ◈' },
+  { id: 'th_copper',  cat: 'style', slot: 'theme', val: 'copper',  name: 'Dusk Copper Theme',    desc: 'Warm espresso & burnished copper tones.', cost: 560, reqLabel: '560 ◈' },
+  { id: 'acc_jade',   cat: 'style', slot: 'accent', val: '#10b981', name: 'Jade Pulse Accent',   desc: 'Lush emerald accent colour.', cost: 140, reqLabel: '140 ◈' },
+  { id: 'acc_coral',  cat: 'style', slot: 'accent', val: '#fb7185', name: 'Sunset Rose Accent',  desc: 'Warm coral-rose highlight glow.', cost: 140, reqLabel: '140 ◈' },
+  { id: 'acc_gold',   cat: 'style', slot: 'accent', val: '#eab308', name: 'Burnished Gold Accent', desc: 'Classic trophy-gold highlight glow.', cost: 170, reqLabel: '170 ◈' },
+  { id: 'acc_ice',    cat: 'style', slot: 'accent', val: '#06b6d4', name: 'Glacier Cyan Accent', desc: 'Sharp glacial cyan highlight glow.', cost: 170, reqLabel: '170 ◈' }
+];
+
+function computeShards(S) {
+  S = S || stats();
+  const tr = computeRecordsAndTrophies(), bl = computeBacklog(S), sc = shopCfg();
+  const hourShards = Math.round(S.total / 12); // 5 shards / hour
+  let targetDays = 0;
+  for (const [d, m] of S.date) { const tg = targetForDate(d); if (tg && tg > 0 && metMin(m, tg)) targetDays++; }
+  const targetShards = targetDays * 15;
+  const laserN = state.logs.filter(l => logMins(l) >= 25 && l.focus >= 4.5).length, focusShards = laserN * 10;
+  const debtShards = bl.cleared.length * 25;
+  const tierW = { bronze: 15, silver: 25, gold: 45, platinum: 75, obsidian: 120 };
+  const trophyShards = tr.badges.reduce((a, b) => a + (b.done ? (tierW[b.tier] || 20) : 0), 0) + tr.sets.filter(s => s.done).length * 80;
+  const mockShards = state.mocks.length * 15;
+  const earned = hourShards + targetShards + focusShards + debtShards + trophyShards + mockShards;
+  const balance = Math.max(0, earned - sc.spentShards);
+  return { earned, spent: sc.spentShards, balance, parts: { hourShards, targetShards, focusShards, debtShards, trophyShards, mockShards } };
+}
+function isShopItemUnlocked(it, sc, xp, tr) {
+  if (!it) return false;
+  if (it.free) return true;
+  sc = sc || shopCfg();
+  if (sc.owned.includes(it.id)) return true;
+  xp = xp || computeXP(); tr = tr || computeRecordsAndTrophies();
+  if (it.reqLv && xp.cur.lv >= it.reqLv) return true;
+  if (it.reqBadge && tr.badgeMap && tr.badgeMap.get(it.reqBadge) && tr.badgeMap.get(it.reqBadge).done) return true;
+  if (it.reqSet && tr.sets.some(s => s.id === it.reqSet && s.done)) return true;
+  if (it.reqGoldCount && (tr.goldCount || 0) >= it.reqGoldCount) return true;
+  if (it.reqGold && tr.hasGold) return true;
+  if (it.reqObs && tr.hasObs) return true;
+  return false;
+}
+function isShopItemEquipped(it, sc) {
+  sc = sc || shopCfg();
+  if (it.slot === 'form') return sc.buddy.form === it.val;
+  if (it.slot === 'headgear') return sc.buddy.headgear === it.val;
+  if (it.slot === 'prop') return sc.buddy.props.includes(it.val);
+  if (it.slot === 'backdrop') return sc.buddy.backdrop === it.val;
+  if (it.slot === 'audio') return focusAudio.active === it.val;
+  if (it.slot === 'clock') return (ui.clockStyle || 'classic') === it.val;
+  if (it.slot === 'chime') return (ui.chimePack || 'classic') === it.val;
+  if (it.slot === 'theme') return ui.theme === it.val;
+  if (it.slot === 'accent') return ui.acc === it.val;
+  return false;
+}
+function saveShopPatch(mutFn) {
+  return commit(d => {
+    const s = shopCfg(d.settings);
+    const res = mutFn(s, d);
+    if (typeof res === 'string') return res;
+    d.settings.shop = s;
+  });
+}
+function buyShopItem(id) {
+  const it = SHOP_CATALOG.find(x => x.id === id);
+  if (!it) return 'Item not found.';
+  if (it.prestige) return 'This prestige item cannot be bought — unlock it via ' + it.reqLabel + '.';
+  if (isShopItemUnlocked(it)) return null;
+  const sh = computeShards();
+  if (sh.balance < it.cost) return 'Need ' + (it.cost - sh.balance) + ' more Focus Shards (◈).';
+  const err = saveShopPatch(s => {
+    if (!s.owned.includes(it.id)) s.owned.push(it.id);
+    s.spentShards += it.cost;
+  });
+  if (!err) { playUnlockChime(false); equipShopItem(id); }
+  return err;
+}
+function equipShopItem(id) {
+  const it = SHOP_CATALOG.find(x => x.id === id);
+  if (!it || !isShopItemUnlocked(it)) return 'Unlock this item first.';
+  if (it.slot === 'theme') { actions.uitheme(it.val); return null; }
+  if (it.slot === 'accent') { uiSet({ acc: it.val }); return null; }
+  if (it.slot === 'clock') { uiSet({ clockStyle: ui.clockStyle === it.val ? 'classic' : it.val }); if (tab === 'log') renderTimerBox(); return null; }
+  if (it.slot === 'chime') { const nxt = ui.chimePack === it.val ? 'classic' : it.val; uiSet({ chimePack: nxt }); playUnlockChime(false, nxt); return null; }
+  if (it.slot === 'audio') { toggleFocusAudio(it.val); return null; }
+  const err = saveShopPatch(s => {
+    if (it.slot === 'form') s.buddy.form = it.val;
+    else if (it.slot === 'headgear') s.buddy.headgear = (s.buddy.headgear === it.val ? 'none' : it.val);
+    else if (it.slot === 'backdrop') s.buddy.backdrop = (s.buddy.backdrop === it.val ? 'none' : it.val);
+    else if (it.slot === 'prop') {
+      const idx = s.buddy.props.indexOf(it.val);
+      if (idx >= 0) s.buddy.props.splice(idx, 1);
+      else {
+        if (s.buddy.props.length >= 3) s.buddy.props.shift();
+        s.buddy.props.push(it.val);
+      }
+    }
+  });
+  if (!err && tab === 'log') renderTimerBox();
+  return err;
+}
+
+/* ---- Offline Web Audio Focus Soundscapes Engine (0 KB MP3!) ---- */
+const focusAudio = { active: null, ctx: null, nodes: [], vol: 0.35 };
+function stopFocusAudio() {
+  for (const n of focusAudio.nodes) { try { n.stop && n.stop(); n.disconnect && n.disconnect(); } catch (_) {} }
+  focusAudio.nodes = [];
+  if (focusAudio.ctx) { try { focusAudio.ctx.close(); } catch (_) {} focusAudio.ctx = null; }
+  focusAudio.active = null;
+}
+function toggleFocusAudio(kind) {
+  if (focusAudio.active === kind || !kind) {
+    stopFocusAudio();
+    if (tab === 'log') renderTimerBox();
+    if (shState.open) renderShopOverlay();
+    return;
+  }
+  stopFocusAudio();
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) { warn('Web Audio is not supported in this browser.'); return; }
+    const ctx = new AC(), master = ctx.createGain();
+    master.gain.setValueAtTime(focusAudio.vol * 0.25, ctx.currentTime);
+    master.connect(ctx.destination);
+    const nodes = [master];
+    const mkNoise = (type) => {
+      const sz = ctx.sampleRate * 3, buf = ctx.createBuffer(1, sz, ctx.sampleRate), data = buf.getChannelData(0);
+      let last = 0, b0 = 0, b1 = 0, b2 = 0;
+      for (let i = 0; i < sz; i++) {
+        const w = Math.random() * 2 - 1;
+        if (type === 'brown') { last = (last + 0.02 * w) / 1.02; data[i] = last * 3.4; }
+        else { b0 = 0.997 * b0 + w * 0.029; b1 = 0.985 * b1 + w * 0.032; b2 = 0.950 * b2 + w * 0.048; data[i] = (b0 + b1 + b2 + w * 0.08) * 1.4; }
+      }
+      const src = ctx.createBufferSource(); src.buffer = buf; src.loop = true; return src;
+    };
+    if (kind === 'brown') {
+      const src = mkNoise('brown'), filt = ctx.createBiquadFilter();
+      filt.type = 'lowpass'; filt.frequency.value = 380;
+      src.connect(filt); filt.connect(master); src.start();
+      nodes.push(src, filt);
+    } else if (kind === 'rain') {
+      const src = mkNoise('pink'), filt = ctx.createBiquadFilter(), lfo = ctx.createOscillator(), lfoG = ctx.createGain();
+      filt.type = 'bandpass'; filt.frequency.value = 950; filt.Q.value = 0.7;
+      lfo.frequency.value = 0.14; lfoG.gain.value = 180;
+      lfo.connect(lfoG); lfoG.connect(filt.frequency);
+      src.connect(filt); filt.connect(master); src.start(); lfo.start();
+      nodes.push(src, filt, lfo, lfoG);
+    } else if (kind === 'hum') {
+      for (const [freq, amp] of [[110, 0.36], [164.81, 0.22], [220, 0.12]]) {
+        const o = ctx.createOscillator(), g = ctx.createGain();
+        o.type = 'sine'; o.frequency.value = freq; g.gain.value = amp;
+        o.connect(g); g.connect(master); o.start(); nodes.push(o, g);
+      }
+    } else if (kind === 'pulse') {
+      const src = mkNoise('brown'), filt = ctx.createBiquadFilter(), pGain = ctx.createGain(), lfo = ctx.createOscillator(), lfoG = ctx.createGain();
+      filt.type = 'lowpass'; filt.frequency.value = 520;
+      pGain.gain.value = 0.65; lfo.frequency.value = 1.6; lfoG.gain.value = 0.25;
+      lfo.connect(lfoG); lfoG.connect(pGain.gain);
+      src.connect(filt); filt.connect(pGain); pGain.connect(master); src.start(); lfo.start();
+      nodes.push(src, filt, pGain, lfo, lfoG);
+    }
+    focusAudio.ctx = ctx; focusAudio.nodes = nodes; focusAudio.active = kind;
+    if (tab === 'log') renderTimerBox();
+    if (shState.open) renderShopOverlay();
+  } catch (_) {
+    warn('Could not start offline focus audio.');
+  }
+}
+
+/* ---- Modular Hand-Crafted SVG Desk Companion (3 Forms + Headgear + 6 Desk Props + 3 Backdrops) ---- */
+let buddyTapIdx = 0;
+function computeBuddyMood(S) {
+  S = S || stats();
+  const tStr = today(), td = S.date.get(tStr) || 0, tg = targetForDate(tStr);
+  const bl = computeBacklog(S), aud = computeAuditSummary(S), hr = new Date().getHours();
+  if (tm.running) return 'studying';
+  if (tmElapsed() >= 1000) return 'paused';
+  if (bl.active.length > 0 || aud.integrityPct < 90) return 'debt';
+  if ((tg && tg > 0 && metMin(td, tg)) || aud.cleanDays >= 7) return 'momentum';
+  if (hr >= 22 || hr < 5) return 'night';
+  if (Math.round(td * 60) === 0 && tg && tg > 0) return 'idle';
+  return 'steady';
+}
+function buddyDialogue(mood, S, isShop) {
+  S = S || stats();
+  const tStr = today(), td = S.date.get(tStr) || 0, tg = targetForDate(tStr);
+  const bl = computeBacklog(S), aud = computeAuditSummary(S), st = streakInfo(S, true), sh = computeShards(S);
+  const bName = shopCfg().buddy.name, hr = new Date().getHours();
+  // Find lightly-studied primary subject over last 7 days
+  const w7 = addDays(tStr, -7), s7 = new Map(coreSubjs().map(s => [s.id, 0]));
+  for (const l of state.logs) if (l.date >= w7 && s7.has(l.subjectId)) s7.set(l.subjectId, s7.get(l.subjectId) + logMins(l));
+  let weakNm = ''; let minM = Infinity;
+  for (const [sid, m] of s7) if (m < minM) { minM = m; weakNm = subjInfo(sid).name.split(' ')[0]; }
+  let pool = [];
+  if (isShop) {
+    if (bl.active.length > 0) pool = [
+      fmtH(bl.totalRemSec / 60) + ' debt on the ledger and you’re window-shopping. Bold.',
+      'You’ve got ◈ ' + sh.balance + ' Shards — clear a little overtime first and I’ll open the good shelf.',
+      'Welcome to the Exchange! Remember: Prestige gear is earned in the Vault, never bought.'
+    ];
+    else if (tg && tg > 0 && metMin(td, tg)) pool = [
+      'Target locked and 0m backlog — browse freely, you earned every Shard (◈ ' + sh.balance + ').',
+      'Clean ledger, ' + aud.integrityPct + '% Integrity. Cash in a real-life break coupon or upgrade my desk!',
+      '◈ ' + sh.balance + ' Shards ready. Gear you equip shows up right beside your Study Timer.'
+    ];
+    else pool = [
+      'Welcome to the Exchange! You hold ◈ ' + sh.balance + ' Focus Shards.',
+      'Dual-path gear unlocks free via Ranks & Trophies — or grab it early with Shards.',
+      'Tip: Price your favorite YouTube or gaming breaks as Real-Life Rewards so breaks stay guilt-free.'
+    ];
+  } else if (mood === 'studying') {
+    const mins = Math.floor(tmElapsed() / 60000);
+    pool = [
+      mins >= 45 ? mins + 'm deep in the zone. Don’t break the rhythm now.' : 'Clock’s rolling. Quiet grind — I’ve got the desk covered.',
+      'No tab-hopping. Let’s finish this block cleanly and bank those Shards.',
+      tg && tg > 0 && !metMin(td + mins, tg) ? fmtH(Math.max(1, tg - td - mins)) + ' left to lock today’s target. Stay steady.' : 'Pure overtime minutes flowing into the ledger.'
+    ];
+  } else if (mood === 'paused') {
+    pool = [
+      'Quick breather? Stretch, drink water, then jump back before momentum cools.',
+      'Paused at ' + fmtClock(tmElapsed()) + '. Don’t let a 3-minute break turn into 30.'
+    ];
+  } else if (mood === 'debt') {
+    pool = [
+      bl.active.length ? fmtH(bl.totalRemSec / 60) + ' backlog waiting. One focused block starts wiping it.' : 'Integrity at ' + aud.integrityPct + '% — clean target days will earn it right back.',
+      'No shortcuts today. Stack real minutes and let the ledger turn green.',
+      weakNm ? weakNm + ' has been quiet this week — solid place to chip away.' : 'Start the timer. Future you will thank you tonight.'
+    ];
+  } else if (mood === 'momentum') {
+    pool = [
+      tg && metMin(td, tg) ? 'Today’s target locked (' + fmtHM(td) + '). Everything from here is pure bonus.' : st.cur + '-day streak & ' + aud.cleanDays + ' clean days. Quiet work compounds.',
+      'Holding ◈ ' + sh.balance + ' Shards — earned a guilt-free break or a new desk upgrade yet?',
+      'Integrity ' + aud.integrityPct + '%. Keep the rhythm calm and repeatable.'
+    ];
+  } else if (mood === 'night') {
+    pool = [
+      hr < 5 ? 'Grinding past midnight? Respect — just protect tomorrow’s sleep too.' : 'Late-night lamp is on. Wrap one crisp revision block and call it a win.',
+      tg && tg > 0 && !metMin(td, tg) ? fmtH(tg - td) + ' left before midnight to lock the day.' : 'Quiet hours, sharp mind. Let’s finish clean.'
+    ];
+  } else if (mood === 'idle') {
+    pool = [
+      hr < 9 ? 'Up early! Lock 30 minutes before the day gets noisy.' : '0m logged so far with ' + fmtH(tg) + ' waiting. Just start 10 minutes.',
+      weakNm ? weakNm + ' hasn’t gotten much love lately — open with a quick block there?' : bName + ' is ready at the desk whenever you hit Start.'
+    ];
+  } else {
+    pool = [
+      td > 0 && tg && tg > 0 ? fmtHM(td) + ' down, ' + fmtH(Math.max(0, tg - td)) + ' to go for today.' : 'Clean slate, ' + aud.integrityPct + '% Integrity. Hit Start when ready.',
+      weakNm ? 'Lightest primary subject this week: ' + weakNm + '. Good candidate for the next block.' : '◈ ' + sh.balance + ' Shards in the pouch — tap Shop anytime.'
+    ];
+  }
+  return pool[buddyTapIdx % pool.length];
+}
+function renderBuddySVG(mood, opts = {}) {
+  const sc = shopCfg(), b = sc.buddy, isShop = !!opts.shopMode;
+  const w = opts.width || 116, h0 = Math.round(w * 0.8);
+  const NS = 'http://www.w3.org/2000/svg';
+  const mk = (tag, attrs, kids) => {
+    const el = document.createElementNS(NS, tag);
+    for (const [k, v] of Object.entries(attrs || {})) if (v !== null && v !== undefined) el.setAttribute(k, String(v));
+    if (kids) for (const k of kids) if (k) el.append(k);
+    return el;
+  };
+  const svg = mk('svg', { viewBox: '0 0 180 144', width: w, height: h0, class: 'bud-svg bud-mood-' + (isShop ? 'shop' : mood), role: 'img', 'aria-label': b.name + ' the study companion' });
+  const isNight = mood === 'night' || new Date().getHours() >= 22 || new Date().getHours() < 5;
+  const rimCol = mood === 'debt' ? 'var(--bad)' : mood === 'momentum' ? 'var(--good)' : 'var(--acc)';
+
+  // 1. Backdrop Layer
+  const bgKids = [mk('rect', { x: 0, y: 0, width: 180, height: 144, fill: 'var(--sub)' })];
+  if (b.backdrop === 'starfield') {
+    bgKids.push(
+      mk('rect', { x: 14, y: 10, width: 152, height: 84, rx: 10, fill: '#070b18', stroke: 'var(--line)', 'stroke-width': 1.2 }),
+      mk('path', { d: 'M144 22a9 9 0 1 0 9 11 7 7 0 1 1-9-11z', fill: '#fde68a', opacity: 0.9 }),
+      ...[[30, 24, 1.4], [52, 18, 1.1], [72, 28, 1.3], [116, 20, 1.5], [130, 36, 1.1], [36, 46, 1.1]].map(([cx, cy, r]) => mk('circle', { cx, cy, r, fill: '#e2e8f0', class: 'bud-star' }))
+    );
+  } else if (b.backdrop === 'rain_win') {
+    bgKids.push(
+      mk('rect', { x: 14, y: 10, width: 152, height: 84, rx: 10, fill: '#0a1624', stroke: 'var(--line)', 'stroke-width': 1.2 }),
+      mk('line', { x1: 90, y1: 10, x2: 90, y2: 94, stroke: 'var(--line)', 'stroke-width': 1.2, opacity: 0.6 }),
+      ...[[28, 20], [46, 36], [64, 18], [112, 22], [132, 34], [148, 18], [38, 56], [122, 54]].map(([x, y]) => mk('line', { x1: x, y1: y, x2: x - 5, y2: y + 11, stroke: '#38bdf8', 'stroke-width': 1.3, 'stroke-linecap': 'round', opacity: 0.55, class: 'bud-steam' }))
+    );
+  } else if (b.backdrop === 'aurora') {
+    bgKids.push(
+      mk('rect', { x: 14, y: 10, width: 152, height: 84, rx: 10, fill: '#080515', stroke: 'var(--line)', 'stroke-width': 1.2 }),
+      mk('path', { d: 'M16 46 Q55 18 96 38 T164 26 L164 56 Q120 68 84 52 T16 64 Z', fill: '#c084fc', opacity: 0.24, class: 'bud-halo' }),
+      mk('path', { d: 'M16 58 Q62 34 106 50 T164 40 L164 68 L16 68 Z', fill: '#38bdf8', opacity: 0.18 })
+    );
+  } else {
+    bgKids.push(mk('circle', { cx: 90, cy: 62, r: 54, fill: rimCol, opacity: 0.08 }));
+  }
+  svg.append(mk('g', {}, bgKids));
+
+  // Optional Brass Lamp warm cone behind character
+  if (b.props.includes('lamp')) {
+    svg.append(mk('polygon', { points: '34,64 10,118 76,118', fill: '#fbbf24', opacity: isNight ? 0.24 : 0.11 }));
+  }
+
+  // 2. Character Body + Animated Head Group (3 Forms!)
+  const headKids = [];
+  if (b.form === 'cat') {
+    // Desk Cat body + tail
+    svg.append(mk('path', { d: 'M126 110 C142 106 146 92 138 86', fill: 'none', stroke: 'var(--card2)', 'stroke-width': 6, 'stroke-linecap': 'round' }));
+    svg.append(mk('ellipse', { cx: 90, cy: 104, rx: 32, ry: 22, fill: 'var(--card2)', stroke: 'var(--line)', 'stroke-width': 1.8 }));
+    // Cat Head + Ears + Whiskers
+    headKids.push(
+      mk('polygon', { points: '64,62 60,36 80,50', fill: 'var(--card2)', stroke: 'var(--line)', 'stroke-width': 1.6, 'stroke-linejoin': 'round' }),
+      mk('polygon', { points: '116,62 120,36 100,50', fill: 'var(--card2)', stroke: 'var(--line)', 'stroke-width': 1.6, 'stroke-linejoin': 'round' }),
+      mk('polygon', { points: '65,57 63,43 75,51', fill: rimCol, opacity: 0.45 }),
+      mk('polygon', { points: '115,57 117,43 105,51', fill: rimCol, opacity: 0.45 }),
+      mk('ellipse', { cx: 90, cy: 68, rx: 28, ry: 23, fill: 'var(--card2)', stroke: 'var(--line)', 'stroke-width': 1.8 }),
+      mk('polygon', { points: '87,73 93,73 90,77', fill: '#fb7185' }),
+      mk('line', { x1: 54, y1: 70, x2: 67, y2: 72, stroke: 'var(--mut)', 'stroke-width': 1.2, opacity: 0.7 }),
+      mk('line', { x1: 54, y1: 76, x2: 67, y2: 75, stroke: 'var(--mut)', 'stroke-width': 1.2, opacity: 0.7 }),
+      mk('line', { x1: 126, y1: 70, x2: 113, y2: 72, stroke: 'var(--mut)', 'stroke-width': 1.2, opacity: 0.7 }),
+      mk('line', { x1: 126, y1: 76, x2: 113, y2: 75, stroke: 'var(--mut)', 'stroke-width': 1.2, opacity: 0.7 })
+    );
+  } else if (b.form === 'scholar') {
+    // Hooded Scholar cloak shoulders
+    svg.append(mk('path', { d: 'M52 118 C54 88 70 84 90 84 C110 84 126 88 128 118 Z', fill: 'var(--card2)', stroke: rimCol, 'stroke-width': 1.6 }));
+    svg.append(mk('path', { d: 'M82 88 L90 106 L98 88', fill: 'none', stroke: rimCol, 'stroke-width': 1.6, opacity: 0.75 }));
+    // Hood + shadowed face
+    headKids.push(
+      mk('path', { d: 'M60 76 C60 44 74 36 90 36 C106 36 120 44 120 76 C114 88 66 88 60 76 Z', fill: 'var(--card2)', stroke: rimCol, 'stroke-width': 1.8 }),
+      mk('ellipse', { cx: 90, cy: 67, rx: 20, ry: 17, fill: '#070a14', stroke: 'var(--line)', 'stroke-width': 1.2 })
+    );
+  } else {
+    // Midnight Owl body + belly plumage
+    svg.append(mk('ellipse', { cx: 90, cy: 102, rx: 33, ry: 25, fill: 'var(--card2)', stroke: 'var(--line)', 'stroke-width': 1.8 }));
+    svg.append(mk('ellipse', { cx: 90, cy: 106, rx: 19, ry: 15, fill: rimCol, opacity: 0.16 }));
+    // Owl Head + Ear Tufts + Beak
+    headKids.push(
+      mk('polygon', { points: '66,54 62,38 78,47', fill: 'var(--card2)', stroke: 'var(--line)', 'stroke-width': 1.6, 'stroke-linejoin': 'round' }),
+      mk('polygon', { points: '114,54 118,38 102,47', fill: 'var(--card2)', stroke: 'var(--line)', 'stroke-width': 1.6, 'stroke-linejoin': 'round' }),
+      mk('ellipse', { cx: 90, cy: 66, rx: 28, ry: 24, fill: 'var(--card2)', stroke: 'var(--line)', 'stroke-width': 1.8 }),
+      mk('circle', { cx: 79, cy: 66, r: 9.5, fill: 'var(--sub)', stroke: 'var(--line)', 'stroke-width': 1.2 }),
+      mk('circle', { cx: 101, cy: 66, r: 9.5, fill: 'var(--sub)', stroke: 'var(--line)', 'stroke-width': 1.2 }),
+      mk('polygon', { points: '86,71 94,71 90,78', fill: '#fbbf24' })
+    );
+  }
+
+  // Expressive Eyes by Mood!
+  const eyeCol = b.form === 'scholar' ? (mood === 'debt' ? '#fb7185' : '#38bdf8') : 'var(--txt)';
+  const eyeKids = [];
+  if (mood === 'momentum') {
+    eyeKids.push(
+      mk('path', { d: 'M74 67 Q79 61 84 67', fill: 'none', stroke: eyeCol, 'stroke-width': 2.4, 'stroke-linecap': 'round' }),
+      mk('path', { d: 'M96 67 Q101 61 106 67', fill: 'none', stroke: eyeCol, 'stroke-width': 2.4, 'stroke-linecap': 'round' })
+    );
+  } else if (mood === 'idle') {
+    eyeKids.push(
+      mk('line', { x1: 74, y1: 67, x2: 84, y2: 67, stroke: eyeCol, 'stroke-width': 2.2, 'stroke-linecap': 'round' }),
+      mk('line', { x1: 96, y1: 67, x2: 106, y2: 67, stroke: eyeCol, 'stroke-width': 2.2, 'stroke-linecap': 'round' })
+    );
+  } else {
+    const px = mood === 'debt' ? 1.8 : 0;
+    eyeKids.push(
+      mk('circle', { cx: 79 + px, cy: 66, r: 3.4, fill: eyeCol }),
+      mk('circle', { cx: 101 + px, cy: 66, r: 3.4, fill: eyeCol }),
+      mk('circle', { cx: 77.8 + px, cy: 64.8, r: 1.1, fill: '#ffffff', opacity: 0.85 }),
+      mk('circle', { cx: 99.8 + px, cy: 64.8, r: 1.1, fill: '#ffffff', opacity: 0.85 })
+    );
+    if (mood === 'debt') {
+      eyeKids.push(
+        mk('line', { x1: 73, y1: 59, x2: 85, y2: 62, stroke: 'var(--bad)', 'stroke-width': 2, 'stroke-linecap': 'round' }),
+        mk('line', { x1: 107, y1: 59, x2: 95, y2: 62, stroke: 'var(--bad)', 'stroke-width': 2, 'stroke-linecap': 'round' })
+      );
+    }
+  }
+  headKids.push(mk('g', { class: 'bud-eyes' }, eyeKids));
+
+  // 3. Headgear Layer (moves smoothly with head!)
+  if (b.headgear === 'specs') {
+    headKids.push(
+      mk('circle', { cx: 79, cy: 66, r: 7.8, fill: 'none', stroke: '#fbbf24', 'stroke-width': 1.8 }),
+      mk('circle', { cx: 101, cy: 66, r: 7.8, fill: 'none', stroke: '#fbbf24', 'stroke-width': 1.8 }),
+      mk('line', { x1: 86.8, y1: 66, x2: 93.2, y2: 66, stroke: '#fbbf24', 'stroke-width': 1.7 })
+    );
+  } else if (b.headgear === 'headphones') {
+    headKids.push(
+      mk('path', { d: 'M61 65 A29 29 0 0 1 119 65', fill: 'none', stroke: 'var(--acc)', 'stroke-width': 3.4, 'stroke-linecap': 'round' }),
+      mk('rect', { x: 56, y: 58, width: 8, height: 16, rx: 3.5, fill: 'var(--card)', stroke: 'var(--acc)', 'stroke-width': 1.8 }),
+      mk('rect', { x: 116, y: 58, width: 8, height: 16, rx: 3.5, fill: 'var(--card)', stroke: 'var(--acc)', 'stroke-width': 1.8 })
+    );
+  } else if (b.headgear === 'cap') {
+    headKids.push(
+      mk('path', { d: 'M64 49 C68 35 112 35 116 49 Z', fill: 'var(--acc)', stroke: 'var(--line)', 'stroke-width': 1.4 }),
+      mk('path', { d: 'M102 47 L128 50 L125 53 L98 50 Z', fill: 'var(--acct)' })
+    );
+  } else if (b.headgear === 'crown_laurel') {
+    headKids.push(
+      mk('path', { d: 'M66 47 Q90 36 114 47', fill: 'none', stroke: '#fbbf24', 'stroke-width': 2.4, 'stroke-linecap': 'round' }),
+      ...[72, 81, 90, 99, 108].map(x => mk('ellipse', { cx: x, cy: x === 90 ? 40 : 43, rx: 3.4, ry: 2, fill: '#fbbf24' }))
+    );
+  } else if (b.headgear === 'halo') {
+    headKids.push(mk('ellipse', { cx: 90, cy: 26, rx: 20, ry: 5, fill: 'none', stroke: '#e879f9', 'stroke-width': 2.6, class: 'bud-halo' }));
+  }
+  if (isShop) {
+    // Subtle Quartermaster green/accent shop visor brim
+    headKids.push(mk('path', { d: 'M66 51 Q90 45 114 51 L110 55 Q90 50 70 55 Z', fill: 'var(--good)', opacity: 0.78 }));
+  }
+  svg.append(mk('g', { class: 'bud-head' }, headKids));
+
+  // 4. Desk / Shop Counter Surface
+  svg.append(
+    mk('rect', { x: 0, y: 114, width: 180, height: 30, fill: 'var(--card)' }),
+    mk('line', { x1: 0, y1: 114, x2: 180, y2: 114, stroke: isShop ? 'var(--good)' : rimCol, 'stroke-width': 2, opacity: 0.65 })
+  );
+  if (isShop) {
+    svg.append(mk('rect', { x: 74, y: 120, width: 32, height: 16, rx: 5, fill: 'var(--sub)', stroke: '#38bdf8', 'stroke-width': 1.2 }));
+    const shT = mk('text', { x: 90, y: 131, 'text-anchor': 'middle', fill: '#38bdf8', 'font-size': 10, 'font-weight': 800 });
+    shT.textContent = '◈'; svg.append(shT);
+  } else {
+    // Open Study Notebook in front of buddy
+    svg.append(
+      mk('path', { d: 'M66 116 L90 119 L114 116 L118 128 L90 131 L62 128 Z', fill: 'var(--sub)', stroke: 'var(--line)', 'stroke-width': 1.3 }),
+      mk('line', { x1: 90, y1: 119, x2: 90, y2: 131, stroke: 'var(--line)', 'stroke-width': 1.1 })
+    );
+  }
+
+  // 5. Equipped Desk Props (up to 3 — clean non-overlapping positions!)
+  if (b.props.includes('lamp')) {
+    svg.append(mk('g', {}, [
+      mk('rect', { x: 16, y: 111, width: 18, height: 4, rx: 2, fill: '#d97706' }),
+      mk('path', { d: 'M25 111 L20 82 L34 65', fill: 'none', stroke: '#f59e0b', 'stroke-width': 2.6, 'stroke-linecap': 'round' }),
+      mk('path', { d: 'M28 60 L42 66 L36 74 L24 68 Z', fill: '#fbbf24' })
+    ]));
+  }
+  if (b.props.includes('books')) {
+    svg.append(mk('g', {}, [
+      mk('rect', { x: 12, y: 103, width: 34, height: 7, rx: 1.5, fill: '#38bdf8', opacity: 0.85 }),
+      mk('rect', { x: 16, y: 96, width: 28, height: 7, rx: 1.5, fill: '#a78bfa', opacity: 0.9 }),
+      mk('rect', { x: 14, y: 110, width: 32, height: 5, rx: 1.5, fill: '#34d399', opacity: 0.85 })
+    ]));
+  }
+  if (b.props.includes('plant')) {
+    svg.append(mk('g', {}, [
+      mk('polygon', { points: '42,115 56,115 54,104 44,104', fill: '#c2410c' }),
+      mk('ellipse', { cx: 49, cy: 100, rx: 5, ry: 7, fill: '#34d399' }),
+      mk('ellipse', { cx: 44, cy: 102, rx: 4, ry: 5, fill: '#10b981' }),
+      mk('ellipse', { cx: 54, cy: 102, rx: 4, ry: 5, fill: '#10b981' })
+    ]));
+  }
+  if (b.props.includes('chai')) {
+    svg.append(mk('g', {}, [
+      mk('rect', { x: 132, y: 100, width: 16, height: 15, rx: 3, fill: '#f59e0b', stroke: 'var(--line)', 'stroke-width': 1.2 }),
+      mk('path', { d: 'M148 103 C154 103 154 112 148 112', fill: 'none', stroke: '#f59e0b', 'stroke-width': 2 }),
+      mk('path', { d: 'M137 97 Q135 92 138 88', fill: 'none', stroke: 'var(--txt)', 'stroke-width': 1.3, 'stroke-linecap': 'round', class: 'bud-steam' }),
+      mk('path', { d: 'M143 96 Q145 91 142 87', fill: 'none', stroke: 'var(--txt)', 'stroke-width': 1.3, 'stroke-linecap': 'round', class: 'bud-steam' })
+    ]));
+  }
+  if (b.props.includes('hourglass')) {
+    const sandCls = mood === 'studying' ? 'bud-sand' : '';
+    svg.append(mk('g', {}, [
+      mk('line', { x1: 154, y1: 91, x2: 170, y2: 91, stroke: '#fbbf24', 'stroke-width': 2.2, 'stroke-linecap': 'round' }),
+      mk('line', { x1: 154, y1: 114, x2: 170, y2: 114, stroke: '#fbbf24', 'stroke-width': 2.2, 'stroke-linecap': 'round' }),
+      mk('polygon', { points: '156,92 168,92 162,102', fill: '#38bdf8', opacity: 0.65, class: sandCls }),
+      mk('polygon', { points: '162,103 168,113 156,113', fill: '#fbbf24', opacity: 0.85, class: sandCls })
+    ]));
+  }
+  if (b.props.includes('trophy_mini')) {
+    svg.append(mk('g', {}, [
+      mk('path', { d: 'M122 93 H134 V100 A6 6 0 0 1 122 100 Z', fill: '#fbbf24' }),
+      mk('rect', { x: 126.5, y: 105, width: 3, height: 6, fill: '#d97706' }),
+      mk('rect', { x: 123, y: 111, width: 10, height: 3.5, rx: 1, fill: '#fbbf24' })
+    ]));
+  }
+  return svg;
+}
+
+function buddyTimerCornerEl() {
+  const sc = shopCfg();
+  if (!sc.buddy.showInTimer) return null;
+  const S = stats(), mood = computeBuddyMood(S), line = buddyDialogue(mood, S, false), sh = computeShards(S);
+  const svgBtn = h('button', { type: 'button', class: 'bud-svg-btn', title: 'Tap ' + sc.buddy.name + ' for a reaction!', 'aria-label': 'Interact with ' + sc.buddy.name, onclick: () => {
+    buddyTapIdx++;
+    if (tab === 'log') { renderTimerBox(); const el = document.querySelector('.bud-svg-btn'); if (el) { el.classList.remove('bud-pop'); void el.offsetWidth; el.classList.add('bud-pop'); } }
+  } }, renderBuddySVG(mood, { width: 108 }));
+  const moodTag = mood === 'studying' ? 'DEEP WORK' : mood === 'paused' ? 'BREATHER' : mood === 'debt' ? 'LEDGER WATCH' : mood === 'momentum' ? 'IN MOMENTUM' : mood === 'night' ? 'NIGHT SHIFT' : 'AT THE DESK';
+  return h('div', { class: 'bud-wrap m-' + mood },
+    svgBtn,
+    h('div', { class: 'grid gap-1.5 flex-1 min-w-0' },
+      h('div', { class: 'flex flex-wrap items-center justify-between gap-1.5 text-xs' },
+        h('span', { class: 'font-semibold flex items-center gap-1.5' },
+          h('span', { text: sc.buddy.name }),
+          anBadge(moodTag, mood === 'debt' ? 'bad' : mood === 'momentum' ? 'good' : 'acc')),
+        h('div', { class: 'flex items-center gap-1' },
+          h('button', { type: 'button', class: 'btn s', style: 'min-height:24px;padding:.08rem .42rem;font-size:.69rem', 'data-act': 'shopopen', 'data-id': 'buddy', title: 'Customize buddy, equip gear & open Shop' }, '◈ ' + sh.balance + ' · Shop'),
+          h('button', { type: 'button', class: 'btn s', style: 'min-height:24px;padding:.08rem .38rem;font-size:.69rem', 'data-act': 'budquiet', title: sc.buddy.quiet ? 'Show buddy speech bubble' : 'Quiet Mode (hide speech bubble)', text: sc.buddy.quiet ? '💬' : '🤫' }))),
+      !sc.buddy.quiet ? h('div', { class: 'bud-bubble', text: '“' + line + '”' }) : null));
+}
+
+function focusAudioBarEl() {
+  const sc = shopCfg(), xp = computeXP(), tr = computeRecordsAndTrophies();
+  const ownedAud = SHOP_CATALOG.filter(x => x.slot === 'audio' && isShopItemUnlocked(x, sc, xp, tr));
+  if (!ownedAud.length) return null;
+  return h('div', { class: 'aud-bar' },
+    h('span', { class: 'ico-row font-semibold mut' }, ico('headphones', 14), h('span', { text: focusAudio.active ? 'Focus Audio ON' : 'Focus Audio' })),
+    h('div', { class: 'flex flex-wrap items-center gap-1.5' },
+      ownedAud.map(a => h('button', { type: 'button', class: 'btn s', style: 'min-height:26px;padding:.1rem .48rem;font-size:.72rem' + (focusAudio.active === a.val ? ';border-color:var(--acc);background:var(--accs)' : ''), onclick: () => toggleFocusAudio(a.val), text: (focusAudio.active === a.val ? '■ ' : '▶ ') + a.name.split(' ')[0] + ' ' + a.name.split(' ')[1] })),
+      focusAudio.active ? h('button', { type: 'button', class: 'btn s d', style: 'min-height:26px;padding:.1rem .45rem;font-size:.72rem', onclick: () => toggleFocusAudio(null), text: 'Stop' }) : null));
+}
+
+/* ---- Quartermaster's Exchange (Dedicated Shop View Overlay) ---- */
+const shState = { open: false, tab: 'all' };
+function openShop(sec) {
+  shState.tab = ['all', 'buddy', 'rewards', 'audio', 'style', 'utility'].includes(sec) ? sec : 'all';
+  shState.open = true;
+  renderShopOverlay();
+}
+function closeShop() {
+  shState.open = false;
+  const ov = document.getElementById('sh-ov');
+  if (ov) ov.remove();
+  document.body.style.overflow = '';
+}
+function addRealRewardModal() {
+  const nInp = h('input', { class: 'inp', maxlength: 60, placeholder: 'e.g. 1 Hr Gaming / Order Coffee / Movie Night', 'aria-label': 'Reward name' });
+  const cInp = h('input', { type: 'number', class: 'inp num', min: '10', max: '9999', step: '10', value: '150', 'aria-label': 'Shard cost' });
+  const errEl = h('p', { class: 'text-xs', style: 'color:var(--bad)', role: 'alert' });
+  modal('Add real-life reward', h('div', { class: 'grid gap-3 text-xs' },
+    h('p', { class: 'mut', text: 'Price a guilt-free real-life break in Focus Shards (◈). Buying it deducts Shards and puts a coupon in your wallet.' }),
+    h('label', { class: 'grid gap-1' }, h('span', { class: 'mut font-medium', text: 'Reward name' }), nInp),
+    h('label', { class: 'grid gap-1' }, h('span', { class: 'mut font-medium', text: 'Price in Focus Shards (◈ 10–9999)' }), cInp),
+    errEl),
+  [{ t: 'Cancel' }, { t: 'Add reward', c: 'p', f: () => {
+    const nm = clean(nInp.value), cost = Math.round(Number(cInp.value));
+    if (!nm) { errEl.textContent = 'Enter a reward name.'; return false; }
+    if (!Number.isInteger(cost) || cost < 10 || cost > 9999) { errEl.textContent = 'Enter a price between 10 and 9999 Shards.'; return false; }
+    const e = saveShopPatch(s => {
+      if (s.rewards.length >= 20) return 'Maximum 20 custom rewards reached.';
+      s.rewards.push({ id: uid('rl'), name: nm.slice(0, 60), cost });
+    });
+    if (e) { errEl.textContent = e; return false; }
+    if (shState.open) renderShopOverlay();
+    toast('Added “' + nm + '” (◈ ' + cost + ') to your Real-Life Rewards!', null);
+  } }]);
+}
+function renameBuddyModal() {
+  const cur = shopCfg().buddy.name;
+  const inp = h('input', { class: 'inp', maxlength: 20, value: cur, placeholder: 'e.g. Ollie, Pixel, Archivist', 'aria-label': 'Buddy name' });
+  modal('Rename study companion', h('div', { class: 'grid gap-2 text-xs' },
+    h('label', { class: 'grid gap-1' }, h('span', { class: 'mut', text: 'Companion name (max 20 chars)' }), inp)),
+  [{ t: 'Cancel' }, { t: 'Save name', c: 'p', f: () => {
+    const nm = clean(inp.value); if (!nm) return false;
+    saveShopPatch(s => { s.buddy.name = nm.slice(0, 20); });
+    if (tab === 'log') renderTimerBox();
+    if (shState.open) renderShopOverlay();
+    toast('Companion renamed to ' + nm + '!', null);
+  } }]);
+}
+function buyMonthlyShieldModal() {
+  const S = stats(), aud = computeAuditSummary(S), bl = computeBacklog(S), sh = computeShards(S), sc = shopCfg();
+  const ym = today().slice(0, 7), usedThisMonth = sc.shieldMonths.includes(ym);
+  if (usedThisMonth) { toast('You already used your 1 Emergency Streak Shield for this month.', null); return; }
+  if (aud.integrityPct < 90) { toast('Requires ≥90% Integrity to purchase an Emergency Streak Shield (currently ' + aud.integrityPct + '%).', null); return; }
+  if (sh.balance < 500) { toast('Need ◈ 500 Shards (you have ◈ ' + sh.balance + ').', null); return; }
+  const cands = bl.active.map(b => b.date);
+  if (!cands.length) { toast('Your Backlog Ledger is already 0m clear — no missed day needs a shield!', null); return; }
+  const sel = h('select', { class: 'inp', 'aria-label': 'Choose missed date to shield' }, cands.map(ds => h('option', { value: ds, text: fmtDate(ds) })));
+  modal('Use Emergency Streak Shield (◈ 500)', h('div', { class: 'grid gap-3 text-xs' },
+    h('p', { class: 'mut', text: 'Strictly limited to 1 per month for ≥90% Integrity runs. Applies a Streak Shield to 1 missed day in your ledger without recording an Integrity penalty.' }),
+    h('label', { class: 'grid gap-1' }, h('span', { class: 'mut font-medium', text: 'Missed day to shield' }), sel)),
+  [{ t: 'Cancel' }, { t: 'Spend ◈ 500 & Shield', c: 'p', f: () => {
+    const ds = sel.value;
+    const e = saveShopPatch((s, d) => {
+      ensureMotFields(d.settings);
+      if (!d.settings.repairedDays.includes(ds)) d.settings.repairedDays.push(ds);
+      d.settings.repairedDays.sort();
+      s.spentShards += 500;
+      if (!s.shieldMonths.includes(ym)) s.shieldMonths.push(ym);
+    });
+    if (e) { warn(e); return false; }
+    playUnlockChime(true);
+    render(); if (shState.open) renderShopOverlay();
+    toast('Shielded ' + fmtDate(ds).replace(/^\w+, /, '') + ' with your monthly Emergency Streak Shield!', null);
+  } }]);
+}
+function renderShopOverlay() {
+  if (!shState.open) return;
+  const S = stats(), sc = shopCfg(), sh = computeShards(S), xp = computeXP(), tr = computeRecordsAndTrophies(), aud = computeAuditSummary(S), bl = computeBacklog(S);
+  const mood = computeBuddyMood(S), line = buddyDialogue(mood, S, true);
+  const showSec = k => shState.tab === 'all' || shState.tab === k;
+
+  const mkCatalogCard = it => {
+    const unlocked = isShopItemUnlocked(it, sc, xp, tr), eq = isShopItemEquipped(it, sc), canAfford = !it.prestige && sh.balance >= it.cost;
+    const cls = 'sh-item' + (eq ? ' eq' : unlocked ? ' owned' : it.prestige ? ' prestige' : '');
+    let actBtn;
+    if (unlocked) {
+      const lbl = it.slot === 'audio' ? (eq ? '■ Playing' : '▶ Play') : it.slot === 'chime' ? (eq ? 'Active ✓' : 'Equip & Test') : it.slot === 'prop' ? (eq ? 'On Desk ✓' : 'Place on Desk') : (eq ? 'Equipped ✓' : 'Equip');
+      actBtn = h('button', { type: 'button', class: 'btn s' + (eq ? '' : ' p'), onclick: () => { const e = equipShopItem(it.id); if (e) warn(e); else { renderShopOverlay(); renderExam(); } }, text: lbl });
+    } else if (it.prestige) {
+      actBtn = anBadge('🔒 ' + it.reqLabel, 'warn');
+    } else {
+      actBtn = h('button', { type: 'button', class: 'btn s' + (canAfford ? ' p' : ''), disabled: !canAfford, onclick: () => { const e = buyShopItem(it.id); if (e) toast(e, null); else { renderShopOverlay(); renderExam(); toast('Purchased & equipped ' + it.name + '!', null); } }, text: 'Buy · ◈ ' + it.cost });
+    }
+    return h('div', { class: cls },
+      h('div', { class: 'flex items-start justify-between gap-2 text-xs' },
+        h('div', { class: 'min-w-0' },
+          h('div', { class: 'font-semibold text-sm flex items-center gap-1.5' },
+            it.slot === 'accent' ? h('span', { style: 'width:11px;height:11px;border-radius:99px;background:' + it.val + ';flex-shrink:0' }) : null,
+            it.slot === 'theme' && THEMES[it.val] ? h('span', { style: 'width:11px;height:11px;border-radius:99px;background:' + THEMES[it.val].bg + ';border:1px solid var(--line);flex-shrink:0' }) : null,
+            h('span', { class: 'truncate', text: it.name })),
+          h('div', { class: 'mut mt-0.5', text: it.desc })),
+        it.prestige ? anBadge('PRESTIGE', 'warn') : unlocked ? anBadge('OWNED', 'good') : null),
+      h('div', { class: 'flex flex-wrap items-center justify-between gap-2 text-xs mt-1' },
+        h('span', { class: 'mut num', text: unlocked ? (it.slot === 'prop' ? 'Desk prop (up to 3)' : 'Unlocked') : (it.reqLabel || ('◈ ' + it.cost)) }),
+        actBtn));
+  };
+
+  const sections = [];
+  // 1. Buddy Forms & Gear
+  if (showSec('buddy')) {
+    const groups = [
+      ['Companion Forms (Switch Anytime)', SHOP_CATALOG.filter(x => x.slot === 'form')],
+      ['Headgear (Equip 1)', SHOP_CATALOG.filter(x => x.slot === 'headgear')],
+      ['Desk Props (Equip up to 3 · ' + sc.buddy.props.length + '/3 on desk)', SHOP_CATALOG.filter(x => x.slot === 'prop')],
+      ['Desk Window Backdrops (Equip 1)', SHOP_CATALOG.filter(x => x.slot === 'backdrop')]
+    ];
+    sections.push(h('div', { class: 'grid gap-3' },
+      h('div', { class: 'sh-sec-h' }, h('span', { text: '1 · Study Companion & Desk Gear' }), h('span', { class: 'mut font-normal', text: 'Shards · Ranks · Collectibles' })),
+      groups.map(([gt, list]) => h('div', { class: 'grid gap-2' },
+        h('div', { class: 'text-xs font-semibold mut', text: gt }),
+        h('div', { class: 'sh-grid' }, list.map(mkCatalogCard))))));
+  }
+
+  // 2. Real-Life Guilt-Free Rewards
+  if (showSec('rewards')) {
+    const activeCoupons = sc.coupons.filter(c => !c.usedAt);
+    sections.push(h('div', { class: 'grid gap-3' },
+      h('div', { class: 'sh-sec-h' },
+        h('span', { text: '2 · Real-Life Guilt-Free Rewards' }),
+        h('button', { type: 'button', class: 'btn s p', style: 'min-height:26px;padding:.1rem .5rem;font-size:.72rem', onclick: addRealRewardModal }, ico('plus', 12), 'Add Reward')),
+      h('p', { class: 'text-xs mut', text: 'Buy your breaks with Focus Shards earned from study hours so rest stays 100% guilt-free.' }),
+      h('div', { class: 'sh-grid' }, sc.rewards.map(rw => {
+        const ok = sh.balance >= rw.cost;
+        return h('div', { class: 'sh-item' },
+          h('div', { class: 'flex items-start justify-between gap-2 text-xs' },
+            h('span', { class: 'font-semibold text-sm break-words', text: rw.name }),
+            h('button', { type: 'button', class: 'btn s d', style: 'min-height:24px;padding:.05rem .38rem;font-size:.68rem', title: 'Remove reward', text: '×', onclick: () => { saveShopPatch(s => { s.rewards = s.rewards.filter(x => x.id !== rw.id); }); renderShopOverlay(); } })),
+          h('div', { class: 'flex items-center justify-between gap-2 text-xs mt-1' },
+            h('span', { class: 'font-semibold num', style: 'color:#38bdf8', text: '◈ ' + rw.cost }),
+            h('button', { type: 'button', class: 'btn s' + (ok ? ' p' : ''), disabled: !ok, text: 'Redeem', onclick: () => {
+              const e = saveShopPatch(s => {
+                s.spentShards += rw.cost;
+                s.coupons.unshift({ id: uid('cp'), name: rw.name, cost: rw.cost, boughtAt: nowISO(), usedAt: null });
+                s.coupons = s.coupons.slice(0, 40);
+              });
+              if (!e) { playUnlockChime(false); renderShopOverlay(); renderExam(); toast('Redeemed coupon: ' + rw.name + '! Enjoy guilt-free.', null); }
+            } })));
+      })),
+      activeCoupons.length ? h('div', { class: 'grid gap-1.5' },
+        h('div', { class: 'text-xs font-semibold mut', text: 'YOUR UNUSED COUPONS (' + activeCoupons.length + ')' }),
+        activeCoupons.map(c => h('div', { class: 'coup-row text-xs' },
+          h('div', { class: 'min-w-0' },
+            h('div', { class: 'font-semibold', text: '🎟 ' + c.name }),
+            h('div', { class: 'mut num', text: 'Bought ' + fmtDate(c.boughtAt.slice(0, 10)).replace(/^\w+, /, '') + ' · ◈ ' + c.cost })),
+          h('button', { type: 'button', class: 'btn s', text: 'Mark Used ✓', onclick: () => { saveShopPatch(s => { const hit = s.coupons.find(x => x.id === c.id); if (hit) hit.usedAt = nowISO(); }); renderShopOverlay(); toast('Marked “' + c.name + '” used.', null); } })))) : null));
+  }
+
+  // 3. Timer Studio, Offline Focus Audio & Chime Packs
+  if (showSec('audio')) {
+    sections.push(h('div', { class: 'grid gap-3' },
+      h('div', { class: 'sh-sec-h' }, h('span', { text: '3 · Timer Studio & Offline Audio' }), h('span', { class: 'mut font-normal', text: '0 KB synthesized audio' })),
+      h('div', { class: 'text-xs font-semibold mut', text: 'Offline Focus Soundscapes (Playable right inside Study Timer)' }),
+      h('div', { class: 'sh-grid' }, SHOP_CATALOG.filter(x => x.slot === 'audio').map(mkCatalogCard)),
+      h('div', { class: 'text-xs font-semibold mut', text: 'Live Study Timer Clock Faces' }),
+      h('div', { class: 'sh-grid' }, SHOP_CATALOG.filter(x => x.slot === 'clock').map(mkCatalogCard)),
+      h('div', { class: 'text-xs font-semibold mut', text: 'Achievement Unlock Chime Packs' }),
+      h('div', { class: 'sh-grid' }, SHOP_CATALOG.filter(x => x.slot === 'chime').map(mkCatalogCard))));
+  }
+
+  // 4. Buyable Themes & Exclusive Accents (+ Prestige Set Themes overview)
+  if (showSec('style')) {
+    sections.push(h('div', { class: 'grid gap-3' },
+      h('div', { class: 'sh-sec-h' }, h('span', { text: '4 · Themes & Exclusive Accents' }), h('span', { class: 'mut font-normal', text: 'Shop + Prestige' })),
+      h('div', { class: 'sh-grid' }, SHOP_CATALOG.filter(x => x.cat === 'style').map(mkCatalogCard)),
+      h('div', { class: 'sub flex flex-wrap items-center justify-between gap-2 text-xs' },
+        h('span', { class: 'mut', text: 'Prestige themes (Monolith Jade, Solaris Noir, Aether Void, Obsidian Sovereign) & Crest Frames are earned strictly in the Trophy Vault.' }),
+        h('button', { type: 'button', class: 'btn s', text: 'Open Vault Sets', onclick: () => { closeShop(); aSec = 'quests'; trophyCat = 'sets'; tab = 'analytics'; render(); riseApp(); } }))));
+  }
+
+  // 5. Strict Utility (Monthly Emergency Streak Shield)
+  if (showSec('utility')) {
+    const ym = today().slice(0, 7), usedMo = sc.shieldMonths.includes(ym), okInt = aud.integrityPct >= 90, okBal = sh.balance >= 500, hasDebt = bl.active.length > 0;
+    sections.push(h('div', { class: 'grid gap-3' },
+      h('div', { class: 'sh-sec-h' }, h('span', { text: '5 · Tactical Utility' }), h('span', { class: 'mut font-normal', text: 'Integrity-guarded' })),
+      h('div', { class: 'sh-item' },
+        h('div', { class: 'flex flex-wrap items-start justify-between gap-2 text-xs' },
+          h('div', { class: 'min-w-0' },
+            h('div', { class: 'font-semibold text-sm flex items-center gap-1.5' }, ico('shield', 15), h('span', { text: 'Emergency Streak Shield' })),
+            h('div', { class: 'mut mt-0.5', text: 'Shields 1 missed day in your Backlog Ledger without an Integrity hit. Hard cap: 1 per calendar month, requires ≥90% Integrity.' })),
+          anBadge(usedMo ? 'USED THIS MONTH' : '◈ 500', usedMo ? 'mut' : 'acc')),
+        h('div', { class: 'flex flex-wrap items-center justify-between gap-2 text-xs mt-1' },
+          h('span', { class: 'mut num', text: 'Integrity: ' + aud.integrityPct + '% (need ≥90%) · Active backlog days: ' + bl.active.length }),
+          h('button', { type: 'button', class: 'btn s p', disabled: usedMo || !okInt || !okBal || !hasDebt, onclick: buyMonthlyShieldModal, text: usedMo ? 'Next month' : !okInt ? 'Need ≥90% Integrity' : !hasDebt ? '0m Backlog' : 'Buy · ◈ 500' })))));
+  }
+
+  const tabs = [['all', 'All'], ['buddy', 'Buddy & Gear'], ['rewards', 'Real-Life'], ['audio', 'Audio & Clocks'], ['style', 'Themes'], ['utility', 'Utility']];
+  const panel = h('div', { class: 'sh-panel', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Quartermaster Exchange Shop' },
+    h('div', { class: 'flex flex-wrap items-center justify-between gap-2' },
+      h('div', { class: 'ico-row' }, h('span', { style: 'color:#38bdf8' }, ico('store', 18)), h('h2', { class: 'font-bold text-base', text: 'Quartermaster’s Exchange' }), anBadge('◈ ' + sh.balance.toLocaleString() + ' Shards', 'acc')),
+      h('div', { class: 'flex items-center gap-1.5' },
+        h('button', { type: 'button', class: 'btn s', style: 'min-height:30px;padding:.14rem .5rem;font-size:.74rem', onclick: renameBuddyModal, text: 'Rename ' + sc.buddy.name }),
+        h('button', { type: 'button', class: 'btn s', style: 'min-height:30px;padding:.14rem .5rem;font-size:.74rem', onclick: () => { saveShopPatch(s => { s.buddy.showInTimer = !s.buddy.showInTimer; }); if (tab === 'log') renderTimerBox(); renderShopOverlay(); }, text: sc.buddy.showInTimer ? 'Timer Buddy: ON' : 'Timer Buddy: OFF' }),
+        h('button', { type: 'button', class: 'btn s', 'aria-label': 'Close shop', text: '✕', onclick: closeShop }))),
+    h('div', { class: 'sh-counter' },
+      h('button', { type: 'button', class: 'bud-svg-btn', title: 'Tap ' + sc.buddy.name, onclick: () => { buddyTapIdx++; renderShopOverlay(); } }, renderBuddySVG(mood, { width: 128, shopMode: true })),
+      h('div', { class: 'grid gap-1.5 flex-1 min-w-0' },
+        h('div', { class: 'flex flex-wrap items-center justify-between gap-1.5 text-xs' },
+          h('span', { class: 'font-bold', text: sc.buddy.name + ' · Desk Quartermaster' }),
+          h('span', { class: 'mut num', text: 'Earned ◈ ' + sh.earned.toLocaleString() + ' · Spent ◈ ' + sh.spent.toLocaleString() })),
+        h('div', { class: 'bud-bubble', text: '“' + line + '”' }),
+        h('div', { class: 'text-xs mut num', text: 'Earn Shards: +5/hr · +15/target day · +10/25m+ 4.5★+ · +25/debt · +15–120/trophy · +80/set (spending never lowers XP or Rank!)' }))),
+    h('div', { class: 'flex flex-wrap gap-1.5', role: 'tablist', 'aria-label': 'Shop categories' }, tabs.map(([k, lbl]) =>
+      h('button', { type: 'button', class: 'btn s rc-tier-btn' + (shState.tab === k ? ' p' : ''), onclick: () => { shState.tab = k; renderShopOverlay(); }, text: lbl }))),
+    h('div', { class: 'sh-body' }, sections));
+
+  let ov = document.getElementById('sh-ov');
+  if (!ov) {
+    ov = h('div', { id: 'sh-ov', class: 'sh-ov', onclick: e => { if (e.target === ov) closeShop(); } });
+    document.body.append(ov);
+    document.body.style.overflow = 'hidden';
+  }
+  ov.replaceChildren(panel);
 }
 
 
@@ -7675,7 +8550,8 @@ function downloadRecapPNG(d) {
     const pinNames = (Array.isArray(state.settings.pinnedTrophies) ? state.settings.pinnedTrophies : []).map(id => d.trAll.badgeMap && d.trAll.badgeMap.get(id)).filter(b => b && b.done).map(b => '★ ' + b.name).join('  ');
     if (pinNames) { ctx.fillStyle = acc; ctx.font = '700 20px Inter,system-ui,sans-serif'; ctx.fillText(pinNames.slice(0, 72), 88, H - 114); }
     ctx.fillStyle = mut; ctx.font = '600 19px Inter,system-ui,sans-serif';
-    ctx.fillText('Generated offline · ' + d.xp.total.toLocaleString() + ' XP · ' + d.trAll.badges.filter(b => b.done).length + '/' + d.trAll.badges.length + ' Trophies', 88, H - 82);
+    const bInf = shopCfg().buddy; const bTag = bInf ? ' · Companion: ' + bInf.name + ' (' + bInf.form + ')' : '';
+    ctx.fillText('Generated offline · ' + d.xp.total.toLocaleString() + ' XP · ' + d.trAll.badges.filter(b => b.done).length + '/' + d.trAll.badges.length + ' Trophies' + bTag, 88, H - 82);
     const a = document.createElement('a');
     a.download = ('Recap_' + d.tier + '_' + d.key + '.png').replace(/[^a-zA-Z0-9._-]/g, '_');
     a.href = cv.toDataURL('image/png');
@@ -7883,6 +8759,7 @@ function renderAnalytics() {
     (() => {
       const liveTier = hasAnyLiveRecap();
       return h('div', { class: 'flex flex-wrap items-center gap-1.5' },
+        h('button', { type: 'button', class: 'btn s', 'data-act': 'shopopen', 'data-id': 'all', title: 'Open Quartermaster’s Exchange (Shop & Buddy Gear)' }, ico('store', 14), 'Shop'),
         h('button', { type: 'button', class: 'btn s', 'data-act': 'journey', title: 'View your full all-time Prep Journey anytime' }, ico('compass', 14), 'Prep Journey'),
         h('button', { type: 'button', class: 'btn s' + (liveTier ? ' p' : ''), 'data-act': 'recap', 'data-id': liveTier || '', title: liveTier ? 'A ' + liveTier + ' Recap drop is live!' : 'View Weekly, Monthly & Yearly Recap drop schedule' },
           liveTier ? h('span', { class: 'rc-drop-dot' }) : ico('sparkles', 14),
@@ -7997,6 +8874,10 @@ const THEMES = {
   solaris: { n: 'Solaris Noir', bg: '#110c06', unlockSet: 'set_regalia', unlockHint: 'Exam Hall Regalia Set', pal: { card: '#1c140b', card2: '#291e10', line: '#4a351c', txt: '#fbf2e3', mut: '#c4ab87', sub: '#150f08', trk: '#0a0704' } },
   aether: { n: 'Aether Void', bg: '#070511', unlockSet: 'set_shadow', unlockHint: 'Shadow Vault (3 Secrets)', pal: { card: '#100c22', card2: '#181233', line: '#31245e', txt: '#f1ebff', mut: '#a89bd4', sub: '#0b0818', trk: '#04030a' } },
   sovereign: { n: 'Obsidian Sovereign', bg: '#050608', unlockObs: true, unlockHint: 'Lv 20 or 1st Obsidian Trophy', pal: { card: '#0e1015', card2: '#161922', line: '#332b3d', txt: '#f8f5ff', mut: '#b3a9c4', sub: '#090a0e', trk: '#030406' } },
+  matcha: { n: 'Matcha Studio', bg: '#09110d', unlockShop: 'th_matcha', unlockHint: 'Shop (480 ◈)', pal: { card: '#121f18', card2: '#1a2d23', line: '#294537', txt: '#eaf5ee', mut: '#9cb8a8', sub: '#0d1712', trk: '#060c09' } },
+  crimson: { n: 'Crimson Velvet', bg: '#12080c', unlockShop: 'th_crimson', unlockHint: 'Shop (520 ◈)', pal: { card: '#1f0f16', card2: '#2d1620', line: '#4c2636', txt: '#f9ecef', mut: '#c89fae', sub: '#170b10', trk: '#0b0508' } },
+  arctic: { n: 'Arctic Carbon', bg: '#090e14', unlockShop: 'th_arctic', unlockHint: 'Shop (480 ◈)', pal: { card: '#111a24', card2: '#182534', line: '#2a3e54', txt: '#eaf4fc', mut: '#95b2cc', sub: '#0c131b', trk: '#060a0e' } },
+  copper: { n: 'Dusk Copper', bg: '#120d0a', unlockShop: 'th_copper', unlockHint: 'Shop (560 ◈)', pal: { card: '#1e1611', card2: '#2b2019', line: '#493629', txt: '#f7efe8', mut: '#bfa897', sub: '#17110d', trk: '#0b0806' } },
   paper: { n: 'Paper', bg: '#f4f5f9' }, white: { n: 'Pure white', bg: '#ffffff' }, cream: { n: 'Cream', bg: '#faf4e6' }, mint: { n: 'Mint', bg: '#edf6f0' }, lavender: { n: 'Lavender', bg: '#f2effa' }, sky: { n: 'Sky', bg: '#edf4fb' }, rose: { n: 'Rose', bg: '#fbeff1' }
 };
 const ACCENTS = [['Indigo', '#7c83ff'], ['Violet', '#a78bfa'], ['Sky', '#38bdf8'], ['Emerald', '#34d399'], ['Lime', '#a3e635'], ['Amber', '#fbbf24'], ['Orange', '#fb923c'], ['Rose', '#f472b6']];
@@ -8037,7 +8918,7 @@ const UI_CFG_DEFAULT = () => ({
   skin: 'studio', backdrop: 'mesh', navMode: 'pills', banner: true, barStyle: 'segmented',
   theme: 'midnight', acc: '#7c83ff', fs: 16, bgc: '#0b1020', txtc: null,
   font: 'inter', hfont: 'jakarta', density: 'normal', surface: 'soft', radius: 'rounded', width: 'centered',
-  motion: true, confetti: true, sound: true, crest: 'none', flair: '', cfStyle: 'subject', revDays: 21,
+  motion: true, confetti: true, sound: true, crest: 'none', flair: '', cfStyle: 'subject', clockStyle: 'classic', chimePack: 'classic', revDays: 21,
   scols: { ...DEF_SUBJ_COLS }, dcols: { ...DEF_DIFF_COLS }
 });
 function cleanUICfg(r) {
@@ -8065,6 +8946,8 @@ function cleanUICfg(r) {
   if (['none', 'aegis', 'laurel', 'prism', 'obsidian'].includes(r.crest)) o.crest = r.crest;
   if (typeof r.flair === 'string') o.flair = r.flair.slice(0, 20);
   if (['subject', 'foil', 'supernova'].includes(r.cfStyle)) o.cfStyle = r.cfStyle;
+  if (['classic', 'retro', 'mono', 'zen'].includes(r.clockStyle)) o.clockStyle = r.clockStyle;
+  if (['classic', 'bell', 'marimba'].includes(r.chimePack)) o.chimePack = r.chimePack;
   if (Number.isInteger(r.revDays) && r.revDays >= 1 && r.revDays <= 180) o.revDays = r.revDays;
   if (r.scols && typeof r.scols === 'object') for (const id of Object.keys(DEF_SUBJ_COLS)) { const c = normHex(r.scols[id]); if (c) o.scols[id] = c; }
   if (r.dcols && typeof r.dcols === 'object') for (const lv of LEVELS) { const c = normHex(r.dcols[lv]); if (c) o.dcols[lv] = c; }
@@ -8213,7 +9096,7 @@ function renderSettings() {
     return h('button', { type: 'button', 'aria-pressed': String(on), 'aria-label': T.n + ' theme', 'data-act': 'uitheme', 'data-id': k, class: 'flex items-center gap-2 p-2 text-sm', style: 'background:' + P.card + ';color:' + P.txt + ';border:2px solid ' + (on ? ui.acc : P.line) + ';border-radius:var(--rad-ctrl,10px);cursor:pointer' },
       h('span', { class: 'inline-block rounded-full shrink-0', style: 'width:14px;height:14px;background:' + P.bg + ';border:1px solid ' + P.line }), h('span', { class: 'truncate', text: T.n }));
   };
-  const isColT = k => !!(THEMES[k].unlockLv || THEMES[k].unlockSet || THEMES[k].unlockObs);
+  const isColT = k => !!(THEMES[k].unlockLv || THEMES[k].unlockSet || THEMES[k].unlockObs || THEMES[k].unlockShop);
   const keys = Object.keys(THEMES), darkK = keys.filter(k => !isColT(k) && !lightBg(THEMES[k].bg)), lightK = keys.filter(k => !isColT(k) && lightBg(THEMES[k].bg)), colK = keys.filter(isColT);
   uiPaint = focusSel => {
     const ci = contrastInfo();
@@ -8598,7 +9481,7 @@ function renderSettings() {
               h('p', { class: 'text-xs mut', text: 'Collector Dark Themes (Unlock via Rank, Collectible Sets, or Obsidian Trophies · Lv ' + curLv + ')' }),
               h('div', { class: 'grid sm:grid-cols-2 lg:grid-cols-3 gap-2' }, colK.map(k => {
                 const T = THEMES[k], P = paletteFor(T.bg, null, T.pal), unlocked = isThemeUnlocked(k), on = ui.theme === k;
-                const tagTxt = unlocked ? (on ? 'ACTIVE' : 'UNLOCKED ✓') : (T.unlockLv ? '🔒 LV ' + T.unlockLv : T.unlockObs ? '🔒 OBSIDIAN' : '🔒 SET');
+                const tagTxt = unlocked ? (on ? 'ACTIVE' : 'UNLOCKED ✓') : (T.unlockShop ? '🔒 SHOP' : T.unlockLv ? '🔒 LV ' + T.unlockLv : T.unlockObs ? '🔒 OBSIDIAN' : '🔒 SET');
                 return h('button', { type: 'button', disabled: !unlocked, 'aria-pressed': String(on), 'data-act': 'uitheme', 'data-id': k, title: T.unlockHint || ('Rank Lv ' + T.unlockLv), class: 'col-tile' + (unlocked ? '' : ' locked'), style: 'background:' + P.card + ';color:' + P.txt + ';border:2px solid ' + (on ? ui.acc : P.line) },
                   h('span', { class: 'flex items-center gap-2 min-w-0' },
                     h('span', { class: 'inline-block rounded-full shrink-0', style: 'width:13px;height:13px;background:' + P.bg + ';border:1px solid ' + P.line }),
@@ -8726,6 +9609,7 @@ function renderExam() {
       h('div', { class: 'flex flex-wrap items-center gap-2' },
         tm.running ? h('button', { type: 'button', class: 'hero-chip tm-chip num', 'data-act': 'tab', 'data-id': 'log', title: 'Live timer running – tap to open Daily Log' }, h('span', { class: 'tm-pulse', 'aria-hidden': 'true' }), h('span', { id: 'tm-pill-txt', text: fmtClock(tmElapsed()) })) : null,
         csStatusChip(),
+        h('button', { type: 'button', class: 'hero-chip shard-chip num', 'data-act': 'shopopen', 'data-id': 'all', title: 'Open Quartermaster’s Exchange (Shop)' }, h('span', { style: 'color:#38bdf8' }, ico('store', 13)), h('span', { text: '◈ ' + computeShards().balance.toLocaleString() })), 
         btn(ex ? 'Change date' : 'Set exam date', 'examset', '', '', 'Set exam date'))));
     return;
   }
@@ -8736,7 +9620,8 @@ function renderExam() {
   const chips = h('div', { class: 'flex flex-wrap items-center gap-2' },
     tm.running ? h('button', { type: 'button', class: 'hero-chip tm-chip num', 'data-act': 'tab', 'data-id': 'log', title: 'Live timer running – tap to open Daily Log' }, h('span', { class: 'tm-pulse', 'aria-hidden': 'true' }), h('span', { id: 'tm-pill-txt', text: fmtClock(tm.mode === 'pomo' && tm.pomoMin * 60000 > tmElapsed() ? tm.pomoMin * 60000 - tmElapsed() : tmElapsed()) })) : null,
     csStatusChip(),
-    h('button', { type: 'button', class: 'hero-chip rank-chip num', 'data-act': 'goquests', title: 'View Rank, Weekly Quests & Trophy Shelf' }, h('span', { style: 'color:var(--warn)' }, ico('crown', 13)), h('span', { text: 'Lv ' + xp.cur.lv + ' · ' + xp.total.toLocaleString() + ' XP' })),
+    h('button', { type: 'button', class: 'hero-chip rank-chip num', 'data-act': 'goquests', title: 'View Rank, Weekly Quests & Trophy Vault' }, h('span', { style: 'color:var(--warn)' }, ico('crown', 13)), h('span', { text: 'Lv ' + xp.cur.lv + ' · ' + xp.total.toLocaleString() + ' XP' })),
+    h('button', { type: 'button', class: 'hero-chip shard-chip num', 'data-act': 'shopopen', 'data-id': 'all', title: 'Open Quartermaster’s Exchange (Shop & Buddy Gear)' }, h('span', { style: 'color:#38bdf8' }, ico('store', 13)), h('span', { text: '◈ ' + computeShards(S).balance.toLocaleString() + ' · Shop' })),
     h('span', { class: 'hero-chip num' }, td > 0 ? h('span', { class: 'pulse-dot', 'aria-hidden': 'true' }) : ico('flame', 13), h('span', { text: 'Today: ' + fmtHM(td) + (tg && tg > 0 ? ' / ' + fmtHM(tg) : tg === 0 ? ' (Rest)' : '') })),
     bl.totalRemSec > 0 ? h('button', { type: 'button', class: 'hero-chip num', style: 'cursor:pointer;border-color:color-mix(in srgb,var(--warn) 55%,var(--line));background:color-mix(in srgb,var(--warn) 10%,var(--sub))', 'data-act': 'tab', 'data-id': 'log', title: 'Active Backlog Ledger in Daily Log' }, h('span', { style: 'color:var(--warn)' }, ico('shield', 13)), h('span', { text: 'Backlog: ' + fmtH(bl.totalRemSec / 60) })) : null,
     ch ? h('span', { class: 'hero-chip num' }, h('span', { style: 'width:8px;height:8px;border-radius:99px;background:var(--acc);flex-shrink:0' }), h('span', { text: 'Syllabus ' + pct + '%' })) : null,
@@ -9883,6 +10768,16 @@ function mergeBackup(cur, inc) { // returns { d, rep } or { err }. Never deletes
     if (typeof ite.ghostPeakMin === 'number' && ite.ghostPeakMin > (te.ghostPeakMin || 0)) { te.ghostPeakMin = ite.ghostPeakMin; rep.any = true; }
     if (ite.buzzerSaved && !te.buzzerSaved) { te.buzzerSaved = true; rep.any = true; }
   }
+  if (inc.settings.shop && typeof inc.settings.shop === 'object' && !Array.isArray(inc.settings.shop)) {
+    const curS = shopCfg(d.settings), incS = shopCfg(inc.settings);
+    const mergedOwned = [...new Set([...curS.owned, ...incS.owned])];
+    if (mergedOwned.length > curS.owned.length) rep.any = true;
+    curS.owned = mergedOwned;
+    if (incS.spentShards > curS.spentShards) { curS.spentShards = incS.spentShards; rep.any = true; }
+    curS.shieldMonths = [...new Set([...curS.shieldMonths, ...incS.shieldMonths])].sort().slice(-36);
+    if (!d.settings.shop) { curS.buddy = incS.buddy; curS.rewards = incS.rewards; curS.coupons = incS.coupons; rep.any = true; }
+    d.settings.shop = curS;
+  }
   if (Array.isArray(inc.settings.customPhases) && inc.settings.customPhases.length) {
     ensureMotFields(d.settings);
     const cpIds = new Set(d.settings.customPhases.map(x => x.id)), cpNames = new Set(d.settings.customPhases.map(x => norm(x.name)));
@@ -10260,6 +11155,8 @@ const actions = {
   uicfstyle: v => { uiSet({ cfStyle: v }); burstConfetti(v); render(); toast('Confetti style set to ' + v + '!', null); },
   uisound: () => { const nxt = !(ui.sound !== false); uiSet({ sound: nxt }, '[data-act=uisound]'); if (nxt) playUnlockChime(false); },
   uitestsnd: () => playUnlockChime(true),
+  shopopen: sec => openShop(sec || 'all'),
+  budquiet: () => { saveShopPatch(s => { s.buddy.quiet = !s.buddy.quiet; }); if (tab === 'log') renderTimerBox(); },
   vopen: id => viewModal(id || null),
   vclear: id => { if (id) delete vSubj[id]; else vGlobal = { ...VDEF }; saveView(); renderSyllabus(); },
   uiskin: v => { const patch = { skin: v }; if (v === 'glass' && ui.backdrop === 'clean') patch.backdrop = 'mesh'; if (v === 'editorial' && ui.hfont === 'jakarta') patch.hfont = 'playfair'; uiSet(patch, '[data-act=uiskin][data-id="' + v + '"]'); },
@@ -10317,6 +11214,7 @@ function initializeApp() {
       if (e.key === 'ArrowLeft') { e.preventDefault(); rcState.slide = Math.max(0, rcState.slide - 1); renderRecapDeck(); return; }
       return;
     }
+    if (shState.open && e.key === 'Escape' && !modalOpen()) { e.preventDefault(); closeShop(); return; }
     if (e.key === 'Escape' && modalOpen()) closeM();
     trapTab(e);
   });
@@ -10334,7 +11232,7 @@ function initializeApp() {
     }
   }); }, { passive: true });
   document.addEventListener('keydown', e => { // 1-6 switch tabs, / jumps to chapter search (ignored while typing or in a dialog)
-    if (e.ctrlKey || e.metaKey || e.altKey || modalOpen() || rcState.open || locked()) return; const t = e.target, tg = t && t.tagName; if (tg === 'INPUT' || tg === 'TEXTAREA' || tg === 'SELECT' || (t && t.isContentEditable)) return;
+    if (e.ctrlKey || e.metaKey || e.altKey || modalOpen() || rcState.open || shState.open || locked()) return; const t = e.target, tg = t && t.tagName; if (tg === 'INPUT' || tg === 'TEXTAREA' || tg === 'SELECT' || (t && t.isContentEditable)) return;
     const i = e.key.length === 1 ? '123456'.indexOf(e.key) : -1; if (i >= 0) { e.preventDefault(); actions.tab(TABS[i]); const tb = $('#tab-' + TABS[i]); if (tb) tb.focus({ preventScroll: true }); return; }
     if (e.key === '/') { e.preventDefault(); if (tab !== 'syllabus') actions.tab('syllabus'); const q = $('#chq'); if (q) q.focus(); }
   });
@@ -10343,6 +11241,7 @@ function initializeApp() {
   // Auto-sync on launch, when switching back to this tab, and when internet reconnects
   if (csConnected() && cs.autoSync) setTimeout(() => cloudSync('auto'), 450);
   document.addEventListener('visibilitychange', () => {
+    document.body.classList.toggle('tab-hidden', document.visibilityState !== 'visible');
     if (document.visibilityState === 'visible' && csConnected() && cs.autoSync && !csBusy && (cs.dirty || Date.now() - csLastCheckMs > 15000)) {
       cloudSync('auto');
     }
