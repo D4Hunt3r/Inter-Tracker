@@ -3589,10 +3589,12 @@ function computeBacklog(S, st) {
   st = st || (state && state.settings) || {};
   const cfg = motCfg(st), tStr = today();
   const roundDebt = mins => cfg.blRound === 5 ? Math.max(5, Math.round(mins / 5) * 5) : Math.max(1, Math.round(mins));
+  const graceDays = cfg.blDays * 2; // 14-day grace freeze after shielding 1× (scales with blDays)
+  const staleStep = cfg.blStep > 0 ? Math.max(0.05, Math.round(cfg.blStep * 0.4 * 100) / 100) : 0; // +0.10×/14d default
   let earliestLog = '';
   for (const d of S.date.keys()) if (!earliestLog || d < earliestLog) earliestLog = d;
   if (!earliestLog || !hasAnyTarget(st)) {
-    return { debts: [], active: [], cleared: [], clearedDates: new Set(), byDate: new Map(), totalRemSec: 0, totalPaidSec: 0, todaySurplusSec: 0, simStart: tStr, cfg };
+    return { debts: [], active: [], cleared: [], clearedDates: new Set(), byDate: new Map(), totalRemSec: 0, totalPaidSec: 0, totalToSafeSec: 0, nextTargetDate: null, nextTargetPhase: null, todaySurplusSec: 0, simStart: tStr, graceDays, staleStep, cfg };
   }
   const w7 = addDays(tStr, -7);
   let simStart = cfg.blStart || (earliestLog > w7 ? earliestLog : w7);
@@ -3611,16 +3613,60 @@ function computeBacklog(S, st) {
     else if (tg === 0 && studiedSec > 0 && hasTgt) surplusSec = studiedSec;
     if (ds === tStr) todaySurplusSec = surplusSec;
 
-    // 1. FIFO Set-off against oldest active debts from prior days
-    for (const b of debts) {
-      if (b.cleared || b.date >= ds || surplusSec <= 0) continue;
-      const needSec = Math.max(0, b.dueMin * 60 - b.paidSec);
-      const pay = Math.min(surplusSec, needSec);
-      if (pay > 0) {
-        b.paidSec += pay; surplusSec -= pay;
-        b.payments.push({ date: ds, sec: pay });
-        if (b.paidSec >= b.shortfallSec) b.safe = true;
-        if (b.paidSec >= b.dueMin * 60) { b.cleared = true; b.clearedOn = ds; }
+    const applyPay = (b, pay) => {
+      if (pay <= 0) return;
+      b.paidSec += pay; surplusSec -= pay;
+      const lastP = b.payments.length && b.payments[b.payments.length - 1].date === ds ? b.payments[b.payments.length - 1] : null;
+      if (lastP) lastP.sec += pay; else b.payments.push({ date: ds, sec: pay });
+      if (b.paidSec >= Math.min(b.shortfallSec, b.dueMin * 60)) {
+        b.safe = true;
+        if (!b.safeOn) b.safeOn = ds;
+      }
+      if (b.paidSec >= b.dueMin * 60) { b.cleared = true; b.clearedOn = ds; }
+    };
+
+    const dsNum = dayNum(ds);
+    // 1A. Principal-First Penalty Shield:
+    // Clear the 1× base shortfall of ALL unshielded penalty-vulnerable debts first (soonest weekly checkpoint first, tie-break oldest)
+    if (surplusSec > 0 && cfg.blStep > 0) {
+      const urgent = debts
+        .filter(b => !b.cleared && b.date < ds && !b.safe && b.mult < cfg.blCap && b.paidSec < Math.min(b.shortfallSec, b.dueMin * 60))
+        .map(b => {
+          const bNum = dayNum(b.date), age = Math.max(1, dsNum - bNum);
+          const nextDue = bNum + Math.ceil(age / cfg.blDays) * cfg.blDays;
+          return { b, nextDue };
+        })
+        .sort((x, y) => x.nextDue - y.nextDue || x.b.date.localeCompare(y.b.date));
+      for (const { b } of urgent) {
+        if (surplusSec <= 0) break;
+        const principalCap = Math.min(b.shortfallSec, b.dueMin * 60);
+        const need1x = Math.max(0, principalCap - b.paidSec);
+        applyPay(b, Math.min(surplusSec, need1x));
+      }
+    }
+
+    // 1B. Shielded Tail Clearance (Soonest 14-day Stale-Tail Deadline First, tie-break Oldest):
+    // Clears non-capped shielded tails before their grace freeze ends so zombie tails never creep unnecessarily
+    if (surplusSec > 0 && staleStep > 0) {
+      const tails = debts
+        .filter(b => !b.cleared && b.date < ds && b.safe && b.safeOn && b.mult < cfg.blCap)
+        .map(b => {
+          const sNum = dayNum(b.safeOn), sAge = Math.max(1, dsNum - sNum);
+          const nextStale = sNum + Math.ceil(sAge / graceDays) * graceDays;
+          return { b, nextStale };
+        })
+        .sort((x, y) => x.nextStale - y.nextStale || x.b.date.localeCompare(y.b.date));
+      for (const { b } of tails) {
+        if (surplusSec <= 0) break;
+        applyPay(b, Math.min(surplusSec, Math.max(0, b.dueMin * 60 - b.paidSec)));
+      }
+    }
+
+    // 1C. Remaining / Capped Clearance & Auto-Repair (Oldest-First FIFO)
+    if (surplusSec > 0) {
+      for (const b of debts) {
+        if (b.cleared || b.date >= ds || surplusSec <= 0) continue;
+        applyPay(b, Math.min(surplusSec, Math.max(0, b.dueMin * 60 - b.paidSec)));
       }
     }
 
@@ -3630,20 +3676,30 @@ function computeBacklog(S, st) {
       const dueMin = roundDebt(shortfallMin * cfg.blBase);
       debts.push({
         date: ds, targetMin: tg, studiedSec, shortfallSec, shortfallMin,
-        mult: cfg.blBase, penalties: 0, dueMin, paidSec: 0,
-        safe: false, cleared: false, clearedOn: null, payments: []
+        mult: cfg.blBase, penalties: 0, stalePenalties: 0, dueMin, paidSec: 0,
+        safe: false, safeOn: null, cleared: false, clearedOn: null, payments: []
       });
     }
 
-    // 3. End-of-completed-day weekly interest checkpoint (never fires mid-day on today)
+    // 3. End-of-completed-day checkpoints (never fires mid-day on today):
+    //    - Unshielded (<1×): +blStep× every blDays (default +0.25× every 7d)
+    //    - Shielded (1× paid, tail unpaid): 14d grace freeze from safeOn, then gentle +staleStep× every 14d (+0.10× default)
     if (ds < tStr) {
       for (const b of debts) {
-        if (b.cleared || b.date >= ds) continue;
-        const age = dayNum(ds) - dayNum(b.date);
-        if (age > 0 && age % cfg.blDays === 0) {
-          if (!b.safe && b.paidSec < b.shortfallSec && b.mult < cfg.blCap) {
+        if (b.cleared || b.date >= ds || b.mult >= cfg.blCap) continue;
+        const principalCap = Math.min(b.shortfallSec, b.dueMin * 60);
+        if (!b.safe && b.paidSec < principalCap) {
+          const age = dsNum - dayNum(b.date);
+          if (cfg.blStep > 0 && age > 0 && age % cfg.blDays === 0) {
             b.penalties++;
-            b.mult = Math.min(cfg.blCap, Math.round((cfg.blBase + b.penalties * cfg.blStep) * 100) / 100);
+            b.mult = Math.min(cfg.blCap, Math.round((b.mult + cfg.blStep) * 100) / 100);
+            b.dueMin = roundDebt(b.shortfallMin * b.mult);
+          }
+        } else if (b.safe && b.safeOn && staleStep > 0) {
+          const safeAge = dsNum - dayNum(b.safeOn);
+          if (safeAge > 0 && safeAge % graceDays === 0) {
+            b.stalePenalties++;
+            b.mult = Math.min(cfg.blCap, Math.round((b.mult + staleStep) * 100) / 100);
             b.dueMin = roundDebt(b.shortfallMin * b.mult);
           }
         }
@@ -3652,20 +3708,65 @@ function computeBacklog(S, st) {
   }
 
   const active = [], cleared = [], clearedDates = new Set(), byDate = new Map();
-  let totalRemSec = 0, totalPaidSec = 0;
+  let totalRemSec = 0, totalPaidSec = 0, totalToSafeSec = 0;
+  const tNum = dayNum(tStr);
   for (const b of debts) {
+    const principalCap = Math.min(b.shortfallSec, b.dueMin * 60);
     b.remSec = Math.max(0, b.dueMin * 60 - b.paidSec);
-    b.toSafeSec = Math.max(0, b.shortfallSec - b.paidSec);
-    const ageNow = Math.max(1, dayNum(tStr) - dayNum(b.date));
+    b.toSafeSec = Math.max(0, principalCap - b.paidSec);
+    const bNum = dayNum(b.date), ageNow = Math.max(1, tNum - bNum);
     const cycle = Math.floor((ageNow - 1) / cfg.blDays) + 1;
     b.nextCheckDate = addDays(b.date, cycle * cfg.blDays);
-    b.daysToCheck = Math.max(0, dayNum(b.nextCheckDate) - dayNum(tStr));
+    b.daysToCheck = Math.max(0, dayNum(b.nextCheckDate) - tNum);
+    if (b.safe && b.safeOn) {
+      const sNum = dayNum(b.safeOn), sAgeNow = Math.max(1, tNum - sNum);
+      const sCycle = Math.floor((sAgeNow - 1) / graceDays) + 1;
+      b.nextStaleDate = addDays(b.safeOn, sCycle * graceDays);
+      b.daysToStale = Math.max(0, dayNum(b.nextStaleDate) - tNum);
+    } else {
+      b.nextStaleDate = null; b.daysToStale = null;
+    }
+    // Fast-Close Shard Bounty: <=7d -> +40 ◈ | 8..14d -> +25 ◈ | >14d -> 0 ◈ (auto-repair still guaranteed!)
+    if (b.cleared) {
+      const clearDays = Math.max(0, dayNum(b.clearedOn) - bNum);
+      b.bountyShards = clearDays <= cfg.blDays ? 40 : clearDays <= graceDays ? 25 : 0;
+      b.curBounty = b.bountyShards;
+      b.bountyDaysLeft = 0;
+    } else {
+      const curAge = Math.max(0, tNum - bNum);
+      if (curAge <= cfg.blDays) { b.curBounty = 40; b.bountyDaysLeft = cfg.blDays - curAge; }
+      else if (curAge <= graceDays) { b.curBounty = 25; b.bountyDaysLeft = graceDays - curAge; }
+      else { b.curBounty = 0; b.bountyDaysLeft = 0; }
+      b.bountyShards = 0;
+    }
     byDate.set(b.date, b);
     totalPaidSec += b.paidSec;
     if (b.cleared) { cleared.push(b); clearedDates.add(b.date); }
-    else { active.push(b); totalRemSec += b.remSec; }
+    else {
+      active.push(b);
+      totalRemSec += b.remSec;
+      if (!b.safe && b.mult < cfg.blCap && b.toSafeSec > 0) totalToSafeSec += b.toSafeSec;
+    }
   }
-  return { debts, active, cleared, clearedDates, byDate, totalRemSec, totalPaidSec, todaySurplusSec, simStart, cfg };
+  // Identify the exact debt & phase that will receive the next minute of overtime
+  let nextTargetDate = null, nextTargetPhase = null;
+  if (active.length) {
+    const riskNow = cfg.blStep > 0 ? active.filter(b => !b.safe && b.mult < cfg.blCap && b.toSafeSec > 0) : [];
+    const tailsNow = staleStep > 0 ? active.filter(b => b.safe && b.safeOn && b.mult < cfg.blCap) : [];
+    if (riskNow.length) {
+      riskNow.sort((a, b) => a.nextCheckDate.localeCompare(b.nextCheckDate) || a.date.localeCompare(b.date));
+      nextTargetDate = riskNow[0].date;
+      nextTargetPhase = 'shield';
+    } else if (tailsNow.length) {
+      tailsNow.sort((a, b) => a.nextStaleDate.localeCompare(b.nextStaleDate) || a.date.localeCompare(b.date));
+      nextTargetDate = tailsNow[0].date;
+      nextTargetPhase = 'clear';
+    } else {
+      nextTargetDate = active[0].date;
+      nextTargetPhase = 'clear';
+    }
+  }
+  return { debts, active, cleared, clearedDates, byDate, totalRemSec, totalPaidSec, totalToSafeSec, nextTargetDate, nextTargetPhase, todaySurplusSec, simStart, graceDays, staleStep, cfg };
 }
 function allRepairedSet(S, useRepairs = true, st) {
   if (!useRepairs) return new Set();
@@ -4315,7 +4416,8 @@ function submitDailyLog(x, extraToast) {
     refreshLog(x.date);
     if (newlyCleared.length > 0) {
       const lbl = newlyCleared.length === 1 ? fmtDate(newlyCleared[0]).replace(/^\w+, /, '') : newlyCleared.length + ' missed days';
-      celebrate('Backlog paid off! Auto-repaired ' + lbl + ' with a Streak Shield!');
+      const bountyWon = newlyCleared.reduce((a, dt) => { const d0 = postBL.byDate.get(dt); return a + (d0 ? (d0.bountyShards || 0) : 0); }, 0);
+      celebrate('Backlog paid off! Auto-repaired ' + lbl + (bountyWon > 0 ? ' (+' + bountyWon + ' ◈ Bounty!)' : ' with a Streak Shield!'));
     } else if (crossedWeekQuota) {
       saveCelLatch({ weekWs: ws });
       celebrate('Weekly quota crushed! (' + fmtHM(postWk) + ' this week)');
@@ -7176,7 +7278,7 @@ function computeShards(S) {
   for (const [d, m] of S.date) { const tg = targetForDate(d); if (tg && tg > 0 && metMin(m, tg)) targetDays++; }
   const targetShards = targetDays * 15;
   const laserN = state.logs.filter(l => logMins(l) >= 25 && l.focus >= 4.5).length, focusShards = laserN * 10;
-  const debtShards = bl.cleared.length * 25;
+  const debtShards = bl.cleared.reduce((a, b) => a + (b.bountyShards || 0), 0);
   const tierW = { bronze: 15, silver: 25, gold: 45, platinum: 75, obsidian: 120 };
   const trophyShards = tr.badges.reduce((a, b) => a + (b.done ? (tierW[b.tier] || 20) : 0), 0) + tr.sets.filter(s => s.done).length * 80;
   const mockShards = state.mocks.length * 15;
@@ -7970,7 +8072,7 @@ function renderShopOverlay() {
             h('span', { class: 'font-bold', text: sc.buddy.name + ' · ' + stLbl + ' · ' + wsLbl }),
             h('span', { class: 'mut num', text: 'Earned ◈ ' + sh.earned.toLocaleString() + ' · Spent ◈ ' + sh.spent.toLocaleString() })),
           shBub,
-          h('div', { class: 'text-xs mut num', text: 'Earn Shards: +5/hr · +15/target day · +10/25m+ 4.5★+ · +25/debt · +15–120/trophy · +80/set (spending upgrades your Workshop & never lowers XP/Rank!)' })));
+          h('div', { class: 'text-xs mut num', text: 'Earn Shards: +5/hr · +15/target day · +10/25m+ 4.5★+ · +25–40/debt bounty · +15–120/trophy · +80/set (spending upgrades your Workshop & never lowers XP/Rank!)' })));
     })(),
     h('div', { class: 'flex flex-wrap gap-1.5', role: 'tablist', 'aria-label': 'Shop categories' }, tabs.map(([k, lbl]) =>
       h('button', { type: 'button', class: 'btn s rc-tier-btn' + (shState.tab === k ? ' p' : ''), onclick: () => { shState.tab = k; renderShopOverlay(); }, text: lbl }))),
@@ -9516,7 +9618,7 @@ function renderSettings() {
             h('div', { class: 'flex items-center gap-1.5' }, fM, 'min'))),
         h('div', { class: 'grid gap-2.5 pt-2 text-xs', style: 'border-top:1px solid var(--line)' },
           h('h4', { class: 'text-sm font-medium', text: 'Backlog & Interest Ledger Rules' }),
-          h('p', { class: 'mut', text: 'Shortfall on a missed day opens a debt at Base×. Extra study above later days’ targets pays off the oldest debt FIFO and auto-repairs that day when cleared.' }),
+          h('p', { class: 'mut', text: 'Shortfall opens a debt at Base×. Overtime uses a Principal-First Waterfall: it first shields the 1× base of all open backlogs (buying a 2×N-day Grace Freeze from weekly penalties), then clears leftover tails (soonest freeze expiry first). Closing a debt in ≤N days earns +40 ◈ Fast-Close Bounty (≤2N days: +25 ◈; >2N days: 0 ◈ + gentle stale-tail creep at 40% Step× every 2N days until Cap×).' }),
           h('div', { class: 'sub flex flex-wrap items-center justify-between gap-2' },
             h('span', { class: 'font-medium', text: 'Base multiplier on missed time' }),
             h('div', { class: 'flex items-center gap-1.5' }, bBase, '× (default 1.25×)')),
@@ -10089,7 +10191,7 @@ function streakCalCard(logsOverride) {
   // Backlog & Weekly-Interest Ledger (replaces old fixed Saver Vault)
   let vaultBar = null;
   if (useRepairs) {
-    const ruleTxt = cfg.blBase + '× base · +' + cfg.blStep + '×/' + cfg.blDays + 'd if <1× · ' + cfg.blCap + '× cap · ' + (cfg.blRound === 5 ? '5m' : '1m') + ' rnd';
+    const ruleTxt = cfg.blBase + '× base · +' + cfg.blStep + '×/' + cfg.blDays + 'd (<1×)' + (bl.staleStep ? ' · 1× freezes ' + bl.graceDays + 'd then +' + bl.staleStep + '×/' + bl.graceDays + 'd' : '') + ' · ' + cfg.blCap + '× cap';
     vaultBar = h('div', { class: 'sv-vault grid gap-2.5' },
       h('div', { class: 'flex flex-wrap items-center justify-between gap-2' },
         h('div', { class: 'flex items-center gap-2.5 min-w-0' },
@@ -10097,6 +10199,7 @@ function streakCalCard(logsOverride) {
           h('div', { class: 'min-w-0' },
             h('div', { class: 'text-xs font-semibold num flex flex-wrap items-center gap-1.5' },
               h('span', { text: bl.active.length ? 'Backlog Ledger · ' + fmtH(bl.totalRemSec / 60) + ' overtime owed' : 'Backlog Ledger · All Clear (0m owed)' }),
+              bl.active.length && bl.totalToSafeSec > 0 ? anBadge('Shield 1×: ' + fmtH(bl.totalToSafeSec / 60), 'warn') : bl.active.length ? anBadge('All 1× Shielded ✓', 'good') : null,
               bl.cleared.length ? anBadge(bl.cleared.length + ' auto-repaired', 'good') : null),
             h('div', { class: 'text-xs mut num', text: ruleTxt + (bl.todaySurplusSec > 0 ? ' · Today’s overtime: +' + fmtH(bl.todaySurplusSec / 60) + ' applied' : '') }))),
         (() => {
@@ -10113,17 +10216,27 @@ function streakCalCard(logsOverride) {
         const atCap = b.mult >= cfg.blCap;
         const cardCls = 'bl-card' + (b.safe ? ' safe' : atCap ? ' cap' : '');
         const fillCol = b.safe ? 'var(--good)' : atCap ? 'var(--bad)' : 'var(--warn)';
+        const totPen = (b.penalties || 0) + (b.stalePenalties || 0);
         const statusLine = b.safe
-          ? '✓ 1× (' + fmtH(b.shortfallMin) + ') cleared — penalty locked out! Log ' + fmtH(b.remSec / 60) + ' more overtime to auto-repair.'
+          ? (atCap || !bl.staleStep
+              ? '✓ 1× (' + fmtH(b.shortfallMin) + ') shielded. Log ' + fmtH(b.remSec / 60) + ' more overtime to auto-repair.'
+              : '✓ 1× shielded — frozen until ' + fmtDate(b.nextStaleDate).replace(/^\w+, /, '') + (b.daysToStale === 0 ? ' (tonight!)' : ' (' + b.daysToStale + 'd left)') + ', then +' + bl.staleStep + '×/' + bl.graceDays + 'd stale creep. ' + fmtH(b.remSec / 60) + ' left to auto-repair.')
           : atCap
             ? 'Max ' + cfg.blCap + '× cap reached (no further penalties). Log ' + fmtH(b.remSec / 60) + ' overtime to auto-repair.'
             : 'Clear ' + fmtH(b.toSafeSec / 60) + ' more extra time by ' + fmtDate(b.nextCheckDate).replace(/^\w+, /, '') + (b.daysToCheck === 0 ? ' (due tonight!)' : ' (' + b.daysToCheck + 'd left)') + ' to avoid +' + cfg.blStep + '× penalty.';
+        const bountyBadge = b.curBounty >= 40
+          ? anBadge('◈ +40 Bounty · ' + (b.bountyDaysLeft === 0 ? 'today!' : b.bountyDaysLeft + 'd'), 'acc')
+          : b.curBounty >= 25
+            ? anBadge('◈ +25 Bounty · ' + (b.bountyDaysLeft === 0 ? 'today!' : b.bountyDaysLeft + 'd'), 'mut')
+            : anBadge('Bounty expired', 'mut');
         return h('div', { class: cardCls },
           h('div', { class: 'flex flex-wrap items-center justify-between gap-2 text-xs' },
             h('div', { class: 'flex flex-wrap items-center gap-1.5 min-w-0' },
-              h('span', { class: 'font-semibold', text: (idx === 0 ? '① ' : '') + fmtDate(b.date).replace(/^\w+, /, '') }),
+              h('span', { class: 'font-semibold', text: fmtDate(b.date).replace(/^\w+, /, '') }),
+              b.date === bl.nextTargetDate ? anBadge(bl.nextTargetPhase === 'shield' ? '⚡ Next · 1× Shield' : '⚡ Next · Clearing', bl.nextTargetPhase === 'shield' ? 'acc' : 'good') : null,
               anBadge('Short ' + fmtH(b.shortfallMin) + ' / ' + fmtH(b.targetMin), 'mut'),
-              anBadge(b.mult + '×' + (atCap ? ' CAP' : b.penalties ? ' (+' + b.penalties + ')' : ''), b.safe ? 'good' : atCap ? 'bad' : 'warn')),
+              anBadge(b.mult + '×' + (atCap ? ' CAP' : totPen ? ' (+' + totPen + ')' : ''), b.safe && !b.stalePenalties ? 'good' : atCap ? 'bad' : 'warn'),
+              bountyBadge),
             h('div', { class: 'flex items-center gap-1.5' },
               h('span', { class: 'font-semibold num', text: fmtH(b.remSec / 60) + ' left' }),
               btn('Forgive', 'blforgive', b.date, 'd', 'Dismiss backlog debt for ' + fmtDate(b.date)))),
@@ -10133,7 +10246,7 @@ function streakCalCard(logsOverride) {
           h('div', { class: 'flex flex-wrap items-center justify-between gap-1.5 text-xs mut num' },
             h('span', { text: statusLine }),
             h('span', { text: 'Paid ' + fmtH(b.paidSec / 60) + ' / ' + fmtH(b.dueMin) })));
-      })) : h('div', { class: 'text-xs mut', text: anyTg ? 'Every extra minute logged above a day’s target automatically pays down any future shortfall (oldest day first) and auto-repairs that day when cleared.' : 'Set your Sun–Sat weekday targets in Targets & Rules to activate the Backlog & Auto-Repair Ledger.' }));
+      })) : h('div', { class: 'text-xs mut', text: anyTg ? 'Overtime first shields the 1× base of all open backlogs (freezing penalties for 14d), then clears remaining tails to auto-repair each day. Close a debt in ≤7d for +40 ◈ Fast-Close Bounty (+25 ◈ in 8–14d); tails left past 14d wake gentle stale creep.' : 'Set your Sun–Sat weekday targets in Targets & Rules to activate the Backlog & Auto-Repair Ledger.' }));
   }
   // Optional Day Inspector Drawer when a day is selected
   let drawer = null;
