@@ -323,16 +323,37 @@ select.inp{text-overflow:ellipsis}
 .cal-day{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;min-height:54px;padding:5px 2px 5px;border-radius:11px;border:1px solid color-mix(in srgb,var(--line) 68%,transparent);background:color-mix(in srgb,var(--sub) 82%,transparent);color:var(--txt);cursor:pointer;transition:transform .16s cubic-bezier(.2,.8,.2,1),border-color .16s,background .18s,box-shadow .18s;z-index:1}
 .cal-day:hover{transform:translateY(-1.5px);border-color:color-mix(in srgb,var(--acc) 70%,var(--line));z-index:3}
 .cal-day.fut{opacity:.38;background:transparent;border-style:dashed}
-.cal-day.lv1{background:color-mix(in srgb,var(--acc) 18%,var(--sub));border-color:color-mix(in srgb,var(--acc) 36%,var(--line))}
-.cal-day.lv2{background:color-mix(in srgb,var(--acc) 30%,var(--sub));border-color:color-mix(in srgb,var(--acc) 52%,var(--line))}
-.cal-day.lv3{background:color-mix(in srgb,var(--acc) 44%,var(--sub));border-color:color-mix(in srgb,var(--acc) 68%,var(--line))}
-.cal-day.lv4{background:linear-gradient(155deg,color-mix(in srgb,var(--acc) 62%,var(--sub)),color-mix(in srgb,var(--acc) 44%,var(--sub)));border-color:color-mix(in srgb,var(--acc) 85%,var(--line));box-shadow:0 6px 16px -10px var(--acc)}
-.cal-day.goal{background:linear-gradient(155deg,color-mix(in srgb,var(--good) 32%,var(--sub)),color-mix(in srgb,var(--acc) 24%,var(--sub)));border-color:color-mix(in srgb,var(--good) 65%,var(--line));box-shadow:0 6px 16px -10px var(--good)}
+/* v13.2.5 Custom 6-Level Study-Time Spectrum (Lv1 1-2.5h -> Lv2 2.5-4h -> Lv3 4-6h -> Lv4 6-8h -> Lv5 8-10h -> Lv6 10h+) */
+.cal-day.lv0{background:color-mix(in srgb,var(--acc) 9%,var(--sub));border-color:color-mix(in srgb,var(--acc) 22%,var(--line))}
+.cal-day.lv1{background:color-mix(in srgb,var(--acc) 21%,var(--sub));border-color:color-mix(in srgb,var(--acc) 44%,var(--line))}
+.cal-day.lv2{background:linear-gradient(155deg,color-mix(in srgb,var(--acc) 31%,var(--sub)),color-mix(in srgb,#38bdf8 25%,var(--sub)));border-color:color-mix(in srgb,#38bdf8 56%,var(--line));box-shadow:inset 0 1px 0 color-mix(in srgb,#38bdf8 30%,transparent)}
+.cal-day.lv3{background:linear-gradient(155deg,color-mix(in srgb,#10b981 36%,var(--sub)),color-mix(in srgb,#06b6d4 24%,var(--sub)));border-color:color-mix(in srgb,#10b981 68%,var(--line));box-shadow:inset 0 1px 0 color-mix(in srgb,#34d399 38%,transparent),0 6px 16px -10px #10b981}
+.cal-day.lv4{background:linear-gradient(150deg,color-mix(in srgb,#f59e0b 40%,var(--sub)),color-mix(in srgb,#fb923c 26%,var(--sub)));border-color:color-mix(in srgb,#fbbf24 78%,var(--line));box-shadow:inset 0 1px 0 color-mix(in srgb,#fde68a 48%,transparent),0 7px 18px -9px #f59e0b}
+.cal-day.lv4::before,.cal-day.lv5::before,.cal-day.lv6::before{content:"";position:absolute;top:0;left:6px;right:6px;height:2px;border-radius:0 0 4px 4px;pointer-events:none;z-index:2}
+.cal-day.lv4::before{background:linear-gradient(90deg,transparent,#fde68a,transparent);opacity:.85}
+.cal-day.lv5{background:linear-gradient(145deg,color-mix(in srgb,#9333ea 44%,var(--sub)),color-mix(in srgb,#ec4899 32%,var(--sub)) 56%,color-mix(in srgb,#f59e0b 26%,var(--sub)));border-color:color-mix(in srgb,#ec4899 72%,#c084fc);box-shadow:inset 0 1px 0 color-mix(in srgb,#f9a8d4 52%,transparent),0 8px 22px -8px #a855f7,0 4px 14px -8px #ec4899}
+.cal-day.lv5::before{background:linear-gradient(90deg,#c084fc,#f472b6,#fde68a);animation:calLegendSheen 3.6s ease-in-out infinite}
+.cal-day.lv5 .cal-hrs{font-weight:800}
+.cal-day.lv6{background:linear-gradient(135deg,color-mix(in srgb,#7c3aed 48%,var(--sub)),color-mix(in srgb,#06b6d4 34%,var(--sub)) 48%,color-mix(in srgb,#f59e0b 46%,var(--sub)));border-color:#fbbf24;box-shadow:inset 0 0 0 1px color-mix(in srgb,#fde68a 42%,transparent),0 0 0 1px color-mix(in srgb,#a855f7 35%,transparent),0 9px 24px -7px #fbbf24,0 6px 20px -7px #7c3aed}
+.cal-day.lv6::before{height:2.5px;background:linear-gradient(90deg,#38bdf8,#fde68a,#f472b6,#a855f7);animation:calLegendSheen 2.8s ease-in-out infinite}
+.cal-day.lv6 .cal-num{font-weight:800}
+.cal-day.lv6 .cal-hrs{font-weight:800;letter-spacing:.01em}
+.cal-foil{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:0}
+.cal-foil::before{content:"";position:absolute;top:-30%;bottom:-30%;left:-60%;width:55%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.32),color-mix(in srgb,#fde68a 42%,transparent),transparent);transform:translateX(-140%) skewX(-18deg);animation:calFoilSweep 5.4s ease-in-out infinite}
+@keyframes calLegendSheen{0%,100%{opacity:.55}50%{opacity:1}}
+@keyframes calFoilSweep{0%,64%{transform:translateX(-140%) skewX(-18deg);opacity:0}72%{opacity:1}92%{transform:translateX(340%) skewX(-18deg);opacity:.85}100%{transform:translateX(340%) skewX(-18deg);opacity:0}}
+html[data-motion="off"] .cal-day.lv5::before,html[data-motion="off"] .cal-day.lv6::before,html[data-motion="off"] .cal-foil::before,body.tab-hidden .cal-day.lv5::before,body.tab-hidden .cal-day.lv6::before,body.tab-hidden .cal-foil::before{animation:none!important}
+@media (prefers-reduced-motion:reduce){.cal-day.lv5::before,.cal-day.lv6::before,.cal-foil::before{animation:none!important}}
+.cal-day.short{border-style:dashed}
+.cal-day.goal{border-style:solid}
 /* Connected streak chain ribbon across adjacent streak days in the same week row */
 .cal-day.ch-l{border-top-left-radius:4px;border-bottom-left-radius:4px}
 .cal-day.ch-r{border-top-right-radius:4px;border-bottom-right-radius:4px}
 .cal-day.ch-r::after{content:"";position:absolute;top:50%;right:-5px;width:6px;height:10px;transform:translateY(-50%);background:color-mix(in srgb,var(--acc) 48%,transparent);z-index:0;pointer-events:none}
-.cal-day.goal.ch-r::after{background:color-mix(in srgb,var(--good) 52%,transparent)}
+.cal-day.goal.ch-r::after{background:color-mix(in srgb,var(--good) 56%,transparent)}
+.cal-day.lv4.ch-r::after{background:color-mix(in srgb,#f59e0b 60%,transparent)}
+.cal-day.lv5.ch-r::after{background:linear-gradient(90deg,color-mix(in srgb,#a855f7 68%,transparent),color-mix(in srgb,#ec4899 68%,transparent))}
+.cal-day.lv6.ch-r::after{background:linear-gradient(90deg,color-mix(in srgb,#38bdf8 72%,transparent),color-mix(in srgb,#fbbf24 78%,transparent))}
 .cal-day.today{box-shadow:0 0 0 2px var(--acc),0 6px 18px -8px var(--acc);border-color:var(--acc)}
 .cal-day.today:not(.lit){animation:todayHalo 2.6s ease-in-out infinite}
 @keyframes todayHalo{0%,100%{box-shadow:0 0 0 1.5px color-mix(in srgb,var(--acc) 70%,transparent)}50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 26%,transparent)}}
@@ -356,8 +377,9 @@ select.inp{text-overflow:ellipsis}
 .tw-badge{display:inline-flex;align-items:center;gap:.3rem;padding:.12rem .48rem;border-radius:99px;font-size:.72rem;font-weight:500;background:var(--sub);border:1px solid color-mix(in srgb,var(--line) 85%,transparent);color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap}
 .tw-box{background:color-mix(in srgb,var(--sub) 70%,transparent);border:1px solid color-mix(in srgb,var(--line) 80%,transparent);border-radius:var(--rad-sub,12px);padding:.65rem .75rem}
 /* ---- v10 Motivation, Streak Saver, Show-Up Floor, Quests & Trophies ---- */
-.cal-day.soft{background:color-mix(in srgb,var(--warn) 18%,var(--sub));border-color:color-mix(in srgb,var(--warn) 52%,var(--line))}
+.cal-day.soft{border-style:dashed;border-color:color-mix(in srgb,var(--warn) 68%,var(--line))}
 .cal-day.rep{background:linear-gradient(155deg,color-mix(in srgb,#38bdf8 34%,var(--sub)),color-mix(in srgb,var(--acc) 22%,var(--sub)));border-color:color-mix(in srgb,#38bdf8 78%,var(--line));box-shadow:0 6px 16px -10px #38bdf8}
+.cal-day.rep.rep-hrs{border-color:#38bdf8;box-shadow:0 0 0 1px color-mix(in srgb,#38bdf8 40%,transparent),0 6px 16px -10px #38bdf8}
 .cal-day.rep.ch-r::after{background:color-mix(in srgb,#38bdf8 55%,transparent)}
 .cal-sh{position:absolute;top:2px;right:2px;color:#38bdf8;line-height:1;filter:drop-shadow(0 0 4px color-mix(in srgb,#38bdf8 55%,transparent))}
 .cal-soft-dot{position:absolute;top:3px;right:3px;width:6px;height:6px;border-radius:99px;background:var(--warn)}
@@ -10115,6 +10137,25 @@ function doUnrepairDay(dateStr) {
   else render();
   toast('Removed manual shield from ' + fmtDate(dateStr).replace(/^\w+, /, '') + '.', null);
 }
+const CAL_WARMUP_TIER = { lv: 0, min: 1, label: '<1h', name: 'Warmup', sw: 'color-mix(in srgb,var(--acc) 10%,var(--sub))', bd: 'color-mix(in srgb,var(--acc) 24%,var(--line))' };
+const CAL_TIERS = [
+  { lv: 1, min: 60,  label: '1–2.5h', name: 'Lv1 Spark',     sw: 'color-mix(in srgb,var(--acc) 24%,var(--sub))', bd: 'color-mix(in srgb,var(--acc) 48%,var(--line))' },
+  { lv: 2, min: 150, label: '2.5–4h', name: 'Lv2 Momentum',  sw: 'linear-gradient(135deg,color-mix(in srgb,var(--acc) 36%,var(--sub)),color-mix(in srgb,#38bdf8 32%,var(--sub)))', bd: 'color-mix(in srgb,#38bdf8 62%,var(--line))' },
+  { lv: 3, min: 240, label: '4–6h',   name: 'Lv3 Deep Flow', sw: 'linear-gradient(135deg,color-mix(in srgb,#10b981 44%,var(--sub)),color-mix(in srgb,#06b6d4 30%,var(--sub)))', bd: 'color-mix(in srgb,#10b981 74%,var(--line))' },
+  { lv: 4, min: 360, label: '6–8h',   name: 'Lv4 Blaze',     sw: 'linear-gradient(135deg,color-mix(in srgb,#f59e0b 48%,var(--sub)),color-mix(in srgb,#fb923c 32%,var(--sub)))', bd: '#fbbf24' },
+  { lv: 5, min: 480, label: '8–10h',  name: 'Lv5 Supernova', sw: 'linear-gradient(135deg,color-mix(in srgb,#9333ea 52%,var(--sub)),color-mix(in srgb,#ec4899 40%,var(--sub)),color-mix(in srgb,#f59e0b 32%,var(--sub)))', bd: '#ec4899' },
+  { lv: 6, min: 600, label: '10h+',   name: 'Lv6 Mythic',    sw: 'linear-gradient(135deg,color-mix(in srgb,#7c3aed 56%,var(--sub)),color-mix(in srgb,#06b6d4 42%,var(--sub)),color-mix(in srgb,#f59e0b 52%,var(--sub)))', bd: '#fbbf24' }
+];
+function calTimeTier(mins) {
+  if (!mins || mins <= 0) return null;
+  if (mins >= 600) return CAL_TIERS[5];
+  if (mins >= 480) return CAL_TIERS[4];
+  if (mins >= 360) return CAL_TIERS[3];
+  if (mins >= 240) return CAL_TIERS[2];
+  if (mins >= 150) return CAL_TIERS[1];
+  if (mins >= 60)  return CAL_TIERS[0];
+  return CAL_WARMUP_TIER;
+}
 function streakCalCard(logsOverride) {
   const useRepairs = !logsOverride || (!R.sub && !R.ch && !R.grp && !R.dtype);
   const srcLogs = logsOverride || state.logs;
@@ -10159,15 +10200,19 @@ function streakCalCard(logsOverride) {
     const prevK = d > 1 ? moPrefix + pad(d - 1) : '', nextK = d < daysInMo ? moPrefix + pad(d + 1) : '';
     const prevOk = col > 0 && prevK && isStreakOk(prevK);
     const nextOk = col < 6 && nextK && isStreakOk(nextK);
-    const dayRef = (dtg && dtg > 0) ? dtg : Math.max(60, moMax);
-    const lv = !mins ? 0 : Math.min(4, Math.ceil(mins / dayRef * 4));
+    const tier = calTimeTier(mins);
     const cls = ['cal-day'];
     if (fut) cls.push('fut');
     if (isRest && !mins && !isRep) cls.push('rest');
-    if (isRep) cls.push('lit', 'rep');
-    else if (goalHit) cls.push('lit', 'goal');
-    else if (isSoft) cls.push('lit', 'soft');
-    else if (mins > 0) cls.push('lit', 'lv' + lv);
+    if (isRep) {
+      cls.push('lit', 'rep');
+      if (tier) cls.push('lv' + tier.lv, 'rep-hrs');
+    } else if (tier) {
+      cls.push('lit', 'lv' + tier.lv);
+      if (goalHit) cls.push('goal');
+      else if (isSoft) cls.push('soft');
+      else if (dtg && dtg > 0 && !isToday && !fut) cls.push('short');
+    }
     if (isStreakDay && prevOk) cls.push('ch-l');
     if (isStreakDay && nextOk) cls.push('ch-r');
     if (isToday) cls.push('today');
@@ -10178,12 +10223,14 @@ function streakCalCard(logsOverride) {
     const showCornerTag = expTag || dPid === 'half' || dPid === 'exam' || (dPid === 'holiday' && dowOf(k) !== 0);
     const subs = daySubs.get(k) ? [...daySubs.get(k)].slice(0, 3) : [];
     const tgLbl = ' [' + dPm.name + (dtg && dtg > 0 ? ' · ' + fmtH(dtg) : isRest ? ' · Off' : '') + ']';
-    const tip = fmtDate(k) + tgLbl + ': ' + (isRep ? 'Repaired with Shield' + (mins ? ' (' + fmtHM(mins) + ' logged)' : '') : mins ? fmtHM(mins) + (goalHit ? ' · target met' : isSoft ? ' · show-up floor met' : '') : fut ? 'upcoming' : isRest ? 'rest day' : 'no study');
+    const tip = fmtDate(k) + tgLbl + ': ' + (isRep ? 'Repaired with Shield' + (mins ? ' (' + fmtHM(mins) + (tier ? ' · ' + tier.name : '') + ')' : '') : mins ? fmtHM(mins) + (tier ? ' · ' + tier.name : '') + (goalHit ? ' · target met' : isSoft ? ' · show-up floor met' : '') : fut ? 'upcoming' : isRest ? 'rest day' : 'no study');
+    const hrsPre = tier && tier.lv >= 6 ? '★' : tier && tier.lv === 5 ? '✦' : '';
     cells.push(h('button', { type: 'button', class: cls.join(' '), 'data-act': 'calday', 'data-id': k, 'aria-label': tip, 'aria-pressed': String(calPaintMode ? calPaintDates.has(k) : calSel === k), title: tip },
+      tier && tier.lv >= 6 ? h('span', { class: 'cal-foil', 'aria-hidden': 'true' }) : null,
       showCornerTag ? h('span', { class: 'cal-dt-tag', style: 'color:' + dPm.col, 'aria-hidden': 'true', text: dPm.badge }) : null,
       isRep ? h('span', { class: 'cal-sh', 'aria-hidden': 'true' }, ico('shield', 11)) : goalHit ? h('span', { class: 'cal-chk', 'aria-hidden': 'true' }) : isSoft ? h('span', { class: 'cal-soft-dot', 'aria-hidden': 'true' }) : null,
       h('span', { class: 'cal-num', text: String(d) }),
-      mins > 0 ? h('span', { class: 'cal-hrs', text: calCompactH(mins) }) : isRep ? h('span', { class: 'cal-hrs', style: 'color:#38bdf8', text: 'Saved' }) : isRest && !fut ? h('span', { class: 'cal-hrs', style: 'opacity:.48', text: 'Off' }) : h('span', { class: 'cal-hrs', style: 'opacity:.32', text: fut ? '' : '·' }),
+      mins > 0 ? h('span', { class: 'cal-hrs', text: hrsPre + calCompactH(mins) }) : isRep ? h('span', { class: 'cal-hrs', style: 'color:#38bdf8', text: 'Saved' }) : isRest && !fut ? h('span', { class: 'cal-hrs', style: 'opacity:.48', text: 'Off' }) : h('span', { class: 'cal-hrs', style: 'opacity:.32', text: fut ? '' : '·' }),
       h('span', { class: 'cal-dots', 'aria-hidden': 'true' }, subs.map(sid => h('span', { class: 'cal-dot', style: 'background:' + subjInfo(sid).col })))));
   }
   const dirCls = calDir === 'l' ? ' slide-l' : calDir === 'r' ? ' slide-r' : '';
@@ -10350,13 +10397,16 @@ function streakCalCard(logsOverride) {
     h('div', { class: 'cal-grid' + dirCls, role: 'group', 'aria-label': moLabel + ' calendar' }, cells),
     drawer,
     h('div', { class: 'flex flex-wrap items-center justify-between gap-2 text-xs mut pt-1', style: 'border-top:1px solid color-mix(in srgb,var(--line) 65%,transparent)' },
-      h('span', { text: 'Connected bars = streak chain · dots = papers · blue shield = repaired' }),
+      h('span', { text: 'Green dot = target met · bars = streak · dots = papers · blue shield = repaired' }),
       h('span', { class: 'inline-flex flex-wrap items-center gap-1.5', 'aria-hidden': 'true' },
         h('span', { style: 'display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--sub);border:1px solid var(--line)' }), 'Off',
-        fl && anyTg ? [h('span', { style: 'display:inline-block;width:10px;height:10px;border-radius:3px;background:color-mix(in srgb,var(--warn) 26%,var(--sub));border:1px solid var(--warn)' }), 'Show-up'] : null,
-        h('span', { style: 'display:inline-block;width:10px;height:10px;border-radius:3px;background:color-mix(in srgb,var(--acc) 26%,var(--sub))' }), 'Light',
-        h('span', { style: 'display:inline-block;width:10px;height:10px;border-radius:3px;background:color-mix(in srgb,var(--acc) 58%,var(--sub))' }), 'Strong',
-        anyTg ? [h('span', { style: 'display:inline-block;width:10px;height:10px;border-radius:3px;background:color-mix(in srgb,var(--good) 45%,var(--sub));border:1px solid var(--good)' }), 'Target'] : null,
+        h('span', { style: 'display:inline-block;width:10px;height:10px;border-radius:3px;background:' + CAL_WARMUP_TIER.sw + ';border:1px solid ' + CAL_WARMUP_TIER.bd }), '<1h',
+        ...CAL_TIERS.flatMap(t => [
+          h('span', { style: 'display:inline-block;width:10px;height:10px;border-radius:3px;background:' + t.sw + ';border:1px solid ' + t.bd }),
+          t.label
+        ]),
+        anyTg ? [h('span', { style: 'display:inline-block;width:7px;height:7px;border-radius:99px;background:var(--good);box-shadow:0 0 5px var(--good)' }), 'Target'] : null,
+        fl && anyTg ? [h('span', { style: 'display:inline-block;width:7px;height:7px;border-radius:99px;background:var(--warn)' }), 'Floor'] : null,
         h('span', { style: 'display:inline-block;width:10px;height:10px;border-radius:3px;background:color-mix(in srgb,#38bdf8 40%,var(--sub));border:1px solid #38bdf8' }), 'Repaired')));
   return card;
 }
@@ -10548,7 +10598,17 @@ function mockEditModal(id) {
 
 /* ===== Analytics extras: study calendar + time map ===== */
 function heatmap(S, rg) {
-  const t = today(), anyTg = hasAnyTarget(), peakFallback = Math.max(60, ...S.date.values()), cols = ['var(--card2)', 'color-mix(in srgb,var(--acc) 28%,var(--card2))', 'color-mix(in srgb,var(--acc) 52%,var(--card2))', 'color-mix(in srgb,var(--acc) 76%,var(--card2))', 'var(--acc)'];
+  const t = today();
+  const hmCols = [
+    'var(--card2)',
+    'color-mix(in srgb,var(--acc) 16%,var(--card2))',
+    'color-mix(in srgb,var(--acc) 36%,var(--card2))',
+    'linear-gradient(135deg,color-mix(in srgb,var(--acc) 55%,var(--card2)),#38bdf8)',
+    'linear-gradient(135deg,#10b981,#06b6d4)',
+    'linear-gradient(135deg,#f59e0b,#fb923c)',
+    'linear-gradient(135deg,#9333ea,#ec4899,#f59e0b)',
+    'linear-gradient(135deg,#7c3aed,#06b6d4,#fbbf24)'
+  ];
   const [ey, em, ed] = rg.end.split('-').map(Number), endDt = new Date(ey, em - 1, ed), start = new Date(ey, em - 1, ed - endDt.getDay() - 25 * 7), cells = [], months = []; let active = 0, lastM = -1;
   for (let w = 0; w < 26; w++) {
     const dt = new Date(start); dt.setDate(start.getDate() + w * 7);
@@ -10557,8 +10617,9 @@ function heatmap(S, rg) {
   }
   for (let i = 0; i < 182; i++) {
     const dt = new Date(start); dt.setDate(start.getDate() + i);
-    const k = ymd(dt), mins = S.date.get(k) || 0, fut = k > t, dtg = targetForDate(k), dref = (dtg && dtg > 0) ? dtg : peakFallback, lv = !mins ? 0 : Math.min(4, Math.ceil(mins / dref * 4)); if (mins) active++;
-    cells.push(h('div', { class: fut ? '' : 'hm-cell', title: fmtDate(k) + ': ' + fmtHM(mins), style: (fut ? 'width:13px;height:13px;background:transparent' : 'background:' + cols[lv]) + (k < rg.start || k > rg.end ? ';opacity:.3' : '') }));
+    const k = ymd(dt), mins = S.date.get(k) || 0, fut = k > t, tier = calTimeTier(mins), ci = tier ? (tier.lv + 1) : 0; if (mins) active++;
+    const glow = ci === 7 ? ';box-shadow:0 0 7px -1px #fbbf24;border-color:#fbbf24' : ci === 6 ? ';box-shadow:0 0 6px -1px #ec4899' : ci === 5 ? ';box-shadow:0 0 5px -1px #f59e0b' : '';
+    cells.push(h('div', { class: fut ? '' : 'hm-cell', title: fmtDate(k) + ': ' + fmtHM(mins) + (tier ? ' · ' + tier.name : ''), style: (fut ? 'width:13px;height:13px;background:transparent' : 'background:' + hmCols[ci] + glow) + (k < rg.start || k > rg.end ? ';opacity:.3' : '') }));
   }
   const daysCol = h('div', { style: 'display:grid;grid-template-rows:repeat(7,13px);gap:3px;padding-right:6px', 'aria-hidden': 'true' },
     ['Sun', '', 'Tue', '', 'Thu', '', 'Sat'].map(tx => h('span', { class: 'text-[10px] mut leading-[13px]', text: tx })));
@@ -10566,8 +10627,14 @@ function heatmap(S, rg) {
     h('div', { style: 'display:grid;grid-template-columns:repeat(26,13px);gap:3px;margin-left:30px;margin-bottom:4px;height:13px', 'aria-hidden': 'true' }, months),
     h('div', { style: 'display:flex;align-items:flex-start' }, daysCol, h('div', { role: 'img', 'aria-label': 'Heatmap of study minutes per day over the last 26 weeks', style: 'display:grid;grid-template-rows:repeat(7,13px);grid-auto-flow:column;gap:3px' }, cells)));
   const legend = h('div', { class: 'flex flex-wrap items-center justify-between gap-2 text-xs mut' },
-    h('span', { class: 'num', text: 'Study days in this period: ' + active + (anyTg ? ' · scaled to each day’s target' : ' · scaled to busiest day') }),
-    h('span', { class: 'inline-flex items-center gap-1', 'aria-hidden': 'true' }, 'Less', cols.map(c => h('span', { style: 'display:inline-block;width:11px;height:11px;border-radius:3px;background:' + c + ';border:1px solid color-mix(in srgb,var(--line) 45%,transparent)' })), 'More'));
+    h('span', { class: 'num', text: 'Study days in this period: ' + active + ' · 6-tier study intensity' }),
+    h('span', { class: 'inline-flex flex-wrap items-center gap-1.5', 'aria-hidden': 'true' },
+      h('span', { style: 'display:inline-block;width:11px;height:11px;border-radius:3px;background:var(--card2);border:1px solid color-mix(in srgb,var(--line) 45%,transparent)' }), '0',
+      h('span', { style: 'display:inline-block;width:11px;height:11px;border-radius:3px;background:' + hmCols[1] + ';border:1px solid color-mix(in srgb,var(--line) 35%,transparent)' }), '<1h',
+      ...CAL_TIERS.flatMap(ct => [
+        h('span', { style: 'display:inline-block;width:11px;height:11px;border-radius:3px;background:' + hmCols[ct.lv + 1] + ';border:1px solid ' + (ct.lv === 6 ? '#fbbf24' : 'color-mix(in srgb,var(--line) 35%,transparent)') }),
+        ct.label
+      ])));
   return h('div', { class: 'card p-4 sm:p-5 grid gap-3' }, h('h2', { class: 'font-semibold', text: 'Study calendar (26 weeks up to ' + fmtDate(rg.end).replace(/^\w+, /, '') + ')' }),
     h('div', { style: 'overflow-x:auto;padding-bottom:2px' }, gridWrap), legend);
 }
