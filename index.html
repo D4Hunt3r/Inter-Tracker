@@ -668,6 +668,25 @@ html[data-motion="off"] .bud-svg *,body.tab-hidden .bud-svg *{animation-play-sta
 .diff-pill{display:inline-flex;align-items:center;gap:.28rem;padding:.12rem .5rem;border-radius:99px;font-size:.7rem;font-weight:600;border:1px solid var(--line);background:var(--card2);color:var(--txt);cursor:pointer;transition:border-color .15s,transform .12s;white-space:nowrap}
 .diff-pill:hover{border-color:var(--acc);transform:translateY(-1px)}
 .diff-pill.unrated{color:var(--mut);border-style:dashed}
+/* ---- v13.3 ABC Priority, Mock Split/Mistakes, Wake Lock & Collapsible Log ---- */
+.pri-pill{display:inline-flex;align-items:center;justify-content:center;padding:.08rem .42rem;border-radius:99px;font-size:.66rem;font-weight:800;letter-spacing:.03em;border:1px solid var(--line);background:var(--card2);color:var(--mut);cursor:pointer;line-height:1.25;white-space:nowrap;transition:border-color .15s,transform .12s}
+.pri-pill:hover{transform:translateY(-1px);border-color:var(--acc)}
+.pri-pill.p-A{background:color-mix(in srgb,#f43f5e 16%,var(--card2));border-color:color-mix(in srgb,#f43f5e 65%,var(--line));color:#fb7185}
+.pri-pill.p-B{background:color-mix(in srgb,#f59e0b 15%,var(--card2));border-color:color-mix(in srgb,#f59e0b 62%,var(--line));color:#fbbf24}
+.pri-pill.p-C{background:color-mix(in srgb,#64748b 16%,var(--card2));border-color:color-mix(in srgb,#64748b 55%,var(--line));color:var(--mut)}
+.pri-badge{display:inline-flex;align-items:center;justify-content:center;padding:.05rem .36rem;border-radius:6px;font-size:.64rem;font-weight:800;letter-spacing:.03em;line-height:1.2;flex-shrink:0}
+.pri-badge.p-A{background:color-mix(in srgb,#f43f5e 18%,transparent);border:1px solid color-mix(in srgb,#f43f5e 60%,var(--line));color:#fb7185}
+.pri-badge.p-B{background:color-mix(in srgb,#f59e0b 16%,transparent);border:1px solid color-mix(in srgb,#f59e0b 55%,var(--line));color:#fbbf24}
+.pri-badge.p-C{background:color-mix(in srgb,#64748b 16%,transparent);border:1px solid color-mix(in srgb,#64748b 45%,var(--line));color:var(--mut)}
+.mk-tag{display:inline-flex;align-items:center;gap:.24rem;padding:.18rem .52rem;border-radius:99px;font-size:.72rem;font-weight:600;border:1px solid var(--line);background:var(--sub);color:var(--mut);cursor:pointer;transition:border-color .14s,background .14s,color .14s}
+.mk-tag:hover{border-color:var(--acc);color:var(--txt)}
+.mk-tag.on{background:color-mix(in srgb,var(--bad) 15%,var(--sub));border-color:color-mix(in srgb,var(--bad) 62%,var(--line));color:var(--txt)}
+.mk-split-bar{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;font-size:.72rem;padding:.35rem .55rem;border-radius:9px;background:var(--sub);border:1px solid color-mix(in srgb,var(--line) 80%,transparent)}
+.wake-pill.on{border-color:color-mix(in srgb,var(--warn) 70%,var(--line));background:color-mix(in srgb,var(--warn) 16%,var(--sub));color:var(--txt)}
+.log-fold-wrap{margin-top:.75rem;padding-top:.75rem;border-top:1px solid color-mix(in srgb,var(--line) 75%,transparent)}
+.fn-lock{opacity:.68;border-style:dashed}
+.fn-lock:hover{opacity:.92}
+.fn-tag{font-size:.63rem;font-weight:700;padding:.03rem .34rem;border-radius:99px;background:color-mix(in srgb,var(--acc) 14%,var(--card2));border:1px solid color-mix(in srgb,var(--line) 80%,transparent);color:var(--mut);margin-left:.22rem;font-family:var(--font);letter-spacing:.01em}
 .ms-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.35rem}
 label.ms-pill{display:flex;align-items:center;justify-content:center;gap:.32rem;padding:.34rem .3rem;min-height:36px;border-radius:var(--rad-ctrl,10px);border:1px solid var(--line);background:color-mix(in srgb,var(--card2) 55%,transparent);font-size:.78rem;font-weight:500;cursor:pointer;user-select:none;transition:background .16s,border-color .16s,transform .12s;white-space:nowrap;overflow:hidden;min-width:0}
 label.ms-pill:hover{border-color:color-mix(in srgb,var(--ck-col,var(--acc)) 60%,var(--line))}
@@ -1103,7 +1122,9 @@ function normMsList(raw) {
   }
   return out.length ? out : DEFAULT_MS.map(x => ({ ...x }));
 }
-let stateReady = false;
+let stateReady = false, stateRev = 0, _ccKey = '', _cc = {};
+function bumpStateRev() { stateRev++; _ccKey = ''; _cc = {}; }
+function ccBucket() { const rd = (uiReady && ui && Number.isInteger(ui.revDays)) ? ui.revDays : 21; const k = stateRev + '|' + today() + '|' + rd; if (_ccKey !== k) { _ccKey = k; _cc = {}; } return _cc; }
 function brandCfg(st) {
   st = st || (stateReady && state && state.settings) || {};
   const d = BRAND_DEF(), b = (st.brand && typeof st.brand === 'object' && !Array.isArray(st.brand)) ? st.brand : {};
@@ -1198,6 +1219,18 @@ function subjOptGroups(firstLabel) {
   ].filter(Boolean);
 }
 const LEVELS = ['Easy', 'Easy-Med', 'Medium', 'Med-Hard', 'Hard'];
+const PRI_LEVELS = ['A', 'B', 'C'];
+const PRI_META = {
+  A: { name: 'Cat A · High Weightage', short: 'A', col: '#f43f5e' },
+  B: { name: 'Cat B · Medium Weightage', short: 'B', col: '#f59e0b' },
+  C: { name: 'Cat C · Low Weightage', short: 'C', col: '#64748b' }
+};
+const MOCK_TAGS = ['Concept', 'Provision', 'Calculation', 'Time Crunch', 'Presentation', 'Silly Error'];
+const priRank = c => (c && c.pri === 'A') ? 0 : (c && c.pri === 'B') ? 1 : (c && c.pri === 'C') ? 2 : 3;
+function priBadgeEl(pri) {
+  if (!pri || !PRI_META[pri]) return null;
+  return h('span', { class: 'pri-badge p-' + pri, title: PRI_META[pri].name, text: pri });
+}
 const DCOL = { Easy: '#34d399', 'Easy-Med': '#a3e635', Medium: '#fbbf24', 'Med-Hard': '#fb923c', Hard: '#f87171' };
 let sylEdit = false;
 let state, rawBad = null, sst = 'loaded', sDetail = '', tab = 'syllabus', chQ = '', dFil = '', mFil = '', aFil = 'active', lastMergeJson = null, lastFocus = null; stateReady = true;
@@ -1223,17 +1256,18 @@ function applySeq(d, gid, seq) { // save a new order, and keep the chapters / gr
   const gk = seq.filter(k => k[0] === 'g').map(k => d.groups.find(x => x.id === k.slice(2))).filter(Boolean), gSet = new Set(gk), gSlots = []; d.groups.forEach((x, i) => { if (gSet.has(x)) gSlots.push(i); }); gSlots.forEach((sl, k) => { d.groups[sl] = gk[k]; });
 }
 /* ===== sort & filter (main = all subjects, plus an optional override per subject; saved separately from your study data) ===== */
-const SORTS = [['manual', 'Manual order (my own)'], ['az', 'Name A → Z'], ['za', 'Name Z → A'], ['pl', 'Progress: least done first'], ['ph', 'Progress: most done first'], ['dh', 'Difficulty: hardest first'], ['de', 'Difficulty: easiest first'], ['tm', 'Most time studied'], ['tl', 'Least time studied'], ['rs', 'Studied most recently'], ['ns', 'Not studied for longest']];
-const VDEF = { sort: 'manual', diff: '', prog: '', ms: '', rev: '', studied: '' }, VKEY = 'ca_inter_tracker_view_v1', MSN = ['Lectures', 'Study Material Questions', 'RTP/MTP', 'Short Notes'];
+const SORTS = [['manual', 'Manual order (my own)'], ['pri', 'Priority: Cat A → C first'], ['az', 'Name A → Z'], ['za', 'Name Z → A'], ['pl', 'Progress: least done first'], ['ph', 'Progress: most done first'], ['dh', 'Difficulty: hardest first'], ['de', 'Difficulty: easiest first'], ['tm', 'Most time studied'], ['tl', 'Least time studied'], ['rs', 'Studied most recently'], ['ns', 'Not studied for longest']];
+const VDEF = { sort: 'manual', diff: '', pri: '', prog: '', ms: '', rev: '', studied: '' }, VKEY = 'ca_inter_tracker_view_v1', MSN = ['Lectures', 'Study Material Questions', 'RTP/MTP', 'Short Notes'];
 let vGlobal = { ...VDEF }, vSubj = {}, viewLoaded = false, VI = { last: new Map() };
-function vClean(x) { x = x && typeof x === 'object' ? x : {}; const pick = (v, a) => a.includes(v) ? v : ''; return { sort: SORTS.some(z => z[0] === x.sort) ? x.sort : 'manual', diff: pick(x.diff, ['', '__none', ...LEVELS]), prog: pick(x.prog, ['', 'ns', 'ip', 'done']), ms: pick(String(x.ms == null ? '' : x.ms), ['', '0', '1', '2', '3']), rev: pick(x.rev, ['', 'due', 'never', 'done']), studied: pick(x.studied, ['', 'never', 'yes']) }; }
+function vClean(x) { x = x && typeof x === 'object' ? x : {}; const pick = (v, a) => a.includes(v) ? v : ''; return { sort: SORTS.some(z => z[0] === x.sort) ? x.sort : 'manual', diff: pick(x.diff, ['', '__none', ...LEVELS]), pri: pick(x.pri, ['', '__none', ...PRI_LEVELS]), prog: pick(x.prog, ['', 'ns', 'ip', 'done']), ms: pick(String(x.ms == null ? '' : x.ms), ['', '0', '1', '2', '3']), rev: pick(x.rev, ['', 'due', 'never', 'done']), studied: pick(x.studied, ['', 'never', 'yes']) }; }
 function ensureView() { if (viewLoaded) return; viewLoaded = true; try { const r = JSON.parse(localStorage.getItem(VKEY) || 'null'); if (r && typeof r === 'object') { vGlobal = vClean(r.g); if (r.s && typeof r.s === 'object') for (const k of Object.keys(r.s)) if (SUBJ.has(k)) vSubj[k] = vClean(r.s[k]); } } catch (e) { /* defaults */ } }
 function saveView() { try { localStorage.setItem(VKEY, JSON.stringify({ g: vGlobal, s: vSubj })); } catch (e) { /* optional */ } }
 function V(sid) { ensureView(); return { ...VDEF, ...vGlobal, ...(vSubj[sid] || {}) }; } // a subject's own settings replace the main ones
-const vFilterN = sp => ['diff', 'prog', 'ms', 'rev', 'studied'].filter(k => sp[k] !== '').length, vActive = sp => vFilterN(sp) > 0, vLocked = sid => { const sp = V(sid); return !!chQ.trim() || vActive(sp) || sp.sort !== 'manual'; };
-function vDescribe(sp) { const o = []; if (sp.sort !== 'manual') o.push('Sorted: ' + SORTS.find(z => z[0] === sp.sort)[1]); if (sp.diff) o.push('Difficulty: ' + (sp.diff === '__none' ? 'Unrated' : sp.diff)); if (sp.prog) o.push('Progress: ' + { ns: 'Not started', ip: 'In progress', done: 'Completed' }[sp.prog]); if (sp.ms !== '') o.push(MSN[+sp.ms] + ' pending'); if (sp.rev) o.push({ due: 'Due for revision', never: 'Never revised', done: 'Revised before' }[sp.rev]); if (sp.studied) o.push(sp.studied === 'never' ? 'Never studied' : 'Studied'); return o; }
+const vFilterN = sp => ['diff', 'pri', 'prog', 'ms', 'rev', 'studied'].filter(k => sp[k] !== '').length, vActive = sp => vFilterN(sp) > 0, vLocked = sid => { const sp = V(sid); return !!chQ.trim() || vActive(sp) || sp.sort !== 'manual'; };
+function vDescribe(sp) { const o = []; if (sp.sort !== 'manual') o.push('Sorted: ' + SORTS.find(z => z[0] === sp.sort)[1]); if (sp.diff) o.push('Difficulty: ' + (sp.diff === '__none' ? 'Unrated' : sp.diff)); if (sp.pri) o.push('Priority: ' + (sp.pri === '__none' ? 'Untagged' : 'Cat ' + sp.pri)); if (sp.prog) o.push('Progress: ' + { ns: 'Not started', ip: 'In progress', done: 'Completed' }[sp.prog]); if (sp.ms !== '') o.push(MSN[+sp.ms] + ' pending'); if (sp.rev) o.push({ due: 'Due for revision', never: 'Never revised', done: 'Revised before' }[sp.rev]); if (sp.studied) o.push(sp.studied === 'never' ? 'Never studied' : 'Studied'); return o; }
 function vMatch(c, sp, S) {
   if (sp.diff && (sp.diff === '__none' ? !!c.diff : c.diff !== sp.diff)) return false;
+  if (sp.pri && (sp.pri === '__none' ? !!c.pri : c.pri !== sp.pri)) return false;
   const n = c.m.filter(Boolean).length; if (sp.prog === 'ns' && n !== 0) return false; if (sp.prog === 'ip' && (n === 0 || n === 4)) return false; if (sp.prog === 'done' && n !== 4) return false;
   if (sp.ms !== '' && c.m[+sp.ms]) return false;
   if (sp.rev) { const rv = c.rev.length, last = rv ? c.rev[rv - 1].date : null, due = n === 4 && (!last || dayNum(today()) - dayNum(last) >= revDays()); if (sp.rev === 'due' && !due) return false; if (sp.rev === 'never' && rv) return false; if (sp.rev === 'done' && !rv) return false; }
@@ -1241,7 +1275,7 @@ function vMatch(c, sp, S) {
 }
 function vSort(list, sp, S) { // stable: ties keep the manual order
   const k = sp.sort, mins = c => S.chap.get(c.id) || 0, last = c => VI.last.get(c.id) || '', dr = c => c.diff ? LEVELS.indexOf(c.diff) : -1, dre = c => c.diff ? LEVELS.indexOf(c.diff) : 99, nat = (a, b) => a.name.localeCompare(b.name, undefined, { numeric: true, sensitivity: 'base' });
-  const cmp = { az: nat, za: (a, b) => nat(b, a), pl: (a, b) => prog(a) - prog(b), ph: (a, b) => prog(b) - prog(a), dh: (a, b) => dr(b) - dr(a), de: (a, b) => dre(a) - dre(b), tm: (a, b) => mins(b) - mins(a), tl: (a, b) => mins(a) - mins(b),
+  const cmp = { pri: (a, b) => priRank(a) - priRank(b), az: nat, za: (a, b) => nat(b, a), pl: (a, b) => prog(a) - prog(b), ph: (a, b) => prog(b) - prog(a), dh: (a, b) => dr(b) - dr(a), de: (a, b) => dre(a) - dre(b), tm: (a, b) => mins(b) - mins(a), tl: (a, b) => mins(a) - mins(b),
     rs: (a, b) => (last(a) === last(b) ? 0 : !last(a) ? 1 : !last(b) ? -1 : last(b).localeCompare(last(a))), ns: (a, b) => (last(a) === last(b) ? 0 : !last(a) ? -1 : !last(b) ? 1 : last(a).localeCompare(last(b))) }[k];
   return cmp ? list.map((c, i) => [c, i]).sort((x, y) => cmp(x[0], y[0]) || x[1] - y[1]).map(x => x[0]) : list;
 }
@@ -1447,9 +1481,9 @@ function commit(fn) {
   const d = JSON.parse(JSON.stringify(state)), e = fn(d); if (e) return e;
   d.trash = d.trash.filter(x => Date.now() - Date.parse(x.deletedAt) < TRASH_DAYS * 864e5).slice(-500); // expired bin items go for good
   const pe = persist(d); if (pe) return pe;
-  state = d; syncSubjects(state.settings); return null;
+  state = d; bumpStateRev(); syncSubjects(state.settings); return null;
 }
-function applyState(d) { const e = persist(d); if (e) return e; state = d; syncSubjects(state.settings); rawBad = null; return null; } // used by import / start fresh
+function applyState(d) { const e = persist(d); if (e) return e; state = d; bumpStateRev(); syncSubjects(state.settings); rawBad = null; return null; } // used by import / start fresh
 
 /* ===== Private GitHub Gist Cloud Sync (offline-first, token kept strictly local, never exported in backups) ===== */
 const CS_KEY = 'ca_inter_tracker_cloud_v1', CS_FILE = 'ca_inter_study_tracker_sync.json', CS_LOOK_FILE = 'ca_inter_tracker_look.json';
@@ -1532,6 +1566,7 @@ function csApplyRemoteTheme(raw) {
     const o = JSON.parse(raw);
     if (!o || typeof o !== 'object' || Array.isArray(o)) return;
     const cleaned = cleanUICfg(o);
+    if (typeof enforceUnlockedLook === 'function') enforceUnlockedLook(cleaned);
     if (Array.isArray(o.presets)) cleaned.presets = o.presets.filter(p => p && typeof p.id === 'string' && typeof p.name === 'string' && p.cfg && typeof p.cfg === 'object').slice(0, MAX_PRESETS).map(p => ({ id: p.id, name: p.name.slice(0, 40), cfg: cleanUICfg(p.cfg) }));
     csApplyingRemote = true;
     Object.assign(ui, cleaned);
@@ -1815,6 +1850,13 @@ function mockErr(k, sids = SUBJ, strictDates = false) {
   if (typeof k.name !== 'string' || !clean(k.name) || k.name.length > MAXN) return 'invalid name.';
   if (!sids.has(k.subjectId)) return 'unknown subject.';
   if (!two(k.total) || k.total <= 0 || k.total > 1000 || !two(k.marks) || k.marks < 0 || k.marks > k.total) return 'invalid marks.';
+  if (k.mcq != null && (!two(k.mcq) || k.mcq < 0 || k.mcq > k.total)) return 'invalid MCQ marks.';
+  if (k.mcqTotal != null && (!two(k.mcqTotal) || k.mcqTotal <= 0 || k.mcqTotal > k.total)) return 'invalid MCQ total.';
+  if (k.mcq != null && k.mcqTotal != null && k.mcq > k.mcqTotal) return 'MCQ marks exceed MCQ total.';
+  if (k.desc != null && (!two(k.desc) || k.desc < 0 || k.desc > k.total)) return 'invalid descriptive marks.';
+  if (k.descTotal != null && (!two(k.descTotal) || k.descTotal <= 0 || k.descTotal > k.total)) return 'invalid descriptive total.';
+  if (k.desc != null && k.descTotal != null && k.desc > k.descTotal) return 'descriptive marks exceed descriptive total.';
+  if (k.tags != null && (!Array.isArray(k.tags) || k.tags.length > 6 || k.tags.some(t => typeof t !== 'string' || !MOCK_TAGS.includes(t)))) return 'invalid mistake tags.';
   return typeof k.remarks !== 'string' || k.remarks.length > MAXR || !isTs(k.created) ? 'invalid remarks or timestamp.' : null;
 }
 function validate(d, opt = {}) { // returns an error string, or null when valid
@@ -1918,6 +1960,7 @@ function validate(d, opt = {}) { // returns an error string, or null when valid
     if (typeof c.archived !== 'boolean') return w + 'invalid archived flag.';
     if (c.groupId !== null) { const g = typeof c.groupId === 'string' ? gmap.get(c.groupId) : null; if (!g || g.subjectId !== c.subjectId) return w + 'invalid group reference.'; }
     if (c.diff !== null && !LEVELS.includes(c.diff)) return w + 'invalid difficulty.';
+    if (c.pri !== undefined && c.pri !== null && !PRI_LEVELS.includes(c.pri)) return w + 'invalid ABC priority.';
     if (!Array.isArray(c.dh) || c.dh.length > 1000 || c.dh.some(x => !x || !isDate(x.date) || (strictDates && x.date > tNow) || (x.level !== null && !LEVELS.includes(x.level)))) return w + 'invalid or future-dated difficulty history.';
     if (!Array.isArray(c.rev) || c.rev.length > 1000 || c.rev.some(x => !x || !isDate(x.date) || (strictDates && x.date > tNow)) || new Set(c.rev.map(x => x && x.date)).size !== c.rev.length) return w + 'invalid or future-dated revision history.';
     if (!isTs(c.created)) return w + 'invalid creation timestamp.';
@@ -2095,17 +2138,19 @@ function cleanDiffHist(dh) { // sorts chronologically, keeps latest per date, an
   return out;
 }
 function loadData() {
-  let raw; try { raw = localStorage.getItem(KEY); } catch (e) { state = blank(); syncSubjects(state.settings); setSS('unavailable'); warn('Browser storage is unavailable, so nothing can be saved. Use Backup & Data to export your work.'); return; }
-  if (raw === null) { state = blank(); syncSubjects(state.settings); persist(state); return; } // first launch only
+  let raw; try { raw = localStorage.getItem(KEY); } catch (e) { state = blank(); bumpStateRev(); syncSubjects(state.settings); setSS('unavailable'); warn('Browser storage is unavailable, so nothing can be saved. Use Backup & Data to export your work.'); return; }
+  if (raw === null) { state = blank(); bumpStateRev(); syncSubjects(state.settings); persist(state); return; } // first launch only
   const p = parseBackup(raw);
-  if (p.d) { state = p.d; syncSubjects(state.settings); setSS('loaded'); try { for (const k of Object.keys(localStorage)) if (k.startsWith(KEY + '_corrupt_') && localStorage.getItem(k) === raw) localStorage.removeItem(k); } catch (_) {} try { if (JSON.parse(raw).schemaVersion < SCHEMA) { localStorage.setItem(KEY + '_pre_migration_backup', raw); persist(state); } else if (p.dhCleaned) { persist(state); } } catch (_) {} return; }
-  state = blank(); syncSubjects(state.settings); rawBad = raw;
+  if (p.d) { state = p.d; bumpStateRev(); syncSubjects(state.settings); setSS('loaded'); try { for (const k of Object.keys(localStorage)) if (k.startsWith(KEY + '_corrupt_') && localStorage.getItem(k) === raw) localStorage.removeItem(k); } catch (_) {} try { if (JSON.parse(raw).schemaVersion < SCHEMA) { localStorage.setItem(KEY + '_pre_migration_backup', raw); persist(state); } else if (p.dhCleaned) { persist(state); } } catch (_) {} return; }
+  state = blank(); bumpStateRev(); syncSubjects(state.settings); rawBad = raw;
   try { localStorage.setItem(KEY + '_corrupt_' + Date.now(), raw); } catch (_) {} // extra preserved copy
   if (p.future) setSS('future', 'schema version ' + p.future); else setSS('corrupt', p.err);
 }
 
 /* ===== Calculations (single source of truth) ===== */
 function stats(logs = state.logs) {
+  const isDef = stateReady && state && logs === state.logs;
+  if (isDef) { const b = ccBucket(); if (b.stats) return b.stats; }
   const S = { chap: new Map(), sub: new Map(), total: 0, n: logs.length, days: new Set(), focus: 0, week: new Map(), month: new Map(), date: new Map(), grp: { 'Group I': 0, 'Group II': 0, Other: 0 } };
   const add = (m, k, v) => m.set(k, (m.get(k) || 0) + v);
   for (const l of logs) {
@@ -2115,6 +2160,7 @@ function stats(logs = state.logs) {
     const sg = (SUBJ.get(l.subjectId) || {}).group || 'Other';
     S.grp[sg] = (S.grp[sg] || 0) + lm; S.total += lm; S.focus += l.focus; S.days.add(l.date);
   }
+  if (isDef) ccBucket().stats = S;
   return S;
 }
 function subjectStat(sid) { // milestones done / milestones available over ACTIVE chapters
@@ -2128,7 +2174,8 @@ function nameErr(d, name, sid, self) {
   if (name.length > MAXN) return 'Chapter name is too long (max ' + MAXN + ').';
   return d.chapters.some(c => c.subjectId === sid && c.id !== self && norm(c.name) === norm(name)) ? 'A chapter with this name already exists in this subject.' : null;
 }
-const addChapter = (sid, raw, gid = null) => commit(d => { const n = clean(raw), e = nameErr(d, n, sid); if (e) return e; if (gid && !d.groups.some(g => g.id === gid && g.subjectId === sid)) return 'Group not found.'; d.chapters.push({ id: uid('ch'), name: n, subjectId: sid, created: nowISO(), m: [false, false, false, false], archived: false, diff: null, dh: [], rev: [], groupId: gid }); });
+const addChapter = (sid, raw, gid = null, pri = null) => commit(d => { const n = clean(raw), e = nameErr(d, n, sid); if (e) return e; if (gid && !d.groups.some(g => g.id === gid && g.subjectId === sid)) return 'Group not found.'; if (pri !== null && !PRI_LEVELS.includes(pri)) return 'Invalid priority.'; d.chapters.push({ id: uid('ch'), name: n, subjectId: sid, created: nowISO(), m: [false, false, false, false], archived: false, diff: null, ...(pri ? { pri } : {}), dh: [], rev: [], groupId: gid }); });
+const setPriority = (id, pri) => commit(d => { const c = d.chapters.find(x => x.id === id); if (!c) return 'Chapter not found.'; if (pri !== null && !PRI_LEVELS.includes(pri)) return 'Invalid priority.'; if (pri === null) delete c.pri; else c.pri = pri; });
 const updateChapter = (id, raw) => commit(d => { const c = d.chapters.find(x => x.id === id); if (!c) return 'Chapter not found.'; const n = clean(raw), e = nameErr(d, n, c.subjectId, id); if (e) return e; c.name = n; }); // logs keep their snapshot
 // Difficulty: current rating + dated history (supports any past/present date, prevents no-ops like Unrated → Unrated, supports deletion)
 const setDifficulty = (id, lv, dateStr, strict) => commit(d => {
@@ -2159,7 +2206,7 @@ const deleteDifficulty = (id, dateStr) => commit(d => {
 });
 const archiveChapter = (id, f) => commit(d => { const c = d.chapters.find(x => x.id === id); if (!c) return 'Chapter not found.'; c.archived = f; });
 const setMilestone = (id, i, v) => commit(d => { const c = d.chapters.find(x => x.id === id); if (!c) return 'Chapter not found.'; c.m[i] = !!v; });
-function checkLog(d, x, keep) {
+function checkLog(d, x, keep, skipLogId) {
   if (!SUBJ.has(x.subjectId)) return 'Select a subject.';
   if (!isDate(x.date)) return 'Pick a valid calendar date.';
   if (x.date > today()) return 'The date cannot be in the future.';
@@ -2168,6 +2215,8 @@ function checkLog(d, x, keep) {
   if (x.seconds !== undefined && x.seconds !== null && (!Number.isInteger(x.seconds) || x.seconds < 0 || x.seconds > 59)) return 'Seconds must be a whole number from 0 to 59.';
   const totS = x.minutes * 60 + (x.seconds || 0);
   if (totS < 1 || totS > 86400) return 'Enter a study duration between 1 second and 24 hours.';
+  const dayExistSec = d.logs.reduce((a, l) => a + (l.date === x.date && l.id !== skipLogId ? logSecs(l) : 0), 0);
+  if (dayExistSec + totS > 86400) return 'Combined study time on ' + fmtDate(x.date).replace(/^\w+, /, '') + ' cannot exceed 24 hours (' + fmtH(dayExistSec / 60) + ' already logged).';
   if (!isFocus(x.focus)) return 'Pick a focus rating (1 to 5★ in 0.5 steps) before logging.';
   const hs = !!x.startTime, he = !!x.endTime;
   if (hs !== he) return 'Enter both From and To times, or leave both empty.';
@@ -2183,7 +2232,7 @@ const snap = (d, id) => id ? (d.chapters.find(c => c.id === id) || {}).name || '
 const cleanLogPayload = x => { const totS = (x.minutes || 0) * 60 + (x.seconds || 0), m = Math.floor(totS / 60), s = totS % 60; const o = { date: x.date, subjectId: x.subjectId, chapterId: x.chapterId, minutes: m, focus: x.focus, remarks: x.remarks }; if (s > 0) o.seconds = s; if (x.startTime && x.endTime) { o.startTime = x.startTime; o.endTime = x.endTime; if (Array.isArray(x.segs) && x.segs.length) o.segs = x.segs; } return o; };
 let lastSaverMint = 0;
 const addDailyLog = x => { lastSaverMint = 0; return commit(d => { const e = checkLog(d, x); if (e) return e; d.logs.push({ id: uid('log'), ...cleanLogPayload(x), chapterName: snap(d, x.chapterId), created: nowISO(), updated: nowISO() }); lastSaverMint = syncSavers(d); }); };
-const editDailyLog = (id, x) => { lastSaverMint = 0; return commit(d => { const l = d.logs.find(k => k.id === id); if (!l) return 'Log not found.'; const e = checkLog(d, x, l.chapterId); if (e) return e; if (x.chapterId !== l.chapterId) l.chapterName = snap(d, x.chapterId); delete l.startTime; delete l.endTime; delete l.seconds; delete l.segs; Object.assign(l, cleanLogPayload(x), { updated: nowISO() }); lastSaverMint = syncSavers(d); }); };
+const editDailyLog = (id, x) => { lastSaverMint = 0; return commit(d => { const l = d.logs.find(k => k.id === id); if (!l) return 'Log not found.'; const e = checkLog(d, x, l.chapterId, l.id); if (e) return e; if (x.chapterId !== l.chapterId) l.chapterName = snap(d, x.chapterId); delete l.startTime; delete l.endTime; delete l.seconds; delete l.segs; Object.assign(l, cleanLogPayload(x), { updated: nowISO() }); lastSaverMint = syncSavers(d); }); };
 const toBin = (d, kind, item) => d.trash.push({ id: uid('tr'), kind, deletedAt: nowISO(), item });
 const deleteDailyLog = id => commit(d => { const l = d.logs.find(x => x.id === id); if (!l) return 'Session not found.'; d.logs = d.logs.filter(x => x.id !== id); toBin(d, 'log', l); syncSavers(d); });
 function deleteDailyLogs(ids) {
@@ -2252,11 +2301,30 @@ function checkMock(x) {
   if (x.date > today()) return 'The date cannot be in the future.';
   if (!two(x.total) || x.total <= 0 || x.total > 1000) return 'Total marks must be a number from 0.01 to 1000.';
   if (!two(x.marks) || x.marks < 0 || x.marks > x.total) return 'Marks must be between 0 and the total marks.';
+  if (x.mcq != null) {
+    const mt = x.mcqTotal ?? 30;
+    if (!two(mt) || mt <= 0 || mt > x.total) return 'MCQ total must be between 0.01 and Total marks.';
+    if (!two(x.mcq) || x.mcq < 0 || x.mcq > mt) return 'MCQ marks must be between 0 and MCQ total (' + mt + ').';
+  }
+  if (x.desc != null) {
+    const dt = x.descTotal ?? 70;
+    if (!two(dt) || dt <= 0 || dt > x.total) return 'Descriptive total must be between 0.01 and Total marks.';
+    if (!two(x.desc) || x.desc < 0 || x.desc > dt) return 'Descriptive marks must be between 0 and Descriptive total (' + dt + ').';
+  }
+  if (x.mcq != null && x.desc != null && Math.round((x.mcq + x.desc) * 100) > Math.round(x.total * 100)) return 'MCQ + Descriptive marks cannot exceed Total marks.';
+  if (x.tags != null && (!Array.isArray(x.tags) || x.tags.length > 6 || x.tags.some(t => !MOCK_TAGS.includes(t)))) return 'Invalid mistake tags.';
   if (x.remarks.length > MAXR) return 'Remarks are too long (max ' + MAXR + ').';
   return null;
 }
-const addMock = x => commit(d => { const e = checkMock(x); if (e) return e; d.mocks.push({ id: uid('mk'), ...x, created: nowISO() }); });
-const editMock = (id, x) => commit(d => { const m = d.mocks.find(k => k.id === id); if (!m) return 'Mock test not found.'; const e = checkMock(x); if (e) return e; Object.assign(m, x); });
+const cleanMockFields = x => {
+  const o = { date: x.date, name: x.name, subjectId: x.subjectId, marks: x.marks, total: x.total, remarks: x.remarks };
+  if (x.mcq != null) { o.mcq = x.mcq; o.mcqTotal = x.mcqTotal ?? 30; }
+  if (x.desc != null) { o.desc = x.desc; o.descTotal = x.descTotal ?? 70; }
+  if (Array.isArray(x.tags) && x.tags.length) o.tags = [...new Set(x.tags.filter(t => MOCK_TAGS.includes(t)))].slice(0, 6);
+  return o;
+};
+const addMock = x => commit(d => { const e = checkMock(x); if (e) return e; d.mocks.push({ id: uid('mk'), ...cleanMockFields(x), created: nowISO() }); });
+const editMock = (id, x) => commit(d => { const m = d.mocks.find(k => k.id === id); if (!m) return 'Mock test not found.'; const e = checkMock(x); if (e) return e; delete m.mcq; delete m.mcqTotal; delete m.desc; delete m.descTotal; delete m.tags; Object.assign(m, cleanMockFields(x)); });
 const deleteChapter = id => commit(d => { // sessions stay (as General Study, name snapshot kept); the chapter and its history go to the bin
   const i = d.chapters.findIndex(x => x.id === id); if (i < 0) return 'Chapter not found.'; const c = d.chapters[i], ids = [];
   for (const l of d.logs) if (l.chapterId === id) { l.chapterId = null; ids.push(l.id); }
@@ -2556,10 +2624,20 @@ function scheduledTargetNoOverride(ds, st) {
 }
 function auditEntryPenalty(a) {
   if (!a || a.reclaimed) return 0;
-  if (a.kind === 'shift_start') return 2;
+  if (a.kind === 'shift_start') {
+    const em = Math.max(0, a.deltaMin || 0);
+    return em >= 5 ? Math.min(25, Math.max(2, Math.round((em / 60) * 4 * 10) / 10)) : 2;
+  }
+  if (a.kind === 'relax_rules') {
+    const em = Math.max(0, a.deltaMin || 0);
+    return em >= 5 ? Math.min(25, Math.max(2, Math.round((em / 60) * 4 * 10) / 10)) : 0;
+  }
   if (a.kind === 'cut_week') {
     const bm = Math.max(0, a.deltaMin || 0);
-    return bm > 0 ? Math.min(10, Math.max(1, Math.round((bm / 60) * 10) / 10)) : 0;
+    const baseP = bm > 0 ? Math.min(10, Math.max(1, Math.round((bm / 60) * 10) / 10)) : 0;
+    const em = Math.max(0, a.erasedMin || 0);
+    const eraseP = em >= 5 ? Math.min(25, Math.max(2, Math.round((em / 60) * 4 * 10) / 10)) : 0;
+    return Math.max(baseP, eraseP);
   }
   const bm = a.kind === 'forgive'
     ? ((a.baseMin && a.baseMin > 0) ? a.baseMin : Math.round((a.deltaMin || 0) / Math.max(1, a.mult || 1)))
@@ -2572,6 +2650,9 @@ function auditEntryPenalty(a) {
   return Math.min(cap, Math.max(minP, Math.round((bm / 60) * rate * 10) / 10));
 }
 function computeAuditSummary(S, st, untilDate) {
+  const defS = stateReady && state ? stats() : null;
+  const useCache = stateReady && state && (!S || S === defS) && (!st || st === state.settings) && !untilDate;
+  if (useCache) { const b = ccBucket(); if (b.audit) return b.audit; }
   S = S || stats(); st = st || (stateReady && state && state.settings) || {};
   const cfg = motCfg(st), rawLog = Array.isArray(st.auditLog) ? st.auditLog : [], capDate = untilDate || today();
   const entries = rawLog.filter(a => !a.date || a.date <= capDate).map(a => ({ ...a, retro: false }));
@@ -2601,7 +2682,7 @@ function computeAuditSummary(S, st, untilDate) {
     if (a.reclaimed) { reclaimedCount++; continue; }
     activeCount++;
     if (a.kind === 'forgive') totalForgivenMin += (a.deltaMin || 0);
-    else if (a.kind === 'cut_day' || a.kind === 'cut_week') totalCutMin += (a.deltaMin || 0);
+    else if (a.kind === 'cut_day' || a.kind === 'cut_week' || a.kind === 'relax_rules' || (a.kind === 'shift_start' && (a.deltaMin || 0) >= 5)) totalCutMin += (a.deltaMin || 0);
     if (a.tag === 'slacked') slackedCount++;
     if (isDate(a.date)) {
       if (!activeByDate.has(a.date)) activeByDate.set(a.date, []);
@@ -2631,7 +2712,7 @@ function computeAuditSummary(S, st, untilDate) {
     for (let ds = startD; ds <= capDate; ds = addDays(ds, 1)) {
       const dayAud = activeByDate.get(ds) || [];
       const dayPenAud = dayAud.filter(a => a.kind === 'forgive' || a.kind === 'cut_day');
-      const wkAud = dayAud.filter(a => a.kind === 'cut_week' || a.kind === 'shift_start');
+      const wkAud = dayAud.filter(a => a.kind === 'cut_week' || a.kind === 'shift_start' || a.kind === 'relax_rules');
 
       if (dayPenAud.length || wkAud.length) {
         const dayCap = dayPenAud.some(a => a.tag === 'slacked') ? 25 : dayPenAud.some(a => a.tag === 'schedule') ? 20 : 10;
@@ -2642,8 +2723,8 @@ function computeAuditSummary(S, st, untilDate) {
           score = Math.max(0, Math.round((score - drop) * 10) / 10);
           totalPenaltyPts = Math.round((totalPenaltyPts + drop) * 10) / 10;
         }
-        // Only Slacked & Classes/Clash cuts reset Clean Days; Sick/Emergency pauses it
-        if (dayPenAud.some(a => a.tag !== 'medical' && a.tag !== 'emergency')) {
+        // Slacked/Schedule day cuts & any debt-erasing rule/start-date manipulation reset Clean Days; Sick/Emergency pauses it
+        if (dayPenAud.some(a => a.tag !== 'medical' && a.tag !== 'emergency') || wkAud.some(a => a.kind === 'relax_rules' || (a.kind === 'shift_start' && (a.deltaMin || 0) >= 5) || (a.kind === 'cut_week' && (a.erasedMin || 0) >= 5))) {
           cleanDays = 0; consecClean = 0; lastShortcutDate = ds;
         }
       }
@@ -2678,12 +2759,14 @@ function computeAuditSummary(S, st, untilDate) {
   }
 
   const integrityPct = Math.max(0, Math.min(100, Math.round(score)));
-  return {
+  const _res = {
     entries, totalForgivenMin, totalCutMin, totalWaivedMin: totalForgivenMin + totalCutMin,
     slackedCount, reclaimedCount, activeCount, integrityPct,
     cleanDays, bestCleanDays, consecClean, cleanTargetDays,
     totalPenaltyPts, recoveredPts, cleanWeekBonuses, debtRepaidBonuses, lastShortcutDate
   };
+  if (useCache) ccBucket().audit = _res;
+  return _res;
 }
 function forgiveDebtModal(ds) {
   const S = stats(), bl = computeBacklog(S), debt = bl.byDate.get(ds);
@@ -2757,8 +2840,10 @@ function auditCard() {
         : a.kind === 'cut_day'
           ? (a.toMin === 0 ? 'Marked Rest Day: ' : 'Cut day target: ') + fmtH(a.fromMin) + ' → ' + (a.toMin ? fmtH(a.toMin) : '0m') + ' (−' + fmtH(a.deltaMin) + ')'
           : a.kind === 'cut_week'
-            ? 'Lowered weekly schedule: ' + fmtH(a.fromMin) + '/wk → ' + fmtH(a.toMin) + '/wk (−' + fmtH(a.deltaMin) + '/wk)'
-            : 'Shifted backlog start: ' + fmtDate(a.fromDate || a.date).replace(/^\w+, /, '') + ' → ' + fmtDate(a.toDate || a.date).replace(/^\w+, /, '');
+            ? 'Lowered weekly schedule: ' + fmtH(a.fromMin) + '/wk → ' + fmtH(a.toMin) + '/wk (−' + fmtH(a.deltaMin) + '/wk)' + (a.erasedMin >= 5 ? ' · erased ' + fmtH(a.erasedMin) + ' debt' : '')
+            : a.kind === 'relax_rules'
+              ? 'Relaxed backlog rules / timeline (−' + fmtH(a.deltaMin) + ' active debt erased)'
+              : 'Shifted backlog start: ' + fmtDate(a.fromDate || a.date).replace(/^\w+, /, '') + ' → ' + fmtDate(a.toDate || a.date).replace(/^\w+, /, '') + (a.deltaMin >= 5 ? ' (−' + fmtH(a.deltaMin) + ' debt erased)' : '');
       const canOwn = a.kind === 'forgive' && !a.reclaimed && forgivenNow.has(a.date);
       return h('div', { class: cls },
         h('div', { class: 'flex flex-wrap items-center justify-between gap-2 text-xs' },
@@ -3526,39 +3611,74 @@ function deleteTargetTimelineEntry(fromDate) {
   return commit(d => {
     ensureMotFields(d.settings);
     if (d.settings.targetHistory.length <= 1) return 'Keep at least one active schedule entry (set all days blank to remove targets).';
+    const S0 = stats(d.logs), blBefore = computeBacklog(S0, d.settings);
     d.settings.targetHistory = d.settings.targetHistory.filter(e => e.from !== fromDate);
     const tdNow = currentWeekTargets(d.settings, today());
     d.settings.dailyTarget = tdNow[dowOf(today())] || tdNow.find(v => v && v > 0) || null;
+    const blAfter = computeBacklog(S0, d.settings);
+    const erasedMin = Math.max(0, Math.round((blBefore.totalRemSec - blAfter.totalRemSec) / 60));
+    if (erasedMin >= 5) {
+      pushAudit(d, { date: today(), kind: 'relax_rules', deltaMin: erasedMin, tag: 'schedule', reason: 'Removed past target schedule (' + fromDate + '), erasing ' + fmtH(erasedMin) + ' active debt' });
+    }
   });
 }
 function setMotSettings(patch) {
   const err = commit(d => {
     ensureMotFields(d.settings);
-    const st = d.settings;
+    const st = d.settings, S0 = stats(d.logs), tStr = today();
     if ('weekDays' in patch) {
       const arr = patch.weekDays;
       if (!Array.isArray(arr) || arr.length !== 7 || arr.some(v => v !== null && (!Number.isInteger(v) || v < 1 || v > 1440))) return 'Each weekday target must be blank (Rest) or 1 min to 24 hours.';
-      const eff = patch.effectiveFrom || today();
+      const eff = patch.effectiveFrom || tStr;
       if (!isDate(eff)) return 'Pick a valid effective date.';
+      const blPreWk = computeBacklog(S0, st);
       const prevSum = currentWeekTargets(st, eff).reduce((a, v) => a + (v || 0), 0);
       const nextSum = arr.reduce((a, v) => a + (v || 0), 0);
       applyWeekdayScheduleToDraft(d, arr, eff);
-      if (prevSum > 0 && nextSum < prevSum) {
-        pushAudit(d, { date: eff, kind: 'cut_week', fromMin: prevSum, toMin: nextSum, deltaMin: prevSum - nextSum, tag: patch.auditTag || 'schedule', reason: patch.auditReason || 'Reduced Sun–Sat weekly target schedule' });
+      const blPostWk = computeBacklog(S0, st);
+      const wkErased = Math.max(0, Math.round((blPreWk.totalRemSec - blPostWk.totalRemSec) / 60));
+      if ((prevSum > 0 && nextSum < prevSum) || wkErased >= 5) {
+        pushAudit(d, {
+          date: wkErased >= 5 ? tStr : eff, kind: 'cut_week', fromMin: prevSum, toMin: nextSum,
+          deltaMin: Math.max(0, prevSum - nextSum), erasedMin: wkErased,
+          tag: wkErased >= 5 ? 'slacked' : (patch.auditTag || 'schedule'),
+          reason: patch.auditReason || (wkErased >= 5 ? 'Backdated schedule cut (erased ' + fmtH(wkErased) + ' active debt)' : 'Reduced Sun–Sat weekly target schedule')
+        });
       }
     } else if ('dailyTarget' in patch) {
       if (patch.dailyTarget !== null && (!Number.isInteger(patch.dailyTarget) || patch.dailyTarget < 1 || patch.dailyTarget > 1440)) return 'Invalid daily target.';
-      applyWeekdayScheduleToDraft(d, new Array(7).fill(patch.dailyTarget), today());
+      applyWeekdayScheduleToDraft(d, new Array(7).fill(patch.dailyTarget), tStr);
     }
     if ('weeklyTarget' in patch) { if (patch.weeklyTarget !== null && (!Number.isInteger(patch.weeklyTarget) || patch.weeklyTarget < 60 || patch.weeklyTarget > 10080)) return 'Weekly quota must be 1h to 168h (or empty).'; st.weeklyTarget = patch.weeklyTarget; }
     if ('showUpFloor' in patch) { if (patch.showUpFloor !== null && (!Number.isInteger(patch.showUpFloor) || patch.showUpFloor < 15 || patch.showUpFloor > 720)) return 'Show-up floor must be 15 min to 12 hours (or empty).'; st.showUpFloor = patch.showUpFloor; }
+    const blPreRules = computeBacklog(S0, st);
     if ('blBase' in patch) { if (typeof patch.blBase !== 'number' || !Number.isFinite(patch.blBase) || patch.blBase < 1 || patch.blBase > 3) return 'Base backlog multiplier must be 1.0× to 3.0×.'; st.blBase = Math.round(patch.blBase * 100) / 100; }
     if ('blStep' in patch) { if (typeof patch.blStep !== 'number' || !Number.isFinite(patch.blStep) || patch.blStep < 0 || patch.blStep > 1) return 'Weekly penalty step must be 0× to 1.0×.'; st.blStep = Math.round(patch.blStep * 100) / 100; }
     if ('blCap' in patch) { if (typeof patch.blCap !== 'number' || !Number.isFinite(patch.blCap) || patch.blCap < 1 || patch.blCap > 4) return 'Max cap must be 1.0× to 4.0×.'; st.blCap = Math.round(patch.blCap * 100) / 100; }
     if (st.blCap < st.blBase) return 'Max multiplier cap cannot be lower than the base multiplier.';
     if ('blDays' in patch) { if (!Number.isInteger(patch.blDays) || patch.blDays < 1 || patch.blDays > 30) return 'Penalty cycle must be 1 to 30 days.'; st.blDays = patch.blDays; }
     if ('blRound' in patch) { if (patch.blRound !== 1 && patch.blRound !== 5) return 'Rounding must be 1 min or 5 min.'; st.blRound = patch.blRound; }
-    if ('blStart' in patch) { if (patch.blStart !== null && !isDate(patch.blStart)) return 'Pick a valid backlog start date.'; if (st.blStart && patch.blStart && patch.blStart > st.blStart) pushAudit(d, { date: patch.blStart, kind: 'shift_start', fromDate: st.blStart, toDate: patch.blStart, deltaMin: 0, tag: 'schedule', reason: 'Pushed backlog start date forward' }); st.blStart = patch.blStart; }
+    if (blPreRules.active.length > 0) {
+      const blPostRules = computeBacklog(S0, st);
+      const rulesErased = Math.max(0, Math.round((blPreRules.totalRemSec - blPostRules.totalRemSec) / 60));
+      if (rulesErased >= 5) {
+        pushAudit(d, { date: tStr, kind: 'relax_rules', deltaMin: rulesErased, tag: 'slacked', reason: 'Lowered backlog rules while debt was open (erased ' + fmtH(rulesErased) + ')' });
+      }
+    }
+    if ('blStart' in patch) {
+      if (patch.blStart !== null && !isDate(patch.blStart)) return 'Pick a valid backlog start date.';
+      const prevStart = st.blStart, blPreStart = computeBacklog(S0, st);
+      st.blStart = patch.blStart;
+      const blPostStart = computeBacklog(S0, st);
+      const startErased = Math.max(0, Math.round((blPreStart.totalRemSec - blPostStart.totalRemSec) / 60));
+      if ((prevStart && patch.blStart && patch.blStart > prevStart) || (prevStart && patch.blStart === null && startErased >= 5)) {
+        pushAudit(d, {
+          date: tStr, kind: 'shift_start', fromDate: prevStart, toDate: patch.blStart || blPostStart.simStart,
+          deltaMin: startErased, tag: startErased >= 5 ? 'slacked' : 'schedule',
+          reason: startErased >= 5 ? 'Shifted/cleared backlog start (erased ' + fmtH(startErased) + ' active debt)' : 'Pushed backlog start date forward'
+        });
+      }
+    }
   });
   return { err };
 }
@@ -3566,7 +3686,8 @@ function forgiveBacklogDay(ds, auditMeta) {
   return commit(d => {
     ensureMotFields(d.settings);
     if (!isDate(ds)) return 'Invalid date.';
-    if (!d.settings.forgivenDays.includes(ds)) { d.settings.forgivenDays.push(ds); d.settings.forgivenDays.sort(); }
+    if (d.settings.forgivenDays.includes(ds)) return 'That day is already forgiven.';
+    d.settings.forgivenDays.push(ds); d.settings.forgivenDays.sort();
     if (d.settings.forgivenDays.length > 500) d.settings.forgivenDays = d.settings.forgivenDays.slice(-500);
     pushAudit(d, {
       date: ds, kind: 'forgive',
@@ -3608,6 +3729,10 @@ function syncSavers(d) {
 //  - Every blDays (7d) after the miss: if cumulative paid < 1.0× original shortfall, add +blStep (0.25×), capped at blCap (2.0×)
 //  - Clearing >= 1.0× freezes further penalties; clearing 100% auto-repairs that exact missed day with a blue Streak Shield!
 function computeBacklog(S, st) {
+  const defS = stateReady && state ? stats() : null;
+  const useCache = stateReady && state && (!S || S === defS) && (!st || st === state.settings);
+  if (useCache) { const b = ccBucket(); if (b.backlog) return b.backlog; }
+  S = S || stats();
   st = st || (state && state.settings) || {};
   const cfg = motCfg(st), tStr = today();
   const roundDebt = mins => cfg.blRound === 5 ? Math.max(5, Math.round(mins / 5) * 5) : Math.max(1, Math.round(mins));
@@ -3748,16 +3873,20 @@ function computeBacklog(S, st) {
     } else {
       b.nextStaleDate = null; b.daysToStale = null;
     }
-    // Fast-Close Shard Bounty: <=7d -> +40 ◈ | 8..14d -> +25 ◈ | >14d -> 0 ◈ (auto-repair still guaranteed!)
+    // Scaled Fast-Close Shard Bounty (prevents 1m-shortfall farming!):
+    //   <15m shortfall: 0 ◈ (still auto-repairs cleanly) | 15–44m: +20 ◈ (<=7d) / +12 ◈ (<=14d) | >=45m: +40 ◈ (<=7d) / +25 ◈ (<=14d)
+    const fastB = b.shortfallMin >= 45 ? 40 : b.shortfallMin >= 15 ? 20 : 0;
+    const stdB  = b.shortfallMin >= 45 ? 25 : b.shortfallMin >= 15 ? 12 : 0;
     if (b.cleared) {
       const clearDays = Math.max(0, dayNum(b.clearedOn) - bNum);
-      b.bountyShards = clearDays <= cfg.blDays ? 40 : clearDays <= graceDays ? 25 : 0;
+      b.bountyShards = clearDays <= cfg.blDays ? fastB : clearDays <= graceDays ? stdB : 0;
       b.curBounty = b.bountyShards;
       b.bountyDaysLeft = 0;
     } else {
       const curAge = Math.max(0, tNum - bNum);
-      if (curAge <= cfg.blDays) { b.curBounty = 40; b.bountyDaysLeft = cfg.blDays - curAge; }
-      else if (curAge <= graceDays) { b.curBounty = 25; b.bountyDaysLeft = graceDays - curAge; }
+      if (fastB === 0) { b.curBounty = 0; b.bountyDaysLeft = 0; }
+      else if (curAge <= cfg.blDays) { b.curBounty = fastB; b.bountyDaysLeft = cfg.blDays - curAge; }
+      else if (curAge <= graceDays) { b.curBounty = stdB; b.bountyDaysLeft = graceDays - curAge; }
       else { b.curBounty = 0; b.bountyDaysLeft = 0; }
       b.bountyShards = 0;
     }
@@ -3788,7 +3917,9 @@ function computeBacklog(S, st) {
       nextTargetPhase = 'clear';
     }
   }
-  return { debts, active, cleared, clearedDates, byDate, totalRemSec, totalPaidSec, totalToSafeSec, nextTargetDate, nextTargetPhase, todaySurplusSec, simStart, graceDays, staleStep, cfg };
+  const _bl = { debts, active, cleared, clearedDates, byDate, totalRemSec, totalPaidSec, totalToSafeSec, nextTargetDate, nextTargetPhase, todaySurplusSec, simStart, graceDays, staleStep, cfg };
+  if (useCache) ccBucket().backlog = _bl;
+  return _bl;
 }
 function allRepairedSet(S, useRepairs = true, st) {
   if (!useRepairs) return new Set();
@@ -4083,10 +4214,23 @@ function quickDiffModal(cid) {
     closeM(); checkAndNotifyAwards(preA); renderSyllabus();
     toast((lv ? 'Difficulty set to ' + lv : 'Difficulty cleared') + ' · ' + c.name, null);
   };
-  modal('Difficulty · ' + c.name, h('div', { class: 'grid gap-3' },
-    h('div', { class: 'grid grid-cols-2 sm:grid-cols-3 gap-2' },
-      LEVELS.map(l => h('button', { type: 'button', class: 'btn s', style: 'justify-content:flex-start;border-left:4px solid ' + DCOL[l] + (c.diff === l ? ';border-color:var(--acc);background:var(--accs)' : ''), onclick: () => pick(l), text: l })),
-      h('button', { type: 'button', class: 'btn s', style: !c.diff ? 'border-color:var(--acc);background:var(--accs)' : '', onclick: () => pick(null), text: 'Unrated' })),
+  const pickPri = p => {
+    const e = setPriority(cid, p);
+    if (e) { warn(e); return; }
+    closeM(); renderSyllabus();
+    toast((p ? 'Priority set to Cat ' + p : 'Priority cleared') + ' · ' + c.name, null);
+  };
+  modal('Difficulty & Priority · ' + c.name, h('div', { class: 'grid gap-3 text-xs' },
+    h('div', { class: 'grid gap-1.5' },
+      h('span', { class: 'mut font-semibold', text: 'ABC EXAM WEIGHTAGE / PRIORITY' }),
+      h('div', { class: 'flex flex-wrap gap-1.5' },
+        PRI_LEVELS.map(p => h('button', { type: 'button', class: 'btn s', style: 'border-left:4px solid ' + PRI_META[p].col + (c.pri === p ? ';border-color:var(--acc);background:var(--accs)' : ''), onclick: () => pickPri(p), text: 'Cat ' + p + (p === 'A' ? ' (High)' : p === 'B' ? ' (Med)' : ' (Low)') })),
+        h('button', { type: 'button', class: 'btn s', style: !c.pri ? 'border-color:var(--acc);background:var(--accs)' : '', onclick: () => pickPri(null), text: 'None' }))),
+    h('div', { class: 'grid gap-1.5 pt-2', style: 'border-top:1px solid var(--line)' },
+      h('span', { class: 'mut font-semibold', text: 'DIFFICULTY' }),
+      h('div', { class: 'grid grid-cols-2 sm:grid-cols-3 gap-2' },
+        LEVELS.map(l => h('button', { type: 'button', class: 'btn s', style: 'justify-content:flex-start;border-left:4px solid ' + DCOL[l] + (c.diff === l ? ';border-color:var(--acc);background:var(--accs)' : ''), onclick: () => pick(l), text: l })),
+        h('button', { type: 'button', class: 'btn s', style: !c.diff ? 'border-color:var(--acc);background:var(--accs)' : '', onclick: () => pick(null), text: 'Unrated' }))),
     h('button', { type: 'button', class: 'btn s', onclick: () => { closeM(); diffModal(cid); } }, ico('calendar', 14), dhCount ? 'Dates & History (' + dhCount + ')' : 'Log dated difficulty / history')),
   [{ t: 'Close' }]);
 }
@@ -4102,6 +4246,11 @@ function chapterMenuModal(cid) {
   const go = fn => { closeM(); fn(); };
   modal(c.name, h('div', { class: 'grid gap-3 text-xs' },
     !c.archived ? h('button', { type: 'button', class: 'btn p', onclick: () => go(() => launchTimerFor(c.subjectId, c.id, c.name)) }, ico('play', 14), 'Start Live Timer for this chapter') : null,
+    h('div', { class: 'grid gap-1.5' },
+      h('span', { class: 'mut font-semibold', text: 'ABC EXAM WEIGHTAGE / PRIORITY' }),
+      h('div', { class: 'flex flex-wrap gap-1.5' },
+        PRI_LEVELS.map(p => h('button', { type: 'button', class: 'btn s', style: 'border-left:3.5px solid ' + PRI_META[p].col + (c.pri === p ? ';border-color:var(--acc);background:var(--accs)' : ''), onclick: () => { if (!fail(setPriority(c.id, p))) { closeM(); renderSyllabus(); } }, text: 'Cat ' + p })),
+        h('button', { type: 'button', class: 'btn s', style: !c.pri ? 'border-color:var(--acc);background:var(--accs)' : '', onclick: () => { if (!fail(setPriority(c.id, null))) { closeM(); renderSyllabus(); } }, text: 'None' }))),
     h('div', { class: 'grid gap-1.5' },
       h('span', { class: 'mut font-semibold', text: 'DIFFICULTY' }),
       h('div', { class: 'flex flex-wrap gap-1.5' },
@@ -4162,17 +4311,19 @@ function chapterRow(c, S, col) {
   // Compact Clean Mode (default): sleek card fitting 4-5 chapters per phone screen with ⋯ sheet & 4-pill row
   if (!sylEdit) {
     const dCol = DCOL[c.diff] || null;
-    const diffBtn = h('button', { type: 'button', class: 'diff-pill' + (c.diff ? '' : ' unrated'), style: dCol ? 'border-color:color-mix(in srgb,' + dCol + ' 55%,var(--line));color:' + inkOf(dCol) : '', 'data-act': 'chdiff', 'data-id': c.id, 'aria-label': 'Difficulty: ' + (c.diff || 'Unrated') + ' — tap to change' },
+    const diffBtn = h('button', { type: 'button', class: 'diff-pill' + (c.diff ? '' : ' unrated'), style: dCol ? 'border-color:color-mix(in srgb,' + dCol + ' 55%,var(--line));color:' + inkOf(dCol) : '', 'data-act': 'chdiff', 'data-id': c.id, 'aria-label': 'Difficulty & Priority — tap to change' },
       dCol ? h('span', { style: 'width:6px;height:6px;border-radius:99px;background:' + dCol + ';flex-shrink:0' }) : null,
       h('span', { text: c.diff || 'Rate' }));
+    const priBtn = c.pri && PRI_META[c.pri] ? h('button', { type: 'button', class: 'pri-pill p-' + c.pri, 'data-act': 'chdiff', 'data-id': c.id, title: PRI_META[c.pri].name + ' — tap to change', 'aria-label': PRI_META[c.pri].name, text: 'Cat ' + c.pri }) : null;
     return h('div', { class: 'ch-card' + (p === 100 ? ' done' : '') },
       h('div', { class: 'ch-top' },
         h('div', { class: 'ch-name font-medium break-words min-w-0 flex-1', text: c.name }),
-        h('button', { type: 'button', class: 'ch-more', 'data-act': 'chmenu', 'data-id': c.id, title: 'Chapter options (Timer, Group, Move, Rename, Delete)', 'aria-label': 'Options for ' + c.name }, ico('more', 15))),
+        h('button', { type: 'button', class: 'ch-more', 'data-act': 'chmenu', 'data-id': c.id, title: 'Chapter options (Timer, Priority, Group, Move, Rename, Delete)', 'aria-label': 'Options for ' + c.name }, ico('more', 15))),
       h('div', { class: 'ch-meta' },
         h('div', { class: 'flex flex-wrap items-center gap-1.5 min-w-0' },
           h('span', { class: 'mut num', text: fmtH(mins) + (c.archived ? ' · archived' : '') }),
           h('span', { class: 'mut', 'aria-hidden': 'true', text: '·' }),
+          priBtn,
           diffBtn),
         h('span', { class: 'font-semibold num shrink-0', style: p === 100 ? 'color:var(--good)' : 'color:var(--mut)', text: p + '%' })),
       h('div', { class: 'ch-prog-slim' }, chapterBar(c, col)),
@@ -4263,8 +4414,15 @@ function chapterModal(sid, cid, gid) {
   const ch = cid && state.chapters.find(c => c.id === cid), gs = gOrder(sid).map(x => x.g);
   const inp = h('input', { class: 'inp', maxlength: MAXN, 'aria-label': 'Chapter name', placeholder: 'Chapter name', value: ch ? ch.name : '' }), err = h('p', { class: 'text-sm mt-2', style: 'color:var(--bad)', role: 'alert' }), note = h('p', { class: 'text-sm mt-2', style: 'color:var(--good)', role: 'status' });
   const gsel = !ch && gs.length ? h('select', { class: 'inp mt-2', 'aria-label': 'Group' }, h('option', { value: '', text: 'No group' }), gs.map(g => h('option', { value: g.id, text: gPath(g.id) }))) : null; if (gsel) gsel.value = gid || '';
+  let pickedPri = ch ? (ch.pri || null) : null;
+  const priRow = !ch ? (() => {
+    const btns = [...PRI_LEVELS, null].map(p => h('button', { type: 'button', class: 'btn s', onclick: () => { pickedPri = p; paintP(); }, text: p ? 'Cat ' + p : 'None' }));
+    const paintP = () => btns.forEach((b, i) => { const p = i < 3 ? PRI_LEVELS[i] : null; b.style.cssText = (p ? 'border-left:3.5px solid ' + PRI_META[p].col + ';' : '') + (pickedPri === p ? 'border-color:var(--acc);background:var(--accs)' : ''); });
+    paintP();
+    return h('div', { class: 'flex flex-wrap items-center gap-1.5 mt-2 text-xs' }, h('span', { class: 'mut font-medium mr-1', text: 'Priority:' }), ...btns);
+  })() : null;
   const go = keep => { // keep = stay open so the next chapter can be typed straight away
-    const e = ch ? updateChapter(cid, inp.value) : addChapter(sid, inp.value, gsel ? gsel.value || null : null);
+    const e = ch ? updateChapter(cid, inp.value) : addChapter(sid, inp.value, gsel ? gsel.value || null : null, pickedPri);
     if (e) { err.textContent = e; note.textContent = ''; return false; }
     const nm = clean(inp.value), g = gsel && gsel.value ? gsel.value : null, where = g ? ' to ' + gPath(g) : '';
     open.add(sid); if (g) gReveal(g); render();
@@ -4272,18 +4430,19 @@ function chapterModal(sid, cid, gid) {
     if (!ch) toast('Added “' + nm + '”' + where + '.', null);
   };
   inp.addEventListener('keydown', e => { if (e.key !== 'Enter') return; e.preventDefault(); if (ch) $('#modal .btn.p').click(); else go(true); }); // Enter = add and keep going
-  modal(ch ? 'Rename chapter' : 'Add chapter', h('div', {}, inp, gsel, err, note), ch ? [{ t: 'Cancel' }, { t: 'Save', c: 'p', f: () => go(false) }] : [{ t: 'Done' }, { t: 'Add & next', f: () => go(true) }, { t: 'Add', c: 'p', f: () => go(false) }]);
+  modal(ch ? 'Rename chapter' : 'Add chapter', h('div', {}, inp, gsel, priRow, err, note), ch ? [{ t: 'Cancel' }, { t: 'Save', c: 'p', f: () => go(false) }] : [{ t: 'Done' }, { t: 'Add & next', f: () => go(true) }, { t: 'Add', c: 'p', f: () => go(false) }]);
 }
 
 /* ===== Daily log (with sticky Subject/Chapter, half-star focus & YPT-style live auto-logging timer) ===== */
 const STICKY_KEY = 'ca_inter_tracker_sticky_v1';
-let stickyLog = { subjectId: '', chapterId: '' };
+let stickyLog = { subjectId: '', chapterId: '', manualOpen: false };
 function loadSticky() {
   try {
     const r = JSON.parse(localStorage.getItem(STICKY_KEY) || 'null');
     if (r && typeof r === 'object') {
       if (typeof r.subjectId === 'string' && SUBJ.has(r.subjectId)) stickyLog.subjectId = r.subjectId;
       if (typeof r.chapterId === 'string') stickyLog.chapterId = r.chapterId;
+      if (typeof r.manualOpen === 'boolean') stickyLog.manualOpen = r.manualOpen;
     }
   } catch (e) { /* defaults */ }
 }
@@ -4291,6 +4450,17 @@ function saveSticky(sid, cid) {
   stickyLog.subjectId = (sid && SUBJ.has(sid)) ? sid : '';
   stickyLog.chapterId = (stickyLog.subjectId && cid) ? cid : '';
   try { localStorage.setItem(STICKY_KEY, JSON.stringify(stickyLog)); } catch (e) { /* optional */ }
+}
+function setManualLogOpen(openFlag) {
+  stickyLog.manualOpen = !!openFlag;
+  try { localStorage.setItem(STICKY_KEY, JSON.stringify(stickyLog)); } catch (e) { /* optional */ }
+  const w = $('#dl-form-wrap'), b = $('#dl-fold-btn');
+  if (w) w.style.display = stickyLog.manualOpen ? '' : 'none';
+  if (b) {
+    b.textContent = stickyLog.manualOpen ? 'Hide manual form ▴' : '+ Manual / Past Log ▾';
+    b.setAttribute('aria-expanded', String(stickyLog.manualOpen));
+    b.classList.toggle('p', !stickyLog.manualOpen);
+  }
 }
 function validSticky() {
   const sid = SUBJ.has(stickyLog.subjectId) ? stickyLog.subjectId : '';
@@ -4462,7 +4632,7 @@ function refreshLog(popDate) { if (popDate) { calPopDate = popDate; calY = Numbe
 
 /* ===== YPT-Style Live Study Timer (Real-Time Auto-Logging + Stopwatch + Pomodoro; own localStorage key) ===== */
 const TM_KEY = 'ca_inter_tracker_timer_v1', POMO_PRESETS = [25, 45, 50, 60, 90];
-let tm = { mode: 'sw', running: false, startedAt: 0, firstStartedAt: 0, elapsedMs: 0, pomoMin: 50, notified: false, subjectId: '', chapterId: '', focus: 3.5, segments: [] }, tmTick = null, pendingFormSegs = null;
+let tm = { mode: 'sw', running: false, startedAt: 0, firstStartedAt: 0, elapsedMs: 0, pomoMin: 50, notified: false, wakeLock: false, subjectId: '', chapterId: '', focus: 3.5, segments: [] }, tmTick = null, tmWakeLock = null, pendingFormSegs = null;
 function loadTimer() {
   try {
     const r = JSON.parse(localStorage.getItem(TM_KEY) || 'null');
@@ -4476,6 +4646,7 @@ function loadTimer() {
       if (typeof r.chapterId === 'string') tm.chapterId = r.chapterId;
       if (isFocus(r.focus)) tm.focus = r.focus;
       tm.notified = !!r.notified;
+      tm.wakeLock = !!r.wakeLock;
       if (Array.isArray(r.segments)) tm.segments = r.segments.filter(p => p && Number.isFinite(p.s) && Number.isFinite(p.e) && p.e > p.s && Date.now() - p.e < 864e5).slice(-100);
     }
   } catch (e) { /* defaults */ }
@@ -4531,7 +4702,12 @@ function tmPaintLive() {
   if (tm.mode === 'pomo') {
     const rem = goalMs - elMs;
     if (rem <= 0) {
-      if (tm.running && !tm.notified) { tm.notified = true; saveTimer(); tmBeep(); toast('Timer complete (' + tm.pomoMin + ' min). Tap “Stop & Log” to save automatically!', null); }
+      if (tm.running && !tm.notified) {
+        tm.notified = true; saveTimer(); tmBeep();
+        try { if (navigator.vibrate) navigator.vibrate([120, 80, 120]); } catch (_) {}
+        try { if ('Notification' in window && Notification.permission === 'granted') new Notification('Pomodoro Complete (' + tm.pomoMin + ' min)', { body: 'Block finished — tap Stop & Log to bank your session!', tag: 'ca-inter-pomo' }); } catch (_) {}
+        toast('Timer complete (' + tm.pomoMin + ' min). Tap “Stop & Log” to save automatically!', null);
+      }
       disp = '00:00'; sub = [startLabel, 'Goal reached (+' + fmtClock(elMs - goalMs) + ' overtime · total ' + fmtClock(elMs) + ')', brkLabel].filter(Boolean).join(' · '); pct = 100;
     } else {
       disp = fmtClock(rem); sub = [startLabel, 'Elapsed: ' + fmtClock(elMs) + ' of ' + tm.pomoMin + ' min block', brkLabel].filter(Boolean).join(' · '); pct = Math.min(100, elMs / goalMs * 100);
@@ -4551,9 +4727,35 @@ function tmPaintLive() {
   if (fBtn) fBtn.disabled = elMs < 1000;
   if (pEl) pEl.textContent = (tm.mode === 'pomo' && goalMs > elMs ? fmtClock(goalMs - elMs) : fmtClock(elMs));
 }
+async function tmSyncWakeLock() {
+  if (!('wakeLock' in navigator)) return;
+  const want = !!(tm.running && tm.wakeLock && document.visibilityState === 'visible');
+  if (want) {
+    if (tmWakeLock && !tmWakeLock.released) return;
+    try {
+      tmWakeLock = await navigator.wakeLock.request('screen');
+      tmWakeLock.addEventListener('release', () => { tmWakeLock = null; });
+    } catch (_) { tmWakeLock = null; }
+  } else if (tmWakeLock) {
+    try { await tmWakeLock.release(); } catch (_) {}
+    tmWakeLock = null;
+  }
+}
+function tmToggleWakeLock() {
+  if (!('wakeLock' in navigator)) {
+    toast('Screen Wake Lock is not supported in this browser (requires modern Chrome/Safari/Edge over HTTPS).', null);
+    return;
+  }
+  tm.wakeLock = !tm.wakeLock;
+  saveTimer();
+  tmSyncWakeLock();
+  if (tab === 'log') renderTimerBox();
+  toast(tm.wakeLock ? 'Screen Wake Lock ON — screen stays awake while timer runs.' : 'Screen Wake Lock OFF.', null);
+}
 function tmEnsureLoop() {
   if (tm.running && !tmTick) tmTick = setInterval(tmPaintLive, 500);
   else if (!tm.running && tmTick) { clearInterval(tmTick); tmTick = null; }
+  tmSyncWakeLock();
 }
 function tmToggle() {
   const now = Date.now();
@@ -4661,6 +4863,7 @@ function tmStopAndLog(fillOnly) {
   tm.running = false; tm.startedAt = 0; tm.firstStartedAt = 0; tm.elapsedMs = 0; tm.notified = false; tm.segments = [];
   saveTimer(); tmEnsureLoop(); renderExam();
   if (tab === 'log') renderTimerBox();
+  setManualLogOpen(true);
   const dEl = $('#dl-date'), sEl = $('#dl-sub'), cEl = $('#dl-ch'), hEl = $('#dl-hrs'), mEl = $('#dl-mns'), scEl = $('#dl-scs'), fEl = $('#dl-from'), tEl = $('#dl-to');
   if (dEl) dEl.value = logDate;
   if (sEl && sid) { sEl.value = sid; sEl.dispatchEvent(new Event('change', { bubbles: true })); if (cEl && validCh) { cEl.value = validCh; cEl.dispatchEvent(new Event('change', { bubbles: true })); } }
@@ -4706,7 +4909,8 @@ function renderTimerBox() {
         h('button', { type: 'button', class: 'an-pill', 'aria-pressed': String(tm.mode === 'pomo'), 'data-act': 'tmmode', 'data-id': 'pomo', text: 'Pomodoro' }))),
     h('div', { class: 'grid sm:grid-cols-2 gap-2' }, h('div', { class: 'sub-add-row' }, tmSub, h('button', { type: 'button', class: 'btn s', title: 'Add custom subject', 'aria-label': 'Add custom subject', onclick: () => customSubjectModal(null, id => { tm.subjectId = id; tm.chapterId = ''; saveTimer(); saveSticky(id, ''); }) }, ico('plus', 14))), tmCh),
     tm.mode === 'pomo' ? h('div', { class: 'flex flex-wrap items-center gap-1.5' }, h('span', { class: 'text-xs mut mr-1.5', text: 'Block:' }),
-      POMO_PRESETS.map(p => h('button', { type: 'button', class: 'btn s', style: tm.pomoMin === p ? 'border-color:var(--acc);background:var(--accs)' : '', 'aria-pressed': String(tm.pomoMin === p), 'data-act': 'tmpomo', 'data-id': String(p), text: p + ' min' }))) : null,
+      POMO_PRESETS.map(p => h('button', { type: 'button', class: 'btn s', style: tm.pomoMin === p ? 'border-color:var(--acc);background:var(--accs)' : '', 'aria-pressed': String(tm.pomoMin === p), 'data-act': 'tmpomo', 'data-id': String(p), text: p + ' min' })),
+      ('Notification' in window && Notification.permission === 'default') ? h('button', { type: 'button', class: 'btn s', style: 'margin-left:auto', title: 'Enable subtle system alert when Pomodoro finishes', text: '🔔 Alerts', onclick: () => { Notification.requestPermission().then(res => { if (tab === 'log') renderTimerBox(); toast(res === 'granted' ? 'Pomodoro alerts enabled!' : 'Pomodoro alerts stayed off.', null); }).catch(() => {}); } }) : null) : null,
     h('div', { class: 'flex flex-wrap items-center justify-between gap-3' },
       h('div', { class: 'grid gap-1 min-w-0' },
         h('div', { id: 'tm-disp', class: 'tm-clock' + (tm.running ? ' run' : '') + (ui.clockStyle && ui.clockStyle !== 'classic' ? ' cf-' + ui.clockStyle : ''), 'aria-live': 'off', text: '00:00' }),
@@ -4716,6 +4920,7 @@ function renderTimerBox() {
         h('button', { type: 'button', class: 'btn ' + (tm.running ? '' : 'p'), 'data-act': 'tmtoggle', 'aria-label': tm.running ? 'Pause study timer' : 'Start study timer' }, ico(tm.running ? 'pause' : 'play', 15), tm.running ? 'Pause' : hasTime ? 'Resume' : 'Start'),
         h('button', { type: 'button', id: 'tm-stoplog', class: 'btn p', disabled: !hasTime, 'data-act': 'tmstoplog', 'aria-label': 'Stop timer and log session automatically' }, ico('stop', 14), tm.subjectId ? 'Stop & Log' : 'Stop & Fill'),
         h('button', { type: 'button', id: 'tm-fill', class: 'btn s', disabled: !hasTime, 'data-act': 'tmfill', title: 'Fill times into form below to add remarks before saving' }, 'Fill form'),
+        h('button', { type: 'button', class: 'btn s wake-pill' + (tm.wakeLock ? ' on' : ''), 'data-act': 'tmwake', 'aria-pressed': String(!!tm.wakeLock), title: 'Keep mobile/laptop screen awake while timer runs', text: tm.wakeLock ? '☀️ Awake: ON' : '☀️ Awake' }),
         h('button', { type: 'button', class: 'btn s', disabled: !hasTime && !tm.running, 'data-act': 'tmreset', 'aria-label': 'Reset study timer' }, ico('reset', 14), 'Reset'))),
     focusAudioBarEl(),
     buddyTimerCornerEl(),
@@ -5271,8 +5476,14 @@ function renderDailyLogs() {
     commandStripEl(),
     recapBannerEl(),
     h('div', { id: 'timer-box' }),
-    h('section', { class: 'card p-4 sm:p-5' }, h('h2', { class: 'font-semibold mb-1', text: 'Log a study session' }), h('p', { id: 'dsum', class: 'text-sm mut mb-3', text: sumText() }), h('div', { id: 'tgt', class: 'grid gap-2 mb-3' }),
-      logForm({ date: today(), subjectId: st.subjectId, chapterId: st.chapterId, focus: null }, x => submitDailyLog(x), 'Add session', true)),
+    h('section', { class: 'card p-4 sm:p-5' },
+      h('div', { class: 'flex flex-wrap items-center justify-between gap-2 mb-1' },
+        h('h2', { class: 'font-semibold', text: 'Today’s Progress & Manual Log' }),
+        h('button', { type: 'button', id: 'dl-fold-btn', class: 'btn s' + (stickyLog.manualOpen ? '' : ' p'), 'data-act': 'toggleman', 'aria-expanded': String(!!stickyLog.manualOpen), text: stickyLog.manualOpen ? 'Hide manual form ▴' : '+ Manual / Past Log ▾' })),
+      h('p', { id: 'dsum', class: 'text-sm mut mb-3', text: sumText() }),
+      h('div', { id: 'tgt', class: 'grid gap-2' }),
+      h('div', { id: 'dl-form-wrap', class: 'log-fold-wrap', style: stickyLog.manualOpen ? '' : 'display:none' },
+        logForm({ date: today(), subjectId: st.subjectId, chapterId: st.chapterId, focus: null }, x => submitDailyLog(x), 'Add session', true))),
     h('div', { id: 'streak-cal-box' }),
     h('div', { id: 'quests-box' }),
     h('section', { class: 'grid gap-3' },
@@ -5945,7 +6156,8 @@ function neglectCard() {
       stale.push({ c, days: Infinity, last: '' });
     }
   }
-  stale.sort((a, b) => b.days - a.days || prog(b.c) - prog(a.c));
+  stale.sort((a, b) => priRank(a.c) - priRank(b.c) || b.days - a.days || prog(b.c) - prog(a.c));
+  const staleCatA = stale.filter(x => x.c.pri === 'A').length;
   const shown = neglectAll ? stale : stale.slice(0, 8);
   return h('section', { class: 'card p-4 sm:p-5 grid gap-3' }, head,
     h('div', { class: 'grid gap-2' },
@@ -5957,10 +6169,14 @@ function neglectCard() {
     h('div', { class: 'grid gap-2 pt-2', style: 'border-top:1px solid var(--line)' },
       h('div', { class: 'flex items-center justify-between gap-2' },
         h('h3', { class: 'text-sm font-semibold', text: 'Untouched for 14+ days (' + stale.length + ')' }),
-        stale.filter(x => x.days >= 30).length ? anBadge(stale.filter(x => x.days >= 30).length + ' over 30d', 'bad') : null),
+        h('div', { class: 'flex flex-wrap items-center gap-1.5' },
+          staleCatA ? anBadge(staleCatA + ' Cat A', 'bad') : null,
+          stale.filter(x => x.days >= 30).length ? anBadge(stale.filter(x => x.days >= 30).length + ' over 30d', 'warn') : null)),
       shown.length ? shown.map(x => h('div', { class: 'sub flex flex-wrap items-center justify-between gap-2 text-sm' },
         h('div', { class: 'min-w-0' },
-          h('button', { type: 'button', class: 'text-left font-medium underline break-words', style: 'text-decoration-style:dotted', text: x.c.name, onclick: () => drill(x.c.subjectId, x.c.id) }),
+          h('div', { class: 'flex flex-wrap items-center gap-1.5' },
+            priBadgeEl(x.c.pri),
+            h('button', { type: 'button', class: 'text-left font-medium underline break-words', style: 'text-decoration-style:dotted', text: x.c.name, onclick: () => drill(x.c.subjectId, x.c.id) })),
           h('div', { class: 'text-xs mut', text: SUBJ.get(x.c.subjectId).name + ' · ' + prog(x.c) + '% milestones · ' + x.c.rev.length + ' rev' + (x.last ? ' · last ' + fmtDate(x.last).replace(/^\w+, /, '') : ' · milestones ticked, 0 logged sessions') })),
         anBadge(x.days === Infinity ? 'No logs yet' : x.days + 'd ago', x.days >= 30 ? 'bad' : 'warn')))
       : h('p', { class: 'text-xs mut', text: 'Nothing neglected — every started chapter has been touched within the last 14 days.' }),
@@ -6315,7 +6531,7 @@ function computeDailyMissions() {
   for (const l of todayLogs) {
     const lm = logMins(l);
     todaySubMins.set(l.subjectId, (todaySubMins.get(l.subjectId) || 0) + lm);
-    if (l.focus >= 4) todayFoc4++;
+    if (lm >= 15 && l.focus >= 4) todayFoc4++;
     if (lm >= 45 && logBreakSec(l) < 60) todayUnbrk = true;
     if (logClockCheck(l).ok && hasSegs(l)) {
       const segTot = l.segs.reduce((a, p) => a + p[1], 0), sc = segTot > 0 ? (logSecs(l) / segTot) : 1;
@@ -6367,7 +6583,7 @@ function computeDailyMissions() {
   } else if (hardOpen.length > 0) {
     m2 = { id: 'dm_boss', xp: 35, title: 'Boss Attack · 30m Hard Chapter', sub: 'Attack any Hard/Med-Hard chapter · ' + fmtHM(hardMinsToday) + ' / 30m', pct: Math.min(100, Math.round(hardMinsToday / 30 * 100)), done: metMin(hardMinsToday, 30) };
   } else {
-    m2 = { id: 'dm_foc', xp: 30, title: 'Deep Focus · 2× 4★+ Sessions', sub: todayFoc4 + ' / 2 focused sessions logged today', pct: Math.min(100, Math.round(todayFoc4 / 2 * 100)), done: todayFoc4 >= 2 };
+    m2 = { id: 'dm_foc', xp: 30, title: 'Deep Focus · 2× 4★+ Sessions', sub: todayFoc4 + ' / 2 focused (15m+) sessions logged today', pct: Math.min(100, Math.round(todayFoc4 / 2 * 100)), done: todayFoc4 >= 2 };
   }
   const todayTodos = todosForDate(tStr), musts = todayTodos.filter(t => (t.pri || 'normal') === 'must');
   const mustDone = musts.filter(t => t.done).length;
@@ -6434,6 +6650,7 @@ function computeWeeklyReportCard(S) {
 }
 
 function computeRecordsAndTrophies() {
+  if (stateReady && state) { const b = ccBucket(); if (b.trophies) return b.trophies; }
   const S = stats(), st = streakInfo(S, true), cfg = motCfg(), bl = computeBacklog(S), repSet = allRepairedSet(S, true), br = brandCfg(), aud = computeAuditSummary(S);
   const te = trophyEventsOf(), tStr = today();
   const exS = br.examStart !== null ? br.examStart : 14, exE = br.examEnd !== null ? br.examEnd : 17;
@@ -6459,8 +6676,9 @@ function computeRecordsAndTrophies() {
       if (unbrk && l.focus === 5) { curSurg++; if (curSurg > bestSurg) bestSurg = curSurg; } else curSurg = 0;
     }
     if (unbrk && lm > maxUnbrkMin) maxUnbrkMin = lm;
-    if (!daySubsMap.has(l.date)) daySubsMap.set(l.date, new Set());
-    daySubsMap.get(l.date).add(l.subjectId);
+    if (!daySubsMap.has(l.date)) daySubsMap.set(l.date, new Map());
+    const dsm = daySubsMap.get(l.date);
+    dsm.set(l.subjectId, (dsm.get(l.subjectId) || 0) + lm);
     const fo = dayFocMap.get(l.date) || { s: 0, n: 0 }; fo.s += l.focus; fo.n++; dayFocMap.set(l.date, fo);
     if (isTime(l.startTime) && isTime(l.endTime) && l.endTime < l.startTime) midnightOil = 1;
     if (logClockCheck(l).ok && hasSegs(l)) {
@@ -6489,9 +6707,11 @@ function computeRecordsAndTrophies() {
   }
   const dawnPatrol = [...dayDawnMins.values()].some(m => m >= 120) ? 1 : 0;
   let fullSpectrum = 0;
-  for (const [d, subs] of daySubsMap) {
+  for (const [d, subsMap] of daySubsMap) {
     const fo = dayFocMap.get(d);
-    if (subs.size >= 4 && fo && fo.n && (fo.s / fo.n) >= 3.5) { fullSpectrum = 1; break; }
+    let qualSubs = 0;
+    for (const sm of subsMap.values()) if (sm >= 15) qualSubs++;
+    if (qualSubs >= 4 && fo && fo.n && (fo.s / fo.n) >= 3.5) { fullSpectrum = 1; break; }
   }
 
   // Day-Profile Feats & Secret Comeback / Weekend Sweep / Bouncer / Ghost Debt / Phoenix / Own Your Mess
@@ -6546,6 +6766,7 @@ function computeRecordsAndTrophies() {
   const exPapers = new Set(), mocksBySub = new Map();
   const sMocks = sortedMocks();
   for (const m of sMocks) {
+    if (m.total < 40) continue; // Ignore tiny chapter quizzes (<40 marks) for Exemption/Group-Clear/Comeback feats
     const p = pctOf(m);
     if (!topMock || p > topMock.p) topMock = { p, m };
     if (p >= br.exemptPct && (SUBJ.get(m.subjectId) || {}).core) exPapers.add(m.subjectId);
@@ -6577,6 +6798,7 @@ function computeRecordsAndTrophies() {
   const bossDone = actCh.filter(c => chapDone(c) && (c.diff === 'Hard' || c.diff === 'Med-Hard')).length;
   let fearConq = 0;
   for (const c of actCh) {
+    if (chapMsDone(c) < 1 && (S.chap.get(c.id) || 0) < 30) continue; // Must have real study progress (1+ milestone or 30m+)
     let sawHard = false;
     for (const h0 of cleanDiffHist(c.dh)) {
       if (h0.level === 'Hard' || h0.level === 'Med-Hard') sawHard = true;
@@ -6594,7 +6816,7 @@ function computeRecordsAndTrophies() {
   let procKilled = 0;
   for (const t of todosAll) {
     if (t.done && (t.rolls || 0) >= 2) procKilled++;
-    if ((t.pri || 'normal') === 'must') {
+    if ((t.pri || 'normal') === 'must' && t.date <= tStr) {
       if (!mustByDate.has(t.date)) mustByDate.set(t.date, { tot: 0, done: 0 });
       const o = mustByDate.get(t.date); o.tot++; if (t.done) o.done++;
     }
@@ -6795,13 +7017,15 @@ function computeRecordsAndTrophies() {
   const hasPlat = badges.some(b => b.done && (b.tier === 'platinum' || b.tier === 'obsidian'));
   const hasObs = badges.some(b => b.done && b.tier === 'obsidian');
 
-  return {
+  const _tr = {
     records: { bestDay, bestWeek, bestMonth, bestStreak: st.best, bestFocusRun: bestF, topMock },
     badges, badgeMap, ladders, feats: [...feats, metaBadge], secrets, sets,
     trophyXP, setBonusXP, mustSweepDays, unlockedSecretsN,
     goldCount, hasGold, hasPlat, hasObs,
     bouncerUnlocked: !!(badgeMap.get('sec_bouncer') && badgeMap.get('sec_bouncer').done)
   };
+  if (stateReady && state) ccBucket().trophies = _tr;
+  return _tr;
 }
 
 function isThemeUnlocked(k) {
@@ -6814,12 +7038,72 @@ function isThemeUnlocked(k) {
   if (T.unlockSet) return tr.sets.some(s => s.id === T.unlockSet && s.done);
   return false;
 }
+function isFontUnlocked(k) {
+  const F = HFONTS[k] || FONTS[k];
+  if (!F) return false;
+  if (!F.unlockShop && !F.unlockLv && !F.unlockSet && !F.unlockObs) return true;
+  if (F.unlockShop && shopCfg().owned.includes(F.unlockShop)) return true;
+  const xp = computeXP(), tr = computeRecordsAndTrophies();
+  if (F.unlockLv && xp.cur.lv >= F.unlockLv) return true;
+  if (F.unlockObs && tr.hasObs) return true;
+  if (F.unlockSet && tr.sets.some(s => s.id === F.unlockSet && s.done)) return true;
+  return false;
+}
 function isCrestUnlocked(cid, tr) {
   if (cid === 'none') return true;
   tr = tr || computeRecordsAndTrophies();
   const c = CREST_FRAMES.find(x => x.id === cid); if (!c) return false;
   if (c.obsAlso && tr.hasObs) return true;
   return tr.sets.some(s => s.id === c.setId && s.done);
+}
+function isFlairUnlocked(fl, tr) {
+  if (!fl) return true;
+  tr = tr || computeRecordsAndTrophies();
+  if (fl === 'Sovereign' && tr.hasObs) return true;
+  return tr.sets.some(s => s.done && s.flair === fl);
+}
+function isConfettiUnlocked(st, tr) {
+  if (!st || st === 'subject') return true;
+  tr = tr || computeRecordsAndTrophies();
+  if (st === 'foil') return !!tr.hasGold;
+  if (st === 'supernova') return !!tr.hasPlat;
+  return false;
+}
+function isClockUnlocked(val) {
+  if (!val || val === 'classic') return true;
+  const it = SHOP_CATALOG.find(x => x.slot === 'clock' && x.val === val);
+  return !!(it && isShopItemUnlocked(it));
+}
+function isChimeUnlocked(val) {
+  if (!val || val === 'classic') return true;
+  const it = SHOP_CATALOG.find(x => x.slot === 'chime' && x.val === val);
+  return !!(it && isShopItemUnlocked(it));
+}
+function enforceUnlockedLook(o) {
+  if (!o || typeof o !== 'object' || !stateReady || !state) return false;
+  let stripped = false;
+  if (o.theme && o.theme !== 'custom' && !isThemeUnlocked(o.theme)) { o.theme = 'midnight'; stripped = true; }
+  if (o.font === 'custom') {
+    const m = lockedFontMatch(o.cfont);
+    if (m) {
+      if (isFontUnlocked(m.key) && !m.f.headOnly) { o.font = m.key; o.cfont = ''; }
+      else { o.font = 'inter'; o.cfont = ''; stripped = true; }
+    }
+  } else if (o.font && !isFontUnlocked(o.font)) { o.font = 'inter'; stripped = true; }
+  if (o.hfont === 'custom') {
+    const m = lockedFontMatch(o.chfont);
+    if (m) {
+      if (isFontUnlocked(m.key)) { o.hfont = m.key; o.chfont = ''; }
+      else { o.hfont = 'jakarta'; o.chfont = ''; stripped = true; }
+    }
+  } else if (o.hfont && !isFontUnlocked(o.hfont)) { o.hfont = 'jakarta'; stripped = true; }
+  const tr = computeRecordsAndTrophies();
+  if (o.crest && !isCrestUnlocked(o.crest, tr)) { o.crest = 'none'; stripped = true; }
+  if (o.flair && !isFlairUnlocked(o.flair, tr)) { o.flair = ''; stripped = true; }
+  if (o.cfStyle && !isConfettiUnlocked(o.cfStyle, tr)) { o.cfStyle = 'subject'; stripped = true; }
+  if (o.clockStyle && !isClockUnlocked(o.clockStyle)) { o.clockStyle = 'classic'; stripped = true; }
+  if (o.chimePack && !isChimeUnlocked(o.chimePack)) { o.chimePack = 'classic'; stripped = true; }
+  return stripped;
 }
 
 function recordPermanentAwards() {
@@ -6851,13 +7135,19 @@ function recordPermanentAwards() {
 }
 
 function computeXP() {
+  if (stateReady && state) { const b = ccBucket(); if (b.xp) return b.xp; }
   const S = stats(), cfg = motCfg(), tr = computeRecordsAndTrophies(), dm = computeDailyMissions(), tStr = today(), br = brandCfg();
   const studyXP = Math.round(S.total / 6); // 10 XP / hour
-  const focN = state.logs.filter(l => l.focus >= 4).length, focusXP = focN * 5;
+  const focN = state.logs.filter(l => logMins(l) >= 25 && l.focus >= 4).length, focusXP = focN * 5;
   const msDone = state.chapters.filter(c => !c.archived).reduce((a, c) => a + chapMsDone(c), 0), msXP = msDone * 25;
   const revN = state.chapters.filter(c => !c.archived).reduce((a, c) => a + c.rev.length, 0), revXP = revN * 40;
   let mockXP = 0;
-  for (const m of state.mocks) { const p = pctOf(m); mockXP += 60 + (p >= br.exemptPct ? 80 : p >= br.aggPct ? 40 : 0); }
+  for (const m of state.mocks) {
+    const p = pctOf(m);
+    if (m.total >= 50) mockXP += 60 + (p >= br.exemptPct ? 80 : p >= br.aggPct ? 40 : 0);
+    else if (m.total >= 20) mockXP += 30 + (p >= br.exemptPct ? 40 : p >= br.aggPct ? 20 : 0);
+    else mockXP += 15;
+  }
   const trophyXP = tr.trophyXP;
   const mMap = (state.settings && state.settings.missionAwards && typeof state.settings.missionAwards === 'object') ? state.settings.missionAwards : {};
   let persistedMissionXP = 0;
@@ -6872,7 +7162,9 @@ function computeXP() {
     if (total >= rk[i].xp) { cur = rk[i]; next = rk[i + 1] || null; }
   }
   const pct = next ? Math.min(100, Math.round((total - cur.xp) / (next.xp - cur.xp) * 100)) : 100;
-  return { total, cur, next, pct, parts: { studyXP, focusXP, msXP, revXP, mockXP, trophyXP, execXP, focN, msDone, revN, mockN: state.mocks.length }, cfg };
+  const _xp = { total, cur, next, pct, parts: { studyXP, focusXP, msXP, revXP, mockXP, trophyXP, execXP, focN, msDone, revN, mockN: state.mocks.length }, cfg };
+  if (stateReady && state) ccBucket().xp = _xp;
+  return _xp;
 }
 
 function computeWeeklyQuests() {
@@ -7289,10 +7581,22 @@ const SHOP_CATALOG = [
   { id: 'acc_jade',   cat: 'style', slot: 'accent', val: '#10b981', name: 'Jade Pulse Accent',   desc: 'Lush emerald accent colour.', cost: 140, reqLabel: '140 ◈' },
   { id: 'acc_coral',  cat: 'style', slot: 'accent', val: '#fb7185', name: 'Sunset Rose Accent',  desc: 'Warm coral-rose highlight glow.', cost: 140, reqLabel: '140 ◈' },
   { id: 'acc_gold',   cat: 'style', slot: 'accent', val: '#eab308', name: 'Burnished Gold Accent', desc: 'Classic trophy-gold highlight glow.', cost: 170, reqLabel: '170 ◈' },
-  { id: 'acc_ice',    cat: 'style', slot: 'accent', val: '#06b6d4', name: 'Glacier Cyan Accent', desc: 'Sharp glacial cyan highlight glow.', cost: 170, reqLabel: '170 ◈' }
+  { id: 'acc_ice',    cat: 'style', slot: 'accent', val: '#06b6d4', name: 'Glacier Cyan Accent', desc: 'Sharp glacial cyan highlight glow.', cost: 170, reqLabel: '170 ◈' },
+  // --- Unlockable Studio Fonts (Dynamic Google Fonts, 0 KB + Auto-Offline Cached!) ---
+  { id: 'fn_outfit',    cat: 'style', slot: 'font', val: 'outfit',       name: 'Outfit Studio Font',       desc: 'Crisp modern geometric sans for Body & Headings.', cost: 180, reqLv: 6, reqLabel: 'Lv 6 or 180 ◈' },
+  { id: 'fn_lexend',    cat: 'style', slot: 'font', val: 'lexend',       name: 'Lexend Reading Font',      desc: 'Engineered to reduce visual crowding during 3h+ study blocks.', cost: 200, reqLabel: '200 ◈' },
+  { id: 'fn_sora',      cat: 'style', slot: 'font', val: 'sora',         name: 'Sora Precision Font',      desc: 'Sleek futuristic studio sans for clean dashboards.', cost: 240, reqLabel: '240 ◈' },
+  { id: 'fn_space',     cat: 'style', slot: 'font', val: 'spacegrotesk', name: 'Space Grotesk Font',       desc: 'Iconic tech-grotesk display & UI typography.', cost: 260, reqLv: 9, reqLabel: 'Lv 9 or 260 ◈' },
+  { id: 'fn_bricolage', cat: 'style', slot: 'font', val: 'bricolage',    name: 'Bricolage Grotesque',      desc: 'Expressive neo-grotesk unlocked strictly by reaching Rank Lv 12.', rankOnly: true, reqLv: 12, reqLabel: 'Rank Lv 12' },
+  { id: 'fn_syne',      cat: 'style', slot: 'font', val: 'syne',         name: 'Syne Display Headings',    desc: 'Bold architectural heading font earned in the Vault.', prestige: true, headOnly: true, reqSet: 'set_deepwork', reqLabel: 'Deep-Work Artifacts Set' },
+  { id: 'fn_fraunces',  cat: 'style', slot: 'font', val: 'fraunces',     name: 'Fraunces Editorial Serif', desc: 'Soft optical-size scholar serif for Headings & Body.', prestige: true, reqSet: 'set_codex', reqLabel: 'Scholar’s Codex Set' },
+  { id: 'fn_cormorant', cat: 'style', slot: 'font', val: 'cormorant',    name: 'Cormorant Regal Serif',    desc: 'Endgame classical luxury display headings.', prestige: true, headOnly: true, reqObs: true, reqLabel: '1st Obsidian Trophy' }
 ];
 
 function computeShards(S) {
+  const defS = stateReady && state ? stats() : null;
+  const useCache = stateReady && state && (!S || S === defS);
+  if (useCache) { const b = ccBucket(); if (b.shards) return b.shards; }
   S = S || stats();
   const tr = computeRecordsAndTrophies(), bl = computeBacklog(S), sc = shopCfg();
   const hourShards = Math.round(S.total / 12); // 5 shards / hour
@@ -7303,10 +7607,12 @@ function computeShards(S) {
   const debtShards = bl.cleared.reduce((a, b) => a + (b.bountyShards || 0), 0);
   const tierW = { bronze: 15, silver: 25, gold: 45, platinum: 75, obsidian: 120 };
   const trophyShards = tr.badges.reduce((a, b) => a + (b.done ? (tierW[b.tier] || 20) : 0), 0) + tr.sets.filter(s => s.done).length * 80;
-  const mockShards = state.mocks.length * 15;
+  const mockShards = state.mocks.reduce((a, m) => a + (m.total >= 50 ? 15 : m.total >= 20 ? 8 : 3), 0);
   const earned = hourShards + targetShards + focusShards + debtShards + trophyShards + mockShards;
   const balance = Math.max(0, earned - sc.spentShards);
-  return { earned, spent: sc.spentShards, balance, parts: { hourShards, targetShards, focusShards, debtShards, trophyShards, mockShards } };
+  const _sh = { earned, spent: sc.spentShards, balance, parts: { hourShards, targetShards, focusShards, debtShards, trophyShards, mockShards } };
+  if (useCache) ccBucket().shards = _sh;
+  return _sh;
 }
 function isShopItemUnlocked(it, sc, xp, tr) {
   if (!it) return false;
@@ -7331,6 +7637,7 @@ function isShopItemEquipped(it, sc) {
   if (it.slot === 'chime') return (ui.chimePack || 'classic') === it.val;
   if (it.slot === 'theme') return ui.theme === it.val;
   if (it.slot === 'accent') return ui.acc === it.val;
+  if (it.slot === 'font') return it.headOnly ? ui.hfont === it.val : (ui.font === it.val || ui.hfont === it.val);
   return false;
 }
 function saveShopPatch(mutFn) {
@@ -7344,12 +7651,13 @@ function saveShopPatch(mutFn) {
 function buyShopItem(id) {
   const it = SHOP_CATALOG.find(x => x.id === id);
   if (!it) return 'Item not found.';
-  if (it.prestige) return 'This prestige item cannot be bought — unlock it via ' + it.reqLabel + '.';
-  if (isShopItemUnlocked(it)) return null;
-  const sh = computeShards();
-  if (sh.balance < it.cost) return 'Need ' + (it.cost - sh.balance) + ' more Focus Shards (◈).';
+  if (it.prestige || it.rankOnly) return 'This item cannot be bought — unlock it via ' + it.reqLabel + '.';
   const err = saveShopPatch(s => {
-    if (!s.owned.includes(it.id)) s.owned.push(it.id);
+    if (s.owned.includes(it.id) || isShopItemUnlocked(it, s)) return 'Item is already unlocked.';
+    const liveEarned = computeShards().earned;
+    const liveBal = Math.max(0, liveEarned - s.spentShards);
+    if (liveBal < it.cost) return 'Need ' + (it.cost - liveBal) + ' more Focus Shards (◈).';
+    s.owned.push(it.id);
     s.spentShards += it.cost;
   });
   if (!err) { playUnlockChime(false); equipShopItem(id); }
@@ -7360,6 +7668,11 @@ function equipShopItem(id) {
   if (!it || !isShopItemUnlocked(it)) return 'Unlock this item first.';
   if (it.slot === 'theme') { actions.uitheme(it.val); return null; }
   if (it.slot === 'accent') { uiSet({ acc: it.val }); return null; }
+  if (it.slot === 'font') {
+    if (it.headOnly) uiSet({ hfont: ui.hfont === it.val ? 'jakarta' : it.val });
+    else uiSet({ font: ui.font === it.val ? 'inter' : it.val });
+    return null;
+  }
   if (it.slot === 'clock') { uiSet({ clockStyle: ui.clockStyle === it.val ? 'classic' : it.val }); if (tab === 'log') renderTimerBox(); return null; }
   if (it.slot === 'chime') { const nxt = ui.chimePack === it.val ? 'classic' : it.val; uiSet({ chimePack: nxt }); playUnlockChime(false, nxt); return null; }
   if (it.slot === 'audio') { toggleFocusAudio(it.val); return null; }
@@ -7563,7 +7876,7 @@ function renderBuddySVG(mood, cfg, opts) {
   const fs = [.8, .95, 1.1, 1.25][st - 1] * ({ idle: .65, debt: .85, studying: .9, momentum: 1.12 }[mood] || 1);
   const glowOp = { momentum: .95, night: .8, idle: .35, debt: .4 }[mood] || .6;
   const wt = budTier((cfg && cfg.spent) || 0);
-  const bLabel = String((cfg && cfg.name) || ({ wick: 'Wick', moth: 'Lumi', fox: 'Kitsu' }[comp])).replace(/["<>]/g, '');
+  const bLabel = String((cfg && cfg.name) || ({ wick: 'Wick', moth: 'Lumi', fox: 'Kitsu' }[comp])).replace(/&/g, '&amp;').replace(/["<>]/g, '');
   const wAttr = opts.width ? ` style="width:${opts.width}px"` : '';
   let s = `<svg class="bud-svg bud-m-${mood} bud-c-${comp}" viewBox="0 0 160 150"${wAttr} role="img" aria-label="${bLabel}, your study companion" xmlns="http://www.w3.org/2000/svg">`;
   s += `<defs><radialGradient id="${g}gl"><stop offset="0" style="stop-color:${c1}" stop-opacity=".36"/><stop offset="1" style="stop-color:${c1}" stop-opacity="0"/></radialGradient>
@@ -7926,10 +8239,18 @@ function buyMonthlyShieldModal() {
     const ds = sel.value;
     const e = saveShopPatch((s, d) => {
       ensureMotFields(d.settings);
-      if (!d.settings.repairedDays.includes(ds)) d.settings.repairedDays.push(ds);
+      const curYm = today().slice(0, 7);
+      if (s.shieldMonths.includes(curYm)) return 'Monthly Emergency Streak Shield already used this month.';
+      const liveAud = computeAuditSummary(), liveBl = computeBacklog();
+      if (liveAud.integrityPct < 90) return 'Requires ≥90% Integrity (currently ' + liveAud.integrityPct + '%).';
+      if (!liveBl.active.some(b => b.date === ds)) return 'That day is no longer an active backlog debt.';
+      if (d.settings.repairedDays.includes(ds)) return 'That day is already shielded.';
+      const liveBal = Math.max(0, computeShards().earned - s.spentShards);
+      if (liveBal < 500) return 'Need ◈ 500 Focus Shards (you have ◈ ' + liveBal + ').';
+      d.settings.repairedDays.push(ds);
       d.settings.repairedDays.sort();
       s.spentShards += 500;
-      if (!s.shieldMonths.includes(ym)) s.shieldMonths.push(ym);
+      s.shieldMonths.push(curYm);
     });
     if (e) { warn(e); return false; }
     playUnlockChime(true);
@@ -7944,14 +8265,14 @@ function renderShopOverlay() {
   const showSec = k => shState.tab === 'all' || shState.tab === k;
 
   const mkCatalogCard = it => {
-    const unlocked = isShopItemUnlocked(it, sc, xp, tr), eq = isShopItemEquipped(it, sc), canAfford = !it.prestige && sh.balance >= it.cost;
+    const unlocked = isShopItemUnlocked(it, sc, xp, tr), eq = isShopItemEquipped(it, sc), canAfford = !it.prestige && !it.rankOnly && sh.balance >= it.cost;
     const cls = 'sh-item' + (eq ? ' eq' : unlocked ? ' owned' : it.prestige ? ' prestige' : '');
     let actBtn;
     if (unlocked) {
       const lbl = it.slot === 'audio' ? (eq ? '■ Playing' : '▶ Play') : it.slot === 'chime' ? (eq ? 'Active ✓' : 'Equip & Test') : it.slot === 'pr' ? (eq ? 'On Desk ✓' : 'Place on Desk') : (eq ? 'Equipped ✓' : 'Equip');
       actBtn = h('button', { type: 'button', class: 'btn s' + (eq ? '' : ' p'), onclick: () => { const e = equipShopItem(it.id); if (e) warn(e); else { renderShopOverlay(); renderExam(); } }, text: lbl });
-    } else if (it.prestige) {
-      actBtn = anBadge('🔒 ' + it.reqLabel, 'warn');
+    } else if (it.prestige || it.rankOnly) {
+      actBtn = anBadge('🔒 ' + it.reqLabel, it.prestige ? 'warn' : 'acc');
     } else {
       actBtn = h('button', { type: 'button', class: 'btn s' + (canAfford ? ' p' : ''), disabled: !canAfford, onclick: () => { const e = buyShopItem(it.id); if (e) toast(e, null); else { renderShopOverlay(); renderExam(); toast('Purchased & equipped ' + it.name + '!', null); } }, text: 'Buy · ◈ ' + it.cost });
     }
@@ -7963,7 +8284,7 @@ function renderShopOverlay() {
             it.slot === 'theme' && THEMES[it.val] ? h('span', { style: 'width:11px;height:11px;border-radius:99px;background:' + THEMES[it.val].bg + ';border:1px solid var(--line);flex-shrink:0' }) : null,
             h('span', { class: 'truncate', text: it.name })),
           h('div', { class: 'mut mt-0.5', text: it.desc })),
-        it.prestige ? anBadge('PRESTIGE', 'warn') : unlocked ? anBadge('OWNED', 'good') : null),
+        it.prestige ? anBadge('PRESTIGE', 'warn') : it.rankOnly ? anBadge('RANK', 'acc') : unlocked ? anBadge('OWNED', 'good') : null),
       h('div', { class: 'flex flex-wrap items-center justify-between gap-2 text-xs mt-1' },
         h('span', { class: 'mut num', text: unlocked ? (it.slot === 'pr' ? 'Desk prop (stackable)' : 'Unlocked') : (it.reqLabel || ('◈ ' + it.cost)) }),
         actBtn));
@@ -8014,11 +8335,16 @@ function renderShopOverlay() {
             h('span', { class: 'font-semibold num', style: 'color:#38bdf8', text: '◈ ' + rw.cost }),
             h('button', { type: 'button', class: 'btn s' + (ok ? ' p' : ''), disabled: !ok, text: 'Redeem', onclick: () => {
               const e = saveShopPatch(s => {
-                s.spentShards += rw.cost;
-                s.coupons.unshift({ id: uid('cp'), name: rw.name, cost: rw.cost, boughtAt: nowISO(), usedAt: null });
+                const liveRw = s.rewards.find(x => x.id === rw.id);
+                if (!liveRw) return 'Reward no longer exists.';
+                const liveBal = Math.max(0, computeShards().earned - s.spentShards);
+                if (liveBal < liveRw.cost) return 'Need ' + (liveRw.cost - liveBal) + ' more Focus Shards (◈).';
+                s.spentShards += liveRw.cost;
+                s.coupons.unshift({ id: uid('cp'), name: liveRw.name, cost: liveRw.cost, boughtAt: nowISO(), usedAt: null });
                 s.coupons = s.coupons.slice(0, 40);
               });
-              if (!e) { playUnlockChime(false); renderShopOverlay(); renderExam(); toast('Redeemed coupon: ' + rw.name + '! Enjoy guilt-free.', null); }
+              if (e) toast(e, null);
+              else { playUnlockChime(false); renderShopOverlay(); renderExam(); toast('Redeemed coupon: ' + rw.name + '! Enjoy guilt-free.', null); }
             } })));
       })),
       activeCoupons.length ? h('div', { class: 'grid gap-1.5' },
@@ -8042,13 +8368,16 @@ function renderShopOverlay() {
       h('div', { class: 'sh-grid' }, SHOP_CATALOG.filter(x => x.slot === 'chime').map(mkCatalogCard))));
   }
 
-  // 4. Buyable Themes & Exclusive Accents (+ Prestige Set Themes overview)
+  // 4. Buyable Themes, Exclusive Accents & Unlockable Studio Fonts
   if (showSec('style')) {
     sections.push(h('div', { class: 'grid gap-3' },
-      h('div', { class: 'sh-sec-h' }, h('span', { text: '4 · Themes & Exclusive Accents' }), h('span', { class: 'mut font-normal', text: 'Shop + Prestige' })),
-      h('div', { class: 'sh-grid' }, SHOP_CATALOG.filter(x => x.cat === 'style').map(mkCatalogCard)),
+      h('div', { class: 'sh-sec-h' }, h('span', { text: '4 · Themes, Accents & Studio Fonts' }), h('span', { class: 'mut font-normal', text: 'Shop · Ranks · Vault' })),
+      h('div', { class: 'text-xs font-semibold mut', text: 'Themes & Exclusive Accents' }),
+      h('div', { class: 'sh-grid' }, SHOP_CATALOG.filter(x => x.cat === 'style' && x.slot !== 'font').map(mkCatalogCard)),
+      h('div', { class: 'text-xs font-semibold mut', text: 'Unlockable Studio Fonts (Mix & match Heading/Body in Settings → Typography)' }),
+      h('div', { class: 'sh-grid' }, SHOP_CATALOG.filter(x => x.slot === 'font').map(mkCatalogCard)),
       h('div', { class: 'sub flex flex-wrap items-center justify-between gap-2 text-xs' },
-        h('span', { class: 'mut', text: 'Prestige themes (Monolith Jade, Solaris Noir, Aether Void, Obsidian Sovereign) & Crest Frames are earned strictly in the Trophy Vault.' }),
+        h('span', { class: 'mut', text: 'Prestige themes, Crest Frames & Vault Fonts (Syne, Fraunces, Cormorant) are earned strictly via Trophy Sets & Obsidian milestones.' }),
         h('button', { type: 'button', class: 'btn s', text: 'Open Vault Sets', onclick: () => { closeShop(); aSec = 'quests'; trophyCat = 'sets'; tab = 'analytics'; render(); riseApp(); } }))));
   }
 
@@ -9112,7 +9441,7 @@ function renderAnalytics() {
   // Global Quests, Rank, Paper Mastery, Weekly Report Card, Daily Missions & Tiered Trophies
   if (show('quests')) root.append(rankAndRecordsCard(), paperMasteryCard(), weeklyReportCard(), dailyMissionsCard(false), questsCard(false), trophyShelfCard());
   // Global Exam & Mocks Diagnostics
-  if (show('exam')) root.append(icaiSimCard(), weakCard());
+  if (show('exam')) { const md = mockDiagCard(); root.append(icaiSimCard(), ...(md ? [md] : []), weakCard()); }
   if (state.logs.length && aSec !== 'quests') root.append(rangeBar(rg));
 
   // If viewing Quests & Trophies exclusively, we already rendered everything needed
@@ -9236,7 +9565,13 @@ const FONTS = {
   system: { n: 'System Default', fam: 'system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif' },
   rounded: { n: 'Soft Rounded', fam: 'Nunito,"SF Pro Rounded","Segoe UI",system-ui,sans-serif' },
   serif: { n: 'Editorial Serif', fam: 'Merriweather,Georgia,"Times New Roman",serif' },
-  mono: { n: 'Monospace', fam: '"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' }
+  mono: { n: 'Monospace', fam: '"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace' },
+  outfit: { n: 'Outfit', gfam: 'Outfit', w: '400;500;600;700', fam: 'Outfit,Inter,system-ui,sans-serif', unlockShop: 'fn_outfit', unlockLv: 6, unlockHint: 'Lv 6 or 180 ◈' },
+  lexend: { n: 'Lexend', gfam: 'Lexend', w: '400;500;600;700', fam: 'Lexend,Inter,system-ui,sans-serif', unlockShop: 'fn_lexend', unlockHint: 'Shop (200 ◈)' },
+  sora: { n: 'Sora', gfam: 'Sora', w: '400;500;600;700', fam: 'Sora,Inter,system-ui,sans-serif', unlockShop: 'fn_sora', unlockHint: 'Shop (240 ◈)' },
+  spacegrotesk: { n: 'Space Grotesk', gfam: 'Space Grotesk', w: '400;500;600;700', fam: '"Space Grotesk",Inter,system-ui,sans-serif', unlockShop: 'fn_space', unlockLv: 9, unlockHint: 'Lv 9 or 260 ◈' },
+  bricolage: { n: 'Bricolage', gfam: 'Bricolage Grotesque', w: '400;500;600;700', fam: '"Bricolage Grotesque",Inter,system-ui,sans-serif', unlockLv: 12, unlockHint: 'Rank Lv 12' },
+  fraunces: { n: 'Fraunces', gfam: 'Fraunces', w: '500;600;700', fam: 'Fraunces,Merriweather,Georgia,serif', unlockSet: 'set_codex', unlockHint: 'Scholar’s Codex Set' }
 };
 const HFONTS = {
   match: { n: 'Match Body', fam: null },
@@ -9244,8 +9579,45 @@ const HFONTS = {
   playfair: { n: 'Playfair Serif', fam: '"Playfair Display",Merriweather,Georgia,serif' },
   merriweather: { n: 'Merriweather', fam: 'Merriweather,Georgia,serif' },
   inter: { n: 'Inter', fam: 'Inter,system-ui,sans-serif' },
-  mono: { n: 'JetBrains Mono', fam: '"JetBrains Mono",ui-monospace,monospace' }
+  mono: { n: 'JetBrains Mono', fam: '"JetBrains Mono",ui-monospace,monospace' },
+  outfit: FONTS.outfit,
+  lexend: FONTS.lexend,
+  sora: FONTS.sora,
+  spacegrotesk: FONTS.spacegrotesk,
+  bricolage: FONTS.bricolage,
+  fraunces: FONTS.fraunces,
+  syne: { n: 'Syne', gfam: 'Syne', w: '600;700;800', fam: 'Syne,"Plus Jakarta Sans",sans-serif', headOnly: true, unlockSet: 'set_deepwork', unlockHint: 'Deep-Work Artifacts Set' },
+  cormorant: { n: 'Cormorant', gfam: 'Cormorant Garamond', w: '500;600;700', fam: '"Cormorant Garamond",Merriweather,Georgia,serif', headOnly: true, unlockObs: true, unlockHint: '1st Obsidian Trophy' }
 };
+const GF_SUGGEST = ['DM Sans', 'Manrope', 'Poppins', 'Work Sans', 'Lora', 'Fira Code', 'Rubik', 'IBM Plex Sans'];
+const loadedGFonts = new Set();
+function cleanGFontName(s) {
+  if (typeof s !== 'string') return '';
+  const t = s.trim().replace(/\s+/g, ' ');
+  return /^[A-Za-z0-9][A-Za-z0-9 -]{1,38}[A-Za-z0-9]$/.test(t) ? t : '';
+}
+function ensureGFont(gfam, weights = '400;500;600;700') {
+  const name = cleanGFontName(gfam);
+  if (!name) return;
+  const key = name.toLowerCase() + '|' + weights;
+  if (loadedGFonts.has(key)) return;
+  loadedGFonts.add(key);
+  try {
+    const lk = document.createElement('link');
+    lk.rel = 'stylesheet';
+    lk.href = 'https://fonts.googleapis.com/css2?family=' + encodeURIComponent(name).replace(/%20/g, '+') + ':wght@' + weights + '&display=swap';
+    document.head.appendChild(lk);
+  } catch (_) {}
+}
+function lockedFontMatch(rawName) {
+  const nm = cleanGFontName(rawName).toLowerCase();
+  if (!nm) return null;
+  for (const [k, f] of Object.entries(HFONTS)) {
+    if (!f || !f.gfam) continue;
+    if (f.gfam.toLowerCase() === nm || f.n.toLowerCase() === nm) return { key: k, f };
+  }
+  return null;
+}
 const DENSITIES = [['compact', 'Compact'], ['normal', 'Normal'], ['cozy', 'Cozy']];
 const SURFACES = [['soft', 'Skin Default'], ['flat', 'Flat Minimal'], ['outlined', 'Crisp Outlined']];
 const RADII = [['sharp', 'Sharp', 6, 5, 5], ['balanced', 'Balanced', 12, 9, 8], ['rounded', 'Rounded', 16, 12, 10], ['soft', 'Extra Soft', 24, 18, 14]];
@@ -9256,7 +9628,7 @@ const SEM = { dark: { bad: '#fca5a5', good: '#34d399', warn: '#fbbf24', badb: '#
 const UI_CFG_DEFAULT = () => ({
   skin: 'studio', backdrop: 'mesh', navMode: 'pills', banner: true, barStyle: 'segmented',
   theme: 'midnight', acc: '#7c83ff', fs: 16, bgc: '#0b1020', txtc: null,
-  font: 'inter', hfont: 'jakarta', density: 'normal', surface: 'soft', radius: 'rounded', width: 'centered',
+  font: 'inter', hfont: 'jakarta', cfont: '', chfont: '', density: 'normal', surface: 'soft', radius: 'rounded', width: 'centered',
   motion: true, confetti: true, sound: true, crest: 'none', flair: '', cfStyle: 'subject', clockStyle: 'classic', chimePack: 'classic', revDays: 21,
   scols: { ...DEF_SUBJ_COLS }, dcols: { ...DEF_DIFF_COLS }
 });
@@ -9273,8 +9645,12 @@ function cleanUICfg(r) {
   const a = normHex(r.acc); if (a) o.acc = a;
   o.txtc = r.txtc ? normHex(r.txtc) : null;
   if (SIZES.some(z => z[1] === r.fs)) o.fs = r.fs;
-  if (FONTS[r.font]) o.font = r.font;
-  if (HFONTS[r.hfont]) o.hfont = r.hfont;
+  o.cfont = cleanGFontName(r.cfont);
+  o.chfont = cleanGFontName(r.chfont);
+  if (o.cfont && lockedFontMatch(o.cfont)) o.cfont = '';
+  if (o.chfont && lockedFontMatch(o.chfont)) o.chfont = '';
+  if (r.font === 'custom' ? !!o.cfont : !!FONTS[r.font]) o.font = r.font;
+  if (r.hfont === 'custom' ? !!o.chfont : !!HFONTS[r.hfont]) o.hfont = r.hfont;
   if (DENSITIES.some(z => z[0] === r.density)) o.density = r.density;
   if (SURFACES.some(z => z[0] === r.surface)) o.surface = r.surface;
   if (RADII.some(z => z[0] === r.radius)) o.radius = r.radius;
@@ -9296,8 +9672,10 @@ function extractUICfg(u) {
   return {
     skin: u.skin, backdrop: u.backdrop, navMode: u.navMode, banner: u.banner, barStyle: u.barStyle,
     theme: u.theme, acc: u.acc, fs: u.fs, bgc: u.bgc, txtc: u.txtc,
-    font: u.font, hfont: u.hfont, density: u.density, surface: u.surface, radius: u.radius, width: u.width,
-    motion: u.motion, confetti: u.confetti, revDays: u.revDays,
+    font: u.font, hfont: u.hfont, cfont: u.cfont || '', chfont: u.chfont || '', density: u.density, surface: u.surface, radius: u.radius, width: u.width,
+    motion: u.motion, confetti: u.confetti, sound: u.sound !== false,
+    crest: u.crest || 'none', flair: u.flair || '', cfStyle: u.cfStyle || 'subject',
+    clockStyle: u.clockStyle || 'classic', chimePack: u.chimePack || 'classic', revDays: u.revDays,
     scols: { ...u.scols }, dcols: { ...u.dcols }
   };
 }
@@ -9349,10 +9727,28 @@ function applyUI() {
   let acct = ui.acc; for (let t = 0; contrast(acct, bg) < 3 && t <= 1; t += 0.1) acct = mixHex(ui.acc, P.txt, t);
   rs.setProperty('--acc', ui.acc); rs.setProperty('--acct', acct); rs.setProperty('--onacc', contrast(ui.acc, '#0b1020') >= contrast(ui.acc, '#ffffff') ? '#0b1020' : '#ffffff');
   for (const k of Object.keys(S)) rs.setProperty('--' + k, S[k]);
-  const f = FONTS[ui.font] || FONTS.inter, hf = HFONTS[ui.hfont] || HFONTS.match;
+  let bodyFam, headFam;
+  if (ui.font === 'custom' && cleanGFontName(ui.cfont)) {
+    const cn = cleanGFontName(ui.cfont);
+    ensureGFont(cn, '400;500;600;700');
+    bodyFam = '"' + cn + '",Inter,system-ui,sans-serif';
+  } else {
+    const f = FONTS[ui.font] || FONTS.inter;
+    if (f.gfam) ensureGFont(f.gfam, f.w || '400;500;600;700');
+    bodyFam = f.fam;
+  }
+  if (ui.hfont === 'custom' && cleanGFontName(ui.chfont)) {
+    const chn = cleanGFontName(ui.chfont);
+    ensureGFont(chn, '500;600;700;800');
+    headFam = '"' + chn + '",' + bodyFam;
+  } else {
+    const hf = HFONTS[ui.hfont] || HFONTS.match;
+    if (hf.gfam) ensureGFont(hf.gfam, hf.w || '500;600;700;800');
+    headFam = hf.fam || bodyFam;
+  }
   const rad = RADII.find(z => z[0] === ui.radius) || RADII[2], wd = WIDTHS.find(z => z[0] === ui.width) || WIDTHS[0];
-  rs.setProperty('--font', f.fam);
-  rs.setProperty('--hfont', hf.fam || f.fam);
+  rs.setProperty('--font', bodyFam);
+  rs.setProperty('--hfont', headFam);
   rs.setProperty('--rad', rad[2] + 'px'); rs.setProperty('--rad-sub', rad[3] + 'px'); rs.setProperty('--rad-ctrl', rad[4] + 'px');
   rs.setProperty('--page-max', wd[2]);
   doc.setAttribute('data-theme', P.light ? 'light' : 'dark');
@@ -9470,7 +9866,7 @@ function renderSettings() {
       let o; try { o = JSON.parse(String(raw).trim()); } catch (e) { return tpSay('That is not valid Theme JSON.', true); }
       if (!o || typeof o !== 'object' || Array.isArray(o)) return tpSay('Invalid theme format.', true);
       if (!('theme' in o || 'acc' in o || 'bgc' in o || 'font' in o || 'skin' in o || 'scols' in o)) return tpSay('This does not look like a theme export (study backups go in Backup & Data).', true);
-      const cleaned = cleanUICfg(o); Object.assign(ui, cleaned); applyUI(); saveUI(); renderExam(); uiPaint(); toast('Theme applied.', null);
+      const cleaned = cleanUICfg(o); const stripped = enforceUnlockedLook(cleaned); Object.assign(ui, cleaned); applyUI(); saveUI(); renderExam(); uiPaint(); toast(stripped ? 'Theme applied (locked themes/fonts/perks kept locked).' : 'Theme applied.', null);
     };
     const mkSec = (id, el) => { el.id = id; el.classList.add('set-sec'); return el; };
     const motCard = (() => {
@@ -9846,11 +10242,69 @@ function renderSettings() {
             ui.confetti ? h('button', { type: 'button', class: 'btn s', text: 'Test', 'data-act': 'uitestcf', 'aria-label': 'Test confetti burst' }) : null),
           swRow('Achievement unlock chime', 'Soft synthesized offline chord when a trophy, collectible set, or rank unlocks.', ui.sound !== false, 'uisound',
             ui.sound !== false ? h('button', { type: 'button', class: 'btn s', text: 'Test', 'data-act': 'uitestsnd', 'aria-label': 'Test unlock chime' }) : null)))),
-      mkSec('set-typo', card('Typography & layout', 'Pair separate heading and body fonts, tune text scale, spacing density, and page width.',
-        h('div', { class: 'grid gap-2' }, h('h4', { class: 'text-sm font-medium', text: 'Heading font' }),
-          h('div', { class: 'flex flex-wrap gap-2' }, Object.entries(HFONTS).map(([k, f]) => h('button', { type: 'button', class: 'btn s', style: pressed(ui.hfont === k) + (f.fam ? ';font-family:' + f.fam : ''), 'aria-pressed': String(ui.hfont === k), 'data-act': 'uihfont', 'data-id': k, text: f.n })))),
-        h('div', { class: 'grid gap-2 pt-2', style: 'border-top:1px solid var(--line)' }, h('h4', { class: 'text-sm font-medium', text: 'Body font' }),
-          h('div', { class: 'flex flex-wrap gap-2' }, Object.entries(FONTS).map(([k, f]) => h('button', { type: 'button', class: 'btn s', style: pressed(ui.font === k) + ';font-family:' + f.fam, 'aria-pressed': String(ui.font === k), 'data-act': 'uifont', 'data-id': k, text: f.n })))),
+      mkSec('set-typo', card('Typography & layout', 'Pair separate heading & body fonts, unlock Studio Fonts via Shards/Ranks/Sets, or apply any custom Google Font (0 KB · auto-cached offline & Gist-synced).',
+        (() => {
+          const mkFontBtn = (k, f, act, isCur) => {
+            const unl = isFontUnlocked(k);
+            if (unl && f.gfam) ensureGFont(f.gfam, f.w || '400;500;600;700');
+            const lockTag = unl ? null : (f.unlockShop && f.unlockLv ? '🔒 Lv ' + f.unlockLv + ' / ◈' : f.unlockShop ? '🔒 ◈' : f.unlockLv ? '🔒 Lv ' + f.unlockLv : f.unlockObs ? '🔒 Obs' : '🔒 Set');
+            return h('button', { type: 'button', class: 'btn s' + (unl ? '' : ' fn-lock'), style: pressed(isCur) + (unl && f.fam ? ';font-family:' + f.fam : ''), 'aria-pressed': String(isCur), 'data-act': act, 'data-id': k, title: unl ? f.n : 'Locked · Unlock via ' + (f.unlockHint || 'progression') },
+              h('span', { text: f.n }),
+              lockTag ? h('span', { class: 'fn-tag', text: lockTag }) : null);
+          };
+          const cfH = h('input', { class: 'inp', maxlength: 40, placeholder: 'Heading Google Font (e.g. Lora, Rubik…)', value: ui.chfont || '', 'aria-label': 'Custom heading Google Font' });
+          const cfB = h('input', { class: 'inp', maxlength: 40, placeholder: 'Body Google Font (e.g. DM Sans, Manrope…)', value: ui.cfont || '', 'aria-label': 'Custom body Google Font' });
+          const cfErr = h('div', { class: 'text-xs', style: 'color:var(--bad)' });
+          const applyCustomGF = (target, raw) => {
+            const nm = cleanGFontName(raw);
+            if (!nm) { cfErr.textContent = 'Enter a valid Google Font name (letters, numbers & spaces, e.g. DM Sans).'; return; }
+            const hit = lockedFontMatch(nm);
+            if (hit) {
+              if (!isFontUnlocked(hit.key)) {
+                cfErr.textContent = '🔒 “' + hit.f.n + '” is a locked Studio Font — unlock via ' + (hit.f.unlockHint || 'Shop/Vault') + ' first!';
+                toast('🔒 ' + hit.f.n + ' is locked (' + (hit.f.unlockHint || 'Shop/Vault') + ').', null);
+                return;
+              }
+              if (target === 'body' && hit.f.headOnly) {
+                cfErr.textContent = '“' + hit.f.n + '” is a Heading-only display font — apply it to Heading instead.';
+                return;
+              }
+              cfErr.textContent = '';
+              uiSet(target === 'head' ? { hfont: hit.key } : { font: hit.key });
+              toast('Applied unlocked Studio Font: ' + hit.f.n + '!', null);
+              return;
+            }
+            cfErr.textContent = '';
+            ensureGFont(nm, target === 'head' ? '500;600;700;800' : '400;500;600;700');
+            if (target === 'head') uiSet({ hfont: 'custom', chfont: nm });
+            else uiSet({ font: 'custom', cfont: nm });
+            toast('Applied Google Font “' + nm + '” (auto-cached offline once loaded & synced via Gist).', null);
+          };
+          return [
+            h('div', { class: 'grid gap-2' },
+              h('div', { class: 'flex flex-wrap items-center justify-between gap-2' },
+                h('h4', { class: 'text-sm font-medium', text: 'Heading font' }),
+                h('button', { type: 'button', class: 'btn s', style: 'min-height:26px;padding:.1rem .48rem;font-size:.72rem', 'data-act': 'shopopen', 'data-id': 'style', text: '◈ Unlock in Shop' })),
+              h('div', { class: 'flex flex-wrap gap-2' }, Object.entries(HFONTS).map(([k, f]) => mkFontBtn(k, f, 'uihfont', ui.hfont === k)))),
+            h('div', { class: 'grid gap-2 pt-2', style: 'border-top:1px solid var(--line)' }, h('h4', { class: 'text-sm font-medium', text: 'Body font' }),
+              h('div', { class: 'flex flex-wrap gap-2' }, Object.entries(FONTS).map(([k, f]) => mkFontBtn(k, f, 'uifont', ui.font === k)))),
+            h('div', { class: 'sub grid gap-2.5 text-xs mt-1' },
+              h('div', { class: 'flex flex-wrap items-center justify-between gap-2' },
+                h('span', { class: 'font-semibold text-sm', text: 'Custom Google Font (Any Font · 0 KB)' }),
+                h('span', { class: 'mut', text: 'Auto-cached offline · Syncs via Gist' })),
+              h('div', { class: 'grid sm:grid-cols-2 gap-2' },
+                h('div', { class: 'flex gap-1.5' }, cfH,
+                  h('button', { type: 'button', class: 'btn s p', text: 'Heading', onclick: () => applyCustomGF('head', cfH.value) }),
+                  ui.hfont === 'custom' ? h('button', { type: 'button', class: 'btn s', text: '×', title: 'Clear custom heading font', onclick: () => uiSet({ hfont: 'jakarta', chfont: '' }) }) : null),
+                h('div', { class: 'flex gap-1.5' }, cfB,
+                  h('button', { type: 'button', class: 'btn s p', text: 'Body', onclick: () => applyCustomGF('body', cfB.value) }),
+                  ui.font === 'custom' ? h('button', { type: 'button', class: 'btn s', text: '×', title: 'Clear custom body font', onclick: () => uiSet({ font: 'inter', cfont: '' }) }) : null)),
+              h('div', { class: 'flex flex-wrap items-center gap-1.5' },
+                h('span', { class: 'mut', text: 'Quick try:' }),
+                ...GF_SUGGEST.map(nm => h('button', { type: 'button', class: 'btn s', style: 'min-height:24px;padding:.06rem .42rem;font-size:.7rem', text: nm, onclick: () => { cfB.value = nm; applyCustomGF('body', nm); } }))),
+              cfErr)
+          ];
+        })(),
         h('div', { class: 'grid gap-2 pt-2', style: 'border-top:1px solid var(--line)' }, h('h4', { class: 'text-sm font-medium', text: 'Text size' }),
           h('div', { class: 'flex flex-wrap gap-2' }, SIZES.map(([n, v]) => h('button', { type: 'button', class: 'btn s', style: pressed(ui.fs === v), 'aria-pressed': String(ui.fs === v), 'data-act': 'uisize', 'data-id': String(v), text: n + ' (' + v + 'px)' })))),
         h('div', { class: 'grid sm:grid-cols-2 gap-3 pt-2', style: 'border-top:1px solid var(--line)' },
@@ -9919,7 +10373,7 @@ function renderSettings() {
   mount(root);
 }
 
-/* ===== Exam countdown ===== *//* ===== Exam countdown ===== */
+/* ===== Exam countdown ===== */
 function examModal() {
   const inp = h('input', { type: 'date', class: 'inp', min: today(), value: state.settings.examDate || '', 'aria-label': 'Exam date' }), err = h('p', { class: 'text-sm mt-2', style: 'color:var(--bad)', role: 'alert' });
   modal('Exam date', h('div', {}, h('p', { class: 'text-sm mut mb-2', text: 'Shows a countdown at the top of every tab. Leave it empty and save to remove it.' }), inp, err),
@@ -9982,7 +10436,7 @@ function weakCard() {
   const card = (...k) => h('div', { class: 'card p-4 sm:p-5 grid gap-3' }, h('h2', { class: 'font-semibold', text: 'Weak areas' }), k.flat());
   if (!rows.length) return card(h('p', { class: 'text-sm mut', text: 'Add chapters and log mock tests, and your weakest subjects and chapters will show up here.' }));
   const first = rows[0].avg !== null ? rows[0] : null;
-  const hard = state.chapters.filter(c => !c.archived && hardLv(c) && openCh(c)).sort((a, b) => LEVELS.indexOf(b.diff) - LEVELS.indexOf(a.diff) || prog(a) - prog(b)).slice(0, 8);
+  const hard = state.chapters.filter(c => !c.archived && (hardLv(c) || c.pri === 'A') && openCh(c)).sort((a, b) => priRank(a) - priRank(b) || LEVELS.indexOf(b.diff) - LEVELS.indexOf(a.diff) || prog(a) - prog(b)).slice(0, 8);
   const notes = [...mk].reverse().filter(m => m.remarks && pctOf(m) < 50).slice(0, 4);
   return card(h('p', { class: 'text-xs mut', text: 'All-time view (not affected by the filters below). Subjects are ranked by mock-test average, lowest first. ICAI pass marks: 40% per paper, 50% aggregate.' }),
     first ? h('div', { class: 'sub text-sm break-words flex items-start gap-2' }, h('span', { style: 'color:var(--acct);margin-top:2px' }, ico('target', 16)), h('span', {}, 'Focus first: ', h('b', { text: first.s.name }), ' – mock average ' + first.avg + '%' + (first.hardOpen ? ', with ' + first.hardOpen + ' hard chapter' + (first.hardOpen === 1 ? '' : 's') + ' still unfinished.' : '.')))
@@ -9991,8 +10445,8 @@ function weakCard() {
       h('div', { class: 'flex justify-between gap-3 text-sm' }, h('span', { class: 'break-words min-w-0' }, h('span', { class: 'inline-block w-2.5 h-2.5 rounded-full mr-2', style: 'background:' + r.s.col }), r.s.name), h('span', { class: 'shrink-0 font-semibold', style: 'color:' + col(r.avg), text: r.avg === null ? 'No mocks yet' : r.avg + '% avg' })),
       bar(r.avg === null ? 0 : r.avg, col(r.avg), r.s.name + ' mock average'),
       h('div', { class: 'text-xs mut break-words', text: [r.n ? r.n + ' mock' + (r.n === 1 ? '' : 's') + (r.trend === null ? '' : r.trend >= 3 ? ' (▲ improving, +' + r.trend + ' pts)' : r.trend <= -3 ? ' (▼ slipping, ' + r.trend + ' pts)' : ' (● steady)') : null, 'Syllabus ' + r.st.pct + '%', r.hardOpen ? r.hardOpen + ' hard chapter' + (r.hardOpen === 1 ? '' : 's') + ' unfinished' : null, r.due ? r.due + ' due for revision' : null, fmtH(r.hrs) + ' studied'].filter(Boolean).join(' · ') }))),
-    hard.length ? h('h3', { class: 'text-sm font-semibold mt-1', text: 'Hard chapters still open' }) : null,
-    hard.map(c => h('div', { class: 'sub text-sm break-words', style: 'border-left:4px solid ' + DCOL[c.diff], text: c.name + ' · ' + SUBJ.get(c.subjectId).name + ' · ' + c.diff + ' · ' + prog(c) + '% done' })),
+    hard.length ? h('h3', { class: 'text-sm font-semibold mt-1', text: 'High-priority (Cat A) & hard chapters still open' }) : null,
+    hard.map(c => h('div', { class: 'sub text-sm break-words flex flex-wrap items-center gap-1.5', style: 'border-left:4px solid ' + (c.diff ? DCOL[c.diff] : PRI_META.A.col) }, priBadgeEl(c.pri), h('span', { text: c.name + ' · ' + SUBJ.get(c.subjectId).name + (c.diff ? ' · ' + c.diff : '') + ' · ' + prog(c) + '% done' }))),
     notes.length ? h('h3', { class: 'text-sm font-semibold mt-1', text: 'Your remarks from low-scoring mocks' }) : null,
     notes.map(m => h('div', { class: 'sub text-sm break-words', text: fmtDate(m.date) + ' · ' + m.name + ' (' + pctOf(m) + '%): ' + m.remarks })));
 }
@@ -10120,6 +10574,7 @@ function calApplyPaint() {
 function calLogForDate(dateStr) {
   if (!isDate(dateStr) || dateStr > today()) return;
   if (tab !== 'log' || logView !== 'log') { tab = 'log'; logView = 'log'; render(); }
+  setManualLogOpen(true);
   const dEl = $('#dl-date'), hEl = $('#dl-hrs');
   if (dEl) {
     dEl.value = dateStr;
@@ -10271,10 +10726,10 @@ function streakCalCard(logsOverride) {
           : atCap
             ? 'Max ' + cfg.blCap + '× cap reached (no further penalties). Log ' + fmtH(b.remSec / 60) + ' overtime to auto-repair.'
             : 'Clear ' + fmtH(b.toSafeSec / 60) + ' more extra time by ' + fmtDate(b.nextCheckDate).replace(/^\w+, /, '') + (b.daysToCheck === 0 ? ' (due tonight!)' : ' (' + b.daysToCheck + 'd left)') + ' to avoid +' + cfg.blStep + '× penalty.';
-        const bountyBadge = b.curBounty >= 40
-          ? anBadge('◈ +40 Bounty · ' + (b.bountyDaysLeft === 0 ? 'today!' : b.bountyDaysLeft + 'd'), 'acc')
-          : b.curBounty >= 25
-            ? anBadge('◈ +25 Bounty · ' + (b.bountyDaysLeft === 0 ? 'today!' : b.bountyDaysLeft + 'd'), 'mut')
+        const bountyBadge = b.shortfallMin < 15
+          ? anBadge('Small debt · auto-repairs', 'mut')
+          : b.curBounty > 0
+            ? anBadge('◈ +' + b.curBounty + ' Bounty · ' + (b.bountyDaysLeft === 0 ? 'today!' : b.bountyDaysLeft + 'd'), b.curBounty >= 20 && b.bountyDaysLeft >= 0 && (b.curBounty === 40 || (b.shortfallMin < 45 && b.curBounty === 20)) ? 'acc' : 'mut')
             : anBadge('Bounty expired', 'mut');
         return h('div', { class: cardCls },
           h('div', { class: 'flex flex-wrap items-center justify-between gap-2 text-xs' },
@@ -10477,7 +10932,7 @@ const revDays = () => (uiReady && Number.isInteger(ui.revDays) && ui.revDays >= 
 function revRow(c) {
   const n = c.rev.length, last = n ? c.rev[n - 1].date : null, age = last ? dayNum(today()) - dayNum(last) : null;
   return h('div', { class: 'sub grid gap-2' }, h('div', { class: 'flex flex-wrap items-start justify-between gap-2' },
-    h('div', { class: 'min-w-0' }, h('div', { class: 'font-medium break-words', text: c.name }),
+    h('div', { class: 'min-w-0' }, h('div', { class: 'font-medium break-words flex flex-wrap items-center gap-1.5' }, priBadgeEl(c.pri), h('span', { text: c.name })),
       h('div', { class: 'text-xs mut', text: subjInfo(c.subjectId).name + ' · Revisions: ' + n + ' · ' + (last ? 'last ' + (age === 0 ? 'today' : age + ' day' + (age === 1 ? '' : 's') + ' ago') + ' (' + fmtDate(last) + ')' : 'never revised') + (chapDone(c) ? '' : ' · first pass not complete') })),
     h('div', { class: 'flex flex-wrap gap-2' }, btn('Revised today', 'revtoday', c.id, '', 'Mark ' + c.name + ' revised today'), btn('Other date…', 'revdate', c.id, '', 'Mark ' + c.name + ' revised on another date'), n ? btn('History', 'revhist', c.id, '', 'Revision history of ' + c.name) : null, n ? btn('Undo last', 'revundo', c.id, 'd', 'Undo last revision of ' + c.name) : null)));
 }
@@ -10506,10 +10961,10 @@ function revLogCard(act) { // every revision across chapters, newest first
 }
 function renderRevision() {
   const tn = dayNum(today()), act = state.chapters.filter(c => !c.archived), age = c => c.rev.length ? tn - dayNum(c.rev[c.rev.length - 1].date) : Infinity;
-  const due = act.filter(c => chapDone(c) && age(c) >= revDays()).sort((a, b) => age(b) - age(a));
+  const due = act.filter(c => chapDone(c) && age(c) >= revDays()).sort((a, b) => priRank(a) - priRank(b) || age(b) - age(a));
   const stat = (t, v) => h('div', { class: 'card p-4' }, h('div', { class: 'text-xs mut', text: t }), h('div', { class: 'text-xl font-semibold mt-1', text: v }));
   const root = h('div', { class: 'grid gap-5' }, h('div', { class: 'grid grid-cols-3 gap-3' }, stat('Revisions logged', String(act.reduce((a, c) => a + c.rev.length, 0))), stat('Chapters revised', act.filter(c => c.rev.length).length + '/' + act.length), stat('Due now', String(due.length))),
-    h('section', { class: 'card p-4 grid gap-3' }, h('h2', { class: 'font-semibold', text: 'Due for revision' }), h('p', { class: 'text-xs mut', text: 'Chapters with all configured milestones done that were never revised, or not revised for ' + revDays() + '+ days. Oldest first.' }),
+    h('section', { class: 'card p-4 grid gap-3' }, h('h2', { class: 'font-semibold', text: 'Due for revision' }), h('p', { class: 'text-xs mut', text: 'Completed chapters not revised for ' + revDays() + '+ days (Cat A high-weightage chapters surfaced first, then oldest).' }),
       due.length ? due.map(c => revRow(c)) : h('p', { class: 'text-sm mut', text: act.length ? 'Nothing due right now. Once a chapter has all configured milestones ticked, it appears here when it needs revising.' : 'Add chapters in the Master Syllabus first.' })));
   root.append(revLogCard(act));
   for (const s of SUBJ.values()) { const cs = act.filter(c => c.subjectId === s.id); if (cs.length) root.append(h('section', { class: 'grid gap-2' }, h('h3', { class: 'text-sm font-semibold tracking-widest mut', text: s.name.toUpperCase() }), cs.map(c => revRow(c)))); }
@@ -10525,13 +10980,92 @@ function mockForm(init, onSave, submitText, reset) {
   const subj = h('select', { class: 'inp', 'aria-label': 'Subject' }, subjOptGroups('Select a subject…')); subj.value = init.subjectId;
   const marks = h('input', { type: 'number', class: 'inp', step: '0.25', min: '0', inputmode: 'decimal', 'aria-label': 'Marks scored', value: init.marks ?? '' });
   const total = h('input', { type: 'number', class: 'inp', step: '0.25', min: '1', max: '1000', inputmode: 'decimal', 'aria-label': 'Total marks', value: init.total ?? 100 });
-  const remarks = h('textarea', { class: 'inp', rows: '2', maxlength: MAXR, placeholder: 'Mistakes, weak topics (optional)', 'aria-label': 'Remarks' }); remarks.value = init.remarks || '';
+  const mcq = h('input', { type: 'number', class: 'inp', step: '0.25', min: '0', inputmode: 'decimal', placeholder: 'e.g. 24', 'aria-label': 'MCQ marks scored', value: init.mcq ?? '' });
+  const mcqTot = h('input', { type: 'number', class: 'inp', step: '0.25', min: '1', max: '1000', inputmode: 'decimal', 'aria-label': 'MCQ total marks', value: init.mcqTotal ?? 30 });
+  const desc = h('input', { type: 'number', class: 'inp', step: '0.25', min: '0', inputmode: 'decimal', placeholder: 'e.g. 42', 'aria-label': 'Descriptive marks scored', value: init.desc ?? '' });
+  const descTot = h('input', { type: 'number', class: 'inp', step: '0.25', min: '1', max: '1000', inputmode: 'decimal', 'aria-label': 'Descriptive total marks', value: init.descTotal ?? 70 });
+  const optNum = el => el.value.trim() === '' ? null : Number(el.value);
+  const syncFromSplit = () => {
+    const mv = optNum(mcq), dv = optNum(desc);
+    if (mv === null && dv === null) return;
+    const mt = optNum(mcqTot) || 30, dt = optNum(descTot) || 70;
+    const sum = Math.round(((mv || 0) + (dv || 0)) * 100) / 100;
+    marks.value = String(sum);
+    if (mv !== null && dv !== null) total.value = String(Math.round((mt + dt) * 100) / 100);
+  };
+  [mcq, desc, mcqTot, descTot].forEach(el => el.addEventListener('input', syncFromSplit));
+  const pickedTags = new Set(Array.isArray(init.tags) ? init.tags.filter(t => MOCK_TAGS.includes(t)) : []);
+  const tagBtns = MOCK_TAGS.map(t => {
+    const b = h('button', { type: 'button', class: 'mk-tag' + (pickedTags.has(t) ? ' on' : ''), 'aria-pressed': String(pickedTags.has(t)), text: t, onclick: () => {
+      if (pickedTags.has(t)) pickedTags.delete(t); else pickedTags.add(t);
+      b.classList.toggle('on', pickedTags.has(t)); b.setAttribute('aria-pressed', String(pickedTags.has(t)));
+    } });
+    return b;
+  });
+  const remarks = h('textarea', { class: 'inp', rows: '2', maxlength: MAXR, placeholder: 'Specific mistakes, weak sections/AS/SA (optional)', 'aria-label': 'Remarks' }); remarks.value = init.remarks || '';
   const err = h('p', { class: 'text-sm', style: 'color:var(--bad)', role: 'alert' }), field = (t, el) => h('label', { class: 'grid gap-1 text-sm' }, h('span', { class: 'mut', text: t }), el), num = el => el.value.trim() === '' ? NaN : Number(el.value);
   return h('form', { class: 'grid gap-3', novalidate: true, onsubmit: e => { e.preventDefault();
-    const r = onSave({ date: date.value, name: clean(name.value), subjectId: subj.value, marks: num(marks), total: num(total), remarks: remarks.value.trim() }); err.textContent = r || '';
-    if (!r && reset) { name.value = ''; marks.value = ''; remarks.value = ''; name.focus(); } } },
+    const mv = optNum(mcq), dv = optNum(desc);
+    const payload = { date: date.value, name: clean(name.value), subjectId: subj.value, marks: num(marks), total: num(total), remarks: remarks.value.trim(),
+      ...(mv !== null ? { mcq: mv, mcqTotal: optNum(mcqTot) ?? 30 } : {}),
+      ...(dv !== null ? { desc: dv, descTotal: optNum(descTot) ?? 70 } : {}),
+      ...(pickedTags.size ? { tags: [...pickedTags] } : {}) };
+    const r = onSave(payload); err.textContent = r || '';
+    if (!r && reset) {
+      name.value = ''; marks.value = ''; mcq.value = ''; desc.value = ''; remarks.value = '';
+      pickedTags.clear(); tagBtns.forEach(b => { b.classList.remove('on'); b.setAttribute('aria-pressed', 'false'); });
+      name.focus();
+    } } },
     h('div', { class: 'grid sm:grid-cols-2 gap-3' }, field('Date', date), field('Subject', subj)), field('Test name', name),
-    h('div', { class: 'grid grid-cols-2 gap-3' }, field('Marks scored', marks), field('Total marks', total)), field('Remarks', remarks), err, h('button', { type: 'submit', class: 'btn p', text: submitText }));
+    h('div', { class: 'sub grid gap-2 text-xs' },
+      h('div', { class: 'flex flex-wrap items-center justify-between gap-1' },
+        h('span', { class: 'font-semibold', text: 'ICAI Split (optional · auto-sums into Total below)' }),
+        h('span', { class: 'mut', text: '30% MCQ / 70% Descriptive' })),
+      h('div', { class: 'grid grid-cols-2 sm:grid-cols-4 gap-2' },
+        h('label', { class: 'grid gap-1' }, h('span', { class: 'mut', text: 'MCQ scored' }), mcq),
+        h('label', { class: 'grid gap-1' }, h('span', { class: 'mut', text: 'MCQ out of' }), mcqTot),
+        h('label', { class: 'grid gap-1' }, h('span', { class: 'mut', text: 'Desc scored' }), desc),
+        h('label', { class: 'grid gap-1' }, h('span', { class: 'mut', text: 'Desc out of' }), descTot))),
+    h('div', { class: 'grid grid-cols-2 gap-3' }, field('Marks scored', marks), field('Total marks', total)),
+    h('div', { class: 'grid gap-1.5 text-xs' },
+      h('span', { class: 'mut font-medium', text: 'Where did marks drop? (optional 1-tap tags)' }),
+      h('div', { class: 'flex flex-wrap gap-1.5' }, tagBtns)),
+    field('Remarks', remarks), err, h('button', { type: 'submit', class: 'btn p', text: submitText }));
+}
+function mockDiagCard() {
+  const all = sortedMocks();
+  const withMcq = all.filter(m => m.mcq != null && (m.mcqTotal || 30) > 0);
+  const withDesc = all.filter(m => m.desc != null && (m.descTotal || 70) > 0);
+  const tagCnt = new Map();
+  let taggedMocks = 0;
+  for (const m of all) {
+    if (Array.isArray(m.tags) && m.tags.length) {
+      taggedMocks++;
+      for (const t of m.tags) tagCnt.set(t, (tagCnt.get(t) || 0) + 1);
+    }
+  }
+  if (!withMcq.length && !withDesc.length && !taggedMocks) return null;
+  const mcqPct = withMcq.length ? Math.round(withMcq.reduce((a, m) => a + m.mcq / (m.mcqTotal || 30) * 100, 0) / withMcq.length * 10) / 10 : null;
+  const descPct = withDesc.length ? Math.round(withDesc.reduce((a, m) => a + m.desc / (m.descTotal || 70) * 100, 0) / withDesc.length * 10) / 10 : null;
+  const sortedTags = [...tagCnt.entries()].sort((a, b) => b[1] - a[1]);
+  const maxTag = sortedTags.length ? sortedTags[0][1] : 1;
+  return h('section', { class: 'card p-4 sm:p-5 grid gap-3', 'aria-label': 'MCQ vs Descriptive and Mistake Diagnostics' },
+    h('div', { class: 'flex flex-wrap items-center justify-between gap-2' },
+      h('div', {},
+        h('h2', { class: 'font-semibold ico-row' }, h('span', { style: 'color:var(--warn)' }, ico('target', 17)), h('span', { text: 'MCQ vs Descriptive & Mistake Radar' })),
+        h('p', { class: 'text-xs mut mt-0.5', text: 'Pinpoints whether marks leak in 30% case-MCQs, 70% descriptive writing, or recurring error types.' }))),
+    (mcqPct !== null || descPct !== null) ? h('div', { class: 'grid sm:grid-cols-2 gap-3' },
+      mcqPct !== null ? h('div', { class: 'sub grid gap-1.5 text-xs' },
+        h('div', { class: 'flex justify-between gap-2 font-semibold num' }, h('span', { text: 'MCQ Accuracy (' + withMcq.length + ' tests)' }), h('span', { style: 'color:' + (mcqPct >= 65 ? 'var(--good)' : mcqPct >= 50 ? 'var(--warn)' : 'var(--bad)'), text: mcqPct + '%' })),
+        bar(mcqPct, mcqPct >= 65 ? 'var(--good)' : mcqPct >= 50 ? 'var(--warn)' : 'var(--bad)', 'MCQ accuracy')) : null,
+      descPct !== null ? h('div', { class: 'sub grid gap-1.5 text-xs' },
+        h('div', { class: 'flex justify-between gap-2 font-semibold num' }, h('span', { text: 'Descriptive Accuracy (' + withDesc.length + ' tests)' }), h('span', { style: 'color:' + (descPct >= 55 ? 'var(--good)' : descPct >= 42 ? 'var(--warn)' : 'var(--bad)'), text: descPct + '%' })),
+        bar(descPct, descPct >= 55 ? 'var(--good)' : descPct >= 42 ? 'var(--warn)' : 'var(--bad)', 'Descriptive accuracy')) : null) : null,
+    sortedTags.length ? h('div', { class: 'grid gap-2 pt-1', style: (mcqPct !== null || descPct !== null) ? 'border-top:1px solid var(--line)' : '' },
+      h('div', { class: 'text-xs mut font-semibold', text: 'TOP MISTAKE LEAKS (' + taggedMocks + ' TAGGED MOCK' + (taggedMocks === 1 ? '' : 'S') + ')' }),
+      h('div', { class: 'grid sm:grid-cols-2 gap-2' }, sortedTags.map(([t, n]) => h('div', { class: 'sub grid gap-1 text-xs' },
+        h('div', { class: 'flex justify-between gap-2 num' }, h('span', { class: 'font-medium', text: t }), h('span', { class: 'mut', text: n + '× (' + Math.round(n / taggedMocks * 100) + '% of mocks)' })),
+        bar(Math.round(n / maxTag * 100), 'var(--bad)', t + ' mistakes'))))) : null);
 }
 let sparkUid = 0;
 function mockSparkline(list, col, mini) {
@@ -10579,14 +11113,26 @@ function refreshMocks() {
   }).filter(Boolean);
   sum.replaceChildren(...(cards.length ? cards : [h('p', { class: 'mut text-sm', text: 'No mock tests logged yet. Add your first one above and score trends will appear here.' })]));
   const L = all.filter(m => !mFil || m.subjectId === mFil).reverse();
-  his.replaceChildren(...(L.length ? L.map(m => h('article', { class: 'card p-4 grid gap-2' }, h('div', { class: 'flex justify-between gap-2 items-start' }, h('div', { class: 'min-w-0' }, h('div', { class: 'text-xs mut', text: fmtDate(m.date) }), h('div', { class: 'font-medium break-words', text: m.name }), h('div', { class: 'text-sm mut', text: subjInfo(m.subjectId).name })),
-    h('div', { class: 'text-right shrink-0 num' }, h('div', { class: 'font-semibold', text: m.marks + ' / ' + m.total }), h('div', { class: 'text-sm mut', text: pctOf(m) + '%' }))),
-    m.remarks ? h('p', { class: 'text-sm break-words', text: m.remarks }) : null, h('div', { class: 'flex gap-2' }, btn('Edit', 'mockedit', m.id, '', 'Edit test ' + m.name), btn('Delete', 'mockdel', m.id, 'd', 'Delete test ' + m.name)))) : [h('p', { class: 'mut text-sm', text: all.length ? 'No tests match this filter.' : 'No tests logged yet.' })]));
+  const diagBox = $('#mdiag');
+  if (diagBox) { const dc = mockDiagCard(); diagBox.replaceChildren(...(dc ? [dc] : [])); }
+  his.replaceChildren(...(L.length ? L.map(m => {
+    const hasSplit = m.mcq != null || m.desc != null;
+    const splitEl = hasSplit ? h('div', { class: 'mk-split-bar num' },
+      m.mcq != null ? h('span', { text: 'MCQ: ' + m.mcq + '/' + (m.mcqTotal || 30) + ' (' + Math.round(m.mcq / (m.mcqTotal || 30) * 100) + '%)' }) : null,
+      m.mcq != null && m.desc != null ? h('span', { class: 'mut', text: '·' }) : null,
+      m.desc != null ? h('span', { text: 'Desc: ' + m.desc + '/' + (m.descTotal || 70) + ' (' + Math.round(m.desc / (m.descTotal || 70) * 100) + '%)' }) : null) : null;
+    const tagsEl = Array.isArray(m.tags) && m.tags.length ? h('div', { class: 'flex flex-wrap gap-1' }, m.tags.map(t => anBadge(t, 'bad'))) : null;
+    return h('article', { class: 'card p-4 grid gap-2' }, h('div', { class: 'flex justify-between gap-2 items-start' }, h('div', { class: 'min-w-0' }, h('div', { class: 'text-xs mut', text: fmtDate(m.date) }), h('div', { class: 'font-medium break-words', text: m.name }), h('div', { class: 'text-sm mut', text: subjInfo(m.subjectId).name })),
+      h('div', { class: 'text-right shrink-0 num' }, h('div', { class: 'font-semibold', text: m.marks + ' / ' + m.total }), h('div', { class: 'text-sm mut', text: pctOf(m) + '%' }))),
+      splitEl, tagsEl,
+      m.remarks ? h('p', { class: 'text-sm break-words', text: m.remarks }) : null, h('div', { class: 'flex gap-2' }, btn('Edit', 'mockedit', m.id, '', 'Edit test ' + m.name), btn('Delete', 'mockdel', m.id, 'd', 'Delete test ' + m.name)));
+  }) : [h('p', { class: 'mut text-sm', text: all.length ? 'No tests match this filter.' : 'No tests logged yet.' })]));
   renderBackupBar();
 }
 function renderMocks() {
   const fsel = h('select', { class: 'inp', style: 'width:auto', 'aria-label': 'Filter tests by subject', onchange: e => { mFil = e.target.value; refreshMocks(); } }, subjOptGroups('All subjects')); fsel.value = mFil;
   mount(h('div', { class: 'grid gap-6' }, h('section', { class: 'card p-4 sm:p-5' }, h('h2', { class: 'font-semibold mb-3', text: 'Log a mock / test' }), mockForm({ date: today(), subjectId: '', total: 100 }, x => { const preA = snapshotAwardState(), e = addMock(x); if (!e) { checkAndNotifyAwards(preA); refreshMocks(); } return e; }, 'Add test', true)),
+    h('div', { id: 'mdiag' }),
     h('section', { class: 'grid gap-3' }, h('h2', { class: 'text-sm font-semibold tracking-widest mut', text: 'SCORE TRENDS' }), h('div', { id: 'msum', class: 'grid gap-3 md:grid-cols-2' })),
     h('section', { class: 'grid gap-3' }, h('div', { class: 'flex flex-wrap items-center justify-between gap-2' }, h('h2', { class: 'text-sm font-semibold tracking-widest mut', text: 'HISTORY' }), fsel), h('div', { id: 'mhist', class: 'grid gap-3 md:grid-cols-2' }))));
   refreshMocks();
@@ -10981,7 +11527,7 @@ function viewModal(sid) { // sort & filter: sid = one subject, null = all subjec
   const fld = (label, key, opts) => { const sel = h('select', { class: 'inp', 'aria-label': label, onchange: e => { f[key] = e.target.value; } }, opts.map(([v, t]) => h('option', { value: v, text: t }))); sel.value = f[key]; return h('label', { class: 'grid gap-1 text-sm' }, h('span', { class: 'mut', text: label }), sel); };
   modal(sid ? 'Sort & filter – ' + SUBJ.get(sid).name : 'Sort & filter – all subjects', h('div', { class: 'grid gap-3' },
     h('p', { class: 'text-xs mut', text: sid ? 'These settings apply to ' + SUBJ.get(sid).name + ' only. Reset returns it to the main settings.' : 'Applies to every subject, except subjects that have their own settings.' }),
-    fld('Sort by', 'sort', SORTS), fld('Difficulty', 'diff', [['', 'Any'], ['__none', 'Unrated'], ...LEVELS.map(l => [l, l])]), fld('Progress', 'prog', [['', 'Any'], ['ns', 'Not started'], ['ip', 'In progress'], ['done', 'Completed (all 4 milestones)']]),
+    fld('Sort by', 'sort', SORTS), fld('ABC Priority', 'pri', [['', 'Any'], ['A', 'Cat A · High Weightage'], ['B', 'Cat B · Medium'], ['C', 'Cat C · Low'], ['__none', 'Untagged']]), fld('Difficulty', 'diff', [['', 'Any'], ['__none', 'Unrated'], ...LEVELS.map(l => [l, l])]), fld('Progress', 'prog', [['', 'Any'], ['ns', 'Not started'], ['ip', 'In progress'], ['done', 'Completed (all 4 milestones)']]),
     fld('Milestone still pending', 'ms', [['', 'Any'], ...MSN.map((t, i) => [String(i), t])]), fld('Revision', 'rev', [['', 'Any'], ['due', 'Due for revision'], ['never', 'Never revised'], ['done', 'Revised at least once']]), fld('Studied', 'studied', [['', 'Any'], ['never', 'Never studied (0 h)'], ['yes', 'Studied']]),
     h('p', { class: 'text-xs mut', text: 'Sorting arranges the chapters inside each group; your own manual order is kept and returns when you pick “Manual order”. Moving chapters up and down is paused while a sort or filter is on.' })),
   [{ t: 'Cancel' }, { t: 'Reset', f: () => { if (sid) delete vSubj[sid]; else vGlobal = { ...VDEF }; saveView(); renderSyllabus(); } }, { t: 'Apply', c: 'p', f: () => { const c = vClean(f); if (sid) vSubj[sid] = c; else vGlobal = c; saveView(); renderSyllabus(); } }]);
@@ -11030,6 +11576,7 @@ function mergeBackup(cur, inc) { // returns { d, rep } or { err }. Never deletes
       const rd = new Set(hit.rev.map(x => x.date)); for (const r of c.rev) if (!rd.has(r.date)) { hit.rev.push({ date: r.date }); ch = true; } hit.rev.sort((a, b) => a.date.localeCompare(b.date));
       const dd = new Set(hit.dh.map(x => x.date)); for (const x of c.dh) if (!dd.has(x.date)) { hit.dh.push({ date: x.date, level: x.level }); ch = true; } hit.dh = cleanDiffHist(hit.dh); if (hit.dh.length) hit.diff = hit.dh[hit.dh.length - 1].level;
       if (hit.diff === null && c.diff !== null) { hit.diff = c.diff; ch = true; }
+      if (!hit.pri && c.pri && PRI_LEVELS.includes(c.pri)) { hit.pri = c.pri; ch = true; }
       if (hit.groupId === null && c.groupId && gIn.get(c.groupId)) { hit.groupId = gIn.get(c.groupId); ch = true; }
       if (c.created < hit.created) hit.created = c.created;
       map.set(c0.id, hit.id); rep.chMatched++; if (ch) rep.any = true;
@@ -11379,7 +11926,7 @@ function logsCSV() {
   [...state.logs].sort((a, b) => a.date.localeCompare(b.date) || (a.startTime || '').localeCompare(b.startTime || '') || a.created.localeCompare(b.created)).forEach(l => { const s = subjInfo(l.subjectId); rows.push([l.date, l.startTime || '', l.endTime || '', s.name, s.group, l.chapterId ? l.chapterName : l.chapterName ? 'General Study (was: ' + l.chapterName + ')' : 'General Study', (l.chapterId ? gPath((state.chapters.find(c => c.id === l.chapterId) || {}).groupId) : ''), l.minutes, l.seconds || 0, Math.round(logSecs(l) / 36) / 100, l.focus, l.remarks, l.created, l.updated]); });
   return toCSV(rows);
 }
-function mocksCSV() { return toCSV([['Date', 'Test', 'Subject', 'Marks', 'Total', 'Percent', 'Remarks']].concat(sortedMocks().map(m => [m.date, m.name, subjInfo(m.subjectId).name, m.marks, m.total, pctOf(m), m.remarks]))); }
+function mocksCSV() { return toCSV([['Date', 'Test', 'Subject', 'Marks', 'Total', 'Percent', 'MCQ', 'MCQ Total', 'Descriptive', 'Desc Total', 'Mistake Tags', 'Remarks']].concat(sortedMocks().map(m => [m.date, m.name, subjInfo(m.subjectId).name, m.marks, m.total, pctOf(m), m.mcq ?? '', m.mcq != null ? (m.mcqTotal || 30) : '', m.desc ?? '', m.desc != null ? (m.descTotal || 70) : '', Array.isArray(m.tags) ? m.tags.join('; ') : '', m.remarks]))); }
 
 /* ===== Rendering & events ===== */
 const TABS = ['syllabus', 'log', 'revision', 'mocks', 'analytics', 'settings'];
@@ -11433,7 +11980,9 @@ const actions = {
   tmtoggle: () => tmToggle(),
   tmstoplog: () => tmStopAndLog(false),
   tmfill: () => tmStopAndLog(true),
+  tmwake: () => tmToggleWakeLock(),
   tmreset: () => tmReset(),
+  toggleman: () => setManualLogOpen(!stickyLog.manualOpen),
   calprev: () => calStep(-1),
   calnext: () => calStep(1),
   caltoday: () => calGoToday(),
@@ -11548,8 +12097,8 @@ const actions = {
     toast('Equipped ' + s.name + ' rewards (' + s.rewardTitle + ')!', null);
   },
   uicrest: v => { if (!isCrestUnlocked(v)) { toast('Complete its Collectible Set to unlock this Crest Frame!', null); return; } uiSet({ crest: v }); render(); toast('Header Crest updated!', null); },
-  uiflair: v => { uiSet({ flair: v || '' }); render(); toast(v ? 'Equipped “' + v + '” flair!' : 'Cleared title flair.', null); },
-  uicfstyle: v => { uiSet({ cfStyle: v }); burstConfetti(v); render(); toast('Confetti style set to ' + v + '!', null); },
+  uiflair: v => { const fl = v || ''; if (!isFlairUnlocked(fl)) { toast('Complete its Collectible Set (or earn Obsidian) to unlock this flair!', null); return; } uiSet({ flair: fl }); render(); toast(fl ? 'Equipped “' + fl + '” flair!' : 'Cleared title flair.', null); },
+  uicfstyle: v => { if (!isConfettiUnlocked(v)) { toast('Unlock Gold / Platinum trophies to equip this confetti style!', null); return; } uiSet({ cfStyle: v }); burstConfetti(v); render(); toast('Confetti style set to ' + v + '!', null); },
   uisound: () => { const nxt = !(ui.sound !== false); uiSet({ sound: nxt }, '[data-act=uisound]'); if (nxt) playUnlockChime(false); },
   uitestsnd: () => playUnlockChime(true),
   shopopen: sec => openShop(sec || 'all'),
@@ -11565,8 +12114,16 @@ const actions = {
   uitheme: v => { const T = THEMES[v]; if (!T) return; if (!isThemeUnlocked(v)) { toast('Unlock via ' + (T.unlockHint || ('Rank Lv ' + T.unlockLv)) + ' to equip ' + T.n + '!', null); return; } const keep = ui.txtc && contrast(ui.txtc, T.bg) >= 3; uiSet({ theme: v, txtc: keep ? ui.txtc : null }, '[data-act=uitheme][data-id="' + v + '"]'); },
   uitxtauto: () => uiSet({ txtc: null }, '[data-act=uitxtauto]'),
   uisize: v => uiSet({ fs: Number(v) }, '[data-act=uisize][data-id="' + v + '"]'),
-  uihfont: v => uiSet({ hfont: v }, '[data-act=uihfont][data-id="' + v + '"]'),
-  uifont: v => uiSet({ font: v }, '[data-act=uifont][data-id="' + v + '"]'),
+  uihfont: v => {
+    const F = HFONTS[v]; if (!F) return;
+    if (!isFontUnlocked(v)) { toast('🔒 Unlock ' + F.n + ' via ' + (F.unlockHint || 'Shop / Vault') + '!', null); return; }
+    uiSet({ hfont: v }, '[data-act=uihfont][data-id="' + v + '"]');
+  },
+  uifont: v => {
+    const F = FONTS[v]; if (!F) return;
+    if (!isFontUnlocked(v)) { toast('🔒 Unlock ' + F.n + ' via ' + (F.unlockHint || 'Shop / Vault') + '!', null); return; }
+    uiSet({ font: v }, '[data-act=uifont][data-id="' + v + '"]');
+  },
   uidensity: v => uiSet({ density: v }, '[data-act=uidensity][data-id="' + v + '"]'),
   uisurface: v => uiSet({ surface: v }, '[data-act=uisurface][data-id="' + v + '"]'),
   uiradius: v => uiSet({ radius: v }, '[data-act=uiradius][data-id="' + v + '"]'),
@@ -11575,7 +12132,7 @@ const actions = {
   uiconfetti: () => uiSet({ confetti: !ui.confetti }, '[data-act=uiconfetti]'),
   uitestcf: () => celebrate('Confetti is active!'),
   uidcolrst: () => uiSet({ dcols: { ...DEF_DIFF_COLS } }, '[data-act=uidcolrst]'),
-  uipapply: id => { const p = ui.presets.find(x => x.id === id); if (!p) return; uiSet(cleanUICfg(p.cfg), '[data-act=uipapply][data-id="' + id + '"]'); toast('Applied look “' + p.name + '”.', null); },
+  uipapply: id => { const p = ui.presets.find(x => x.id === id); if (!p) return; const cleaned = cleanUICfg(p.cfg); const stripped = enforceUnlockedLook(cleaned); uiSet(cleaned, '[data-act=uipapply][data-id="' + id + '"]'); toast(stripped ? 'Applied look “' + p.name + '” (locked items skipped).' : 'Applied look “' + p.name + '”.', null); },
   uipupd: id => { const p = ui.presets.find(x => x.id === id); if (!p) return; p.cfg = extractUICfg(ui); saveUI(); if (uiPaint) uiPaint('[data-act=uipupd][data-id="' + id + '"]'); toast('Updated look “' + p.name + '”.', null); },
   uipdel: id => { const p = ui.presets.find(x => x.id === id); if (!p) return; confirmM('Delete saved look “' + p.name + '”?', () => { ui.presets = ui.presets.filter(x => x.id !== id); saveUI(); if (uiPaint) uiPaint(); return null; }, 'Delete'); },
   uireset: () => confirmM('Reset all look customisations back to default? Your saved theme slots and study data will not be touched.', () => { uiSet(UI_CFG_DEFAULT()); toast('Look reset to default.', null); return null; }, 'Reset'),
@@ -11586,6 +12143,7 @@ const actions = {
 function initializeApp() {
   loadData();
   recordPermanentAwards();
+  if (enforceUnlockedLook(ui)) { applyUI(); try { localStorage.setItem(UI_KEY, JSON.stringify(ui)); } catch (_) {} }
   applyBrand(state.settings);
   loadSticky(); loadTimer();
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (_) {} // ask the browser not to evict this data
@@ -11593,7 +12151,7 @@ function initializeApp() {
     if (e.key === TM_KEY && e.newValue !== null) { loadTimer(); tmEnsureLoop(); renderExam(); if (tab === 'log') renderTimerBox(); return; }
     if (e.key === UI_KEY && e.newValue !== null) { loadUI(); applyUI(); if (tab === 'settings') renderSettings(); else render(); return; }
     if (e.key !== KEY || e.newValue === null || locked()) return; const p = parseBackup(e.newValue);
-    if (p.d) { state = p.d; syncSubjects(state.settings); updateBin(); render(); toast('Updated from another tab.', null); } else warn('Another tab saved data this tab could not read. Reload this page before editing.');
+    if (p.d) { state = p.d; bumpStateRev(); syncSubjects(state.settings); updateBin(); render(); toast('Updated from another tab.', null); } else warn('Another tab saved data this tab could not read. Reload this page before editing.');
   });
   document.addEventListener('click', e => { const t = e.target.closest('[data-act]'); if (t && t.type !== 'checkbox' && actions[t.dataset.act]) actions[t.dataset.act](t.dataset.id); });
   document.addEventListener('change', e => { const t = e.target; if (t.dataset && t.dataset.act === 'chgroup') { fail(setChapterGroup([t.dataset.id], t.value || null)); renderSyllabus(); refocus('select[data-act=chgroup][data-id="' + t.dataset.id + '"]'); return; }
@@ -11639,6 +12197,7 @@ function initializeApp() {
   if (csConnected() && cs.autoSync) setTimeout(() => cloudSync('auto'), 450);
   document.addEventListener('visibilitychange', () => {
     document.body.classList.toggle('tab-hidden', document.visibilityState !== 'visible');
+    tmSyncWakeLock();
     if (document.visibilityState === 'visible' && csConnected() && cs.autoSync && !csBusy && (cs.dirty || Date.now() - csLastCheckMs > 15000)) {
       cloudSync('auto');
     }
