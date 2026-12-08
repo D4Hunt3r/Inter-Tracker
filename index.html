@@ -1220,7 +1220,7 @@ function subjOptGroups(firstLabel) {
 }
 const LEVELS = ['Easy', 'Easy-Med', 'Medium', 'Med-Hard', 'Hard'];
 const PRI_LEVELS = ['A', 'B', 'C'];
-const PRI_META = {
+const CH_PRI_META = {
   A: { name: 'Cat A · High Weightage', short: 'A', col: '#f43f5e' },
   B: { name: 'Cat B · Medium Weightage', short: 'B', col: '#f59e0b' },
   C: { name: 'Cat C · Low Weightage', short: 'C', col: '#64748b' }
@@ -1228,8 +1228,8 @@ const PRI_META = {
 const MOCK_TAGS = ['Concept', 'Provision', 'Calculation', 'Time Crunch', 'Presentation', 'Silly Error'];
 const priRank = c => (c && c.pri === 'A') ? 0 : (c && c.pri === 'B') ? 1 : (c && c.pri === 'C') ? 2 : 3;
 function priBadgeEl(pri) {
-  if (!pri || !PRI_META[pri]) return null;
-  return h('span', { class: 'pri-badge p-' + pri, title: PRI_META[pri].name, text: pri });
+  if (!pri || !CH_PRI_META[pri]) return null;
+  return h('span', { class: 'pri-badge p-' + pri, title: CH_PRI_META[pri].name, text: pri });
 }
 const DCOL = { Easy: '#34d399', 'Easy-Med': '#a3e635', Medium: '#fbbf24', 'Med-Hard': '#fb923c', Hard: '#f87171' };
 let sylEdit = false;
@@ -4224,7 +4224,7 @@ function quickDiffModal(cid) {
     h('div', { class: 'grid gap-1.5' },
       h('span', { class: 'mut font-semibold', text: 'ABC EXAM WEIGHTAGE / PRIORITY' }),
       h('div', { class: 'flex flex-wrap gap-1.5' },
-        PRI_LEVELS.map(p => h('button', { type: 'button', class: 'btn s', style: 'border-left:4px solid ' + PRI_META[p].col + (c.pri === p ? ';border-color:var(--acc);background:var(--accs)' : ''), onclick: () => pickPri(p), text: 'Cat ' + p + (p === 'A' ? ' (High)' : p === 'B' ? ' (Med)' : ' (Low)') })),
+        PRI_LEVELS.map(p => h('button', { type: 'button', class: 'btn s', style: 'border-left:4px solid ' + CH_PRI_META[p].col + (c.pri === p ? ';border-color:var(--acc);background:var(--accs)' : ''), onclick: () => pickPri(p), text: 'Cat ' + p + (p === 'A' ? ' (High)' : p === 'B' ? ' (Med)' : ' (Low)') })),
         h('button', { type: 'button', class: 'btn s', style: !c.pri ? 'border-color:var(--acc);background:var(--accs)' : '', onclick: () => pickPri(null), text: 'None' }))),
     h('div', { class: 'grid gap-1.5 pt-2', style: 'border-top:1px solid var(--line)' },
       h('span', { class: 'mut font-semibold', text: 'DIFFICULTY' }),
@@ -4249,7 +4249,7 @@ function chapterMenuModal(cid) {
     h('div', { class: 'grid gap-1.5' },
       h('span', { class: 'mut font-semibold', text: 'ABC EXAM WEIGHTAGE / PRIORITY' }),
       h('div', { class: 'flex flex-wrap gap-1.5' },
-        PRI_LEVELS.map(p => h('button', { type: 'button', class: 'btn s', style: 'border-left:3.5px solid ' + PRI_META[p].col + (c.pri === p ? ';border-color:var(--acc);background:var(--accs)' : ''), onclick: () => { if (!fail(setPriority(c.id, p))) { closeM(); renderSyllabus(); } }, text: 'Cat ' + p })),
+        PRI_LEVELS.map(p => h('button', { type: 'button', class: 'btn s', style: 'border-left:3.5px solid ' + CH_PRI_META[p].col + (c.pri === p ? ';border-color:var(--acc);background:var(--accs)' : ''), onclick: () => { if (!fail(setPriority(c.id, p))) { closeM(); renderSyllabus(); } }, text: 'Cat ' + p })),
         h('button', { type: 'button', class: 'btn s', style: !c.pri ? 'border-color:var(--acc);background:var(--accs)' : '', onclick: () => { if (!fail(setPriority(c.id, null))) { closeM(); renderSyllabus(); } }, text: 'None' }))),
     h('div', { class: 'grid gap-1.5' },
       h('span', { class: 'mut font-semibold', text: 'DIFFICULTY' }),
@@ -4314,7 +4314,7 @@ function chapterRow(c, S, col) {
     const diffBtn = h('button', { type: 'button', class: 'diff-pill' + (c.diff ? '' : ' unrated'), style: dCol ? 'border-color:color-mix(in srgb,' + dCol + ' 55%,var(--line));color:' + inkOf(dCol) : '', 'data-act': 'chdiff', 'data-id': c.id, 'aria-label': 'Difficulty & Priority — tap to change' },
       dCol ? h('span', { style: 'width:6px;height:6px;border-radius:99px;background:' + dCol + ';flex-shrink:0' }) : null,
       h('span', { text: c.diff || 'Rate' }));
-    const priBtn = c.pri && PRI_META[c.pri] ? h('button', { type: 'button', class: 'pri-pill p-' + c.pri, 'data-act': 'chdiff', 'data-id': c.id, title: PRI_META[c.pri].name + ' — tap to change', 'aria-label': PRI_META[c.pri].name, text: 'Cat ' + c.pri }) : null;
+    const priBtn = c.pri && CH_PRI_META[c.pri] ? h('button', { type: 'button', class: 'pri-pill p-' + c.pri, 'data-act': 'chdiff', 'data-id': c.id, title: CH_PRI_META[c.pri].name + ' — tap to change', 'aria-label': CH_PRI_META[c.pri].name, text: 'Cat ' + c.pri }) : null;
     return h('div', { class: 'ch-card' + (p === 100 ? ' done' : '') },
       h('div', { class: 'ch-top' },
         h('div', { class: 'ch-name font-medium break-words min-w-0 flex-1', text: c.name }),
@@ -4417,7 +4417,7 @@ function chapterModal(sid, cid, gid) {
   let pickedPri = ch ? (ch.pri || null) : null;
   const priRow = !ch ? (() => {
     const btns = [...PRI_LEVELS, null].map(p => h('button', { type: 'button', class: 'btn s', onclick: () => { pickedPri = p; paintP(); }, text: p ? 'Cat ' + p : 'None' }));
-    const paintP = () => btns.forEach((b, i) => { const p = i < 3 ? PRI_LEVELS[i] : null; b.style.cssText = (p ? 'border-left:3.5px solid ' + PRI_META[p].col + ';' : '') + (pickedPri === p ? 'border-color:var(--acc);background:var(--accs)' : ''); });
+    const paintP = () => btns.forEach((b, i) => { const p = i < 3 ? PRI_LEVELS[i] : null; b.style.cssText = (p ? 'border-left:3.5px solid ' + CH_PRI_META[p].col + ';' : '') + (pickedPri === p ? 'border-color:var(--acc);background:var(--accs)' : ''); });
     paintP();
     return h('div', { class: 'flex flex-wrap items-center gap-1.5 mt-2 text-xs' }, h('span', { class: 'mut font-medium mr-1', text: 'Priority:' }), ...btns);
   })() : null;
@@ -10446,7 +10446,7 @@ function weakCard() {
       bar(r.avg === null ? 0 : r.avg, col(r.avg), r.s.name + ' mock average'),
       h('div', { class: 'text-xs mut break-words', text: [r.n ? r.n + ' mock' + (r.n === 1 ? '' : 's') + (r.trend === null ? '' : r.trend >= 3 ? ' (▲ improving, +' + r.trend + ' pts)' : r.trend <= -3 ? ' (▼ slipping, ' + r.trend + ' pts)' : ' (● steady)') : null, 'Syllabus ' + r.st.pct + '%', r.hardOpen ? r.hardOpen + ' hard chapter' + (r.hardOpen === 1 ? '' : 's') + ' unfinished' : null, r.due ? r.due + ' due for revision' : null, fmtH(r.hrs) + ' studied'].filter(Boolean).join(' · ') }))),
     hard.length ? h('h3', { class: 'text-sm font-semibold mt-1', text: 'High-priority (Cat A) & hard chapters still open' }) : null,
-    hard.map(c => h('div', { class: 'sub text-sm break-words flex flex-wrap items-center gap-1.5', style: 'border-left:4px solid ' + (c.diff ? DCOL[c.diff] : PRI_META.A.col) }, priBadgeEl(c.pri), h('span', { text: c.name + ' · ' + SUBJ.get(c.subjectId).name + (c.diff ? ' · ' + c.diff : '') + ' · ' + prog(c) + '% done' }))),
+    hard.map(c => h('div', { class: 'sub text-sm break-words flex flex-wrap items-center gap-1.5', style: 'border-left:4px solid ' + (c.diff ? DCOL[c.diff] : CH_PRI_META.A.col) }, priBadgeEl(c.pri), h('span', { text: c.name + ' · ' + SUBJ.get(c.subjectId).name + (c.diff ? ' · ' + c.diff : '') + ' · ' + prog(c) + '% done' }))),
     notes.length ? h('h3', { class: 'text-sm font-semibold mt-1', text: 'Your remarks from low-scoring mocks' }) : null,
     notes.map(m => h('div', { class: 'sub text-sm break-words', text: fmtDate(m.date) + ' · ' + m.name + ' (' + pctOf(m) + '%): ' + m.remarks })));
 }
