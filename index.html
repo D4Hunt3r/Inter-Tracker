@@ -471,6 +471,23 @@ html[data-motion="off"] .cal-day.lv5::before,html[data-motion="off"] .cal-day.lv
 .ach-banner.t-platinum{border-color:#38bdf8}
 .ach-banner.t-obsidian{border-color:#c084fc}
 @keyframes achDrop{from{opacity:0;transform:translate(-50%,-18px) scale(.96)}to{opacity:1;transform:translate(-50%,0) scale(1)}}
+/* ---- v13.3.6 Ledger Rewind / Seal Revoked Banner (distinct from unlock alerts) ---- */
+.ach-banner.rev{border:1.5px dashed color-mix(in srgb,var(--bad) 66%,var(--line));background:repeating-linear-gradient(-45deg,color-mix(in srgb,var(--bad) 7%,transparent) 0 8px,transparent 8px 16px),linear-gradient(135deg,color-mix(in srgb,var(--bad) 18%,var(--card)),color-mix(in srgb,var(--sub) 92%,var(--card)) 68%);box-shadow:0 22px 46px -14px rgba(0,0,0,.78),inset 0 1px 0 color-mix(in srgb,var(--bad) 26%,transparent);overflow:hidden;animation:achRevDrop .38s cubic-bezier(.2,.85,.3,1)}
+.ach-banner.rev::before{content:"";position:absolute;top:0;left:0;right:0;height:2.5px;background:linear-gradient(90deg,var(--bad),var(--warn));transform-origin:left center;animation:achRevDrain 5.4s linear forwards;pointer-events:none}
+.ach-banner.rev:hover::before{animation-play-state:paused}
+.rev-ico{width:40px;height:40px;border-radius:12px;flex-shrink:0;display:grid;place-items:center;color:var(--bad);border:1.5px dashed color-mix(in srgb,var(--bad) 65%,var(--line));background:radial-gradient(circle at 30% 30%,color-mix(in srgb,var(--bad) 24%,var(--card)),var(--sub))}
+.rev-ico svg{animation:achRevSpin .62s cubic-bezier(.2,.8,.2,1)}
+.rev-kicker{font-size:.66rem;font-weight:800;letter-spacing:.11em;text-transform:uppercase;color:var(--bad)}
+.rev-chips{display:flex;flex-wrap:wrap;gap:.28rem;margin-top:.22rem}
+.rev-pill{display:inline-flex;align-items:center;gap:.2rem;padding:.05rem .4rem;border-radius:99px;font-size:.63rem;font-weight:700;border:1px solid color-mix(in srgb,var(--bad) 45%,var(--line));background:color-mix(in srgb,var(--bad) 12%,var(--card));color:var(--txt);text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--bad) 85%,transparent)}
+.rev-delta{display:inline-flex;align-items:center;font-size:.64rem;font-weight:700;padding:.04rem .38rem;border-radius:99px;background:color-mix(in srgb,var(--bad) 16%,var(--sub));border:1px solid color-mix(in srgb,var(--bad) 50%,var(--line));color:var(--bad);font-variant-numeric:tabular-nums}
+.rev-x{padding:.18rem .36rem;border-radius:8px;border:1px solid color-mix(in srgb,var(--line) 80%,transparent);background:color-mix(in srgb,var(--card) 72%,transparent);color:var(--mut);font-size:.72rem;line-height:1;cursor:pointer;flex-shrink:0;align-self:flex-start}
+.rev-x:hover{color:var(--txt);border-color:var(--bad)}
+@keyframes achRevDrop{0%{opacity:0;transform:translate(-50%,-16px) scale(.97)}55%{opacity:1;transform:translate(-50%,2px) translateX(-3px) scale(1)}78%{transform:translate(-50%,0) translateX(2px)}100%{opacity:1;transform:translate(-50%,0)}}
+@keyframes achRevSpin{0%{transform:rotate(0deg) scale(.82)}100%{transform:rotate(-360deg) scale(1)}}
+@keyframes achRevDrain{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+html[data-motion="off"] .ach-banner.rev,html[data-motion="off"] .ach-banner.rev::before,html[data-motion="off"] .rev-ico svg,body.tab-hidden .ach-banner.rev::before{animation:none!important}
+@media (prefers-reduced-motion:reduce){.ach-banner.rev,.ach-banner.rev::before,.rev-ico svg{animation:none!important}}
 .ach-spot{display:grid;gap:.85rem;justify-items:center;text-align:center;padding:.55rem .25rem}
 .ach-crest{width:74px;height:74px;border-radius:22px;display:grid;place-items:center;border:2px solid var(--acc);background:radial-gradient(circle at 30% 25%,color-mix(in srgb,var(--acc) 36%,var(--card)),var(--sub));box-shadow:0 0 32px -6px var(--acc);position:relative}
 .ach-crest.t-gold{border-color:#fbbf24;color:#fbbf24;box-shadow:0 0 34px -4px #fbbf24}
@@ -1478,12 +1495,20 @@ function persist(d) { // returns error text or null; never claims success on fai
 // Transactional update: mutate a copy, persist, and only then adopt it.
 function commit(fn) {
   if (locked()) return 'Editing is disabled until data recovery is resolved.';
+  const preSnap = (stateReady && state && !csApplyingRemote && !_reconcilingAwards && typeof snapshotAwardState === 'function') ? snapshotAwardState() : null;
   const d = JSON.parse(JSON.stringify(state)), e = fn(d); if (e) return e;
   d.trash = d.trash.filter(x => Date.now() - Date.parse(x.deletedAt) < TRASH_DAYS * 864e5).slice(-500); // expired bin items go for good
   const pe = persist(d); if (pe) return pe;
-  state = d; bumpStateRev(); syncSubjects(state.settings); return null;
+  state = d; bumpStateRev(); syncSubjects(state.settings);
+  if (stateReady && typeof reconcileAwards === 'function') reconcileAwards({ quiet: csApplyingRemote, preSnap });
+  return null;
 }
-function applyState(d) { const e = persist(d); if (e) return e; state = d; bumpStateRev(); syncSubjects(state.settings); rawBad = null; return null; } // used by import / start fresh
+function applyState(d) {
+  const e = persist(d); if (e) return e;
+  state = d; bumpStateRev(); syncSubjects(state.settings); rawBad = null;
+  if (stateReady && typeof reconcileAwards === 'function') reconcileAwards({ quiet: csApplyingRemote });
+  return null;
+} // used by import / start fresh
 
 /* ===== Private GitHub Gist Cloud Sync (offline-first, token kept strictly local, never exported in backups) ===== */
 const CS_KEY = 'ca_inter_tracker_cloud_v1', CS_FILE = 'ca_inter_study_tracker_sync.json', CS_LOOK_FILE = 'ca_inter_tracker_look.json';
@@ -2597,9 +2622,11 @@ function pushAudit(d, entry) {
   d.settings.auditLog.push({
     id: uid('aud'),
     at: nowISO(),
+    actionDate: entry.actionDate || today(),
     date: entry.date || today(),
     kind: entry.kind,
     deltaMin: Math.max(0, Math.round(entry.deltaMin || 0)),
+    ...(entry.erasedMin != null ? { erasedMin: Math.max(0, Math.round(entry.erasedMin)) } : {}),
     ...(entry.fromMin != null ? { fromMin: Math.round(entry.fromMin) } : {}),
     ...(entry.toMin != null ? { toMin: Math.round(entry.toMin) } : {}),
     ...(entry.baseMin != null ? { baseMin: Math.round(entry.baseMin) } : {}),
@@ -2623,7 +2650,7 @@ function scheduledTargetNoOverride(ds, st) {
   return c.dailyTarget || 0;
 }
 function auditEntryPenalty(a) {
-  if (!a || a.reclaimed) return 0;
+  if (!a || a.effReclaimed || (a.effReclaimed === undefined && a.reclaimed)) return 0;
   if (a.kind === 'shift_start') {
     const em = Math.max(0, a.deltaMin || 0);
     return em >= 5 ? Math.min(25, Math.max(2, Math.round((em / 60) * 4 * 10) / 10)) : 2;
@@ -2655,7 +2682,17 @@ function computeAuditSummary(S, st, untilDate) {
   if (useCache) { const b = ccBucket(); if (b.audit) return b.audit; }
   S = S || stats(); st = st || (stateReady && state && state.settings) || {};
   const cfg = motCfg(st), rawLog = Array.isArray(st.auditLog) ? st.auditLog : [], capDate = untilDate || today();
-  const entries = rawLog.filter(a => !a.date || a.date <= capDate).map(a => ({ ...a, retro: false }));
+  const bl = computeBacklog(S, st);
+  const effDateOf = a => {
+    if (a.retro) return a.date;
+    const act = (a.actionDate && isDate(a.actionDate)) ? a.actionDate : (isTs(a.at) ? ymd(new Date(a.at)) : a.date);
+    return (isDate(act) && (!a.date || act >= a.date)) ? act : a.date;
+  };
+  const entries = rawLog.map(a => {
+    const e = { ...a, retro: false };
+    e.effDate = effDateOf(e);
+    return e;
+  }).filter(a => (!a.date || a.date <= capDate) && (!a.effDate || a.effDate <= capDate));
   const loggedForgive = new Set(entries.filter(a => a.kind === 'forgive' && !a.reclaimed).map(a => a.date));
   const loggedCutDay = new Set(entries.filter(a => a.kind === 'cut_day' && !a.reclaimed).map(a => a.date));
 
@@ -2663,35 +2700,60 @@ function computeAuditSummary(S, st, untilDate) {
     if (ds > capDate || loggedForgive.has(ds)) continue;
     const tg = targetForDate(ds, st) || 0, studied = S.date.get(ds) || 0;
     const sf = Math.max(0, tg - studied), due = Math.round(sf * cfg.blBase);
-    entries.push({ id: 'retro_fg_' + ds, at: ds + 'T23:59:00.000Z', date: ds, kind: 'forgive', deltaMin: due, baseMin: Math.round(sf), mult: cfg.blBase, tag: 'schedule', reason: 'Forgiven earlier (pre-v12)', reclaimed: false, retro: true });
+    entries.push({ id: 'retro_fg_' + ds, at: ds + 'T23:59:00.000Z', date: ds, effDate: ds, kind: 'forgive', deltaMin: due, baseMin: Math.round(sf), mult: cfg.blBase, tag: 'schedule', reason: 'Forgiven earlier (pre-v12)', reclaimed: false, retro: true });
   }
   const plannedSet = new Set(cfg.plannedDays);
   for (const [ds, ovMin] of Object.entries(cfg.dayTargets)) {
     if (ds > capDate || loggedCutDay.has(ds) || plannedSet.has(ds)) continue;
     const base = scheduledTargetNoOverride(ds, st);
     if (base > 0 && ovMin < base) {
-      entries.push({ id: 'retro_cut_' + ds, at: ds + 'T12:00:00.000Z', date: ds, kind: 'cut_day', fromMin: base, toMin: ovMin, deltaMin: base - ovMin, tag: 'schedule', reason: ovMin === 0 ? 'Marked Rest Day earlier' : 'Lowered target earlier', reclaimed: false, retro: true });
+      entries.push({ id: 'retro_cut_' + ds, at: ds + 'T12:00:00.000Z', date: ds, effDate: ds, kind: 'cut_day', fromMin: base, toMin: ovMin, deltaMin: base - ovMin, tag: 'schedule', reason: ovMin === 0 ? 'Marked Rest Day earlier' : 'Lowered target earlier', reclaimed: false, retro: true });
     }
   }
-  for (const a of entries) a.pts = auditEntryPenalty(a);
-  entries.sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.at || '').localeCompare(a.at || ''));
+  // Effective Reclaim Rule (blocks "Own it -> Instant 100% -> Buy Emergency Shield" exploit!):
+  // A reclaimed forgive refunds ONLY once the restored debt is actually cleared via overtime (or that day's target is met).
+  // A reclaimed past cut_day refunds once today/future, target met, or its restored backlog debt is cleared.
+  for (const a of entries) {
+    if (a.reclaimed) {
+      if (a.kind === 'forgive') {
+        const tgD = targetForDate(a.date, st) || 0, stD = S.date.get(a.date) || 0;
+        const paidOff = bl.clearedDates.has(a.date) || (tgD > 0 && metMin(stD, tgD));
+        a.effReclaimed = paidOff;
+        a.pendingRefund = !paidOff;
+      } else if (a.kind === 'cut_day') {
+        const debtNow = bl.byDate.get(a.date);
+        const stillOwed = !!(debtNow && !debtNow.cleared);
+        a.effReclaimed = !stillOwed;
+        a.pendingRefund = stillOwed;
+      } else {
+        a.effReclaimed = true;
+        a.pendingRefund = false;
+      }
+    } else {
+      a.effReclaimed = false;
+      a.pendingRefund = false;
+    }
+    a.pts = auditEntryPenalty(a);
+  }
+  entries.sort((a, b) => (b.effDate || b.date || '').localeCompare(a.effDate || a.date || '') || (b.at || '').localeCompare(a.at || ''));
 
   let totalForgivenMin = 0, totalCutMin = 0, slackedCount = 0, reclaimedCount = 0, activeCount = 0;
-  const activeByDate = new Map();
+  const activeByDate = new Map(), touchedTargetDates = new Set();
   for (const a of entries) {
-    if (a.reclaimed) { reclaimedCount++; continue; }
+    if (a.effReclaimed) { reclaimedCount++; continue; }
     activeCount++;
-    if (a.kind === 'forgive') totalForgivenMin += (a.deltaMin || 0);
-    else if (a.kind === 'cut_day' || a.kind === 'cut_week' || a.kind === 'relax_rules' || (a.kind === 'shift_start' && (a.deltaMin || 0) >= 5)) totalCutMin += (a.deltaMin || 0);
+    if (a.kind === 'forgive') { totalForgivenMin += (a.deltaMin || 0); if (isDate(a.date)) touchedTargetDates.add(a.date); }
+    else if (a.kind === 'cut_day') { totalCutMin += (a.deltaMin || 0); if (isDate(a.date)) touchedTargetDates.add(a.date); }
+    else if (a.kind === 'cut_week' || a.kind === 'relax_rules' || (a.kind === 'shift_start' && (a.deltaMin || 0) >= 5)) totalCutMin += (a.deltaMin || 0);
     if (a.tag === 'slacked') slackedCount++;
-    if (isDate(a.date)) {
-      if (!activeByDate.has(a.date)) activeByDate.set(a.date, []);
-      activeByDate.get(a.date).push(a);
+    const hitD = isDate(a.effDate) ? a.effDate : a.date;
+    if (isDate(hitD)) {
+      if (!activeByDate.has(hitD)) activeByDate.set(hitD, []);
+      activeByDate.get(hitD).push(a);
     }
   }
 
   // Chronological Earned-Redemption Replay (starts at 100, clamped 0..100)
-  const bl = computeBacklog(S, st);
   const repairedByClearDate = new Map();
   for (const b of bl.cleared) {
     if (b.shortfallMin >= 30 && b.clearedOn && b.clearedOn <= capDate) {
@@ -2704,7 +2766,7 @@ function computeAuditSummary(S, st, untilDate) {
   for (const d of activeByDate.keys()) if (d <= capDate && (!startD || d < startD)) startD = d;
   for (const d of repairedByClearDate.keys()) if (d <= capDate && (!startD || d < startD)) startD = d;
 
-  let score = 100, cleanDays = 0, bestCleanDays = 0, consecClean = 0;
+  let score = 100, minScore = 100, cleanDays = 0, bestCleanDays = 0, consecClean = 0;
   let totalPenaltyPts = 0, recoveredPts = 0, cleanWeekBonuses = 0, debtRepaidBonuses = 0, cleanTargetDays = 0;
   let lastShortcutDate = '';
 
@@ -2713,6 +2775,8 @@ function computeAuditSummary(S, st, untilDate) {
       const dayAud = activeByDate.get(ds) || [];
       const dayPenAud = dayAud.filter(a => a.kind === 'forgive' || a.kind === 'cut_day');
       const wkAud = dayAud.filter(a => a.kind === 'cut_week' || a.kind === 'shift_start' || a.kind === 'relax_rules');
+      const hadNonMedicalShortcut = dayPenAud.some(a => a.tag !== 'medical' && a.tag !== 'emergency')
+        || wkAud.some(a => a.kind === 'relax_rules' || (a.kind === 'shift_start' && (a.deltaMin || 0) >= 5) || (a.kind === 'cut_week' && (a.erasedMin || 0) >= 5));
 
       if (dayPenAud.length || wkAud.length) {
         const dayCap = dayPenAud.some(a => a.tag === 'slacked') ? 25 : dayPenAud.some(a => a.tag === 'schedule') ? 20 : 10;
@@ -2721,17 +2785,20 @@ function computeAuditSummary(S, st, untilDate) {
         const drop = Math.round((dayPen + wkPen) * 10) / 10;
         if (drop > 0) {
           score = Math.max(0, Math.round((score - drop) * 10) / 10);
+          if (score < minScore) minScore = score;
           totalPenaltyPts = Math.round((totalPenaltyPts + drop) * 10) / 10;
         }
         // Slacked/Schedule day cuts & any debt-erasing rule/start-date manipulation reset Clean Days; Sick/Emergency pauses it
-        if (dayPenAud.some(a => a.tag !== 'medical' && a.tag !== 'emergency') || wkAud.some(a => a.kind === 'relax_rules' || (a.kind === 'shift_start' && (a.deltaMin || 0) >= 5) || (a.kind === 'cut_week' && (a.erasedMin || 0) >= 5))) {
+        if (hadNonMedicalShortcut) {
           cleanDays = 0; consecClean = 0; lastShortcutDate = ds;
         }
       }
 
       // Earned Recovery 1: Clean Target-Hit Day (+1 pt) & 7-Day Clean Streak Bonus (+3 pts)
+      // Planned-ahead light days (>=90m target) count as Clean Days when honoured; unplanned cuts or <90m days do not.
       const tg = targetForDate(ds, st), baseTg = scheduledTargetNoOverride(ds, st), studied = S.date.get(ds) || 0;
-      const wasLowered = (baseTg > 0 && tg !== null && tg < baseTg) || dayPenAud.length > 0;
+      const isValidPlanned = plannedSet.has(ds) && tg >= 90;
+      const wasLowered = (baseTg > 0 && tg !== null && tg < baseTg && !isValidPlanned) || touchedTargetDates.has(ds) || hadNonMedicalShortcut;
       if (!wasLowered && tg && tg > 0 && metMin(studied, tg)) {
         cleanTargetDays++;
         cleanDays++; consecClean++;
@@ -2759,9 +2826,10 @@ function computeAuditSummary(S, st, untilDate) {
   }
 
   const integrityPct = Math.max(0, Math.min(100, Math.round(score)));
+  const minIntegrityPct = Math.max(0, Math.min(100, Math.round(minScore)));
   const _res = {
     entries, totalForgivenMin, totalCutMin, totalWaivedMin: totalForgivenMin + totalCutMin,
-    slackedCount, reclaimedCount, activeCount, integrityPct,
+    slackedCount, reclaimedCount, activeCount, integrityPct, minIntegrityPct,
     cleanDays, bestCleanDays, consecClean, cleanTargetDays,
     totalPenaltyPts, recoveredPts, cleanWeekBonuses, debtRepaidBonuses, lastShortcutDate
   };
@@ -2771,8 +2839,9 @@ function computeAuditSummary(S, st, untilDate) {
 function forgiveDebtModal(ds) {
   const S = stats(), bl = computeBacklog(S), debt = bl.byDate.get(ds);
   const remMin = debt ? Math.round(debt.remSec / 60) : Math.max(0, (targetForDate(ds) || 0) - Math.round(S.date.get(ds) || 0));
-  const baseMin = debt ? Math.round(debt.shortfallMin) : remMin;
   const mult = debt ? debt.mult : motCfg().blBase;
+  const baseMin = debt ? Math.min(Math.round(debt.shortfallMin), Math.max(1, Math.round((debt.remSec / 60) / Math.max(1, mult)))) : remMin;
+  const paidMin = debt ? Math.round(debt.paidSec / 60) : 0;
   let tag = 'slacked';
   const noteInp = h('input', { class: 'inp', maxlength: 160, placeholder: 'Be honest with yourself (e.g. Had fever / Wasted evening scrolling)…', 'aria-label': 'Honest reason' });
   const impactEl = h('span', { class: 'font-bold num' });
@@ -2793,7 +2862,7 @@ function forgiveDebtModal(ds) {
   modal('Forgive debt · ' + fmtDate(ds).replace(/^\w+, /, ''), h('div', { class: 'grid gap-3 text-xs' },
     h('div', { class: 'sub grid gap-1' },
       h('div', { class: 'flex flex-wrap items-center justify-between gap-2' },
-        h('span', { class: 'mut', text: 'Debt being waived (' + mult + '× on ' + fmtH(baseMin) + ' missed):' }),
+        h('span', { class: 'mut', text: 'Unpaid debt waived (' + mult + '× · ' + fmtH(baseMin) + ' unpaid base' + (paidMin > 0 ? ', ' + fmtH(paidMin) + ' already paid ✓' : '') + '):' }),
         h('span', { class: 'font-bold num', style: 'color:var(--bad)', text: fmtH(remMin) })),
       h('div', { class: 'flex flex-wrap items-center justify-between gap-2' },
         h('span', { class: 'mut', text: 'Estimated Integrity impact:' }),
@@ -2834,7 +2903,7 @@ function auditCard() {
       kpi('All-time waived/cut', aud.totalWaivedMin ? fmtH(aud.totalWaivedMin) : '0m', (aud.totalForgivenMin ? fmtH(aud.totalForgivenMin) + ' debt' : '0m debt') + ' · ' + (aud.totalCutMin ? fmtH(aud.totalCutMin) + ' cuts' : '0m cuts'), aud.totalWaivedMin ? 'var(--warn)' : 'var(--good)'),
       kpi('“Slacked” flags', String(aud.slackedCount), aud.debtRepaidBonuses ? aud.debtRepaidBonuses + ' debt(s) fought & won' : 'No-excuse shortcuts', aud.slackedCount ? 'var(--bad)' : 'var(--good)')),
     shown.length ? h('div', { class: 'grid gap-2' }, shown.map(a => {
-      const cls = 'aud-row' + (a.reclaimed ? ' recl' : a.tag === 'slacked' ? ' slack' : '');
+      const cls = 'aud-row' + (a.effReclaimed ? ' recl' : a.tag === 'slacked' ? ' slack' : '');
       const title = a.kind === 'forgive'
         ? 'Forgave ' + fmtH(a.deltaMin) + ' backlog debt' + (a.mult ? ' (' + a.mult + '×)' : '')
         : a.kind === 'cut_day'
@@ -2848,10 +2917,10 @@ function auditCard() {
       return h('div', { class: cls },
         h('div', { class: 'flex flex-wrap items-center justify-between gap-2 text-xs' },
           h('div', { class: 'flex flex-wrap items-center gap-1.5 min-w-0' },
-            h('span', { class: 'font-semibold num', text: fmtDate(a.date).replace(/^\w+, /, '') }),
-            anBadge(AUDIT_TAG_MAP[a.tag] || 'Logged', a.reclaimed ? 'good' : a.tag === 'slacked' ? 'bad' : 'warn'),
-            !a.reclaimed && a.pts > 0 ? anBadge('−' + a.pts + ' pts', a.tag === 'slacked' ? 'bad' : 'warn') : null,
-            a.reclaimed ? anBadge('Reclaimed · Refunded ✓', 'good') : null),
+            h('span', { class: 'font-semibold num', text: fmtDate(a.date).replace(/^\w+, /, '') + (a.effDate && a.effDate !== a.date ? ' (logged ' + fmtDate(a.effDate).replace(/^\w+, /, '') + ')' : '') }),
+            anBadge(AUDIT_TAG_MAP[a.tag] || 'Logged', a.effReclaimed ? 'good' : a.tag === 'slacked' ? 'bad' : 'warn'),
+            !a.effReclaimed && a.pts > 0 ? anBadge('−' + a.pts + ' pts', a.tag === 'slacked' ? 'bad' : 'warn') : null,
+            a.effReclaimed ? anBadge('Reclaimed · Refunded ✓', 'good') : a.pendingRefund ? anBadge('Restored · Clear debt to refund', 'acc') : null),
           canOwn ? btn('Own it (Restore debt)', 'blunforgive', a.date, 'p', 'Restore forgiven debt on ' + fmtDate(a.date)) : null),
         h('div', { class: 'text-sm font-medium num', text: title }),
         a.reason ? h('div', { class: 'text-xs mut break-words', text: '“' + a.reason + '”' }) : null);
@@ -2926,7 +2995,7 @@ function commandStripEl(S) {
       h('div', { class: 'cmd-acts' },
         h('button', { type: 'button', class: 'btn s', style: 'min-height:28px;padding:.15rem .45rem;font-size:.72rem', 'data-act': 'pacttoggle', title: 'Expand command strip', 'aria-label': 'Expand command strip', text: '▼' })));
   }
-  const aegisGlow = !!(state.settings && state.settings.unlockedTrophies && state.settings.unlockedTrophies.sec_bouncer);
+  const aegisGlow = !!computeRecordsAndTrophies().bouncerUnlocked;
   return h('div', { class: 'cmd-strip ' + st.cls + (aegisGlow ? ' aegis-glow' : ''), role: 'region', 'aria-label': 'Pact command strip' },
     h('button', { type: 'button', class: 'cmd-main', 'data-act': 'pactopen', title: 'Tap to open or edit The Pact' },
       h('div', { class: 'cmd-head' },
@@ -3208,7 +3277,8 @@ function setDayTargetOverride(ds, minsOrNull, auditMeta) {
       const ks = Object.keys(d.settings.dayTargets).sort();
       if (!Object.prototype.hasOwnProperty.call(d.settings.dayTargets, ds) && ks.length >= 500) delete d.settings.dayTargets[ks[0]];
       d.settings.dayTargets[ds] = minsOrNull;
-      if (prevEff > 0 && minsOrNull < prevEff) {
+      const refCap = baseSched > 0 ? Math.min(prevEff, baseSched) : 0;
+      if (refCap > 0 && minsOrNull < refCap) {
         if (ds > tStr) {
           if (!d.settings.plannedDays.includes(ds)) d.settings.plannedDays.push(ds);
           d.settings.plannedDays.sort();
@@ -3216,7 +3286,7 @@ function setDayTargetOverride(ds, minsOrNull, auditMeta) {
         } else {
           d.settings.plannedDays = d.settings.plannedDays.filter(x => x !== ds);
           pushAudit(d, {
-            date: ds, kind: 'cut_day', fromMin: prevEff, toMin: minsOrNull, deltaMin: prevEff - minsOrNull,
+            date: ds, kind: 'cut_day', fromMin: refCap, toMin: minsOrNull, deltaMin: refCap - minsOrNull,
             tag: (auditMeta && auditMeta.tag) || 'slacked',
             reason: (auditMeta && auditMeta.reason) || ''
           });
@@ -3368,14 +3438,15 @@ function setDayProfilesBatch(dates, profileIdOrNull, opt = {}) {
           const ovKs = Object.keys(d.settings.dayTargets).sort();
           if (!Object.prototype.hasOwnProperty.call(d.settings.dayTargets, ds) && ovKs.length >= 500) delete d.settings.dayTargets[ovKs[0]];
           d.settings.dayTargets[ds] = newTgt;
-          if (prevEff > 0 && newTgt < prevEff) {
+          const refCap = baseSched > 0 ? Math.min(prevEff, baseSched) : 0;
+          if (refCap > 0 && newTgt < refCap) {
             if (ds > tStr) {
               if (!d.settings.plannedDays.includes(ds)) d.settings.plannedDays.push(ds);
               planned++;
             } else {
               d.settings.plannedDays = d.settings.plannedDays.filter(x => x !== ds);
               pushAudit(d, {
-                date: ds, kind: 'cut_day', fromMin: prevEff, toMin: newTgt, deltaMin: prevEff - newTgt,
+                date: ds, kind: 'cut_day', fromMin: refCap, toMin: newTgt, deltaMin: refCap - newTgt,
                 tag: opt.tag || 'schedule',
                 reason: opt.reason || ('Switched to ' + dayProfileMeta(profileIdOrNull, d.settings).name)
               });
@@ -3454,7 +3525,7 @@ function dayProfileModal(ds, preselectPid) {
       errEl.textContent = 'Enter whole hours (0–24) and minutes (0–59), max 24h.';
     } else if (nextTgt > curTgt) {
       impactBox.replaceChildren(h('div', { class: 'sub text-xs mut', text: 'Overriding target (' + fmtH(curTgt) + ' → ' + fmtH(nextTgt) + ') · 0 Integrity penalty. Note: Backlog overtime for this date will count above ' + fmtH(nextTgt) + ' instead of ' + fmtH(curTgt) + '.' }));
-    } else if (nextTgt < curTgt && curTgt > 0) {
+    } else if (nextTgt < Math.min(curTgt, scheduledTargetNoOverride(ds) || 0)) {
       if (isFut) {
         impactBox.replaceChildren(h('div', { class: 'sub text-xs', style: 'border-color:var(--goodb);color:var(--good)', text: 'Planned ahead (' + fmtH(curTgt) + ' → ' + (nextTgt > 0 ? fmtH(nextTgt) : '0h') + ') · 0 Integrity penalty & Clean Days stay intact.' }));
       } else {
@@ -3560,7 +3631,7 @@ function bulkDayProfileModal(prefillFrom) {
     if (syncTgt && selPid !== '__clear' && nt === null) { errEl.textContent = 'Enter whole hours (0–24) and minutes (0–59).'; }
     let cutsPast = 0;
     if (syncTgt && selPid !== '__clear' && nt !== null) {
-      for (const ds of dates) if (ds <= tStr && (targetForDate(ds) || 0) > nt) cutsPast++;
+      for (const ds of dates) { const rc = scheduledTargetNoOverride(ds) > 0 ? Math.min(targetForDate(ds) || 0, scheduledTargetNoOverride(ds)) : 0; if (ds <= tStr && rc > nt) cutsPast++; }
     }
     const modeNote = !syncTgt ? ' · Analytics tag only (main targets & Backlog untouched)' : (nt !== null ? ' · Override target: ' + (nt ? fmtH(nt) + '/day' : '0h Rest') : '');
     const kids = [h('div', { class: 'sub text-xs num', text: dates.length + ' day' + (dates.length === 1 ? '' : 's') + ' selected (' + futN + ' future · ' + pastN + ' today/past)' + modeNote })];
@@ -3637,7 +3708,7 @@ function setMotSettings(patch) {
       applyWeekdayScheduleToDraft(d, arr, eff);
       const blPostWk = computeBacklog(S0, st);
       const wkErased = Math.max(0, Math.round((blPreWk.totalRemSec - blPostWk.totalRemSec) / 60));
-      if ((prevSum > 0 && nextSum < prevSum) || wkErased >= 5) {
+      if ((eff <= tStr && prevSum > 0 && nextSum < prevSum) || wkErased >= 5) {
         pushAudit(d, {
           date: wkErased >= 5 ? tStr : eff, kind: 'cut_week', fromMin: prevSum, toMin: nextSum,
           deltaMin: Math.max(0, prevSum - nextSum), erasedMin: wkErased,
@@ -3741,14 +3812,14 @@ function computeBacklog(S, st) {
   let earliestLog = '';
   for (const d of S.date.keys()) if (!earliestLog || d < earliestLog) earliestLog = d;
   if (!earliestLog || !hasAnyTarget(st)) {
-    return { debts: [], active: [], cleared: [], clearedDates: new Set(), byDate: new Map(), totalRemSec: 0, totalPaidSec: 0, totalToSafeSec: 0, nextTargetDate: null, nextTargetPhase: null, todaySurplusSec: 0, simStart: tStr, graceDays, staleStep, cfg };
+    return { debts: [], active: [], cleared: [], clearedDates: new Set(), byDate: new Map(), totalRemSec: 0, totalPaidSec: 0, totalToSafeSec: 0, peakActiveDebtMin: 0, nextTargetDate: null, nextTargetPhase: null, todaySurplusSec: 0, simStart: tStr, graceDays, staleStep, cfg };
   }
   const w7 = addDays(tStr, -7);
   let simStart = cfg.blStart || (earliestLog > w7 ? earliestLog : w7);
   if (simStart > tStr) simStart = tStr;
   const manualRep = new Set(cfg.repairedDays), forgiven = new Set(cfg.forgivenDays);
   const debts = [];
-  let todaySurplusSec = 0;
+  let todaySurplusSec = 0, peakActiveDebtSec = 0;
   const hasTgt = true;
 
   for (let ds = simStart; ds <= tStr; ds = addDays(ds, 1)) {
@@ -3852,6 +3923,9 @@ function computeBacklog(S, st) {
         }
       }
     }
+    let dayActSec = 0;
+    for (const b of debts) if (!b.cleared) dayActSec += Math.max(0, b.dueMin * 60 - b.paidSec);
+    if (dayActSec > peakActiveDebtSec) peakActiveDebtSec = dayActSec;
   }
 
   const active = [], cleared = [], clearedDates = new Set(), byDate = new Map();
@@ -3917,7 +3991,7 @@ function computeBacklog(S, st) {
       nextTargetPhase = 'clear';
     }
   }
-  const _bl = { debts, active, cleared, clearedDates, byDate, totalRemSec, totalPaidSec, totalToSafeSec, nextTargetDate, nextTargetPhase, todaySurplusSec, simStart, graceDays, staleStep, cfg };
+  const _bl = { debts, active, cleared, clearedDates, byDate, totalRemSec, totalPaidSec, totalToSafeSec, peakActiveDebtMin: Math.round(peakActiveDebtSec / 60), nextTargetDate, nextTargetPhase, todaySurplusSec, simStart, graceDays, staleStep, cfg };
   if (useCache) ccBucket().backlog = _bl;
   return _bl;
 }
@@ -3954,16 +4028,17 @@ function dayTargetModal(ds) {
   const readTot = () => { const n = el => el.value.trim() === '' ? 0 : Number(el.value); return n(dh) * 60 + n(dm); };
   const isFutDay = ds > today();
   const futNote = h('div', { class: 'sub text-xs', style: 'display:none;border-color:var(--goodb);color:var(--good)', text: 'Planned in advance for a future date — 0 Integrity penalty.' });
+  const refCap = baseTg > 0 ? Math.min(eff, baseTg) : 0;
   const syncCutBox = () => {
     const t = readTot();
-    const isCut = eff > 0 && Number.isFinite(t) && t >= 0 && t < eff;
+    const isCut = refCap > 0 && Number.isFinite(t) && t >= 0 && t < refCap;
     cutBox.style.display = (!isFutDay && isCut) ? 'grid' : 'none';
     futNote.style.display = (isFutDay && isCut) ? 'block' : 'none';
-    if (isCut && !isFutDay) cutInfo.textContent = 'Cutting ' + fmtH(eff - t) + ' off target — this will be recorded in your Integrity Audit Log:';
+    if (isCut && !isFutDay) cutInfo.textContent = 'Cutting ' + fmtH(refCap - t) + ' below your weekday schedule — this will be recorded in your Integrity Audit Log:';
   };
   dh.addEventListener('input', syncCutBox); dm.addEventListener('input', syncCutBox);
   const finish = val => {
-    const meta = (val !== null && eff > 0 && val < eff) ? { tag: cutTag, reason: cutNote.value } : null;
+    const meta = (val !== null && !isFutDay && refCap > 0 && val < refCap) ? { tag: cutTag, reason: cutNote.value } : null;
     const e = setDayTargetOverride(ds, val, meta);
     if (e) { err.textContent = e; return false; }
     if (tab === 'log') { renderExam(); renderTarget(); renderStreakCal(); renderQuestsBox(); }
@@ -3981,7 +4056,7 @@ function dayTargetModal(ds) {
     futNote,
     cutBox,
     err),
-  [{ t: 'Cancel', f: () => { const t0 = readTot(); if (!isFutDay && eff > 0 && Number.isFinite(t0) && t0 < eff) noteBouncerRespected(ds); } }, { t: 'Save for this day', c: 'p', f: () => {
+  [{ t: 'Cancel', f: () => { const t0 = readTot(); if (!isFutDay && refCap > 0 && Number.isFinite(t0) && t0 < refCap) noteBouncerRespected(ds); } }, { t: 'Save for this day', c: 'p', f: () => {
     const n = el => el.value.trim() === '' ? 0 : Number(el.value), hv = n(dh), mv = n(dm), tot = hv * 60 + mv;
     if (!Number.isInteger(hv) || !Number.isInteger(mv) || hv < 0 || mv < 0 || tot > 1440) { err.textContent = 'Enter whole hours & minutes (0 to 24 h).'; return false; }
     return finish(tot);
@@ -4594,14 +4669,7 @@ function submitDailyLog(x, extraToast) {
       (dayTg && dayTg > 0 && !metMin(preDayTot, dayTg) && metMin(dayTot, dayTg)) ||
       (nextSt.cur > prevSt.cur)
     );
-    // Secret Trophy check: Buzzer Beater (locked target after 11:15 PM saving an active 3d+ streak!)
-    if (crossedTodayTarget && prevSt.cur >= 3) {
-      const nowD = new Date();
-      const endMin = isTime(x.endTime) ? timeToMin(x.endTime) : (nowD.getHours() * 60 + nowD.getMinutes());
-      if (endMin >= 23 * 60 + 15) {
-        commit(d => { if (!d.settings.trophyEvents || typeof d.settings.trophyEvents !== 'object') d.settings.trophyEvents = {}; d.settings.trophyEvents.buzzerSaved = true; });
-      }
-    }
+    // Buzzer Beater is evaluated live from logs + streak in computeRecordsAndTrophies() (100% reversible if edited/deleted)
     const aw = checkAndNotifyAwards(preAward);
     const crossedWeekQuota = !!(cfg.weeklyTarget && cel.weekWs !== ws && !metMin(preWk, cfg.weeklyTarget) && metMin(postWk, cfg.weeklyTarget));
     const crossedPB = prevBestOther > 0 && cel.pbDate !== x.date && preDayTot <= prevBestOther && dayTot > prevBestOther;
@@ -5580,7 +5648,7 @@ function renderLogHistory() {
 }
 function editModal(id) {
   const l = state.logs.find(x => x.id === id); if (!l) return;
-  modal('Edit study session', logForm({ ...l, chapterId: l.chapterId || '' }, x => { const r = editDailyLog(id, x); if (!r) { closeM(); render(); } return r; }, 'Save changes', false), [{ t: 'Cancel' }]);
+  modal('Edit study session', logForm({ ...l, chapterId: l.chapterId || '' }, x => { const preA = snapshotAwardState(), r = editDailyLog(id, x); if (!r) { closeM(); checkAndNotifyAwards(preA); render(); } return r; }, 'Save changes', false), [{ t: 'Cancel' }]);
 }
 
 /* ===== Analytics (v6 Maxed-Out Read-Only Diagnostic & Forecasting Engine) ===== */
@@ -6406,17 +6474,83 @@ function playUnlockChime(isMajor, packOverride) {
     setTimeout(() => { try { ctx.close(); } catch (_) {} }, 1350);
   } catch (_) {}
 }
+function playRevokeChime() {
+  try {
+    if (uiReady && ui.sound === false) return;
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return;
+    const ctx = new AC(), now = ctx.currentTime;
+    // Soft descending two-note "unseal / rewind" tone (distinct from ascending unlock chime)
+    [415.3, 311.13].forEach((freq, i) => {
+      const osc = ctx.createOscillator(), g = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(freq, now + i * 0.11);
+      g.gain.setValueAtTime(0.0001, now + i * 0.11);
+      g.gain.exponentialRampToValueAtTime(0.068, now + i * 0.11 + 0.018);
+      g.gain.exponentialRampToValueAtTime(0.0001, now + i * 0.11 + 0.24);
+      osc.connect(g); g.connect(ctx.destination);
+      osc.start(now + i * 0.11); osc.stop(now + i * 0.11 + 0.28);
+    });
+    setTimeout(() => { try { ctx.close(); } catch (_) {} }, 750);
+  } catch (_) {}
+}
 const achQueue = [];
-let achShowing = false, achBannerTimer = null;
+let achShowing = false, achBannerTimer = null, achCurrentEv = null;
 function queueAchievementAlert(ev) {
   if (!ev) return;
   achQueue.push(ev);
   if (!achShowing) pumpAchievementQueue();
 }
 function pumpAchievementQueue() {
-  if (!achQueue.length) { achShowing = false; return; }
+  if (!achQueue.length) { achShowing = false; achCurrentEv = null; return; }
   achShowing = true;
   const ev = achQueue.shift();
+  achCurrentEv = ev;
+
+  // Separate "Ledger Rewind / Seal Revoked" Console Banner (never plays happy chime, confetti, or modal!)
+  if (ev.kind === 'revoke') {
+    playRevokeChime();
+    clearTimeout(achBannerTimer);
+    const old = document.getElementById('ach-ban'); if (old) old.remove();
+    const dismiss = () => {
+      clearTimeout(achBannerTimer);
+      ban.remove();
+      achCurrentEv = null;
+      setTimeout(() => { achShowing = false; pumpAchievementQueue(); }, 180);
+    };
+    const deltaBits = [];
+    if (ev.xpDrop > 0) deltaBits.push('−' + ev.xpDrop.toLocaleString() + ' XP');
+    if (ev.shDrop > 0) deltaBits.push('−◈ ' + ev.shDrop.toLocaleString());
+    const chipItems = Array.isArray(ev.items) ? ev.items : [];
+    const shownChips = chipItems.slice(0, 3);
+    const extraChips = Math.max(0, chipItems.length - shownChips.length);
+    const relockTxt = Array.isArray(ev.relocked) && ev.relocked.length ? '🔒 Re-locked: ' + ev.relocked.slice(0, 3).join(', ') + (ev.relocked.length > 3 ? ' +' + (ev.relocked.length - 3) : '') : '';
+    const ban = h('div', { id: 'ach-ban', class: 'ach-banner rev', role: 'status', 'aria-live': 'polite', onclick: () => {
+      clearTimeout(achBannerTimer); ban.remove(); achCurrentEv = null;
+      aSec = 'quests'; trophyCat = ev.targetCat || 'ladders'; tab = 'analytics'; render(); riseApp();
+      setTimeout(() => { achShowing = false; pumpAchievementQueue(); }, 200);
+    } },
+      h('span', { class: 'rev-ico', 'aria-hidden': 'true' }, ico(ev.ic || 'reset', 19)),
+      h('div', { class: 'min-w-0 flex-1' },
+        h('div', { class: 'flex flex-wrap items-center gap-1.5 text-xs' },
+          h('span', { class: 'rev-kicker', text: ev.kicker || 'SEAL REVOKED · REWIND' }),
+          deltaBits.length ? h('span', { class: 'rev-delta', text: deltaBits.join(' · ') }) : null),
+        h('div', { class: 'text-sm font-bold truncate mt-0.5', text: ev.title }),
+        shownChips.length ? h('div', { class: 'rev-chips' },
+          ...shownChips.map(it => h('span', { class: 'rev-pill', text: it.name })),
+          extraChips ? h('span', { class: 'rev-delta', text: '+' + extraChips + ' more' }) : null) : null,
+        ev.rankChange ? h('div', { class: 'text-xs font-semibold num mt-0.5', style: 'color:var(--warn)', text: 'Rank adjusted: ' + ev.rankChange }) : null,
+        relockTxt ? h('div', { class: 'text-xs mut truncate mt-0.5', text: relockTxt }) : null,
+        !relockTxt && ev.desc ? h('div', { class: 'text-xs mut truncate mt-0.5', text: ev.desc }) : null),
+      h('button', { type: 'button', class: 'rev-x', title: 'Dismiss', 'aria-label': 'Dismiss reversal alert', text: '✕', onclick: e => { e.stopPropagation(); dismiss(); } }));
+    const armTimer = ms => { clearTimeout(achBannerTimer); achBannerTimer = setTimeout(dismiss, ms); };
+    ban.addEventListener('mouseenter', () => clearTimeout(achBannerTimer));
+    ban.addEventListener('mouseleave', () => armTimer(2400));
+    document.body.append(ban);
+    armTimer(5400);
+    return;
+  }
+
   const isSpot = ev.kind === 'rank' || ev.kind === 'set' || ev.secret || ev.tier === 'gold' || ev.tier === 'platinum' || ev.tier === 'obsidian';
   playUnlockChime(isSpot);
   if (typeof triggerBuddyCelebrate === 'function') triggerBuddyCelebrate();
@@ -6461,18 +6595,21 @@ function pumpAchievementQueue() {
 }
 function snapshotAwardState() {
   if (!stateReady || !state) return null;
-  const tr = computeRecordsAndTrophies(), xp = computeXP();
+  const tr = computeRecordsAndTrophies(), xp = computeXP(), sh = computeShards();
   return {
     lv: xp.cur.lv,
-    unlocked: new Set(tr.badges.filter(b => b.done).map(b => b.id)),
-    sets: new Set(tr.sets.filter(s => s.done).map(s => s.id))
+    lvTitle: xp.cur.title,
+    xp: xp.total,
+    earnedShards: sh.earned,
+    unlocked: new Map(tr.badges.filter(b => b.done).map(b => [b.id, { id: b.id, name: b.name, tier: b.tier, xp: b.xp, secret: !!b.secret }])),
+    sets: new Map(tr.sets.filter(s => s.done).map(s => [s.id, { id: s.id, name: s.name, bonusXP: s.bonusXP }]))
   };
 }
 function checkAndNotifyAwards(pre) {
-  if (!stateReady || !state || locked() || csApplyingRemote) return { newBadges: [], newSets: [], rankedUp: false };
+  if (!stateReady || !state || locked() || csApplyingRemote) return { newBadges: [], newSets: [], rankedUp: false, revokedBadges: [], revokedSets: [] };
   recordPermanentAwards();
   const tr = computeRecordsAndTrophies(), xp = computeXP();
-  if (!pre) return { newBadges: [], newSets: [], rankedUp: false };
+  if (!pre) return { newBadges: [], newSets: [], rankedUp: false, revokedBadges: [], revokedSets: [] };
   const newBadges = tr.badges.filter(b => b.done && !pre.unlocked.has(b.id));
   const newSets = tr.sets.filter(s => s.done && !pre.sets.has(s.id));
   const rankedUp = xp.cur.lv > pre.lv;
@@ -6480,10 +6617,10 @@ function checkAndNotifyAwards(pre) {
   // Queue unlocks cleanly (Rank-Up -> Completed Sets -> New Trophies)
   if (rankedUp) {
     const colUnlock = [5, 10, 15, 20].includes(xp.cur.lv);
-    queueAchievementAlert({ kind: 'rank', tier: xp.cur.lv >= 15 ? 'obsidian' : 'gold', ic: 'crown', title: 'Lv ' + xp.cur.lv + ' · ' + xp.cur.title, desc: xp.total.toLocaleString() + ' total XP reached!', rewardText: colUnlock ? 'New Collector Dark Theme unlocked in Settings!' : null });
+    queueAchievementAlert({ kind: 'rank', lv: xp.cur.lv, tier: xp.cur.lv >= 15 ? 'obsidian' : 'gold', ic: 'crown', title: 'Lv ' + xp.cur.lv + ' · ' + xp.cur.title, desc: xp.total.toLocaleString() + ' total XP reached!', rewardText: colUnlock ? 'New Collector Dark Theme unlocked in Settings!' : null });
   }
   for (const s of newSets) {
-    queueAchievementAlert({ kind: 'set', tier: 'obsidian', ic: s.ic, title: s.name, desc: s.desc, xp: s.bonusXP, rewardText: s.rewardTitle });
+    queueAchievementAlert({ kind: 'set', setId: s.id, tier: 'obsidian', ic: s.ic, title: s.name, desc: s.desc, xp: s.bonusXP, rewardText: s.rewardTitle });
   }
   for (const b of newBadges) {
     let soloReward = null;
@@ -6491,9 +6628,11 @@ function checkAndNotifyAwards(pre) {
     else if (b.tier === 'obsidian') soloReward = 'Obsidian Sovereign Theme + Obsidian Crown Crest unlocked!';
     else if (b.tier === 'platinum' && !tr.badges.some(x => x.done && x.tier === 'platinum' && x.id !== b.id)) soloReward = 'Supernova Confetti Style unlocked!';
     else if (b.tier === 'gold' && !tr.badges.some(x => x.done && x.tier === 'gold' && x.id !== b.id)) soloReward = 'Gold & Platinum Foil Confetti unlocked!';
-    queueAchievementAlert({ kind: 'trophy', tier: b.tier, secret: !!b.secret, ic: b.ic, title: b.name, desc: b.desc, xp: b.xp, rewardText: soloReward });
+    queueAchievementAlert({ kind: 'trophy', badgeId: b.id, tier: b.tier, secret: !!b.secret, ic: b.ic, title: b.name, desc: b.desc, xp: b.xp, rewardText: soloReward });
   }
-  return { newBadges, newSets, rankedUp };
+  const revokedBadges = [...pre.unlocked.keys()].filter(id => !(tr.badgeMap.get(id) && tr.badgeMap.get(id).done));
+  const revokedSets = [...pre.sets.keys()].filter(id => !tr.sets.some(s => s.id === id && s.done));
+  return { newBadges, newSets, rankedUp, revokedBadges, revokedSets };
 }
 
 function computePaperMastery(S) {
@@ -6505,7 +6644,7 @@ function computePaperMastery(S) {
     const msDone = chs.reduce((a, c) => a + chapMsDone(c), 0);
     const revN = chs.reduce((a, c) => a + c.rev.length, 0);
     const mks = state.mocks.filter(m => m.subjectId === s.id);
-    const mockXP = mks.reduce((a, m) => { const p = pctOf(m); return a + 60 + (p >= br.exemptPct ? 80 : p >= br.aggPct ? 40 : 0); }, 0);
+    const mockXP = mks.reduce((a, m) => { const p = pctOf(m); if (m.total >= 50) return a + 60 + (p >= br.exemptPct ? 80 : p >= br.aggPct ? 40 : 0); if (m.total >= 20) return a + 30 + (p >= br.exemptPct ? 40 : p >= br.aggPct ? 20 : 0); return a + 15; }, 0);
     const xp = Math.round(mins / 6) + msDone * 25 + revN * 40 + mockXP;
     let cur = PAPER_LVLS[0], next = null;
     for (let i = 0; i < PAPER_LVLS.length; i++) {
@@ -6746,10 +6885,35 @@ function computeRecordsAndTrophies() {
     const tg = targetForDate(ds), m = S.date.get(ds) || 0;
     return tg && tg > 0 && metMin(m, tg) && !aud.entries.some(a => !a.reclaimed && a.date === ds);
   }) ? 1 : 0;
-  const phoenixDone = ((te.phoenixLow || aud.totalPenaltyPts >= 15) && aud.integrityPct === 100 && aud.recoveredPts >= 10) ? 1 : 0;
-  const ownMessDone = aud.entries.some(a => a.kind === 'forgive' && a.reclaimed && bl.clearedDates.has(a.date)) ? 1 : 0;
-  const peakDebtMin = Math.max(te.ghostPeakMin || 0, Math.round(bl.totalRemSec / 60), bl.cleared.reduce((a, b) => a + Math.round(b.dueMin || 0), 0));
-  const ghostDebtDone = (peakDebtMin >= 180 && bl.active.length === 0 && aud.totalForgivenMin === 0 && bl.cleared.length > 0) ? 1 : 0;
+  const phoenixDone = (aud.minIntegrityPct < 85 && aud.integrityPct === 100 && aud.recoveredPts >= 10) ? 1 : 0;
+  const ownMessDone = aud.entries.some(a => a.kind === 'forgive' && a.effReclaimed && bl.clearedDates.has(a.date)) ? 1 : 0;
+  const ghostDebtDone = (bl.peakActiveDebtMin >= 180 && bl.active.length === 0 && aud.totalForgivenMin === 0 && bl.cleared.length > 0) ? 1 : 0;
+  // Live Buzzer Beater check (100% reversible if a late-night log is edited or deleted!):
+  const okStreakNums = new Set();
+  for (const [d, m] of S.date) if (dayMetStreak(d, m)) okStreakNums.add(dayNum(d));
+  for (const d of repSet) okStreakNums.add(dayNum(d));
+  const logsByDay = new Map();
+  for (const l of chrono) { if (!logsByDay.has(l.date)) logsByDay.set(l.date, []); logsByDay.get(l.date).push(l); }
+  let buzzerDone = 0;
+  for (const [d, dLogs] of logsByDay) {
+    const dtg = targetForDate(d), totM = S.date.get(d) || 0;
+    if (!(dtg && dtg > 0 && metMin(totM, dtg))) continue;
+    const dn = dayNum(d);
+    if (!(okStreakNums.has(dn - 1) && okStreakNums.has(dn - 2) && okStreakNums.has(dn - 3))) continue;
+    let beforeBuzzer = 0, hasLate = false;
+    for (const l of dLogs) {
+      let isLate = false;
+      if (isTime(l.endTime)) {
+        isLate = timeToMin(l.endTime) >= 23 * 60 + 15 || (isTime(l.startTime) && l.endTime < l.startTime);
+      } else if (isTs(l.created)) {
+        const cd = new Date(l.created);
+        if (ymd(cd) === d && (cd.getHours() * 60 + cd.getMinutes()) >= 23 * 60 + 15) isLate = true;
+      }
+      if (isLate) hasLate = true;
+      else beforeBuzzer += logMins(l);
+    }
+    if (hasLate && !metMin(beforeBuzzer, dtg)) { buzzerDone = 1; break; }
+  }
   const ironMonthDone = (aud.bestCleanDays >= 30 && aud.integrityPct === 100) ? 1 : 0;
 
   // Consecutive S-Rank Weeks
@@ -6956,7 +7120,7 @@ function computeRecordsAndTrophies() {
   const secrets = [
     mkB('sec_bouncer', 'secrets', 'gold', 275, 'Bouncer Respected', 'Cancelled a Forgive/Cut after seeing your Pact, then hit 100% of that day’s target', bouncerRespected, 1, '', 'shield', { secret: true, hint: 'Walk away from a shortcut when your Pact confronts you, then finish the day.' }),
     mkB('sec_ghost', 'secrets', 'platinum', 450, 'Ghost Debt', 'Accumulated 3h+ backlog debt and wiped it all to 0m without forgiving a minute', ghostDebtDone, 1, '', 'shield', { secret: true, hint: 'Face a heavy ledger head-on and clear every last minute through overtime.' }),
-    mkB('sec_buzzer', 'secrets', 'silver', 175, 'Buzzer Beater', 'Locked your daily target after 11:15 PM to save an active 3d+ streak', te.buzzerSaved ? 1 : 0, 1, '', 'clock', { secret: true, hint: 'Rescue a streak in the final 45 minutes before midnight.' }),
+    mkB('sec_buzzer', 'secrets', 'silver', 175, 'Buzzer Beater', 'Locked your daily target after 11:15 PM to save an active 3d+ streak', buzzerDone, 1, '', 'clock', { secret: true, hint: 'Rescue a streak in the final 45 minutes before midnight.' }),
     mkB('sec_midnight', 'secrets', 'silver', 150, 'Midnight Oil', 'Logged a study block that crossed midnight', midnightOil, 1, '', 'clock', { secret: true, hint: 'Keep the clock running from one calendar date into the next.' }),
     mkB('sec_dawn', 'secrets', 'silver', 150, 'Dawn Patrol', 'Logged 2+ hours of study before 8:00 AM on a single day', dawnPatrol, 1, '', 'sparkles', { secret: true, hint: 'Win two solid hours before most people have finished breakfast.' }),
     mkB('sec_spectrum', 'secrets', 'silver', 175, 'Full Spectrum', 'Studied 4+ different subjects in one day with ≥3.5★ average focus', fullSpectrum, 1, '', 'layers', { secret: true, hint: 'Touch four distinct subjects in a single focused day.' }),
@@ -6968,28 +7132,25 @@ function computeRecordsAndTrophies() {
 
   const allCoreBadges = [...ladders.flatMap(l => l.rungs), ...feats, ...secrets];
 
-  // Hydrate persisted unlocks (including seamless migration from any legacy v12 IDs!)
+  // Hydrate unlock timestamps ONLY for trophies that are CURRENTLY earned (100% live-reversible if wrong logs/actions are fixed!)
   const persistedTr = (state && state.settings && state.settings.unlockedTrophies && typeof state.settings.unlockedTrophies === 'object') ? state.settings.unlockedTrophies : {};
-  const legacyMapHit = new Set();
+  const legacyAt = new Map();
   for (const [oldId, newId] of Object.entries(LEGACY_TR_MAP)) {
-    if (persistedTr[oldId]) legacyMapHit.add(newId);
+    if (persistedTr[oldId] && persistedTr[oldId].at && !legacyAt.has(newId)) legacyAt.set(newId, persistedTr[oldId].at);
   }
   for (const b of allCoreBadges) {
-    const rec = persistedTr[b.id];
-    if (rec && typeof rec === 'object') {
-      b.done = true; b.pct = 100; b.cur = b.goal; b.unlockedAt = rec.at || null;
-      if (Number.isInteger(rec.xp)) b.xp = rec.xp;
-    } else if (legacyMapHit.has(b.id)) {
-      b.done = true; b.pct = 100; b.cur = b.goal;
+    if (b.done) {
+      const rec = persistedTr[b.id];
+      b.unlockedAt = (rec && typeof rec === 'object' && rec.at) ? rec.at : (legacyAt.get(b.id) || null);
     }
   }
 
-  // LAYER 4: Meta Vault Mastery Trophy (Obsidian Sovereign at 75%+ unlocked!)
+  // LAYER 4: Meta Vault Mastery Trophy (Obsidian Sovereign at 70%+ unlocked!)
   const coreUnlockedN = allCoreBadges.filter(b => b.done).length;
   const vaultNeed = Math.ceil(allCoreBadges.length * 0.70);
   const metaBadge = mkB('vault_sov', 'feats', 'obsidian', 1000, 'Obsidian Sovereign', 'Unlock 70%+ of the entire Trophy Vault (' + vaultNeed + ' trophies)', coreUnlockedN, vaultNeed, ' tr', 'gem');
-  if (persistedTr.vault_sov && typeof persistedTr.vault_sov === 'object') {
-    metaBadge.done = true; metaBadge.pct = 100; metaBadge.cur = metaBadge.goal; metaBadge.unlockedAt = persistedTr.vault_sov.at || null;
+  if (metaBadge.done && persistedTr.vault_sov && typeof persistedTr.vault_sov === 'object' && persistedTr.vault_sov.at) {
+    metaBadge.unlockedAt = persistedTr.vault_sov.at;
   }
 
   const badges = [...allCoreBadges, metaBadge];
@@ -7079,60 +7240,232 @@ function isChimeUnlocked(val) {
   const it = SHOP_CATALOG.find(x => x.slot === 'chime' && x.val === val);
   return !!(it && isShopItemUnlocked(it));
 }
-function enforceUnlockedLook(o) {
+function enforceUnlockedLook(o, relockedOut) {
   if (!o || typeof o !== 'object' || !stateReady || !state) return false;
   let stripped = false;
-  if (o.theme && o.theme !== 'custom' && !isThemeUnlocked(o.theme)) { o.theme = 'midnight'; stripped = true; }
+  const note = nm => { stripped = true; if (Array.isArray(relockedOut) && nm) relockedOut.push(nm); };
+  if (o.theme && o.theme !== 'custom' && !isThemeUnlocked(o.theme)) { note((THEMES[o.theme] && THEMES[o.theme].n) || 'Theme'); o.theme = 'midnight'; }
   if (o.font === 'custom') {
     const m = lockedFontMatch(o.cfont);
     if (m) {
       if (isFontUnlocked(m.key) && !m.f.headOnly) { o.font = m.key; o.cfont = ''; }
-      else { o.font = 'inter'; o.cfont = ''; stripped = true; }
+      else { note(m.f.n + ' Font'); o.font = 'inter'; o.cfont = ''; }
     }
-  } else if (o.font && !isFontUnlocked(o.font)) { o.font = 'inter'; stripped = true; }
+  } else if (o.font && !isFontUnlocked(o.font)) { note(((FONTS[o.font] && FONTS[o.font].n) || o.font) + ' Font'); o.font = 'inter'; }
   if (o.hfont === 'custom') {
     const m = lockedFontMatch(o.chfont);
     if (m) {
       if (isFontUnlocked(m.key)) { o.hfont = m.key; o.chfont = ''; }
-      else { o.hfont = 'jakarta'; o.chfont = ''; stripped = true; }
+      else { note(m.f.n + ' Heading'); o.hfont = 'jakarta'; o.chfont = ''; }
     }
-  } else if (o.hfont && !isFontUnlocked(o.hfont)) { o.hfont = 'jakarta'; stripped = true; }
+  } else if (o.hfont && !isFontUnlocked(o.hfont)) { note(((HFONTS[o.hfont] && HFONTS[o.hfont].n) || o.hfont) + ' Heading'); o.hfont = 'jakarta'; }
   const tr = computeRecordsAndTrophies();
-  if (o.crest && !isCrestUnlocked(o.crest, tr)) { o.crest = 'none'; stripped = true; }
-  if (o.flair && !isFlairUnlocked(o.flair, tr)) { o.flair = ''; stripped = true; }
-  if (o.cfStyle && !isConfettiUnlocked(o.cfStyle, tr)) { o.cfStyle = 'subject'; stripped = true; }
-  if (o.clockStyle && !isClockUnlocked(o.clockStyle)) { o.clockStyle = 'classic'; stripped = true; }
-  if (o.chimePack && !isChimeUnlocked(o.chimePack)) { o.chimePack = 'classic'; stripped = true; }
+  if (o.crest && !isCrestUnlocked(o.crest, tr)) { const cr = CREST_FRAMES.find(x => x.id === o.crest); note((cr ? cr.name : o.crest) + ' Crest'); o.crest = 'none'; }
+  if (o.flair && !isFlairUnlocked(o.flair, tr)) { note('“' + o.flair + '” Flair'); o.flair = ''; }
+  if (o.cfStyle && !isConfettiUnlocked(o.cfStyle, tr)) { note((o.cfStyle === 'supernova' ? 'Supernova' : 'Foil') + ' Confetti'); o.cfStyle = 'subject'; }
+  if (o.clockStyle && !isClockUnlocked(o.clockStyle)) { note('Clock Face'); o.clockStyle = 'classic'; }
+  if (o.chimePack && !isChimeUnlocked(o.chimePack)) { note('Chime Pack'); o.chimePack = 'classic'; }
   return stripped;
 }
 
-function recordPermanentAwards() {
-  if (!stateReady || !state || locked()) return 0;
-  const S = stats(), aud = computeAuditSummary(S), bl = computeBacklog(S);
-  const tr = computeRecordsAndTrophies(), dm = computeDailyMissions(), tStr = today();
-  const curTr = (state.settings.unlockedTrophies && typeof state.settings.unlockedTrophies === 'object') ? state.settings.unlockedTrophies : {};
-  const curMs = (state.settings.missionAwards && typeof state.settings.missionAwards === 'object') ? state.settings.missionAwards : {};
-  const curTe = trophyEventsOf();
-  const addTr = tr.badges.filter(b => b.done && !curTr[b.id]);
-  const addMs = dm.missions.filter(m => m.done && !curMs[tStr + '|' + m.id]);
-  const needPhoenix = aud.integrityPct < 85 && !curTe.phoenixLow;
-  const curDebtMin = Math.round(bl.totalRemSec / 60);
-  const needGhost = curDebtMin >= 180 && curDebtMin > curTe.ghostPeakMin;
-  if (!addTr.length && !addMs.length && !needPhoenix && !needGhost) return 0;
-  commit(d => {
-    if (!d.settings.unlockedTrophies || typeof d.settings.unlockedTrophies !== 'object') d.settings.unlockedTrophies = {};
-    if (!d.settings.missionAwards || typeof d.settings.missionAwards !== 'object') d.settings.missionAwards = {};
-    if (!d.settings.trophyEvents || typeof d.settings.trophyEvents !== 'object') d.settings.trophyEvents = {};
-    if (needPhoenix) d.settings.trophyEvents.phoenixLow = true;
-    if (needGhost) d.settings.trophyEvents.ghostPeakMin = curDebtMin;
-    const now = nowISO();
-    for (const b of addTr) if (!d.settings.unlockedTrophies[b.id]) d.settings.unlockedTrophies[b.id] = { at: now, xp: b.xp };
-    for (const m of addMs) { const k = tStr + '|' + m.id; if (!d.settings.missionAwards[k]) d.settings.missionAwards[k] = m.xp; }
-    const mKeys = Object.keys(d.settings.missionAwards).sort();
-    if (mKeys.length > 5000) for (const k of mKeys.slice(0, mKeys.length - 5000)) delete d.settings.missionAwards[k];
-  });
-  return addTr.length + addMs.length;
+let _reconcilingAwards = false;
+function pastMissionStillValid(ds, mid, S) {
+  const dayLogs = state.logs.filter(l => l.date === ds);
+  if (mid === 'dm_unbrk') return dayLogs.some(l => logMins(l) >= 45 && logBreakSec(l) < 60);
+  if (mid === 'dm_foc') return dayLogs.filter(l => logMins(l) >= 15 && l.focus >= 4).length >= 2;
+  if (mid === 'dm_rev') return state.chapters.some(c => !c.archived && c.rev.some(r => r.date === ds));
+  if (mid === 'dm_must') {
+    const ms = todosForDate(ds).filter(t => (t.pri || 'normal') === 'must');
+    return ms.length > 0 && ms.every(t => t.done);
+  }
+  if (mid === 'dm_bl') {
+    const tg = targetForDate(ds), m = S.date.get(ds) || 0;
+    return (tg && tg > 0) ? (m - tg >= 15) : (tg === 0 && m >= 15);
+  }
+  if (mid === 'dm_bal') {
+    const sm = new Map();
+    for (const l of dayLogs) sm.set(l.subjectId, (sm.get(l.subjectId) || 0) + logMins(l));
+    return [...sm.values()].some(v => v >= 45);
+  }
+  if (mid === 'dm_boss') return dayLogs.filter(l => l.chapterId).reduce((a, l) => a + logMins(l), 0) >= 30;
+  if (mid === 'dm_exam') return (S.date.get(ds) || 0) >= 60;
+  return true;
 }
+function reconcileAwards(opts = {}) {
+  if (_reconcilingAwards || !stateReady || !state || locked()) return { added: 0, revoked: 0, strippedCosmetics: false };
+  _reconcilingAwards = true;
+  try {
+    const S = stats(), tr = computeRecordsAndTrophies(), dm = computeDailyMissions(), tStr = today(), cfg = motCfg();
+    const doneMap = new Map(tr.badges.filter(b => b.done).map(b => [b.id, b]));
+    const curTr = (state.settings.unlockedTrophies && typeof state.settings.unlockedTrophies === 'object') ? state.settings.unlockedTrophies : {};
+    const curMs = (state.settings.missionAwards && typeof state.settings.missionAwards === 'object') ? state.settings.missionAwards : {};
+    const curPins = Array.isArray(state.settings.pinnedTrophies) ? state.settings.pinnedTrophies : [];
+
+    // 1. Sync unlockedTrophies (add newly earned timestamps + prune any reversed trophy!)
+    const addTr = [...doneMap.values()].filter(b => !curTr[b.id]);
+    const delTr = Object.keys(curTr).filter(id => !doneMap.has(id));
+
+    // 2. Sync missionAwards (today live-exact + prune past days whose evidence was edited/deleted!)
+    const todayDoneMap = new Map(dm.missions.filter(m => m.done).map(m => [tStr + '|' + m.id, m.xp]));
+    const addMs = [...todayDoneMap.entries()].filter(([k]) => !curMs[k]);
+    const delMs = [];
+    for (const k of Object.keys(curMs)) {
+      const sep = k.indexOf('|');
+      if (sep < 0) continue;
+      const ds = k.slice(0, sep), mid = k.slice(sep + 1);
+      if (ds === tStr) { if (!todayDoneMap.has(k)) delMs.push(k); }
+      else if (ds > tStr || !pastMissionStillValid(ds, mid, S)) delMs.push(k);
+    }
+
+    // 3. Prune revoked pinned showcase trophies
+    const nextPins = curPins.filter(id => doneMap.has(id));
+    const pinsChanged = nextPins.length !== curPins.length;
+
+    let stateDirty = !!(addTr.length || delTr.length || addMs.length || delMs.length || pinsChanged);
+    if (stateDirty) {
+      if (!state.settings.unlockedTrophies || typeof state.settings.unlockedTrophies !== 'object') state.settings.unlockedTrophies = {};
+      if (!state.settings.missionAwards || typeof state.settings.missionAwards !== 'object') state.settings.missionAwards = {};
+      const now = nowISO();
+      for (const id of delTr) delete state.settings.unlockedTrophies[id];
+      for (const b of addTr) state.settings.unlockedTrophies[b.id] = { at: b.unlockedAt || now, xp: b.xp };
+      for (const k of delMs) delete state.settings.missionAwards[k];
+      for (const [k, xpVal] of addMs) state.settings.missionAwards[k] = xpVal;
+      const mKeys = Object.keys(state.settings.missionAwards).sort();
+      if (mKeys.length > 5000) for (const k of mKeys.slice(0, mKeys.length - 5000)) delete state.settings.missionAwards[k];
+      if (pinsChanged) state.settings.pinnedTrophies = nextPins;
+      bumpStateRev();
+    }
+
+    // 4. Reconcile Buddy Form & Equipped Desk Gear (using post-mission-sync live XP & Trophies!)
+    const xpNow = computeXP(), trNow = computeRecordsAndTrophies(), sc = shopCfg(state.settings);
+    let buddyChanged = false;
+    const relockedNames = [];
+    const formIt = SHOP_CATALOG.find(x => x.slot === 'form' && x.val === sc.buddy.form);
+    if (formIt && !isShopItemUnlocked(formIt, sc, xpNow, trNow)) {
+      const prevDef = { wick: 'Wick', moth: 'Lumi', fox: 'Kitsu' }[sc.buddy.form];
+      relockedNames.push(formIt.name.split(' · ')[0]);
+      sc.buddy.form = 'wick';
+      if (!sc.buddy.name || sc.buddy.name === prevDef) sc.buddy.name = 'Wick';
+      buddyChanged = true;
+    }
+    const nextEq = [];
+    for (const val of sc.buddy.equipped) {
+      const it = SHOP_CATALOG.find(x => ['bd', 'pr', 'ew', 'nk', 'hd', 'au'].includes(x.slot) && x.val === val);
+      if (it && isShopItemUnlocked(it, sc, xpNow, trNow)) nextEq.push(val);
+      else { buddyChanged = true; if (it) relockedNames.push(it.name); }
+    }
+    if (buddyChanged) {
+      sc.buddy.equipped = nextEq;
+      state.settings.shop = sc;
+      stateDirty = true;
+      bumpStateRev();
+    }
+
+    if (stateDirty) {
+      try {
+        localStorage.setItem(KEY, JSON.stringify(state));
+        updateBin(state);
+        if (!opts.quiet && typeof csMarkDirty === 'function') csMarkDirty(false);
+      } catch (_) {}
+    }
+
+    // 5. Reconcile equipped UI Cosmetics (Themes, Studio Fonts, Crests, Flairs, Confetti, Clock Faces, Chimes)
+    let strippedCosmetics = false;
+    if (typeof enforceUnlockedLook === 'function' && enforceUnlockedLook(ui, relockedNames)) {
+      strippedCosmetics = true;
+      applyUI();
+      if (opts.quiet) { try { localStorage.setItem(UI_KEY, JSON.stringify(ui)); } catch (_) {} }
+      else saveUI();
+    }
+
+    // 6. Stop playing Focus Audio if its badge unlock was reversed and it wasn't bought with Shards
+    if (typeof focusAudio !== 'undefined' && focusAudio.active) {
+      const audIt = SHOP_CATALOG.find(x => x.slot === 'audio' && x.val === focusAudio.active);
+      if (audIt && !isShopItemUnlocked(audIt, sc, xpNow, trNow)) { relockedNames.push(audIt.name); stopFocusAudio(); }
+    }
+
+    // 6b. Dispatch distinct Ledger Rewind Banner if interactive edit/delete reversed any trophy, set, rank, or perk!
+    const pre = opts.preSnap || null;
+    if (!opts.quiet && pre) {
+      const revBadges = [...pre.unlocked.values()].filter(b => !(trNow.badgeMap.get(b.id) && trNow.badgeMap.get(b.id).done));
+      const revSets = [...pre.sets.values()].filter(s => !trNow.sets.some(x => x.id === s.id && x.done));
+      const rankedDown = xpNow.cur.lv < pre.lv;
+      if (revBadges.length || revSets.length || rankedDown || relockedNames.length) {
+        const revBIds = new Set(revBadges.map(b => b.id)), revSIds = new Set(revSets.map(s => s.id));
+        // Purge any queued stale unlock banners for items we just reversed
+        for (let qi = achQueue.length - 1; qi >= 0; qi--) {
+          const qe = achQueue[qi];
+          if ((qe.badgeId && revBIds.has(qe.badgeId)) || (qe.setId && revSIds.has(qe.setId)) || (rankedDown && qe.kind === 'rank' && qe.lv > xpNow.cur.lv)) {
+            achQueue.splice(qi, 1);
+          }
+        }
+        // If an unlock banner for a just-revoked item is currently on screen, replace it immediately
+        if (achCurrentEv && ((achCurrentEv.badgeId && revBIds.has(achCurrentEv.badgeId)) || (achCurrentEv.setId && revSIds.has(achCurrentEv.setId)))) {
+          clearTimeout(achBannerTimer);
+          const curEl = document.getElementById('ach-ban'); if (curEl) curEl.remove();
+          achShowing = false; achCurrentEv = null;
+        }
+        const shNow = computeShards();
+        const xpDrop = Math.max(0, pre.xp - xpNow.total);
+        const shDrop = Math.max(0, pre.earnedShards - shNow.earned);
+        const allItems = [...revSets.map(s => ({ name: s.name })), ...revBadges.map(b => ({ name: b.name, tier: b.tier }))];
+        let kicker = 'LEDGER REWIND · REVERSED', title = '', desc = 'Updated automatically after your correction — earn it clean next time.', ic = 'reset', targetCat = 'ladders';
+        if (revSets.length && !revBadges.length && !rankedDown) {
+          kicker = 'SET UNSEALED · REWIND';
+          title = revSets.length === 1 ? revSets[0].name : revSets.length + ' Collectible Sets Reversed';
+          targetCat = 'sets';
+        } else if (revBadges.length === 1 && !revSets.length && !rankedDown) {
+          kicker = (revBadges[0].secret ? 'SECRET' : String(revBadges[0].tier || 'TROPHY').toUpperCase()) + ' SEAL REVOKED';
+          title = revBadges[0].name;
+          targetCat = revBadges[0].secret ? 'secrets' : 'feats';
+        } else if (rankedDown && !revBadges.length && !revSets.length) {
+          kicker = 'RANK RECALIBRATED · REWIND';
+          title = 'Lv ' + pre.lv + ' → Lv ' + xpNow.cur.lv + ' · ' + xpNow.cur.title;
+          ic = 'crown';
+        } else if (!revBadges.length && !revSets.length && !rankedDown && relockedNames.length) {
+          kicker = 'PERK RE-LOCKED · REWIND';
+          title = relockedNames.length === 1 ? relockedNames[0] + ' Re-Locked' : relockedNames.length + ' Perks Re-Locked';
+          ic = 'lock';
+        } else {
+          const bits = [];
+          if (revBadges.length) bits.push(revBadges.length + (revBadges.length === 1 ? ' Trophy' : ' Trophies'));
+          if (revSets.length) bits.push(revSets.length + (revSets.length === 1 ? ' Set' : ' Sets'));
+          if (rankedDown) bits.push('Rank');
+          title = bits.join(' & ') + ' Reversed';
+          targetCat = revSets.length ? 'sets' : 'ladders';
+        }
+        queueAchievementAlert({
+          kind: 'revoke', ic, kicker, title, desc, targetCat,
+          items: allItems,
+          rankChange: (rankedDown && (revBadges.length || revSets.length)) ? ('Lv ' + pre.lv + ' → Lv ' + xpNow.cur.lv + ' (' + xpNow.cur.title + ')') : '',
+          relocked: relockedNames,
+          xpDrop, shDrop
+        });
+      }
+    }
+
+    // 7. Reconcile Celebration Latch (so fixing a wrong log re-arms real target/quota/PB celebrations!)
+    const cel = loadCelLatch();
+    let celChanged = false;
+    const tdM = S.date.get(tStr) || 0, tdTg = targetForDate(tStr);
+    if (cel.targetDate === tStr && !((tdTg && tdTg > 0) ? metMin(tdM, tdTg) : tdM > 0)) { cel.targetDate = ''; celChanged = true; }
+    const ws = weekStartSun(tStr);
+    if (cel.weekWs === ws && cfg.weeklyTarget) {
+      let wkM = 0; for (const [d, m] of S.date) if (d >= ws && d <= addDays(ws, 6)) wkM += m;
+      if (!metMin(wkM, cfg.weeklyTarget)) { cel.weekWs = ''; celChanged = true; }
+    }
+    if (cel.pbDate) {
+      const pbM = S.date.get(cel.pbDate) || 0;
+      if (pbM <= 0 || pbM < trNow.records.bestDay.m) { cel.pbDate = ''; celChanged = true; }
+    }
+    if (celChanged) saveCelLatch(cel);
+
+    return { added: addTr.length + addMs.length, revoked: delTr.length, revokedMissions: delMs.length, strippedCosmetics: strippedCosmetics || buddyChanged };
+  } finally {
+    _reconcilingAwards = false;
+  }
+}
+function recordPermanentAwards() { return reconcileAwards({ quiet: csApplyingRemote }).added; }
 
 function computeXP() {
   if (stateReady && state) { const b = ccBucket(); if (b.xp) return b.xp; }
@@ -8421,7 +8754,7 @@ function renderShopOverlay() {
         h('div', { class: 'grid gap-1.5 flex-1 min-w-0' },
           h('div', { class: 'flex flex-wrap items-center justify-between gap-1.5 text-xs' },
             h('span', { class: 'font-bold', text: sc.buddy.name + ' · ' + stLbl + ' · ' + wsLbl }),
-            h('span', { class: 'mut num', text: 'Earned ◈ ' + sh.earned.toLocaleString() + ' · Spent ◈ ' + sh.spent.toLocaleString() })),
+            h('span', { class: 'mut num', text: 'Earned ◈ ' + sh.earned.toLocaleString() + ' · Spent ◈ ' + sh.spent.toLocaleString() + (sh.spent > sh.earned ? ' · Deficit −◈ ' + (sh.spent - sh.earned).toLocaleString() : '') })),
           shBub,
           h('div', { class: 'text-xs mut num', text: 'Earn Shards: +5/hr · +15/target day · +10/25m+ 4.5★+ · +25–40/debt bounty · +15–120/trophy · +80/set (spending upgrades your Workshop & never lowers XP/Rank!)' })));
     })(),
@@ -10553,7 +10886,7 @@ function calApplyPaint() {
   };
   let cutsPast = 0;
   if (calPaintSync && pid && customMins !== null) {
-    for (const ds of dates) if (ds <= tStr && (targetForDate(ds) || 0) > customMins) cutsPast++;
+    for (const ds of dates) { const rc = scheduledTargetNoOverride(ds) > 0 ? Math.min(targetForDate(ds) || 0, scheduledTargetNoOverride(ds)) : 0; if (ds <= tStr && rc > customMins) cutsPast++; }
   }
   if (cutsPast > 0) {
     let tag = 'schedule';
@@ -11139,7 +11472,7 @@ function renderMocks() {
 }
 function mockEditModal(id) {
   const m = state.mocks.find(x => x.id === id); if (!m) return;
-  modal('Edit mock test', mockForm({ ...m }, x => { const e = editMock(id, x); if (!e) { closeM(); refreshMocks(); } return e; }, 'Save changes', false), [{ t: 'Cancel' }]);
+  modal('Edit mock test', mockForm({ ...m }, x => { const preA = snapshotAwardState(), e = editMock(id, x); if (!e) { closeM(); checkAndNotifyAwards(preA); renderExam(); refreshMocks(); } return e; }, 'Save changes', false), [{ t: 'Cancel' }]);
 }
 
 /* ===== Analytics extras: study calendar + time map ===== */
@@ -12040,7 +12373,7 @@ const actions = {
   rhmode: v => { if (v === 'hrs' || v === 'pct' || v === 'bench') { rhythmMode = v; renderAnalytics(); refocus('[data-act=rhmode][data-id="' + v + '"]'); } },
   calunrep: d => doUnrepairDay(d),
   blforgive: d => forgiveDebtModal(d),
-  blunforgive: d => { const e = unforgiveBacklogDay(d); if (e) { warn(e); return; } if (tab === 'log') { renderExam(); renderTarget(); renderStreakCal(); } else render(); toast('Restored ' + fmtDate(d).replace(/^\w+, /, '') + ' to Backlog Ledger.', null); },
+  blunforgive: d => { const e = unforgiveBacklogDay(d); if (e) { warn(e); return; } if (tab === 'log') { renderExam(); renderTarget(); renderStreakCal(); } else render(); toast('Restored ' + fmtDate(d).replace(/^\w+, /, '') + ' to Backlog Ledger — clear the debt with overtime to earn the full Integrity refund!', null); },
   tgthdel: d => confirmM('Remove the target schedule starting ' + fmtDate(d) + '?', () => { const e = deleteTargetTimelineEntry(d); if (!e) { renderExam(); if (uiPaint) uiPaint(); toast('Removed schedule milestone.', null); } return e; }, 'Remove'),
   gomotset: () => { tab = 'settings'; render(); setTimeout(() => { const el = $('#mot-settings'); if (el && el.scrollIntoView) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 60); },
   motphase: id => {
@@ -12142,8 +12475,7 @@ const actions = {
 };
 function initializeApp() {
   loadData();
-  recordPermanentAwards();
-  if (enforceUnlockedLook(ui)) { applyUI(); try { localStorage.setItem(UI_KEY, JSON.stringify(ui)); } catch (_) {} }
+  reconcileAwards({ quiet: true });
   applyBrand(state.settings);
   loadSticky(); loadTimer();
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (_) {} // ask the browser not to evict this data
