@@ -989,7 +989,7 @@ const BRK_GRP_META = {
   leak: { name: 'Distraction Leak', col: '#fb7185', tone: 'bad' }
 };
 const BRK_ALARM_PRESETS = [0, 5, 10, 15, 20, 30];
-const BRK_CFG_DEF = () => ({ enabled: true, cutoffMin: 180, minSec: 60, defaultAlarm: 0, customTags: [] });
+const BRK_CFG_DEF = () => ({ enabled: true, cutoffMin: 180, minSec: 15, defaultAlarm: 0, customTags: [] });
 const SHOP_DEF = () => ({
   owned: [],
   spentShards: 0,
@@ -4115,7 +4115,7 @@ function dayTargetModal(ds) {
 
 /* ===== Modal system (focus trap, focus return, scroll lock) ===== */
 const modalOpen = () => !!$('#modal').firstChild;
-function closeM() { $('#modal').replaceChildren(); document.body.style.overflow = ''; if (lastFocus && lastFocus.isConnected) { try { lastFocus.focus({ preventScroll: true }); } catch (_) { lastFocus.focus(); } } try { window.scrollTo({ top: modalY, left: 0, behavior: 'instant' }); } catch (_) { /* ignore */ } }
+function closeM() { $('#modal').replaceChildren(); document.body.style.overflow = ''; if (lastFocus && lastFocus.isConnected) { try { lastFocus.focus({ preventScroll: true }); } catch (_) { lastFocus.focus(); } } try { window.scrollTo({ top: modalY, left: 0, behavior: 'instant' }); } catch (_) { /* ignore */ } if (typeof pendingBreakPrompt !== 'undefined' && pendingBreakPrompt) { const pb = pendingBreakPrompt; pendingBreakPrompt = null; setTimeout(() => { if (!modalOpen()) breakTagModal(pb, null); }, 40); } }
 function modal(title, body, btns) {
   if (!modalOpen()) { lastFocus = document.activeElement; modalY = window.scrollY; }
   const id = 'mt' + Date.now();
@@ -4722,6 +4722,7 @@ function submitDailyLog(x, extraToast) {
     const aw = checkAndNotifyAwards(preAward);
     const crossedWeekQuota = !!(cfg.weeklyTarget && cel.weekWs !== ws && !metMin(preWk, cfg.weeklyTarget) && metMin(postWk, cfg.weeklyTarget));
     const crossedPB = prevBestOther > 0 && cel.pbDate !== x.date && preDayTot <= prevBestOther && dayTot > prevBestOther;
+    if (x.date === tStr && !tm.running && !tm.brkStartAt && breakCfg().enabled) { tmStartBreak('between', Date.now()); saveTimer(); tmEnsureLoop(); }
     refreshLog(x.date);
     if (newlyCleared.length > 0) {
       const lbl = newlyCleared.length === 1 ? fmtDate(newlyCleared[0]).replace(/^\w+, /, '') : newlyCleared.length + ' missed days';
@@ -4749,7 +4750,7 @@ function refreshLog(popDate) { if (popDate) { calPopDate = popDate; calY = Numbe
 
 /* ===== YPT-Style Live Study Timer (Real-Time Auto-Logging + Stopwatch + Pomodoro; own localStorage key) ===== */
 const TM_KEY = 'ca_inter_tracker_timer_v1', POMO_PRESETS = [25, 45, 50, 60, 90];
-let tm = { mode: 'sw', running: false, startedAt: 0, firstStartedAt: 0, elapsedMs: 0, pomoMin: 50, notified: false, wakeLock: false, subjectId: '', chapterId: '', focus: 3.5, segments: [], brkStartAt: 0, brkKind: 'between', brkAlarmMin: 0, brkAlarmNotified: false, brkPreTag: '' }, tmTick = null, tmWakeLock = null, pendingFormSegs = null, brkShowAll = false;
+let tm = { mode: 'sw', running: false, startedAt: 0, firstStartedAt: 0, elapsedMs: 0, pomoMin: 50, notified: false, wakeLock: false, subjectId: '', chapterId: '', focus: 3.5, segments: [], brkStartAt: 0, brkKind: 'between', brkAlarmMin: 0, brkAlarmNotified: false, brkPreTag: '' }, tmTick = null, tmWakeLock = null, pendingFormSegs = null, pendingBreakPrompt = null, brkShowAll = false;
 function breakCfg(st) {
   st = st || (stateReady && state && state.settings) || {};
   const d = BRK_CFG_DEF(), r = (st.breakCfg && typeof st.breakCfg === 'object' && !Array.isArray(st.breakCfg)) ? st.breakCfg : {};
@@ -4872,6 +4873,41 @@ function tmDismissBreak() {
   saveTimer(); tmEnsureLoop(); renderExam(); if (tab === 'log') renderTimerBox();
   toast('Study block wrapped up — break timer dismissed.', null);
 }
+function tmFinishPendingBreak(nowMs) {
+  const now = nowMs || Date.now(), bCfg = breakCfg();
+  tmCheckBreakExpiry();
+  let endedBreak = null;
+  if (tm.brkStartAt > 0 && bCfg.enabled) {
+    const bSec = Math.floor((now - tm.brkStartAt) / 1000);
+    if (bSec >= bCfg.minSec && bSec <= bCfg.cutoffMin * 60) {
+      endedBreak = { startAt: tm.brkStartAt, endAt: now, sec: bSec, kind: tm.brkKind, preTag: tm.brkPreTag };
+    }
+  }
+  tm.brkStartAt = 0; tm.brkAlarmMin = 0; tm.brkAlarmNotified = false; tm.brkPreTag = '';
+  return endedBreak;
+}
+function tmHandleEndedBreak(endedBreak) {
+  if (!endedBreak) return;
+  if (endedBreak.preTag) {
+    const sDt = new Date(endedBreak.startAt), eDt = new Date(endedBreak.endAt), m = breakTagMeta(endedBreak.preTag);
+    addBreakEntry({ date: ymd(sDt) <= today() ? ymd(sDt) : today(), startTime: hhmmOf(sDt), endTime: hhmmOf(eDt), sec: endedBreak.sec, tag: endedBreak.preTag, kind: endedBreak.kind, note: '' });
+    if (tab === 'analytics') renderAnalytics(); else if (tab === 'log') renderStreakCal();
+    toast('Logged ' + fmtH(endedBreak.sec / 60) + ' break · ' + m.icon + ' ' + m.name + (tm.running ? ' (timer running!).' : '.'), null);
+  } else if (!modalOpen()) {
+    breakTagModal(endedBreak, null);
+  } else {
+    pendingBreakPrompt = endedBreak;
+    toast('Break (' + fmtH(endedBreak.sec / 60) + ') ended — tag it right after closing this dialog.', null);
+  }
+}
+function tmLogBreakNow() {
+  if (tm.running || !tm.brkStartAt) return;
+  const now = Date.now(), bSec = Math.max(1, Math.floor((now - tm.brkStartAt) / 1000));
+  const ended = { startAt: tm.brkStartAt, endAt: now, sec: bSec, kind: tm.brkKind, preTag: tm.brkPreTag };
+  tm.brkStartAt = 0; tm.brkAlarmMin = 0; tm.brkAlarmNotified = false; tm.brkPreTag = '';
+  saveTimer(); tmEnsureLoop(); renderExam(); if (tab === 'log') renderTimerBox();
+  tmHandleEndedBreak(ended);
+}
 function tmSetBreakAlarm(mins) {
   const m = Number(mins) || 0;
   if (!tm.brkStartAt) return;
@@ -4985,11 +5021,11 @@ function breakTagModal(brkInfo, editEntry) {
     errEl),
   isEdit ? [{ t: 'Cancel' }] : [{ t: 'Skip / Not a break' }]);
 }
-function manualBreakModal() {
+function manualBreakModal(preselectTag) {
   const dtInp = h('input', { type: 'date', class: 'inp', max: today(), value: today(), 'aria-label': 'Break date' });
   const mInp = h('input', { type: 'number', class: 'inp num', min: '1', max: '240', step: '1', value: '15', 'aria-label': 'Minutes' });
   const noteInp = h('input', { class: 'inp', maxlength: 120, placeholder: 'Optional note…', 'aria-label': 'Break note' });
-  let picked = 'meal';
+  let picked = preselectTag || 'meal';
   const tags = allBreakTags();
   const chips = tags.map(t => {
     const b = h('button', { type: 'button', class: 'brk-chip g-' + t.grp + (picked === t.id ? ' on' : ''), text: t.icon + ' ' + t.name, onclick: () => { picked = t.id; paintC(); } });
@@ -5001,7 +5037,8 @@ function manualBreakModal() {
     h('div', { class: 'grid grid-cols-2 gap-2' },
       h('label', { class: 'grid gap-1' }, h('span', { class: 'mut font-medium', text: 'Date' }), dtInp),
       h('label', { class: 'grid gap-1' }, h('span', { class: 'mut font-medium', text: 'Minutes (1–240)' }), mInp)),
-    h('div', { class: 'flex flex-wrap gap-1.5' }, chips.map(([, b]) => b)),
+    h('div', { class: 'flex flex-wrap gap-1.5' }, chips.map(([, b]) => b),
+      h('button', { type: 'button', class: 'btn s', style: 'min-height:26px;padding:.08rem .46rem;font-size:.7rem', text: '+ Custom Tag', onclick: () => customBreakTagModal(newTid => manualBreakModal(newTid)) })),
     h('label', { class: 'grid gap-1' }, h('span', { class: 'mut', text: 'Note (optional)' }), noteInp),
     err),
   [{ t: 'Cancel' }, { t: 'Log break', c: 'p', f: () => {
@@ -5017,7 +5054,7 @@ function breakSettingsModal() {
   let en = cfg.enabled, cut = cfg.cutoffMin, minS = cfg.minSec, defAl = cfg.defaultAlarm;
   const enBtn = h('button', { type: 'button', class: 'btn s', onclick: () => { en = !en; paint(); } });
   const cutBtns = [60, 120, 180, 240].map(m => [m, h('button', { type: 'button', class: 'btn s', text: (m / 60) + 'h', onclick: () => { cut = m; paint(); } })]);
-  const minBtns = [30, 60, 120, 180].map(s => [s, h('button', { type: 'button', class: 'btn s', text: s < 60 ? s + 's' : (s / 60) + 'm', onclick: () => { minS = s; paint(); } })]);
+  const minBtns = [15, 30, 60, 120, 180].map(s => [s, h('button', { type: 'button', class: 'btn s', text: s < 60 ? s + 's' : (s / 60) + 'm', onclick: () => { minS = s; paint(); } })]);
   const alBtns = BRK_ALARM_PRESETS.map(m => [m, h('button', { type: 'button', class: 'btn s', text: m ? m + 'm' : 'Off', onclick: () => { defAl = m; paint(); } })]);
   const paint = () => {
     enBtn.textContent = en ? 'Break Tracking: ON ✓' : 'Break Tracking: OFF';
@@ -5225,27 +5262,12 @@ function tmToggle() {
     tm.elapsedMs = tmElapsed(); tm.running = false; tm.startedAt = 0;
     if (bCfg.enabled) tmStartBreak('pause', now);
   } else {
-    tmCheckBreakExpiry();
-    if (tm.brkStartAt > 0 && bCfg.enabled) {
-      const bSec = Math.floor((now - tm.brkStartAt) / 1000);
-      if (bSec >= bCfg.minSec && bSec <= bCfg.cutoffMin * 60) {
-        endedBreak = { startAt: tm.brkStartAt, endAt: now, sec: bSec, kind: tm.brkKind, preTag: tm.brkPreTag };
-      }
-    }
-    tm.brkStartAt = 0; tm.brkAlarmMin = 0; tm.brkAlarmNotified = false; tm.brkPreTag = '';
+    endedBreak = tmFinishPendingBreak(now);
     if (!tm.firstStartedAt || tm.elapsedMs === 0) { tm.firstStartedAt = now; tm.segments = []; }
     tm.running = true; tm.startedAt = now;
   }
   saveTimer(); tmEnsureLoop(); renderExam(); if (tab === 'log') renderTimerBox();
-  if (endedBreak) {
-    if (endedBreak.preTag) {
-      const sDt = new Date(endedBreak.startAt), eDt = new Date(endedBreak.endAt), m = breakTagMeta(endedBreak.preTag);
-      addBreakEntry({ date: ymd(sDt) <= today() ? ymd(sDt) : today(), startTime: hhmmOf(sDt), endTime: hhmmOf(eDt), sec: endedBreak.sec, tag: endedBreak.preTag, kind: endedBreak.kind, note: '' });
-      toast('Logged ' + fmtH(endedBreak.sec / 60) + ' break · ' + m.icon + ' ' + m.name + ' (timer running!).', null);
-    } else if (!modalOpen()) {
-      breakTagModal(endedBreak, null);
-    }
-  }
+  tmHandleEndedBreak(endedBreak);
 }
 function tmReset() {
   tm.running = false; tm.startedAt = 0; tm.firstStartedAt = 0; tm.elapsedMs = 0; tm.notified = false; tm.segments = [];
@@ -5326,21 +5348,29 @@ function tmStopAndLog(fillOnly) {
           h('div', { class: 'flex items-center gap-1.5' }, decB, incB))),
       h('label', { class: 'grid gap-1' }, h('span', { class: 'mut', text: 'Remarks (optional)' }), remInp),
       errEl),
-    [{ t: 'Cancel (keep paused)' }, { t: 'Confirm & Log Session', c: 'p', f: () => {
+    [{ t: 'Cancel (keep paused)', f: () => {
+      if (breakCfg().enabled && !tm.brkStartAt) { tmStartBreak('pause', nowMs); saveTimer(); tmEnsureLoop(); renderExam(); if (tab === 'log') renderTimerBox(); }
+    } }, { t: 'Confirm & Log Session', c: 'p', f: () => {
       if (!isFocus(pickedFoc)) { errEl.textContent = 'Tap a star (1 to 5★) to confirm your focus rating first.'; return false; }
       const x = { date: logDate, subjectId: sid, chapterId: validCh, startTime: sStr, endTime: eStr, minutes: mins, seconds: secs, focus: pickedFoc, remarks: remInp.value.trim(), ...(segsToSave ? { segs: segsToSave } : {}) };
-      const err = submitDailyLog(x, 'Logged ' + fmtH(exactMin) + ' · ' + fmtFoc(pickedFoc) + '★ (' + winTxt + ') · ' + subObj.name);
-      if (err) { errEl.textContent = err; return false; }
+      const prevBrkAt = tm.brkStartAt > 0 && !tmCheckBreakExpiry() ? tm.brkStartAt : 0;
+      closeM();
       saveSticky(sid, validCh || '');
       tm.running = false; tm.startedAt = 0; tm.firstStartedAt = 0; tm.elapsedMs = 0; tm.notified = false; tm.segments = [];
-      if (breakCfg().enabled) tmStartBreak('between', Date.now());
-      saveTimer(); tmEnsureLoop(); renderExam();
+      if (breakCfg().enabled) tmStartBreak('between', prevBrkAt || Date.now());
+      saveTimer(); tmEnsureLoop();
+      const err = submitDailyLog(x, 'Logged ' + fmtH(exactMin) + ' · ' + fmtFoc(pickedFoc) + '★ (' + winTxt + ') · ' + subObj.name);
+      if (err) { warn(err); }
+      renderExam();
       if (tab === 'log') renderTimerBox();
+      return false;
     } }]);
     return;
   }
 
+  const prevBrkAt2 = tm.brkStartAt > 0 && !tmCheckBreakExpiry() ? tm.brkStartAt : 0;
   tm.running = false; tm.startedAt = 0; tm.firstStartedAt = 0; tm.elapsedMs = 0; tm.notified = false; tm.segments = [];
+  if (breakCfg().enabled) tmStartBreak('between', prevBrkAt2 || Date.now());
   saveTimer(); tmEnsureLoop(); renderExam();
   if (tab === 'log') renderTimerBox();
   setManualLogOpen(true);
@@ -5407,9 +5437,10 @@ function renderTimerBox() {
     (() => {
       if (tm.running || !tm.brkStartAt || !breakCfg().enabled) return null;
       if (tmCheckBreakExpiry()) return null;
-      const bMs = Math.max(0, Date.now() - tm.brkStartAt);
+      const bMs = Math.max(0, Date.now() - tm.brkStartAt), bCfg = breakCfg();
       const isOver = tm.brkAlarmMin > 0 && bMs >= tm.brkAlarmMin * 60000;
-      const quickPre = allBreakTags().slice(0, 7);
+      const coreIds = ['meal', 'restroom', 'walk', 'nap', 'phone', 'media', 'class'];
+      const quickPre = [...bCfg.customTags, ...coreIds.map(id => BRK_BUILTINS.find(x => x.id === id)).filter(Boolean)];
       return h('div', { id: 'brk-live-box', class: 'brk-live text-xs' + (isOver ? ' over' : '') },
         h('div', { class: 'flex flex-wrap items-center justify-between gap-2' },
           h('div', { class: 'flex items-center gap-2 min-w-0' },
@@ -5417,13 +5448,16 @@ function renderTimerBox() {
             h('span', { class: 'font-semibold', text: tm.brkKind === 'pause' ? 'Paused Break' : 'On Break' }),
             h('span', { id: 'brk-disp', class: 'font-bold text-sm num', text: fmtClock(bMs) }),
             h('span', { id: 'brk-alarm-txt', class: 'mut num', text: '' })),
-          h('button', { type: 'button', class: 'btn s', style: 'min-height:26px;padding:.08rem .48rem;font-size:.7rem', 'data-act': 'brkdismiss', title: 'Done studying for now? Dismiss break so it won’t prompt next time', text: 'Done for now ✕' })),
+          h('div', { class: 'flex flex-wrap items-center gap-1.5' },
+            h('button', { type: 'button', class: 'btn s p', style: 'min-height:26px;padding:.08rem .48rem;font-size:.7rem', 'data-act': 'brklognow', title: 'Tag & log this break right now', text: 'Tag & Log' }),
+            h('button', { type: 'button', class: 'btn s', style: 'min-height:26px;padding:.08rem .48rem;font-size:.7rem', 'data-act': 'brkdismiss', title: 'Done studying for now? Dismiss break so it won’t prompt next time', text: 'Done for now ✕' }))),
         h('div', { class: 'flex flex-wrap items-center gap-1.5' },
           h('span', { class: 'mut', text: 'Alarm:' }),
           ...BRK_ALARM_PRESETS.map(m => h('button', { type: 'button', class: 'brk-chip' + (tm.brkAlarmMin === m ? ' on' : ''), 'data-act': 'brkalarm', 'data-id': String(m), text: m ? m + 'm' : 'Off' }))),
         h('div', { class: 'flex flex-wrap items-center gap-1.5' },
-          h('span', { class: 'mut', text: 'Pre-tag (skip popup):' }),
-          ...quickPre.map(t => h('button', { type: 'button', class: 'brk-chip g-' + t.grp + (tm.brkPreTag === t.id ? ' on' : ''), 'data-act': 'brkpretag', 'data-id': t.id, text: t.icon + ' ' + t.name }))));
+          h('span', { class: 'mut', text: 'Pre-tag (auto-logs on Start):' }),
+          ...quickPre.map(t => h('button', { type: 'button', class: 'brk-chip g-' + t.grp + (tm.brkPreTag === t.id ? ' on' : ''), 'data-act': 'brkpretag', 'data-id': t.id, text: t.icon + ' ' + t.name })),
+          h('button', { type: 'button', class: 'btn s', style: 'min-height:24px;padding:.06rem .44rem;font-size:.69rem', 'data-act': 'brkaddtag', text: '+ Custom Tag' })));
     })(),
     focusAudioBarEl(),
     buddyTimerCornerEl(),
@@ -5679,12 +5713,14 @@ function launchTimerFor(sid, cid, title) {
   const validCh = validSid && cid && state.chapters.some(c => c.id === cid && c.subjectId === validSid && !c.archived) ? cid : '';
   if (validSid) { tm.subjectId = validSid; tm.chapterId = validCh; saveSticky(validSid, validCh); }
   const now = Date.now();
+  const endedBreak = tmFinishPendingBreak(now);
   if (!tm.firstStartedAt || tm.elapsedMs === 0) { tm.firstStartedAt = now; tm.segments = []; }
   tm.running = true; tm.startedAt = now;
   saveTimer(); tmEnsureLoop();
   logView = 'log'; tab = 'log'; render();
   toast('Timer started' + (title ? ' · ' + title : '') + (validSid ? ' (' + SUBJ.get(validSid).name + ')' : ''), null);
   try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (_) {}
+  tmHandleEndedBreak(endedBreak);
 }
 function todoEditModal(id) {
   const arr = Array.isArray(state.settings.todos) ? state.settings.todos : [];
@@ -12901,6 +12937,8 @@ const actions = {
   tmreset: () => tmReset(),
   brkset: () => breakSettingsModal(),
   brkdismiss: () => tmDismissBreak(),
+  brklognow: () => tmLogBreakNow(),
+  brkaddtag: () => customBreakTagModal(newTid => { if (tm.brkStartAt) { tm.brkPreTag = newTid; saveTimer(); } if (tab === 'log') renderTimerBox(); else render(); toast('Added & selected custom break tag “' + breakTagMeta(newTid).name + '”!', null); }),
   brkalarm: m => tmSetBreakAlarm(m),
   brkpretag: tid => tmSetBreakPreTag(tid),
   brklog: () => manualBreakModal(),
