@@ -152,6 +152,7 @@ label.ck input[type=checkbox]:checked::after{transform:scale(1)}
 /* ---- Segmented Pill Navigation + Sliding Indicator (Sticky on Desktop & Fixed Bottom on Mobile) ---- */
 #tabs-bar{position:sticky;top:0;z-index:30;margin-top:.65rem;padding-top:.45rem;padding-bottom:.35rem;pointer-events:none}
 #tabs{pointer-events:auto;position:relative;display:inline-flex;align-items:center;gap:.2rem;padding:.28rem;margin-top:0;background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid color-mix(in srgb,var(--line) 95%,transparent);border-radius:calc(var(--rad-ctrl,10px) + 5px);box-shadow:inset 0 1px 0 rgba(255,255,255,.07),0 12px 28px -10px var(--shadow);max-width:100%;overflow-x:auto}
+@media(min-width:641px){#tabs{overflow:visible}}
 #nav-pill{position:absolute;top:0;left:0;border-radius:var(--rad-ctrl,10px);background:var(--accs);border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);box-shadow:0 4px 14px -6px var(--acc),inset 0 1px 0 rgba(255,255,255,.12);pointer-events:none;z-index:0;opacity:0;transition:transform .28s cubic-bezier(.22,1,.36,1),width .28s cubic-bezier(.22,1,.36,1),height .28s cubic-bezier(.22,1,.36,1),opacity .18s}
 #nav-pill.ready{opacity:1}
 .tab{position:relative;z-index:1;display:inline-flex;align-items:center;justify-content:center;gap:.45rem;padding:.52rem .9rem;color:var(--mut);border:1px solid transparent;border-radius:var(--rad-ctrl,10px);white-space:nowrap;min-height:40px;cursor:pointer;font-weight:500;font-size:.88rem;background:transparent;transition:color .16s}
@@ -193,6 +194,11 @@ label.ck input[type=checkbox]:checked::after{transform:scale(1)}
 .mode-tab:hover{color:var(--txt)}
 .mode-tab[aria-pressed=true]{background:var(--accs);color:var(--txt);border-color:color-mix(in srgb,var(--acc) 55%,var(--line));box-shadow:0 6px 18px -10px var(--acc),inset 0 1px 0 rgba(255,255,255,.18)}
 .mode-panel{display:grid;gap:.8rem;padding:.85rem;border-radius:var(--rad-sub,14px);border:1px solid color-mix(in srgb,var(--acc) 26%,var(--line));background:color-mix(in srgb,var(--sub) 68%,transparent)}
+.mode-kicker{font-size:.69rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+.mp-card{display:grid;gap:.55rem;padding:.85rem .95rem;border-radius:var(--rad-sub,14px);border:1.5px solid color-mix(in srgb,#c084fc 48%,var(--line));background:linear-gradient(135deg,color-mix(in srgb,#38bdf8 13%,var(--sub)),color-mix(in srgb,#a855f7 12%,var(--sub)) 56%,color-mix(in srgb,var(--acc) 10%,var(--sub)));box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+.mp-card.on{border-color:#c084fc;box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 12px 30px -14px color-mix(in srgb,#a855f7 55%,transparent)}
+.skin-tile.locked{opacity:.76;border-style:dashed}
+.skin-tile.locked:hover{opacity:.95}
 
 /* === FAMILY 1: GLASS MODES (strictly scoped to data-mode-group=glass) === */
 :root{--gl-a:44%;--gl-sub-a:34%;--gl-blur:24px;--gl-sat:185%;--gl-rim:26%;--gl-fg-a:62%;--lg-ease:cubic-bezier(0.23,1,0.32,1);--lg-drawer:cubic-bezier(0.32,0.72,0,1);--lg-spring:linear(0,0.094,0.303,0.54,0.752,0.914,1.02,1.076,1.094,1.089,1.07,1.048,1.027,1.011,1,0.993,0.991,0.991,0.993,0.995,1)}
@@ -216,12 +222,18 @@ label.ck input[type=checkbox]:checked::after{transform:scale(1)}
 :root[data-mode-group=glass][data-skin=liquid] .cmd-strip.st-good{border-left-color:var(--good);background:linear-gradient(125deg,color-mix(in srgb,var(--good) 18%,transparent),color-mix(in srgb,var(--card) var(--gl-a),transparent) 60%)}
 :root[data-mode-group=glass][data-skin=liquid] .hero-bar{position:relative;background:linear-gradient(130deg,color-mix(in srgb,var(--acc) 22%,transparent),color-mix(in srgb,var(--card) var(--gl-a),transparent) 52%,color-mix(in srgb,#38bdf8 16%,transparent));backdrop-filter:blur(var(--gl-blur)) saturate(var(--gl-sat));-webkit-backdrop-filter:blur(var(--gl-blur)) saturate(var(--gl-sat));border-color:color-mix(in srgb,#fff 26%,var(--line));box-shadow:inset 0 1px 0 rgba(255,255,255,.36),0 0 0 1px rgba(0,0,0,.18),0 18px 42px -18px var(--shadow)}
 :root[data-mode-group=glass][data-skin=liquid] .hero-chip,:root[data-mode-group=glass][data-skin=liquid] .dp-pill{background:color-mix(in srgb,var(--card) 42%,transparent);border-color:color-mix(in srgb,#fff 20%,var(--line));box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
-:root[data-mode-group=glass][data-skin=liquid] #tabs{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.03)),color-mix(in srgb,var(--card) var(--gl-a),transparent);backdrop-filter:blur(28px) saturate(210%);-webkit-backdrop-filter:blur(28px) saturate(210%);border-color:color-mix(in srgb,#fff 28%,var(--line));border-radius:999px;box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 0 0 1px rgba(0,0,0,.2),0 18px 42px -14px var(--shadow)}
-:root[data-mode-group=glass][data-skin=liquid] #nav-pill{border-radius:999px;background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 32%,rgba(255,255,255,.18)),color-mix(in srgb,var(--acc) 16%,transparent));border-color:color-mix(in srgb,#fff 34%,var(--acc));box-shadow:inset 0 1.5px 0 rgba(255,255,255,.52),inset 0 -1px 0 rgba(255,255,255,.12),0 6px 20px -6px var(--acc);transition:transform .38s var(--lg-drawer),width .38s var(--lg-drawer),height .38s var(--lg-drawer),opacity .18s,box-shadow .22s}
-:root[data-mode-group=glass][data-skin=liquid][data-optics=optics] #nav-pill.lg-travel{background:linear-gradient(180deg,rgba(255,255,255,.28),color-mix(in srgb,var(--acc) 20%,rgba(255,255,255,.06)));border-color:rgba(255,255,255,.62);box-shadow:inset 0 2px 0 rgba(255,255,255,.72),0 10px 26px -6px var(--acc)}
-:root[data-mode-group=glass][data-skin=liquid] .tab{border-radius:999px}
-@media(max-width:640px){:root[data-mode-group=glass][data-skin=liquid] #tabs{border-radius:24px}:root[data-mode-group=glass][data-skin=liquid] #nav-pill{border-radius:18px}}
+:root[data-mode-group=glass][data-skin=liquid]:not([data-nav=sidebar]) #tabs{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.03)),color-mix(in srgb,var(--card) var(--gl-a),transparent);backdrop-filter:blur(28px) saturate(210%);-webkit-backdrop-filter:blur(28px) saturate(210%);border-color:color-mix(in srgb,#fff 28%,var(--line));border-radius:18px;padding:5px;gap:4px;box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 0 0 1px rgba(0,0,0,.2),0 18px 42px -14px var(--shadow)}
+:root[data-mode-group=glass][data-skin=liquid] #nav-pill{border-radius:13px;background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 32%,rgba(255,255,255,.18)),color-mix(in srgb,var(--acc) 16%,transparent));border-color:color-mix(in srgb,#fff 34%,var(--acc));box-shadow:inset 0 1.5px 0 rgba(255,255,255,.52),inset 0 -1px 0 rgba(255,255,255,.12),0 6px 20px -6px var(--acc);transition:transform .36s var(--lg-drawer),width .36s var(--lg-drawer),height .36s var(--lg-drawer),opacity .18s,box-shadow .22s}
+:root[data-mode-group=glass][data-skin=liquid][data-optics=optics] #nav-pill.lg-travel{background:linear-gradient(180deg,rgba(255,255,255,.26),color-mix(in srgb,var(--acc) 22%,rgba(255,255,255,.06)));border-color:rgba(255,255,255,.62);box-shadow:inset 0 2px 0 rgba(255,255,255,.72),0 10px 26px -6px var(--acc)}
+:root[data-mode-group=glass][data-skin=liquid] .tab{border-radius:13px}
+@media(min-width:960px){:root[data-mode-group=glass][data-skin=liquid][data-nav=sidebar] #tabs{background:transparent;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none;border-radius:0;padding:.25rem}:root[data-mode-group=glass][data-skin=liquid][data-nav=sidebar] #nav-pill,:root[data-mode-group=glass][data-skin=liquid][data-nav=sidebar] .tab{border-radius:12px}}
+@media(max-width:640px){:root[data-mode-group=glass][data-skin=liquid] #tabs{border-radius:24px!important;padding:.3rem .25rem!important}:root[data-mode-group=glass][data-skin=liquid] #nav-pill{border-radius:18px}:root[data-mode-group=glass][data-skin=liquid] .tab{border-radius:18px}}
 :root[data-mode-group=glass][data-skin=liquid][data-nav=sidebar] #hdr{background:linear-gradient(180deg,rgba(255,255,255,.09),transparent 40%),color-mix(in srgb,var(--card) var(--gl-a),transparent);backdrop-filter:blur(28px) saturate(200%);-webkit-backdrop-filter:blur(28px) saturate(200%);border-right-color:color-mix(in srgb,#fff 20%,var(--line))}
+/* Exclusive Aether Prism Master Preset Prismatic Rim Polish */
+:root[data-master-preset=aether_prism] .card{border-color:color-mix(in srgb,#38bdf8 26%,color-mix(in srgb,#c084fc 24%,rgba(255,255,255,.32)));box-shadow:inset 0 1.5px 0 rgba(255,255,255,.46),inset 0 -1px 0 rgba(56,189,248,.16),0 0 0 1px rgba(168,85,247,.16),0 18px 42px rgba(0,0,0,.26),0 28px 60px rgba(0,0,0,.20)}
+:root[data-master-preset=aether_prism] .hero-bar{border-color:color-mix(in srgb,#c084fc 42%,rgba(255,255,255,.36));box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),0 0 28px -12px rgba(168,85,247,.42),0 18px 42px -18px var(--shadow)}
+:root[data-master-preset=aether_prism] #nav-pill{background:linear-gradient(135deg,color-mix(in srgb,#38bdf8 30%,rgba(255,255,255,.22)),color-mix(in srgb,#a855f7 26%,transparent));border-color:color-mix(in srgb,#c084fc 48%,rgba(255,255,255,.52));box-shadow:inset 0 1.5px 0 rgba(255,255,255,.64),0 6px 22px -6px rgba(168,85,247,.52)}
+:root[data-theme=light][data-master-preset=aether_prism] .card{border-color:rgba(255,255,255,.92);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.98),0 0 0 1px rgba(168,85,247,.18),0 18px 42px rgba(15,23,42,.09)}
 :root[data-mode-group=glass][data-skin=liquid] .set-nav{background:color-mix(in srgb,var(--card) var(--gl-a),transparent);backdrop-filter:blur(24px) saturate(195%);-webkit-backdrop-filter:blur(24px) saturate(195%);border-color:color-mix(in srgb,#fff 22%,var(--line));box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 12px 28px -14px var(--shadow)}
 :root[data-mode-group=glass][data-skin=liquid] .btn:not(.p){background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.02)),color-mix(in srgb,var(--card2) 48%,transparent);border-color:color-mix(in srgb,#fff 18%,var(--line));box-shadow:inset 0 1px 0 rgba(255,255,255,.24)}
 :root[data-mode-group=glass][data-skin=liquid] .btn:not(.p):hover:not(:disabled){background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.04)),color-mix(in srgb,var(--acc) 18%,var(--card2));border-color:color-mix(in srgb,#fff 32%,var(--acc))}
@@ -7947,6 +7959,31 @@ function isChimeUnlocked(val) {
   const it = SHOP_CATALOG.find(x => x.slot === 'chime' && x.val === val);
   return !!(it && isShopItemUnlocked(it));
 }
+function isSkinUnlocked(val) {
+  if (!val || val !== 'liquid') return true;
+  const it = SHOP_CATALOG.find(x => x.id === 'gl_liquid');
+  return !!(it && isShopItemUnlocked(it));
+}
+function isBackdropUnlocked(val) {
+  if (!val || val !== 'aurora') return true;
+  const it = SHOP_CATALOG.find(x => x.id === 'gl_aurora');
+  return !!(it && isShopItemUnlocked(it));
+}
+function isGlassTintUnlocked(val) {
+  if (!val || val !== 'crystal') return true;
+  const it = SHOP_CATALOG.find(x => x.id === 'gl_crystal');
+  return !!(it && isShopItemUnlocked(it));
+}
+function isGlassOpticsUnlocked(val) {
+  if (!val || val !== 'optics') return true;
+  const it = SHOP_CATALOG.find(x => x.id === 'gl_optics');
+  return !!(it && isShopItemUnlocked(it));
+}
+function isMasterPresetUnlocked(val) {
+  if (!val) return true;
+  const it = SHOP_CATALOG.find(x => x.slot === 'preset' && x.val === val);
+  return !!(it && isShopItemUnlocked(it));
+}
 function enforceUnlockedLook(o, relockedOut) {
   if (!o || typeof o !== 'object' || !stateReady || !state) return false;
   let stripped = false;
@@ -7972,6 +8009,14 @@ function enforceUnlockedLook(o, relockedOut) {
   if (o.cfStyle && !isConfettiUnlocked(o.cfStyle, tr)) { note((o.cfStyle === 'supernova' ? 'Supernova' : 'Foil') + ' Confetti'); o.cfStyle = 'subject'; }
   if (o.clockStyle && !isClockUnlocked(o.clockStyle)) { note('Clock Face'); o.clockStyle = 'classic'; }
   if (o.chimePack && !isChimeUnlocked(o.chimePack)) { note('Chime Pack'); o.chimePack = 'classic'; }
+  if (o.masterPreset && !isMasterPresetUnlocked(o.masterPreset)) { note('Aether Prism Preset'); o.masterPreset = ''; }
+  if (o.skin && !isSkinUnlocked(o.skin)) { note('Liquid Glass Skin'); o.skin = 'glass'; }
+  if (o.lastGlassSkin && !isSkinUnlocked(o.lastGlassSkin)) o.lastGlassSkin = 'glass';
+  if (o.backdrop && !isBackdropUnlocked(o.backdrop)) { note('Liquid Aurora Backdrop'); o.backdrop = 'mesh'; }
+  if (o.glassBackdrop && !isBackdropUnlocked(o.glassBackdrop)) o.glassBackdrop = 'mesh';
+  if (o.classicBackdrop && !isBackdropUnlocked(o.classicBackdrop)) o.classicBackdrop = 'mesh';
+  if (o.glassTint && !isGlassTintUnlocked(o.glassTint)) { note('Crystal Clear Clarity'); o.glassTint = 'balanced'; }
+  if (o.glassOptics && !isGlassOpticsUnlocked(o.glassOptics)) { note('Refractive Optics'); o.glassOptics = 'matte'; }
   return stripped;
 }
 
@@ -8613,6 +8658,13 @@ const SHOP_CATALOG = [
   // --- Unlock Chime Packs ---
   { id: 'chm_bell',    cat: 'audio', slot: 'chime', val: 'bell',    name: 'Crystal Bell Chime',  desc: 'Bright shimmering crystalline unlock notes.', cost: 150, reqLabel: '150 ◈' },
   { id: 'chm_marimba', cat: 'audio', slot: 'chime', val: 'marimba', name: 'Warm Marimba Chime',  desc: 'Cozy wooden studio arpeggio on unlocks.', cost: 170, reqLabel: '170 ◈' },
+  // --- Master Studio Preset (Separate Discounted All-In-One Bundle — Does NOT Unlock Individual Parts!) ---
+  { id: 'mp_aether_prism', cat: 'style', slot: 'preset', val: 'aether_prism', name: 'Aether Prism · Master Preset', desc: 'All-in-one signature combo: Liquid Glass + Liquid Aurora + Crystal Clear + Refractive Optics + Prismatic Rim. Separate bundle — does not unlock individual modules (Save ◈ 260 vs ◈ 880).', cost: 620, reqLabel: '620 ◈ (Save ◈ 260)' },
+  // --- Unlockable Glass & Atmosphere Studio Modules (Moderate Ranks/Badges or Shards) ---
+  { id: 'gl_liquid',  cat: 'style', slot: 'skin',      val: 'liquid',  name: 'Liquid Glass Skin',        desc: 'Flagship translucent glass with specular rims, dual-layer depth & glass dock.', cost: 260, reqLv: 4, reqLabel: 'Lv 4 or 260 ◈' },
+  { id: 'gl_aurora',  cat: 'style', slot: 'backdrop',  val: 'aurora',  name: 'Liquid Aurora Backdrop',   desc: 'Animated breathing multi-colour aurora field behind your glass cards.', cost: 240, reqBadge: 's7', reqLabel: '7-Day Flame or 240 ◈' },
+  { id: 'gl_crystal', cat: 'style', slot: 'glassTint', val: 'crystal', name: 'Crystal Clear Clarity',    desc: 'Ultra-clear high-saturation glass tint with crisp bright edge bevels.', cost: 160, reqBadge: 'lf5', reqLabel: 'Sharp Mind (5× 4.5★) or 160 ◈' },
+  { id: 'gl_optics',  cat: 'style', slot: 'optics',    val: 'optics',  name: 'Refractive Optics & Springs', desc: 'Travelling glass nav lens, desktop specular sheen, spring modals & gel switches.', cost: 220, reqBadge: 'cln7', reqLabel: 'Clean Week (7d) or 220 ◈' },
   // --- Buyable Themes & Exclusive Shop Accents ---
   { id: 'th_matcha',  cat: 'style', slot: 'theme', val: 'matcha',  name: 'Matcha Studio Theme',  desc: 'Deep botanical dark green workspace.', cost: 480, reqLabel: '480 ◈' },
   { id: 'th_arctic',  cat: 'style', slot: 'theme', val: 'arctic',  name: 'Arctic Carbon Theme',  desc: 'Crisp steel-blue midnight palette.', cost: 480, reqLabel: '480 ◈' },
@@ -8678,6 +8730,11 @@ function isShopItemEquipped(it, sc) {
   if (it.slot === 'theme') return ui.theme === it.val;
   if (it.slot === 'accent') return ui.acc === it.val;
   if (it.slot === 'font') return it.headOnly ? ui.hfont === it.val : (ui.font === it.val || ui.hfont === it.val);
+  if (it.slot === 'preset') return (ui.masterPreset || '') === it.val;
+  if (it.slot === 'skin') return !ui.masterPreset && ui.skin === it.val;
+  if (it.slot === 'backdrop') return !ui.masterPreset && ui.backdrop === it.val;
+  if (it.slot === 'glassTint') return !ui.masterPreset && isGlassMode(ui.skin) && (ui.glassTint || 'balanced') === it.val;
+  if (it.slot === 'optics') return !ui.masterPreset && ui.skin === 'liquid' && (ui.glassOptics || 'matte') === it.val;
   return false;
 }
 function saveShopPatch(mutFn) {
@@ -8716,6 +8773,14 @@ function equipShopItem(id) {
   if (it.slot === 'clock') { uiSet({ clockStyle: ui.clockStyle === it.val ? 'classic' : it.val }); if (tab === 'log') renderTimerBox(); return null; }
   if (it.slot === 'chime') { const nxt = ui.chimePack === it.val ? 'classic' : it.val; uiSet({ chimePack: nxt }); playUnlockChime(false, nxt); return null; }
   if (it.slot === 'audio') { toggleFocusAudio(it.val); return null; }
+  if (it.slot === 'preset') { actions.uimaster(ui.masterPreset === it.val ? '' : it.val); return null; }
+  if (it.slot === 'skin') { actions.uiskin(it.val); return null; }
+  if (it.slot === 'backdrop') { actions.uibackdrop(it.val); return null; }
+  if (it.slot === 'glassTint') { uiSet({ masterPreset: '', skin: isGlassMode(ui.skin) ? ui.skin : (isSkinUnlocked(ui.lastGlassSkin) ? ui.lastGlassSkin : 'glass'), glassTint: it.val }); return null; }
+  if (it.slot === 'optics') {
+    if (!isSkinUnlocked('liquid')) { uiSet({ glassOptics: it.val }); toast('Refractive Optics unlocked! Unlock Liquid Glass Skin (Lv 4 or ◈ 260) to activate it.', null); return null; }
+    uiSet({ masterPreset: '', skin: 'liquid', lastGlassSkin: 'liquid', glassOptics: it.val }); return null;
+  }
   const err = saveShopPatch(s => {
     if (it.slot === 'form') {
       const prevDef = { wick: 'Wick', moth: 'Lumi', fox: 'Kitsu' }[s.buddy.form];
@@ -9408,12 +9473,19 @@ function renderShopOverlay() {
       h('div', { class: 'sh-grid' }, SHOP_CATALOG.filter(x => x.slot === 'chime').map(mkCatalogCard))));
   }
 
-  // 4. Buyable Themes, Exclusive Accents & Unlockable Studio Fonts
+  // 4. Master Preset, Glass Studio Modules, Buyable Themes & Studio Fonts
   if (showSec('style')) {
+    const mpItems = SHOP_CATALOG.filter(x => x.slot === 'preset');
+    const glItems = SHOP_CATALOG.filter(x => ['skin', 'backdrop', 'glassTint', 'optics'].includes(x.slot));
+    const thItems = SHOP_CATALOG.filter(x => x.slot === 'theme' || x.slot === 'accent');
     sections.push(h('div', { class: 'grid gap-3' },
-      h('div', { class: 'sh-sec-h' }, h('span', { text: '4 · Themes, Accents & Studio Fonts' }), h('span', { class: 'mut font-normal', text: 'Shop · Ranks · Vault' })),
+      h('div', { class: 'sh-sec-h' }, h('span', { text: '4 · Glass Studio, Master Preset, Themes & Fonts' }), h('span', { class: 'mut font-normal', text: 'Shop · Ranks · Vault' })),
+      h('div', { class: 'text-xs font-semibold mut', text: '✦ Master Look Preset (Discounted All-In-One Bundle · Separate from Individual Parts)' }),
+      h('div', { class: 'grid gap-2' }, mpItems.map(mkCatalogCard)),
+      h('div', { class: 'text-xs font-semibold mut', text: '✨ Individual Glass & Atmosphere Modules (Earn via Milestones or Buy Separately)' }),
+      h('div', { class: 'sh-grid' }, glItems.map(mkCatalogCard)),
       h('div', { class: 'text-xs font-semibold mut', text: 'Themes & Exclusive Accents' }),
-      h('div', { class: 'sh-grid' }, SHOP_CATALOG.filter(x => x.cat === 'style' && x.slot !== 'font').map(mkCatalogCard)),
+      h('div', { class: 'sh-grid' }, thItems.map(mkCatalogCard)),
       h('div', { class: 'text-xs font-semibold mut', text: 'Unlockable Studio Fonts (Mix & match Heading/Body in Settings → Typography)' }),
       h('div', { class: 'sh-grid' }, SHOP_CATALOG.filter(x => x.slot === 'font').map(mkCatalogCard)),
       h('div', { class: 'sub flex flex-wrap items-center justify-between gap-2 text-xs' },
@@ -9437,7 +9509,7 @@ function renderShopOverlay() {
           h('button', { type: 'button', class: 'btn s p', disabled: usedMo || !okInt || !okBal || !hasDebt, onclick: buyMonthlyShieldModal, text: usedMo ? 'Next month' : !okInt ? 'Need ≥90% Integrity' : !hasDebt ? '0m Backlog' : 'Buy · ◈ 500' })))));
   }
 
-  const tabs = [['all', 'All'], ['buddy', 'Buddy & Gear'], ['rewards', 'Real-Life'], ['audio', 'Audio & Clocks'], ['style', 'Themes'], ['utility', 'Utility']];
+  const tabs = [['all', 'All'], ['buddy', 'Buddy & Gear'], ['rewards', 'Real-Life'], ['audio', 'Audio & Clocks'], ['style', 'Glass & Themes'], ['utility', 'Utility']];
   const panel = h('div', { class: 'sh-panel', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Quartermaster Exchange Shop' },
     h('div', { class: 'flex flex-wrap items-center justify-between gap-2' },
       h('div', { class: 'ico-row' }, h('span', { style: 'color:#38bdf8' }, ico('store', 18)), h('h2', { class: 'font-bold text-base', text: 'Quartermaster’s Exchange' }), anBadge('◈ ' + sh.balance.toLocaleString() + ' Shards', 'acc')),
@@ -10603,6 +10675,21 @@ const isGlassMode = sk => GLASS_SKIN_IDS.has(sk !== undefined ? sk : ui.skin);
 const BACKDROPS = [['aurora', 'Liquid Aurora'], ['mesh', 'Multi-Orb Mesh'], ['glow', 'Top Halo Glow'], ['dots', 'Dot Grid'], ['grid', 'Graph Paper'], ['grain', 'Paper Grain'], ['clean', 'Pure Solid']];
 const GLASS_TINTS = [['crystal', 'Crystal Clear'], ['balanced', 'Balanced'], ['deep', 'Deep Frost']];
 const GLASS_OPTICS = [['optics', 'Refractive Optics'], ['matte', 'Quiet Glass']];
+const MASTER_PRESETS = {
+  aether_prism: {
+    id: 'aether_prism', shopId: 'mp_aether_prism', name: 'Aether Prism',
+    tagline: 'Liquid Glass + Liquid Aurora + Crystal Clear + Refractive Optics + Prismatic Rim',
+    skin: 'liquid', backdrop: 'aurora', glassTint: 'crystal', glassOptics: 'optics',
+    bundleCost: 620, separateCost: 880
+  }
+};
+function effLook(u) {
+  u = u || ui;
+  const mp = (u.masterPreset && MASTER_PRESETS[u.masterPreset]) ? MASTER_PRESETS[u.masterPreset] : null;
+  if (mp) return { mp, skin: mp.skin, backdrop: mp.backdrop, glassTint: mp.glassTint, glassOptics: mp.glassOptics, modeGrp: 'glass' };
+  const sk = u.skin || 'studio';
+  return { mp: null, skin: sk, backdrop: u.backdrop || 'mesh', glassTint: u.glassTint || 'balanced', glassOptics: u.glassOptics || 'matte', modeGrp: isGlassMode(sk) ? 'glass' : 'classic' };
+}
 const NAVMODES = [['pills', 'Floating Pill Nav'], ['sidebar', 'Left Sidebar Rail']];
 const BARSTYLES = [['segmented', '4-Segment Pills'], ['bar', 'Smooth Bar']];
 const FONTS = {
@@ -10674,7 +10761,7 @@ const SEM = { dark: { bad: '#fca5a5', good: '#34d399', warn: '#fbbf24', badb: '#
 const UI_CFG_DEFAULT = () => ({
   skin: 'studio', backdrop: 'mesh', navMode: 'pills', banner: true, barStyle: 'segmented',
   theme: 'midnight', acc: '#7c83ff', fs: 16, bgc: '#0b1020', txtc: null,
-  font: 'inter', hfont: 'jakarta', cfont: '', chfont: '', density: 'normal', surface: 'soft', glassTint: 'balanced', glassOptics: 'optics', lastGlassSkin: 'liquid', lastClassicSkin: 'studio', glassBackdrop: 'aurora', classicBackdrop: 'mesh', radius: 'rounded', width: 'centered',
+  font: 'inter', hfont: 'jakarta', cfont: '', chfont: '', density: 'normal', surface: 'soft', glassTint: 'balanced', glassOptics: 'matte', masterPreset: '', lastGlassSkin: 'glass', lastClassicSkin: 'studio', glassBackdrop: 'mesh', classicBackdrop: 'mesh', radius: 'rounded', width: 'centered',
   motion: true, confetti: true, sound: true, crest: 'none', flair: '', cfStyle: 'subject', clockStyle: 'classic', chimePack: 'classic', revDays: 21,
   scols: { ...DEF_SUBJ_COLS }, dcols: { ...DEF_DIFF_COLS }
 });
@@ -10701,6 +10788,7 @@ function cleanUICfg(r) {
   if (SURFACES.some(z => z[0] === r.surface)) o.surface = r.surface;
   if (GLASS_TINTS.some(z => z[0] === r.glassTint)) o.glassTint = r.glassTint;
   if (GLASS_OPTICS.some(z => z[0] === r.glassOptics)) o.glassOptics = r.glassOptics;
+  if (typeof r.masterPreset === 'string' && (!r.masterPreset || MASTER_PRESETS[r.masterPreset])) o.masterPreset = r.masterPreset;
   if (r.lastGlassSkin === 'liquid' || r.lastGlassSkin === 'glass') o.lastGlassSkin = r.lastGlassSkin;
   if (r.lastClassicSkin === 'studio' || r.lastClassicSkin === 'editorial' || r.lastClassicSkin === 'bento') o.lastClassicSkin = r.lastClassicSkin;
   if (BACKDROPS.some(z => z[0] === r.glassBackdrop)) o.glassBackdrop = r.glassBackdrop;
@@ -10724,7 +10812,7 @@ function extractUICfg(u) {
   return {
     skin: u.skin, backdrop: u.backdrop, navMode: u.navMode, banner: u.banner, barStyle: u.barStyle,
     theme: u.theme, acc: u.acc, fs: u.fs, bgc: u.bgc, txtc: u.txtc,
-    font: u.font, hfont: u.hfont, cfont: u.cfont || '', chfont: u.chfont || '', density: u.density, surface: u.surface, glassTint: u.glassTint || 'balanced', glassOptics: u.glassOptics || 'optics', lastGlassSkin: u.lastGlassSkin || 'liquid', lastClassicSkin: u.lastClassicSkin || 'studio', glassBackdrop: u.glassBackdrop || 'aurora', classicBackdrop: u.classicBackdrop || 'mesh', radius: u.radius, width: u.width,
+    font: u.font, hfont: u.hfont, cfont: u.cfont || '', chfont: u.chfont || '', density: u.density, surface: u.surface, glassTint: u.glassTint || 'balanced', glassOptics: u.glassOptics || 'matte', masterPreset: u.masterPreset || '', lastGlassSkin: u.lastGlassSkin || 'glass', lastClassicSkin: u.lastClassicSkin || 'studio', glassBackdrop: u.glassBackdrop || 'mesh', classicBackdrop: u.classicBackdrop || 'mesh', radius: u.radius, width: u.width,
     motion: u.motion, confetti: u.confetti, sound: u.sound !== false,
     crest: u.crest || 'none', flair: u.flair || '', cfStyle: u.cfStyle || 'subject',
     clockStyle: u.clockStyle || 'classic', chimePack: u.chimePack || 'classic', revDays: u.revDays,
@@ -10771,12 +10859,13 @@ function moveNavPill() {
   if (!w || !ht) return;
   const changed = _lgNavPrevTab && _lgNavPrevTab !== tab;
   _lgNavPrevTab = tab;
-  const useLens = changed && ui.skin === 'liquid' && (ui.glassOptics || 'optics') === 'optics' && ui.motion !== false;
+  const lk = effLook();
+  const useLens = changed && lk.skin === 'liquid' && lk.glassOptics === 'optics' && ui.motion !== false;
   pill.style.width = w + 'px'; pill.style.height = ht + 'px';
   if (useLens) {
     clearTimeout(_lgNavTimer);
     pill.classList.add('lg-travel');
-    pill.style.transform = 'translate3d(' + active.offsetLeft + 'px,' + active.offsetTop + 'px,0) scale(1.06,1.16)';
+    pill.style.transform = 'translate3d(' + active.offsetLeft + 'px,' + active.offsetTop + 'px,0) scale(1.035,1.045)';
     _lgNavTimer = setTimeout(() => {
       pill.classList.remove('lg-travel');
       pill.style.transform = 'translate3d(' + active.offsetLeft + 'px,' + active.offsetTop + 'px,0)';
@@ -10818,15 +10907,16 @@ function applyUI() {
   rs.setProperty('--hfont', headFam);
   rs.setProperty('--rad', rad[2] + 'px'); rs.setProperty('--rad-sub', rad[3] + 'px'); rs.setProperty('--rad-ctrl', rad[4] + 'px');
   rs.setProperty('--page-max', wd[2]);
-  const modeGrp = isGlassMode(ui.skin) ? 'glass' : 'classic';
+  const lk = effLook();
   doc.setAttribute('data-theme', P.light ? 'light' : 'dark');
-  doc.setAttribute('data-mode-group', modeGrp);
-  doc.setAttribute('data-skin', ui.skin);
-  doc.setAttribute('data-backdrop', ui.backdrop);
+  doc.setAttribute('data-mode-group', lk.modeGrp);
+  doc.setAttribute('data-skin', lk.skin);
+  doc.setAttribute('data-backdrop', lk.backdrop);
   doc.setAttribute('data-nav', ui.navMode);
-  doc.setAttribute('data-surface', modeGrp === 'classic' ? ui.surface : 'soft');
-  doc.setAttribute('data-glass', ui.glassTint || 'balanced');
-  doc.setAttribute('data-optics', ui.glassOptics || 'optics');
+  doc.setAttribute('data-surface', lk.modeGrp === 'classic' ? ui.surface : 'soft');
+  doc.setAttribute('data-glass', lk.glassTint);
+  doc.setAttribute('data-optics', lk.glassOptics);
+  doc.setAttribute('data-master-preset', lk.mp ? lk.mp.id : '');
   doc.setAttribute('data-density', ui.density);
   doc.setAttribute('data-motion', ui.motion ? 'on' : 'off');
   rs.fontSize = ui.fs + 'px'; curPal = P; inkCache.clear();
@@ -10857,7 +10947,9 @@ function renderSettings() {
   let contrastEl = null, expTa = null;
   const paintPreview = () => {
     const ci = contrastInfo(), tName = ui.theme === 'custom' ? 'Custom' : (THEMES[ui.theme] || THEMES.midnight).n;
-    const sName = (SKINS.find(z => z[0] === ui.skin) || SKINS[0])[1], bName = (BACKDROPS.find(z => z[0] === ui.backdrop) || BACKDROPS[0])[1];
+    const lkPr = effLook();
+    const sName = lkPr.mp ? ('✦ ' + lkPr.mp.name) : (SKINS.find(z => z[0] === lkPr.skin) || SKINS[0])[1];
+    const bName = (BACKDROPS.find(z => z[0] === lkPr.backdrop) || BACKDROPS[0])[1];
     const demoCh = { name: 'Preview', m: [true, true, true, false] };
     const demoMocks = [{ date: '2026-10-01', name: 'MTP 1', marks: 44, total: 100 }, { date: '2026-10-15', name: 'MTP 2', marks: 56, total: 100 }, { date: '2026-11-01', name: 'MTP 3', marks: 65, total: 100 }];
     prevWrap.replaceChildren(h('div', { class: 'card p-4 grid gap-3' },
@@ -11261,39 +11353,70 @@ function renderSettings() {
       })(),
       motCard,
       brandCard,
-      mkSec('set-skin', card('Visual Mode & Mood', 'Glass Modes and Classic Solid Modes are completely segregated — switch mood in 1 tap without any style collisions.',
+      mkSec('set-skin', card('Visual Mode & Mood', 'Glass Modes and Classic Solid Modes are completely segregated — unlock premium Glass Studio modules via milestones or Shards, or grab the discounted Aether Prism Master Preset.',
         (() => {
-          const inGlass = isGlassMode(ui.skin);
+          const lk = effLook(), mpOn = !!lk.mp, inGlass = lk.modeGrp === 'glass';
+          const mpDef = MASTER_PRESETS.aether_prism, mpUnl = isMasterPresetUnlocked(mpDef.id);
+          const shBal = computeShards().balance;
+          const mpBanner = h('div', { class: 'mp-card' + (mpOn ? ' on' : '') },
+            h('div', { class: 'flex flex-wrap items-center justify-between gap-2' },
+              h('div', { class: 'flex flex-wrap items-center gap-1.5' },
+                h('span', { class: 'font-bold text-sm', text: '✦ ' + mpDef.name + ' · Master Preset' }),
+                mpOn ? anBadge('ACTIVE ✓', 'good') : mpUnl ? anBadge('OWNED', 'acc') : anBadge('◈ ' + mpDef.bundleCost + ' · SAVE ◈ ' + (mpDef.separateCost - mpDef.bundleCost), 'acc')),
+              mpUnl
+                ? h('button', { type: 'button', class: 'btn s' + (mpOn ? '' : ' p'), 'data-act': 'uimaster', 'data-id': mpOn ? '' : mpDef.id, text: mpOn ? 'Exit Preset' : 'Equip Master Preset' })
+                : h('button', { type: 'button', class: 'btn s' + (shBal >= mpDef.bundleCost ? ' p' : ''), 'data-act': 'uimpbuy', 'data-id': mpDef.id, text: shBal >= mpDef.bundleCost ? ('Buy · ◈ ' + mpDef.bundleCost) : ('🔒 ◈ ' + mpDef.bundleCost + ' (Shop)') })),
+            h('div', { class: 'text-xs', text: mpDef.tagline }),
+            h('div', { class: 'text-xs mut', text: mpOn ? 'All-in-one preset active! Layout, theme & font stay customizable; tapping an individual skin/backdrop below exits this preset.' : 'Complete signature bundle (◈ ' + mpDef.bundleCost + ' vs ◈ ' + mpDef.separateCost + ' separately). Separate preset — unlocking it does not unlock its individual modules.' }));
+
           const glassSkins = SKINS.filter(([k]) => GLASS_SKIN_IDS.has(k));
           const classicSkins = SKINS.filter(([k]) => !GLASS_SKIN_IDS.has(k));
           const modeBtns = h('div', { class: 'mode-tabs', role: 'group', 'aria-label': 'Visual mode family' },
             h('button', { type: 'button', class: 'mode-tab', 'aria-pressed': String(inGlass), 'data-act': 'uimodegrp', 'data-id': 'glass', text: '✨ Glass Modes' }),
             h('button', { type: 'button', class: 'mode-tab', 'aria-pressed': String(!inGlass), 'data-act': 'uimodegrp', 'data-id': 'classic', text: '◼ Classic Modes' }));
-          const skinTile = ([k, n, d]) => h('button', { type: 'button', class: 'skin-tile', 'aria-pressed': String(ui.skin === k), 'data-act': 'uiskin', 'data-id': k },
-            h('div', { class: 'font-semibold text-sm flex items-center justify-between gap-2' }, h('span', { text: n }), ui.skin === k ? h('span', { class: 'attempt-pill', text: 'ACTIVE' }) : null),
-            h('div', { class: 'text-xs mut', text: d }));
+          const skinTile = ([k, n, d]) => {
+            const unl = isSkinUnlocked(k), isAct = !mpOn && ui.skin === k;
+            const lockTxt = k === 'liquid' && !unl ? '🔒 LV 4 / 260 ◈' : null;
+            return h('button', { type: 'button', class: 'skin-tile' + (unl ? '' : ' locked'), 'aria-pressed': String(isAct), 'data-act': 'uiskin', 'data-id': k },
+              h('div', { class: 'font-semibold text-sm flex items-center justify-between gap-2' },
+                h('span', { text: n }),
+                isAct ? h('span', { class: 'attempt-pill', text: 'ACTIVE' }) : lockTxt ? h('span', { class: 'fn-tag', text: lockTxt }) : null),
+              h('div', { class: 'text-xs mut', text: d }));
+          };
+          const mkTintBtn = ([k, n]) => {
+            const unl = isGlassTintUnlocked(k), isAct = !mpOn && (ui.glassTint || 'balanced') === k;
+            return h('button', { type: 'button', class: 'btn s' + (unl ? '' : ' fn-lock'), style: pressed(isAct), 'aria-pressed': String(isAct), 'data-act': 'uiglass', 'data-id': k },
+              h('span', { text: n }),
+              !unl ? h('span', { class: 'fn-tag', text: '🔒 5×4.5★ / 160 ◈' }) : null);
+          };
+          const mkOptBtn = ([k, n]) => {
+            const unl = isGlassOpticsUnlocked(k), isAct = !mpOn && (ui.glassOptics || 'matte') === k;
+            return h('button', { type: 'button', class: 'btn s' + (unl ? '' : ' fn-lock'), style: pressed(isAct), 'aria-pressed': String(isAct), 'data-act': 'uioptics', 'data-id': k },
+              h('span', { text: n }),
+              !unl ? h('span', { class: 'fn-tag', text: '🔒 7d Clean / 220 ◈' }) : null);
+          };
           const panel = inGlass
             ? h('div', { class: 'mode-panel' },
                 h('div', { class: 'flex flex-wrap items-center justify-between gap-2' },
-                  h('span', { class: 'text-xs font-semibold uppercase tracking-wide mut', text: 'GLASS MOOD · TRANSLUCENT & REFRACTIVE' }),
+                  h('span', { class: 'mode-kicker', text: 'GLASS MOOD · TRANSLUCENT & REFRACTIVE' }),
                   h('span', { class: 'text-xs mut', text: 'Isolated from Classic Flat/Outlined overrides' })),
                 h('div', { class: 'grid sm:grid-cols-2 gap-2.5' }, glassSkins.map(skinTile)),
                 h('div', { class: 'grid sm:grid-cols-2 gap-2.5 pt-2', style: 'border-top:1px solid var(--line)' },
                   h('div', { class: 'grid gap-1.5 text-xs' },
                     h('span', { class: 'font-medium', text: 'Glass clarity' }),
-                    h('div', { class: 'flex flex-wrap gap-1.5' }, GLASS_TINTS.map(([k, n]) => h('button', { type: 'button', class: 'btn s', style: pressed((ui.glassTint || 'balanced') === k), 'aria-pressed': String((ui.glassTint || 'balanced') === k), 'data-act': 'uiglass', 'data-id': k, text: n })))),
-                  ui.skin === 'liquid' ? h('div', { class: 'grid gap-1.5 text-xs' },
+                    h('div', { class: 'flex flex-wrap gap-1.5' }, GLASS_TINTS.map(mkTintBtn))),
+                  (ui.skin === 'liquid' || mpOn) ? h('div', { class: 'grid gap-1.5 text-xs' },
                     h('span', { class: 'font-medium', text: 'Liquid optics & spring physics' }),
-                    h('div', { class: 'flex flex-wrap gap-1.5' }, GLASS_OPTICS.map(([k, n]) => h('button', { type: 'button', class: 'btn s', style: pressed((ui.glassOptics || 'optics') === k), 'aria-pressed': String((ui.glassOptics || 'optics') === k), 'data-act': 'uioptics', 'data-id': k, text: n })))) : null))
+                    h('div', { class: 'flex flex-wrap gap-1.5' }, GLASS_OPTICS.map(mkOptBtn))) : null))
             : h('div', { class: 'mode-panel' },
                 h('div', { class: 'flex flex-wrap items-center justify-between gap-2' },
-                  h('span', { class: 'text-xs font-semibold uppercase tracking-wide mut', text: 'CLASSIC MOOD · SOLID & CRISP' }),
+                  h('span', { class: 'mode-kicker', text: 'CLASSIC MOOD · SOLID & CRISP' }),
                   h('span', { class: 'text-xs mut', text: 'Zero glass blur overhead' })),
                 h('div', { class: 'grid sm:grid-cols-3 gap-2.5' }, classicSkins.map(skinTile)),
                 h('div', { class: 'grid gap-1.5 pt-2 text-xs', style: 'border-top:1px solid var(--line)' },
                   h('span', { class: 'font-medium', text: 'Card surface finish (Classic only)' }),
                   h('div', { class: 'flex flex-wrap gap-1.5' }, SURFACES.map(([k, n]) => h('button', { type: 'button', class: 'btn s', style: pressed(ui.surface === k), 'aria-pressed': String(ui.surface === k), 'data-act': 'uisurface', 'data-id': k, text: n })))));
-          return [modeBtns, panel];
+          return [mpBanner, modeBtns, panel];
         })(),
         h('div', { class: 'grid sm:grid-cols-2 gap-3 pt-2', style: 'border-top:1px solid var(--line)' },
           h('div', { class: 'grid gap-1.5' }, h('h4', { class: 'text-sm font-medium', text: 'Desktop navigation' }),
@@ -11332,11 +11455,21 @@ function renderSettings() {
           pickRow('Custom text colour', 'ui-txt', () => curPal.txt, v => { ui.txtc = v; }), contrastEl))),
       mkSec('set-surface', card('Backdrop, surface & motion', 'Layer atmospheric textures behind cards, override card finish, adjust corners, and control motion.',
         h('div', { class: 'grid gap-2' }, h('h4', { class: 'text-sm font-medium', text: 'Background atmosphere' }),
-          h('div', { class: 'flex flex-wrap gap-2' }, BACKDROPS.map(([k, n]) => h('button', { type: 'button', class: 'btn s', style: pressed(ui.backdrop === k), 'aria-pressed': String(ui.backdrop === k), 'data-act': 'uibackdrop', 'data-id': k, text: n })))),
-        isGlassMode(ui.skin)
+          h('div', { class: 'flex flex-wrap gap-2' }, BACKDROPS.map(([k, n]) => {
+            const unl = isBackdropUnlocked(k), isAct = !ui.masterPreset && ui.backdrop === k;
+            return h('button', { type: 'button', class: 'btn s' + (unl ? '' : ' fn-lock'), style: pressed(isAct), 'aria-pressed': String(isAct), 'data-act': 'uibackdrop', 'data-id': k },
+              h('span', { text: n }),
+              !unl ? h('span', { class: 'fn-tag', text: '🔒 7d / 240 ◈' }) : null);
+          }))),
+        effLook().modeGrp === 'glass'
           ? h('div', { class: 'grid gap-2 pt-2', style: 'border-top:1px solid var(--line)' },
               h('h4', { class: 'text-sm font-medium', text: 'Glass clarity (active in Glass Modes)' }),
-              h('div', { class: 'flex flex-wrap gap-2' }, GLASS_TINTS.map(([k, n]) => h('button', { type: 'button', class: 'btn s', style: pressed((ui.glassTint || 'balanced') === k), 'aria-pressed': String((ui.glassTint || 'balanced') === k), 'data-act': 'uiglass', 'data-id': k, text: n }))))
+              h('div', { class: 'flex flex-wrap gap-2' }, GLASS_TINTS.map(([k, n]) => {
+                const unl = isGlassTintUnlocked(k), isAct = !ui.masterPreset && (ui.glassTint || 'balanced') === k;
+                return h('button', { type: 'button', class: 'btn s' + (unl ? '' : ' fn-lock'), style: pressed(isAct), 'aria-pressed': String(isAct), 'data-act': 'uiglass', 'data-id': k },
+                  h('span', { text: n }),
+                  !unl ? h('span', { class: 'fn-tag', text: '🔒 5×4.5★ / 160 ◈' }) : null);
+              })))
           : h('div', { class: 'grid gap-2 pt-2', style: 'border-top:1px solid var(--line)' },
               h('h4', { class: 'text-sm font-medium', text: 'Card surface finish (active in Classic Modes)' }),
               h('div', { class: 'flex flex-wrap gap-2' }, SURFACES.map(([k, n]) => h('button', { type: 'button', class: 'btn s', style: pressed(ui.surface === k), 'aria-pressed': String(ui.surface === k), 'data-act': 'uisurface', 'data-id': k, text: n })))),
@@ -13271,33 +13404,79 @@ const actions = {
   budquiet: () => { saveShopPatch(s => { s.buddy.quiet = !s.buddy.quiet; }); if (tab === 'log') renderTimerBox(); },
   vopen: id => viewModal(id || null),
   vclear: id => { if (id) delete vSubj[id]; else vGlobal = { ...VDEF }; saveView(); renderSyllabus(); },
+  uimaster: v => {
+    const mpId = v || '';
+    if (mpId && !isMasterPresetUnlocked(mpId)) {
+      toast('🔒 Unlock Aether Prism Master Preset for ◈ 620 in Quartermaster’s Exchange (Save ◈ 260)!', 'Open Shop', () => openShop('style'));
+      return;
+    }
+    uiSet({ masterPreset: mpId }, '[data-act=uimaster]');
+    toast(mpId ? '✦ Equipped Aether Prism Master Preset!' : 'Exited Master Preset — back to your individual studio settings.', null);
+  },
+  uimpbuy: v => {
+    const mpDef = MASTER_PRESETS[v]; if (!mpDef) return;
+    if (isMasterPresetUnlocked(v)) { actions.uimaster(v); return; }
+    const bal = computeShards().balance;
+    if (bal < mpDef.bundleCost) { openShop('style'); toast('Need ' + (mpDef.bundleCost - bal) + ' more Focus Shards (◈) for Aether Prism Master Preset.', null); return; }
+    confirmM('Buy “' + mpDef.name + ' · Master Preset” for ◈ ' + mpDef.bundleCost + '? (Saves ◈ ' + (mpDef.separateCost - mpDef.bundleCost) + ' vs buying parts separately. Separate bundle — does not unlock individual modules.)', () => {
+      const e = buyShopItem(mpDef.shopId);
+      if (e) return e;
+      if (tab === 'settings') renderSettings(); else render();
+      renderExam();
+      toast('✦ Purchased & equipped ' + mpDef.name + ' Master Preset!', null);
+    }, 'Buy · ◈ ' + mpDef.bundleCost);
+  },
   uimodegrp: grp => {
     if (grp === 'glass') {
-      const sk = (ui.lastGlassSkin === 'glass' || ui.lastGlassSkin === 'liquid') ? ui.lastGlassSkin : 'liquid';
-      const bd = BACKDROPS.some(z => z[0] === ui.glassBackdrop) ? ui.glassBackdrop : (sk === 'liquid' ? 'aurora' : 'mesh');
-      uiSet({ skin: sk, backdrop: bd, lastGlassSkin: sk }, '[data-act=uimodegrp][data-id=glass]');
+      const sk = (ui.lastGlassSkin === 'liquid' && isSkinUnlocked('liquid')) ? 'liquid' : 'glass';
+      const rawBd = BACKDROPS.some(z => z[0] === ui.glassBackdrop) ? ui.glassBackdrop : 'mesh';
+      const bd = isBackdropUnlocked(rawBd) ? rawBd : 'mesh';
+      uiSet({ masterPreset: '', skin: sk, backdrop: bd, lastGlassSkin: sk }, '[data-act=uimodegrp][data-id=glass]');
     } else {
       const sk = (ui.lastClassicSkin === 'editorial' || ui.lastClassicSkin === 'bento' || ui.lastClassicSkin === 'studio') ? ui.lastClassicSkin : 'studio';
-      const bd = BACKDROPS.some(z => z[0] === ui.classicBackdrop) ? ui.classicBackdrop : 'mesh';
-      uiSet({ skin: sk, backdrop: bd, lastClassicSkin: sk }, '[data-act=uimodegrp][data-id=classic]');
+      const rawBd = BACKDROPS.some(z => z[0] === ui.classicBackdrop) ? ui.classicBackdrop : 'mesh';
+      const bd = isBackdropUnlocked(rawBd) ? rawBd : 'mesh';
+      uiSet({ masterPreset: '', skin: sk, backdrop: bd, lastClassicSkin: sk }, '[data-act=uimodegrp][data-id=classic]');
     }
   },
   uiskin: v => {
-    const patch = { skin: v };
+    if (!isSkinUnlocked(v)) {
+      toast('🔒 Liquid Glass unlocks at Rank Lv 4 or ◈ 260 in Shop (or grab the ◈ 620 Aether Prism Master Preset!).', 'Open Shop', () => openShop('style'));
+      return;
+    }
+    const patch = { masterPreset: '', skin: v };
     if (GLASS_SKIN_IDS.has(v)) {
       patch.lastGlassSkin = v;
-      if (v === 'liquid' && ui.backdrop === 'clean') { patch.backdrop = 'aurora'; patch.glassBackdrop = 'aurora'; }
-      else if (v === 'glass' && ui.backdrop === 'clean') { patch.backdrop = 'mesh'; patch.glassBackdrop = 'mesh'; }
+      if (v === 'liquid' && ui.backdrop === 'clean') {
+        const bd = isBackdropUnlocked('aurora') ? 'aurora' : 'mesh';
+        patch.backdrop = bd; patch.glassBackdrop = bd;
+      } else if (v === 'glass' && ui.backdrop === 'clean') { patch.backdrop = 'mesh'; patch.glassBackdrop = 'mesh'; }
     } else {
       patch.lastClassicSkin = v;
       if (v === 'editorial' && ui.hfont === 'jakarta') patch.hfont = 'playfair';
     }
     uiSet(patch, '[data-act=uiskin][data-id="' + v + '"]');
   },
-  uiglass: v => uiSet({ glassTint: v }, '[data-act=uiglass][data-id="' + v + '"]'),
-  uioptics: v => uiSet({ glassOptics: v }, '[data-act=uioptics][data-id="' + v + '"]'),
+  uiglass: v => {
+    if (!isGlassTintUnlocked(v)) {
+      toast('🔒 Crystal Clear unlocks via Sharp Mind (5× 4.5★ sessions) or ◈ 160 in Shop!', 'Open Shop', () => openShop('style'));
+      return;
+    }
+    uiSet({ masterPreset: '', glassTint: v }, '[data-act=uiglass][data-id="' + v + '"]');
+  },
+  uioptics: v => {
+    if (!isGlassOpticsUnlocked(v)) {
+      toast('🔒 Refractive Optics unlocks via Clean Week (7d) or ◈ 220 in Shop!', 'Open Shop', () => openShop('style'));
+      return;
+    }
+    uiSet({ masterPreset: '', glassOptics: v }, '[data-act=uioptics][data-id="' + v + '"]');
+  },
   uibackdrop: v => {
-    const patch = { backdrop: v };
+    if (!isBackdropUnlocked(v)) {
+      toast('🔒 Liquid Aurora unlocks via 7-Day Flame streak or ◈ 240 in Shop!', 'Open Shop', () => openShop('style'));
+      return;
+    }
+    const patch = { masterPreset: '', backdrop: v };
     if (isGlassMode(ui.skin)) patch.glassBackdrop = v;
     else patch.classicBackdrop = v;
     uiSet(patch, '[data-act=uibackdrop][data-id="' + v + '"]');
@@ -13344,7 +13523,7 @@ function initializeApp() {
   let _lgLitEl = null;
   if (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
     document.addEventListener('pointermove', e => {
-      if (ui.skin !== 'liquid' || (ui.glassOptics || 'optics') !== 'optics' || ui.motion === false) {
+      const lkP = effLook(); if (lkP.skin !== 'liquid' || lkP.glassOptics !== 'optics' || ui.motion === false) {
         if (_lgLitEl) { _lgLitEl.classList.remove('lg-lit'); _lgLitEl = null; }
         return;
       }
