@@ -360,6 +360,49 @@ select.inp{text-overflow:ellipsis}
 .skin-tile{display:grid;gap:.35rem;text-align:left;padding:.7rem .8rem;border-radius:var(--rad-sub,12px);border:1.5px solid var(--line);background:var(--sub);cursor:pointer;transition:border-color .16s,background .16s,transform .14s}
 .skin-tile:hover{border-color:color-mix(in srgb,var(--acc) 60%,var(--line));transform:translateY(-1px)}
 .skin-tile[aria-pressed=true]{border-color:var(--acc);background:var(--accs);box-shadow:0 6px 18px -10px var(--acc)}
+/* ---- v13.7 Interactive Locked-Item Studio Preview Sandbox ---- */
+.pv-stage{position:relative;overflow:hidden;border-radius:16px;padding:.78rem;background:var(--bg);color:var(--txt);font-family:var(--font);border:1px solid color-mix(in srgb,var(--line) 90%,transparent);transition:box-shadow .22s}
+.pv-stage.pv-pulse{box-shadow:0 0 0 2px var(--acc),0 14px 32px -12px var(--acc)}
+.pv-bg{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.pv-stage[data-pv-bd=glow] .pv-bg{background:radial-gradient(360px 180px at 50% -25%,color-mix(in srgb,var(--acc) 32%,transparent),transparent 74%)}
+.pv-stage[data-pv-bd=mesh] .pv-bg{background:radial-gradient(240px 190px at 14% 4%,color-mix(in srgb,var(--acc) 32%,transparent),transparent 66%),radial-gradient(210px 180px at 88% 12%,color-mix(in srgb,#38bdf8 22%,transparent),transparent 64%),radial-gradient(230px 190px at 52% 94%,color-mix(in srgb,#a78bfa 20%,transparent),transparent 68%)}
+.pv-stage[data-pv-bd=aurora] .pv-bg{background:radial-gradient(280px 210px at 12% 8%,color-mix(in srgb,var(--acc) 48%,transparent),transparent 66%),radial-gradient(240px 210px at 88% 14%,color-mix(in srgb,#38bdf8 40%,transparent),transparent 64%),radial-gradient(260px 220px at 66% 90%,color-mix(in srgb,#a855f7 38%,transparent),transparent 66%),radial-gradient(220px 180px at 16% 84%,color-mix(in srgb,#f472b6 28%,transparent),transparent 66%)}
+.pv-stage[data-pv-bd=aurora] .pv-bg::before{content:"";position:absolute;inset:-18%;background:radial-gradient(220px 180px at 26% 26%,color-mix(in srgb,var(--acc) 32%,transparent),transparent 64%),radial-gradient(200px 180px at 78% 66%,color-mix(in srgb,#22d3ee 28%,transparent),transparent 64%);animation:auroraDrift 16s ease-in-out infinite alternate}
+.pv-stage[data-pv-bd=dots] .pv-bg{background:radial-gradient(300px 150px at 50% -20%,color-mix(in srgb,var(--acc) 18%,transparent),transparent 70%),radial-gradient(circle,color-mix(in srgb,var(--txt) 18%,transparent) 1px,transparent 1px);background-size:100% 100%,14px 14px}
+.pv-stage[data-pv-bd=grid] .pv-bg{background:radial-gradient(300px 150px at 50% -20%,color-mix(in srgb,var(--acc) 18%,transparent),transparent 70%),linear-gradient(to right,color-mix(in srgb,var(--line) 50%,transparent) 1px,transparent 1px),linear-gradient(to bottom,color-mix(in srgb,var(--line) 50%,transparent) 1px,transparent 1px);background-size:100% 100%,18px 18px,18px 18px}
+.pv-stage[data-pv-bd=grain] .pv-bg{background:radial-gradient(320px 160px at 50% -20%,color-mix(in srgb,var(--acc) 22%,transparent),transparent 72%)}
+.pv-stage[data-pv-bd=clean] .pv-bg{background:none}
+.pv-inner{position:relative;z-index:1;display:grid;gap:.55rem}
+.pv-nav{position:relative;display:grid;grid-template-columns:repeat(3,1fr);padding:3px;border-radius:12px;background:color-mix(in srgb,var(--card) 86%,transparent);border:1px solid var(--line)}
+.pv-nav-pill{position:absolute;top:3px;bottom:3px;left:3px;width:calc((100% - 6px) / 3);border-radius:9px;background:var(--accs);border:1px solid color-mix(in srgb,var(--acc) 45%,transparent);transition:transform .34s var(--lg-drawer,cubic-bezier(.32,.72,0,1)),box-shadow .2s,background .2s;pointer-events:none}
+.pv-nav-btn{position:relative;z-index:1;padding:.22rem .35rem;font-size:.69rem;font-weight:600;color:var(--mut);background:transparent;border:0;cursor:pointer;border-radius:9px;transition:color .16s}
+.pv-nav-btn.on{color:var(--txt)}
+.pv-card{display:grid;gap:.65rem;padding:.78rem;border-radius:14px;background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--card) 94%,#000));border:1px solid var(--line);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 10px 24px -14px rgba(0,0,0,.45)}
+.pv-card h3{font-family:var(--hfont,var(--font))}
+.pv-sub{display:flex;align-items:center;gap:.62rem;padding:.52rem .6rem;border-radius:10px;background:var(--sub);border:1px solid color-mix(in srgb,var(--line) 85%,transparent)}
+/* Scoped Glass & Master Preset finishes inside Preview Stage */
+.pv-stage{--pva:44%;--pvsa:34%;--pvbl:22px;--pvsat:185%;--pvrim:26%;--pvfga:62%}
+.pv-stage[data-pv-gl=crystal]{--pva:26%;--pvsa:20%;--pvbl:18px;--pvsat:205%;--pvrim:34%;--pvfga:46%}
+.pv-stage[data-pv-gl=deep]{--pva:62%;--pvsa:48%;--pvbl:26px;--pvsat:175%;--pvrim:20%;--pvfga:76%}
+.pv-stage[data-pv-th=light]{--pva:58%;--pvsa:48%;--pvfga:72%}
+.pv-stage[data-pv-th=light][data-pv-gl=crystal]{--pva:40%;--pvsa:30%;--pvfga:56%}
+.pv-stage[data-pv-sk=liquid] .pv-card{background:linear-gradient(142deg,rgba(255,255,255,.14) 0%,rgba(255,255,255,.03) 44%,transparent 74%),color-mix(in srgb,var(--card) var(--pva),transparent);backdrop-filter:blur(var(--pvbl)) saturate(var(--pvsat));-webkit-backdrop-filter:blur(var(--pvbl)) saturate(var(--pvsat));border-color:color-mix(in srgb,#fff var(--pvrim),var(--line));box-shadow:inset 0 1px 0 rgba(255,255,255,.4),0 0 0 1px rgba(0,0,0,.18),0 14px 32px rgba(0,0,0,.22)}
+.pv-stage[data-pv-th=light][data-pv-sk=liquid] .pv-card{background:linear-gradient(142deg,rgba(255,255,255,.78) 0%,rgba(255,255,255,.36) 52%,rgba(255,255,255,.16) 100%),color-mix(in srgb,var(--card) var(--pva),transparent);border-color:rgba(255,255,255,.86);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.96),0 14px 32px rgba(15,23,42,.10)}
+.pv-stage[data-pv-sk=liquid] .pv-sub{background:linear-gradient(155deg,rgba(255,255,255,.08),transparent 65%),color-mix(in srgb,var(--sub) var(--pvsa),transparent);border-color:color-mix(in srgb,#fff 16%,var(--line));box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+.pv-stage[data-pv-sk=liquid] .pv-nav{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.03)),color-mix(in srgb,var(--card) var(--pva),transparent);backdrop-filter:blur(22px) saturate(200%);-webkit-backdrop-filter:blur(22px) saturate(200%);border-color:color-mix(in srgb,#fff 28%,var(--line));border-radius:14px;box-shadow:inset 0 1px 0 rgba(255,255,255,.38)}
+.pv-stage[data-pv-sk=liquid] .pv-nav-pill{border-radius:10px;background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 34%,rgba(255,255,255,.2)),color-mix(in srgb,var(--acc) 16%,transparent));border-color:color-mix(in srgb,#fff 36%,var(--acc));box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 4px 14px -4px var(--acc)}
+.pv-stage[data-pv-sk=liquid][data-pv-op=optics] .pv-nav-pill.pv-travel{background:linear-gradient(180deg,rgba(255,255,255,.30),color-mix(in srgb,var(--acc) 22%,rgba(255,255,255,.08)));border-color:rgba(255,255,255,.68);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.78),0 8px 20px -4px var(--acc)}
+.pv-stage[data-pv-sk=glass] .pv-card{background:color-mix(in srgb,var(--card) var(--pvfga),transparent);backdrop-filter:blur(20px) saturate(165%);-webkit-backdrop-filter:blur(20px) saturate(165%);border-color:color-mix(in srgb,var(--txt) 15%,var(--line));box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
+.pv-stage[data-pv-sk=glass] .pv-sub{background:color-mix(in srgb,var(--sub) 52%,transparent)}
+.pv-stage[data-pv-sk=editorial] .pv-card{background:var(--card);box-shadow:0 2px 0 color-mix(in srgb,var(--txt) 8%,transparent)}
+.pv-stage[data-pv-sk=bento] .pv-card,.pv-stage[data-pv-sk=bento] .pv-sub{border-width:1.5px}
+.pv-stage[data-pv-mp=aether_prism] .pv-card{border-color:color-mix(in srgb,#38bdf8 30%,color-mix(in srgb,#c084fc 28%,rgba(255,255,255,.38)));box-shadow:inset 0 1.5px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(56,189,248,.18),0 0 0 1px rgba(168,85,247,.2),0 16px 36px rgba(0,0,0,.28)}
+.pv-stage[data-pv-mp=aether_prism] .pv-nav-pill{background:linear-gradient(135deg,color-mix(in srgb,#38bdf8 34%,rgba(255,255,255,.22)),color-mix(in srgb,#a855f7 30%,transparent));border-color:color-mix(in srgb,#c084fc 52%,rgba(255,255,255,.54))}
+.pv-lock-bar{display:grid;gap:.45rem;padding:.62rem .72rem;border-radius:12px;border:1px dashed color-mix(in srgb,var(--acc) 62%,var(--line));background:color-mix(in srgb,var(--card) 92%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.pv-ov{position:fixed;inset:0;z-index:80;background:rgba(4,7,16,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:1rem;animation:fadein .16s ease-out}
+.pv-sheet{width:100%;max-width:420px;display:grid;gap:.65rem;animation:lgDialogIn .42s var(--lg-spring,cubic-bezier(.2,.8,.2,1))}
+.pv-eye{min-height:28px;padding:.12rem .42rem;font-size:.76rem}
+html[data-motion="off"] .pv-stage[data-pv-bd=aurora] .pv-bg::before,body.tab-hidden .pv-stage[data-pv-bd=aurora] .pv-bg::before{animation:none!important}
 /* ---- Analytics v6 visual charts & badges ---- */
 .an-pills{display:inline-flex;flex-wrap:wrap;gap:.3rem;padding:.25rem;background:color-mix(in srgb,var(--card) 82%,transparent);border:1px solid var(--line);border-radius:calc(var(--rad-ctrl,10px) + 4px)}
 .an-pill{padding:.38rem .78rem;min-height:34px;border-radius:var(--rad-ctrl,10px);font-size:.82rem;font-weight:500;color:var(--mut);background:transparent;border:1px solid transparent;cursor:pointer;transition:background .15s,color .15s,border-color .15s}
@@ -769,7 +812,8 @@ html[data-motion="off"] .bud-svg *,body.tab-hidden .bud-svg *{animation-play-sta
 .dm-row{display:grid;gap:.35rem;padding:.64rem .76rem;border-radius:var(--rad-sub,12px);border:1px solid var(--line);background:var(--sub)}
 .dm-row.done{border-color:color-mix(in srgb,var(--good) 58%,var(--line));background:color-mix(in srgb,var(--good) 9%,var(--sub))}
 .col-tile{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding:.55rem .7rem;border-radius:var(--rad-ctrl,10px);cursor:pointer;font-size:.82rem;transition:transform .14s,opacity .14s}
-.col-tile.locked{opacity:.58;cursor:not-allowed}
+.col-tile.locked{opacity:.76;cursor:pointer;border-style:dashed!important}
+.col-tile.locked:hover{opacity:1;transform:translateY(-1px)}
 /* ---- v11.1 Clean Mobile Syllabus Layout ---- */
 .ch-card{display:grid;gap:.45rem;padding:.65rem .75rem;border-radius:var(--rad-sub,12px);background:var(--sub);border:1px solid color-mix(in srgb,var(--line) 85%,transparent);transition:border-color .15s,background .15s}
 .ch-card.done{border-color:color-mix(in srgb,var(--good) 45%,var(--line))}
@@ -8659,12 +8703,12 @@ const SHOP_CATALOG = [
   { id: 'chm_bell',    cat: 'audio', slot: 'chime', val: 'bell',    name: 'Crystal Bell Chime',  desc: 'Bright shimmering crystalline unlock notes.', cost: 150, reqLabel: '150 ◈' },
   { id: 'chm_marimba', cat: 'audio', slot: 'chime', val: 'marimba', name: 'Warm Marimba Chime',  desc: 'Cozy wooden studio arpeggio on unlocks.', cost: 170, reqLabel: '170 ◈' },
   // --- Master Studio Preset (Separate Discounted All-In-One Bundle — Does NOT Unlock Individual Parts!) ---
-  { id: 'mp_aether_prism', cat: 'style', slot: 'preset', val: 'aether_prism', name: 'Aether Prism · Master Preset', desc: 'All-in-one signature combo: Liquid Glass + Liquid Aurora + Crystal Clear + Refractive Optics + Prismatic Rim. Separate bundle — does not unlock individual modules (Save ◈ 260 vs ◈ 880).', cost: 620, reqLabel: '620 ◈ (Save ◈ 260)' },
-  // --- Unlockable Glass & Atmosphere Studio Modules (Moderate Ranks/Badges or Shards) ---
-  { id: 'gl_liquid',  cat: 'style', slot: 'skin',      val: 'liquid',  name: 'Liquid Glass Skin',        desc: 'Flagship translucent glass with specular rims, dual-layer depth & glass dock.', cost: 260, reqLv: 4, reqLabel: 'Lv 4 or 260 ◈' },
-  { id: 'gl_aurora',  cat: 'style', slot: 'backdrop',  val: 'aurora',  name: 'Liquid Aurora Backdrop',   desc: 'Animated breathing multi-colour aurora field behind your glass cards.', cost: 240, reqBadge: 's7', reqLabel: '7-Day Flame or 240 ◈' },
-  { id: 'gl_crystal', cat: 'style', slot: 'glassTint', val: 'crystal', name: 'Crystal Clear Clarity',    desc: 'Ultra-clear high-saturation glass tint with crisp bright edge bevels.', cost: 160, reqBadge: 'lf5', reqLabel: 'Sharp Mind (5× 4.5★) or 160 ◈' },
-  { id: 'gl_optics',  cat: 'style', slot: 'optics',    val: 'optics',  name: 'Refractive Optics & Springs', desc: 'Travelling glass nav lens, desktop specular sheen, spring modals & gel switches.', cost: 220, reqBadge: 'cln7', reqLabel: 'Clean Week (7d) or 220 ◈' },
+  { id: 'mp_aether_prism', cat: 'style', slot: 'preset', val: 'aether_prism', name: 'Aether Prism · Master Preset', desc: 'All-in-one signature combo: Liquid Glass + Liquid Aurora + Crystal Clear + Refractive Optics + Prismatic Rim. Separate bundle — does not unlock individual modules (Save ◈ 300 vs ◈ 960).', cost: 660, reqLabel: '660 ◈ (Save ◈ 300)' },
+  // --- Unlockable Glass & Atmosphere Studio Modules (Option B: Mid-Game Milestones or Shards) ---
+  { id: 'gl_liquid',  cat: 'style', slot: 'skin',      val: 'liquid',  name: 'Liquid Glass Skin',        desc: 'Flagship translucent glass with specular rims, dual-layer depth & glass dock.', cost: 280, reqLv: 7, reqLabel: 'Lv 7 or 280 ◈' },
+  { id: 'gl_aurora',  cat: 'style', slot: 'backdrop',  val: 'aurora',  name: 'Liquid Aurora Backdrop',   desc: 'Animated breathing multi-colour aurora field behind your glass cards.', cost: 260, reqBadge: 's21', reqLabel: '21-Day Habit or 260 ◈' },
+  { id: 'gl_crystal', cat: 'style', slot: 'glassTint', val: 'crystal', name: 'Crystal Clear Clarity',    desc: 'Ultra-clear high-saturation glass tint with crisp bright edge bevels.', cost: 180, reqBadge: 'lf20', reqLabel: 'Deep Work (20× 4.5★) or 180 ◈' },
+  { id: 'gl_optics',  cat: 'style', slot: 'optics',    val: 'optics',  name: 'Refractive Optics & Springs', desc: 'Travelling glass nav lens, desktop specular sheen, spring modals & gel switches.', cost: 240, reqBadge: 'cln21', reqLabel: 'Clean Habit (21d) or 240 ◈' },
   // --- Buyable Themes & Exclusive Shop Accents ---
   { id: 'th_matcha',  cat: 'style', slot: 'theme', val: 'matcha',  name: 'Matcha Studio Theme',  desc: 'Deep botanical dark green workspace.', cost: 480, reqLabel: '480 ◈' },
   { id: 'th_arctic',  cat: 'style', slot: 'theme', val: 'arctic',  name: 'Arctic Carbon Theme',  desc: 'Crisp steel-blue midnight palette.', cost: 480, reqLabel: '480 ◈' },
@@ -8778,7 +8822,7 @@ function equipShopItem(id) {
   if (it.slot === 'backdrop') { actions.uibackdrop(it.val); return null; }
   if (it.slot === 'glassTint') { uiSet({ masterPreset: '', skin: isGlassMode(ui.skin) ? ui.skin : (isSkinUnlocked(ui.lastGlassSkin) ? ui.lastGlassSkin : 'glass'), glassTint: it.val }); return null; }
   if (it.slot === 'optics') {
-    if (!isSkinUnlocked('liquid')) { uiSet({ glassOptics: it.val }); toast('Refractive Optics unlocked! Unlock Liquid Glass Skin (Lv 4 or ◈ 260) to activate it.', null); return null; }
+    if (!isSkinUnlocked('liquid')) { uiSet({ glassOptics: it.val }); toast('Refractive Optics unlocked! Unlock Liquid Glass Skin (Lv 7 or ◈ 280) to activate it.', null); return null; }
     uiSet({ masterPreset: '', skin: 'liquid', lastGlassSkin: 'liquid', glassOptics: it.val }); return null;
   }
   const err = saveShopPatch(s => {
@@ -9376,10 +9420,13 @@ function renderShopOverlay() {
     if (unlocked) {
       const lbl = it.slot === 'audio' ? (eq ? '■ Playing' : '▶ Play') : it.slot === 'chime' ? (eq ? 'Active ✓' : 'Equip & Test') : it.slot === 'pr' ? (eq ? 'On Desk ✓' : 'Place on Desk') : (eq ? 'Equipped ✓' : 'Equip');
       actBtn = h('button', { type: 'button', class: 'btn s' + (eq ? '' : ' p'), onclick: () => { const e = equipShopItem(it.id); if (e) warn(e); else { renderShopOverlay(); renderExam(); } }, text: lbl });
-    } else if (it.prestige || it.rankOnly) {
-      actBtn = anBadge('🔒 ' + it.reqLabel, it.prestige ? 'warn' : 'acc');
     } else {
-      actBtn = h('button', { type: 'button', class: 'btn s' + (canAfford ? ' p' : ''), disabled: !canAfford, onclick: () => { const e = buyShopItem(it.id); if (e) toast(e, null); else { renderShopOverlay(); renderExam(); toast('Purchased & equipped ' + it.name + '!', null); } }, text: 'Buy · ◈ ' + it.cost });
+      const pvSpec = it.cat === 'style' ? shopItemPreviewSpec(it) : null;
+      const pvBtn = pvSpec ? h('button', { type: 'button', class: 'btn s pv-eye', title: 'Preview ' + it.name + ' live', onclick: () => previewLockedItem(pvSpec, true), text: '👁' }) : null;
+      const buyOrLock = (it.prestige || it.rankOnly)
+        ? anBadge('🔒 ' + it.reqLabel, it.prestige ? 'warn' : 'acc')
+        : h('button', { type: 'button', class: 'btn s' + (canAfford ? ' p' : ''), disabled: !canAfford, onclick: () => { const e = buyShopItem(it.id); if (e) toast(e, null); else { renderShopOverlay(); renderExam(); toast('Purchased & equipped ' + it.name + '!', null); } }, text: 'Buy · ◈ ' + it.cost });
+      actBtn = pvBtn ? h('div', { class: 'flex items-center gap-1.5' }, pvBtn, buyOrLock) : buyOrLock;
     }
     return h('div', { class: cls },
       h('div', { class: 'flex items-start justify-between gap-2 text-xs' },
@@ -10680,7 +10727,7 @@ const MASTER_PRESETS = {
     id: 'aether_prism', shopId: 'mp_aether_prism', name: 'Aether Prism',
     tagline: 'Liquid Glass + Liquid Aurora + Crystal Clear + Refractive Optics + Prismatic Rim',
     skin: 'liquid', backdrop: 'aurora', glassTint: 'crystal', glassOptics: 'optics',
-    bundleCost: 620, separateCost: 880
+    bundleCost: 660, separateCost: 960
   }
 };
 function effLook(u) {
@@ -10937,7 +10984,216 @@ function inkOf(c) {
 }
 function saveUI() { try { localStorage.setItem(UI_KEY, JSON.stringify(ui)); if (typeof csMarkDirty === 'function') csMarkDirty(true); } catch (e) { /* appearance is optional; ignore */ } }
 applyUI();
-function uiSet(patch, focusSel) { Object.assign(ui, patch); applyUI(); saveUI(); renderExam(); if (tab === 'settings' && uiPaint) uiPaint(focusSel); }
+let lookPreview = null;
+function itemProgressMeta(spec) {
+  const xp = computeXP(), tr = computeRecordsAndTrophies(), sh = computeShards(), rk = activeRanks();
+  let progText = '', progPct = null;
+  if (spec.reqLv) {
+    const rObj = rk.find(r => r.lv === spec.reqLv) || { xp: 0 };
+    progPct = rObj.xp > 0 ? Math.min(100, Math.round(xp.total / rObj.xp * 100)) : 100;
+    progText = 'Rank Lv ' + xp.cur.lv + ' / ' + spec.reqLv + ' (' + xp.total.toLocaleString() + ' / ' + rObj.xp.toLocaleString() + ' XP)';
+  } else if (spec.reqBadge) {
+    const b = tr.badgeMap && tr.badgeMap.get(spec.reqBadge);
+    if (b) { progPct = b.pct; progText = b.name + ': ' + b.cur + ' / ' + b.goal + (b.unit || ''); }
+  } else if (spec.reqSet) {
+    const s = tr.sets.find(x => x.id === spec.reqSet);
+    if (s) { progPct = s.pct; progText = s.name + ': ' + s.cur + ' / ' + s.tot + ' relics'; }
+  } else if (spec.reqObs) {
+    progPct = tr.hasObs ? 100 : 0;
+    progText = tr.hasObs ? 'Obsidian Trophy unlocked!' : 'Unlock any 1st Obsidian Trophy';
+  }
+  const cost = (!spec.prestige && !spec.rankOnly && spec.cost > 0) ? spec.cost : 0;
+  return { progText, progPct, cost, bal: sh.balance, canBuy: cost > 0 && sh.balance >= cost, need: cost > 0 ? Math.max(0, cost - sh.balance) : 0 };
+}
+function closePreviewSheet() {
+  const ov = document.getElementById('pv-ov');
+  if (ov) ov.remove();
+}
+function clearLookPreview(repaint) {
+  lookPreview = null;
+  closePreviewSheet();
+  if (repaint && tab === 'settings' && uiPaint) uiPaint();
+}
+function buildPreviewStage(pv, inModal) {
+  const patch = (pv && pv.patch) ? pv.patch : {};
+  const sim = { ...ui, ...patch };
+  const lk = effLook(sim);
+  const T = THEMES[sim.theme] || THEMES.midnight;
+  const bg = sim.theme === 'custom' ? sim.bgc : T.bg;
+  const P = paletteFor(bg, sim.theme !== ui.theme ? null : sim.txtc, sim.theme === 'custom' ? null : T.pal);
+  const S = SEM[P.light ? 'light' : 'dark'];
+  let acct = sim.acc; for (let t = 0; contrast(acct, bg) < 3 && t <= 1; t += 0.1) acct = mixHex(sim.acc, P.txt, t);
+  const onacc = contrast(sim.acc, '#0b1020') >= contrast(sim.acc, '#ffffff') ? '#0b1020' : '#ffffff';
+
+  let bodyFam, headFam;
+  if (sim.font === 'custom' && cleanGFontName(sim.cfont)) {
+    const cn = cleanGFontName(sim.cfont); ensureGFont(cn, '400;500;600;700'); bodyFam = '"' + cn + '",Inter,system-ui,sans-serif';
+  } else {
+    const f = FONTS[sim.font] || FONTS.inter; if (f.gfam) ensureGFont(f.gfam, f.w || '400;500;600;700'); bodyFam = f.fam;
+  }
+  if (sim.hfont === 'custom' && cleanGFontName(sim.chfont)) {
+    const chn = cleanGFontName(sim.chfont); ensureGFont(chn, '500;600;700;800'); headFam = '"' + chn + '",' + bodyFam;
+  } else {
+    const hf = HFONTS[sim.hfont] || HFONTS.match; if (hf.gfam) ensureGFont(hf.gfam, hf.w || '500;600;700;800'); headFam = hf.fam || bodyFam;
+  }
+
+  const vars = [
+    '--bg:' + P.bg, '--card:' + P.card, '--card2:' + P.card2, '--line:' + P.line,
+    '--txt:' + P.txt, '--mut:' + P.mut, '--sub:' + P.sub, '--trk:' + P.trk,
+    '--acc:' + sim.acc, '--acct:' + acct, '--onacc:' + onacc,
+    '--accs:color-mix(in srgb,' + sim.acc + ' 16%,transparent)',
+    '--good:' + S.good, '--warn:' + S.warn, '--bad:' + S.bad,
+    '--font:' + bodyFam, '--hfont:' + headFam
+  ].join(';');
+
+  const tName = sim.theme === 'custom' ? 'Custom' : T.n;
+  const sName = lk.mp ? ('✦ ' + lk.mp.name) : (SKINS.find(z => z[0] === lk.skin) || SKINS[0])[1];
+  const bName = (BACKDROPS.find(z => z[0] === lk.backdrop) || BACKDROPS[0])[1];
+  const rC = contrast(P.txt, P.bg);
+  const cQual = rC >= 7 ? ['Excellent', S.good] : rC >= 4.5 ? ['Good', S.good] : rC >= 3 ? ['Low', S.warn] : ['Poor', S.bad];
+  const demoCh = { name: 'Preview', m: [true, true, true, false] };
+  const demoMocks = [{ date: '2026-10-01', name: 'MTP 1', marks: 44, total: 100 }, { date: '2026-10-15', name: 'MTP 2', marks: 56, total: 100 }, { date: '2026-11-01', name: 'MTP 3', marks: 65, total: 100 }];
+
+  // Interactive mini glass nav inside preview so users can test Liquid Glass & Refractive Optics live!
+  let pvTravT = null;
+  const pvPill = h('span', { class: 'pv-nav-pill', 'aria-hidden': 'true' });
+  const pvTabs = ['Log', 'Stats', 'Vault'].map((lbl, idx) => h('button', {
+    type: 'button', class: 'pv-nav-btn' + (idx === 0 ? ' on' : ''), text: lbl,
+    onclick: () => {
+      pvTabs.forEach((b, j) => b.classList.toggle('on', j === idx));
+      const useOpt = lk.skin === 'liquid' && lk.glassOptics === 'optics' && ui.motion !== false;
+      clearTimeout(pvTravT);
+      if (useOpt) {
+        pvPill.classList.add('pv-travel');
+        pvPill.style.transform = 'translate3d(' + (idx * 100) + '%,0,0) scale(1.04,1.12)';
+        pvTravT = setTimeout(() => { pvPill.classList.remove('pv-travel'); pvPill.style.transform = 'translate3d(' + (idx * 100) + '%,0,0)'; }, 230);
+      } else {
+        pvPill.style.transform = 'translate3d(' + (idx * 100) + '%,0,0)';
+      }
+    }
+  }));
+  const pvNav = h('div', { class: 'pv-nav', role: 'group', 'aria-label': 'Interactive glass nav preview' }, pvPill, ...pvTabs);
+
+  let lockBar = null;
+  if (pv) {
+    const pm = itemProgressMeta(pv);
+    let actBtn = null;
+    if (pv.shopId && pm.cost > 0) {
+      actBtn = h('button', { type: 'button', class: 'btn s' + (pm.canBuy ? ' p' : ''), style: 'min-height:28px;padding:.12rem .54rem;font-size:.73rem', text: pm.canBuy ? ('Buy · ◈ ' + pm.cost) : ('Need ◈ ' + pm.need + ' · Shop'), onclick: () => {
+        if (!pm.canBuy) { closePreviewSheet(); openShop('style'); return; }
+        const buyFn = () => {
+          const e = buyShopItem(pv.shopId);
+          if (e) { toast(e, null); return e; }
+          clearLookPreview(false);
+          if (shState.open) renderShopOverlay();
+          if (tab === 'settings') renderSettings(); else render();
+          renderExam();
+          toast('Unlocked & equipped ' + pv.title + '!', null);
+        };
+        if (pv.shopId === 'mp_aether_prism') {
+          closePreviewSheet();
+          confirmM('Buy “Aether Prism · Master Preset” for ◈ ' + pm.cost + '? (Saves ◈ 300 vs buying parts separately. Separate bundle — does not unlock individual modules.)', buyFn, 'Buy · ◈ ' + pm.cost);
+        } else {
+          buyFn();
+        }
+      } });
+    } else if (pv.reqSet || pv.reqObs || pv.reqBadge || pv.reqLv) {
+      actBtn = h('button', { type: 'button', class: 'btn s p', style: 'min-height:28px;padding:.12rem .54rem;font-size:.73rem', text: 'Open Vault', onclick: () => {
+        clearLookPreview(false);
+        if (shState.open) closeShop();
+        aSec = 'quests'; trophyCat = pv.reqSet ? 'sets' : 'ladders'; tab = 'analytics'; render(); riseApp();
+      } });
+    }
+    lockBar = h('div', { class: 'pv-lock-bar text-xs' },
+      h('div', { class: 'flex flex-wrap items-center justify-between gap-1.5' },
+        h('span', { class: 'font-bold truncate', text: '🔒 Preview: ' + pv.title }),
+        h('div', { class: 'flex items-center gap-1.5 shrink-0' },
+          actBtn,
+          h('button', { type: 'button', class: 'btn s', style: 'min-height:28px;padding:.1rem .44rem;font-size:.72rem', text: '✕', title: 'Exit preview', 'aria-label': 'Exit preview', onclick: () => clearLookPreview(true) }))),
+      pm.progText ? h('div', { class: 'grid gap-1' },
+        h('div', { class: 'flex items-center justify-between gap-2 mut num' },
+          h('span', { text: pm.progText }),
+          pm.progPct !== null ? h('span', { class: 'font-semibold', text: pm.progPct + '%' }) : null),
+        pm.progPct !== null ? bar(Math.max(2, pm.progPct), 'var(--acc)', 'Unlock progress') : null) : null,
+      pv.note ? h('div', { class: 'mut', text: pv.note }) : null);
+  }
+
+  const pSub = [...SUBJ.values()][0] || BASE_SUBJ[0];
+  const stage = h('div', {
+    class: 'pv-stage' + (pv && !inModal ? ' pv-pulse' : ''),
+    style: vars,
+    'data-pv-th': P.light ? 'light' : 'dark',
+    'data-pv-sk': lk.skin,
+    'data-pv-bd': lk.backdrop,
+    'data-pv-gl': lk.glassTint,
+    'data-pv-op': lk.glassOptics,
+    'data-pv-mp': lk.mp ? lk.mp.id : ''
+  },
+    h('div', { class: 'pv-bg', 'aria-hidden': 'true' }),
+    h('div', { class: 'pv-inner' },
+      lockBar,
+      pvNav,
+      h('div', { class: 'pv-card' },
+        h('div', { class: 'flex items-center justify-between gap-2' },
+          h('h3', { class: 'font-semibold text-sm', text: pv ? pv.title : 'Live preview' }),
+          h('span', { class: 'attempt-pill', text: sName.toUpperCase() })),
+        h('div', { class: 'pv-sub' }, ring(75, pSub.col, 44, 'Preview ring'),
+          h('div', { class: 'min-w-0 flex-1 grid gap-1.5' }, h('div', { class: 'font-medium text-sm truncate', text: pSub.name }), chapterBar({ ...demoCh, subjectId: pSub.id }, pSub.col))),
+        mockSparkline(demoMocks, pSub.col, true),
+        h('div', { class: 'flex flex-wrap items-center gap-2' },
+          h('button', { type: 'button', class: 'btn p s', style: 'min-height:32px;padding:.15rem .62rem;font-size:.78rem', text: 'Primary' }),
+          h('button', { type: 'button', class: 'btn s', style: 'min-height:32px;padding:.15rem .62rem;font-size:.78rem', text: 'Button' }),
+          starRow(4)),
+        h('div', { class: 'flex items-center justify-between gap-2 text-xs num' },
+          h('span', { style: 'color:' + cQual[1], text: 'Contrast ' + rC.toFixed(1) + ':1 · ' + cQual[0] }),
+          h('span', { class: 'mut truncate', text: [tName, bName].join(' · ') })))));
+  return stage;
+}
+function openPreviewSheet(pv) {
+  closePreviewSheet();
+  const ov = h('div', { id: 'pv-ov', class: 'pv-ov', role: 'dialog', 'aria-modal': 'true', 'aria-label': 'Preview locked style', onclick: e => { if (e.target === ov) clearLookPreview(true); } },
+    h('div', { class: 'pv-sheet' }, buildPreviewStage(pv, true)));
+  document.body.append(ov);
+}
+function previewLockedItem(pv, forceSheet) {
+  lookPreview = pv;
+  if (tab === 'settings' && uiPaint) uiPaint();
+  const pw = document.querySelector('.set-prev');
+  const prevVisible = !!(pw && window.innerWidth >= 960 && pw.getBoundingClientRect().height > 0);
+  if (forceSheet || shState.open || !prevVisible) {
+    openPreviewSheet(pv);
+  }
+}
+function shopItemPreviewSpec(it) {
+  if (!it) return null;
+  const base = { title: it.name, shopId: it.id, cost: it.cost || 0, reqLv: it.reqLv, reqBadge: it.reqBadge, reqSet: it.reqSet, reqObs: it.reqObs, prestige: it.prestige, rankOnly: it.rankOnly };
+  if (it.slot === 'preset' && it.val === 'aether_prism') {
+    return { ...base, patch: { masterPreset: 'aether_prism' }, note: 'Tap the mini Log/Stats/Vault tabs above to test the travelling glass lens!' };
+  }
+  if (it.slot === 'skin' && it.val === 'liquid') {
+    return { ...base, patch: { masterPreset: '', skin: 'liquid', backdrop: ui.backdrop === 'clean' ? 'mesh' : ui.backdrop }, note: 'Shows Liquid Glass over your backdrop — earns free at Rank Lv 7 or buy for ◈ 280.' };
+  }
+  if (it.slot === 'backdrop' && it.val === 'aurora') {
+    return { ...base, patch: { masterPreset: '', backdrop: 'aurora', skin: isGlassMode(ui.skin) ? ui.skin : 'glass' }, note: 'Breathing Liquid Aurora backdrop — earns free via 21-Day Habit streak or ◈ 260.' };
+  }
+  if (it.slot === 'glassTint' && it.val === 'crystal') {
+    return { ...base, patch: { masterPreset: '', skin: isGlassMode(ui.skin) ? ui.skin : 'glass', glassTint: 'crystal', backdrop: ui.backdrop === 'clean' ? 'mesh' : ui.backdrop }, note: 'Ultra-clear Crystal translucency — earns free via Deep Work (20× 4.5★+) or ◈ 180.' };
+  }
+  if (it.slot === 'optics' && it.val === 'optics') {
+    return { ...base, patch: { masterPreset: '', skin: 'liquid', glassOptics: 'optics', backdrop: ui.backdrop === 'clean' ? 'mesh' : ui.backdrop }, note: 'Tap the mini Log/Stats/Vault tabs above to test the travelling spring lens!' };
+  }
+  if (it.slot === 'theme' && THEMES[it.val]) {
+    return { ...base, patch: { theme: it.val, txtc: null }, note: it.desc };
+  }
+  if (it.slot === 'accent') {
+    return { ...base, patch: { acc: it.val }, note: it.desc };
+  }
+  if (it.slot === 'font') {
+    return { ...base, patch: it.headOnly ? { hfont: it.val } : { font: it.val, hfont: it.val }, note: 'Live typography preview — ' + it.desc };
+  }
+  return null;
+}
+function uiSet(patch, focusSel) { lookPreview = null; closePreviewSheet(); Object.assign(ui, patch); applyUI(); saveUI(); renderExam(); if (tab === 'settings' && uiPaint) uiPaint(focusSel); }
 function themeExportStr() { return JSON.stringify({ lookVersion: 2, ...extractUICfg(ui) }); }
 function renderSettings() {
   const root = h('div', { class: 'grid gap-5' }), grid = h('div', { class: 'set-grid' }), prevWrap = h('aside', { class: 'set-prev grid gap-3', 'aria-label': 'Live look preview' }), mainCol = h('div', { class: 'set-main grid gap-5' });
@@ -10946,26 +11202,15 @@ function renderSettings() {
   const contrastInfo = () => { const r = contrast(curPal.txt, curPal.bg), q = r >= 7 ? ['Excellent', 'var(--good)'] : r >= 4.5 ? ['Good', 'var(--good)'] : r >= 3 ? ['Low – small text is hard to read', 'var(--warn)'] : ['Poor – hard to read', 'var(--bad)']; return { text: 'Text contrast ' + r.toFixed(1) + ' : 1 · ' + q[0], col: q[1] }; };
   let contrastEl = null, expTa = null;
   const paintPreview = () => {
-    const ci = contrastInfo(), tName = ui.theme === 'custom' ? 'Custom' : (THEMES[ui.theme] || THEMES.midnight).n;
-    const lkPr = effLook();
-    const sName = lkPr.mp ? ('✦ ' + lkPr.mp.name) : (SKINS.find(z => z[0] === lkPr.skin) || SKINS[0])[1];
-    const bName = (BACKDROPS.find(z => z[0] === lkPr.backdrop) || BACKDROPS[0])[1];
-    const demoCh = { name: 'Preview', m: [true, true, true, false] };
-    const demoMocks = [{ date: '2026-10-01', name: 'MTP 1', marks: 44, total: 100 }, { date: '2026-10-15', name: 'MTP 2', marks: 56, total: 100 }, { date: '2026-11-01', name: 'MTP 3', marks: 65, total: 100 }];
-    prevWrap.replaceChildren(h('div', { class: 'card p-4 grid gap-3' },
-      h('div', { class: 'flex items-center justify-between gap-2' }, h('h3', { class: 'font-semibold text-sm', text: 'Live preview' }), h('span', { class: 'attempt-pill', text: sName.toUpperCase() })),
-      (() => { const pSub = [...SUBJ.values()][0] || BASE_SUBJ[0]; return [
-        h('div', { class: 'sub flex items-center gap-3' }, ring(75, pSub.col, 48, 'Preview ring'),
-          h('div', { class: 'min-w-0 flex-1 grid gap-1.5' }, h('div', { class: 'font-medium text-sm truncate', text: pSub.name }), chapterBar({ ...demoCh, subjectId: pSub.id }, pSub.col))),
-        mockSparkline(demoMocks, pSub.col, true)
-      ]; })(),
-      h('div', { class: 'flex flex-wrap items-center gap-2' }, h('button', { type: 'button', class: 'btn p s', text: 'Primary' }), h('button', { type: 'button', class: 'btn s', text: 'Button' }), starRow(4)),
-      h('div', { class: 'grid gap-1' },
-        h('div', { class: 'text-xs mut', text: 'Paper & difficulty palette' }),
+    const ci = contrastInfo();
+    prevWrap.replaceChildren(
+      buildPreviewStage(lookPreview, false),
+      h('div', { class: 'card p-3 grid gap-1.5 text-xs' },
+        h('div', { class: 'flex items-center justify-between gap-2' },
+          h('span', { class: 'mut font-medium', text: 'Paper & difficulty palette' }),
+          h('span', { class: 'mut', text: lookPreview ? '🔒 Previewing' : 'Tap any 🔒 item to preview' })),
         h('div', { class: 'flex items-center gap-1' }, [...SUBJ.values()].map(s => h('span', { title: s.name, style: 'flex:1;height:7px;border-radius:99px;background:' + s.col }))),
-        h('div', { class: 'flex items-center gap-1' }, LEVELS.map(lv => h('span', { title: lv, style: 'flex:1;height:7px;border-radius:99px;background:' + DCOL[lv] })))),
-      h('div', { class: 'text-xs num', style: 'color:' + ci.col, text: ci.text }),
-      h('div', { class: 'text-xs mut', text: [tName, bName, ui.navMode === 'sidebar' ? 'Sidebar' : 'Pill Nav'].join(' · ') })));
+        h('div', { class: 'flex items-center gap-1' }, LEVELS.map(lv => h('span', { title: lv, style: 'flex:1;height:7px;border-radius:99px;background:' + DCOL[lv] })))));
     if (contrastEl) { contrastEl.textContent = ci.text; contrastEl.style.color = ci.col; }
     if (expTa) expTa.value = themeExportStr();
   };
@@ -11365,7 +11610,9 @@ function renderSettings() {
                 mpOn ? anBadge('ACTIVE ✓', 'good') : mpUnl ? anBadge('OWNED', 'acc') : anBadge('◈ ' + mpDef.bundleCost + ' · SAVE ◈ ' + (mpDef.separateCost - mpDef.bundleCost), 'acc')),
               mpUnl
                 ? h('button', { type: 'button', class: 'btn s' + (mpOn ? '' : ' p'), 'data-act': 'uimaster', 'data-id': mpOn ? '' : mpDef.id, text: mpOn ? 'Exit Preset' : 'Equip Master Preset' })
-                : h('button', { type: 'button', class: 'btn s' + (shBal >= mpDef.bundleCost ? ' p' : ''), 'data-act': 'uimpbuy', 'data-id': mpDef.id, text: shBal >= mpDef.bundleCost ? ('Buy · ◈ ' + mpDef.bundleCost) : ('🔒 ◈ ' + mpDef.bundleCost + ' (Shop)') })),
+                : h('div', { class: 'flex flex-wrap items-center gap-1.5' },
+                    h('button', { type: 'button', class: 'btn s pv-eye', 'data-act': 'uipreview', 'data-id': 'mp_aether_prism', title: 'Preview Aether Prism live', text: '👁 Preview' }),
+                    h('button', { type: 'button', class: 'btn s' + (shBal >= mpDef.bundleCost ? ' p' : ''), 'data-act': 'uimpbuy', 'data-id': mpDef.id, text: shBal >= mpDef.bundleCost ? ('Buy · ◈ ' + mpDef.bundleCost) : ('🔒 ◈ ' + mpDef.bundleCost) }))),
             h('div', { class: 'text-xs', text: mpDef.tagline }),
             h('div', { class: 'text-xs mut', text: mpOn ? 'All-in-one preset active! Layout, theme & font stay customizable; tapping an individual skin/backdrop below exits this preset.' : 'Complete signature bundle (◈ ' + mpDef.bundleCost + ' vs ◈ ' + mpDef.separateCost + ' separately). Separate preset — unlocking it does not unlock its individual modules.' }));
 
@@ -11376,7 +11623,7 @@ function renderSettings() {
             h('button', { type: 'button', class: 'mode-tab', 'aria-pressed': String(!inGlass), 'data-act': 'uimodegrp', 'data-id': 'classic', text: '◼ Classic Modes' }));
           const skinTile = ([k, n, d]) => {
             const unl = isSkinUnlocked(k), isAct = !mpOn && ui.skin === k;
-            const lockTxt = k === 'liquid' && !unl ? '🔒 LV 4 / 260 ◈' : null;
+            const lockTxt = k === 'liquid' && !unl ? '🔒 LV 7 / 280 ◈' : null;
             return h('button', { type: 'button', class: 'skin-tile' + (unl ? '' : ' locked'), 'aria-pressed': String(isAct), 'data-act': 'uiskin', 'data-id': k },
               h('div', { class: 'font-semibold text-sm flex items-center justify-between gap-2' },
                 h('span', { text: n }),
@@ -11387,13 +11634,13 @@ function renderSettings() {
             const unl = isGlassTintUnlocked(k), isAct = !mpOn && (ui.glassTint || 'balanced') === k;
             return h('button', { type: 'button', class: 'btn s' + (unl ? '' : ' fn-lock'), style: pressed(isAct), 'aria-pressed': String(isAct), 'data-act': 'uiglass', 'data-id': k },
               h('span', { text: n }),
-              !unl ? h('span', { class: 'fn-tag', text: '🔒 5×4.5★ / 160 ◈' }) : null);
+              !unl ? h('span', { class: 'fn-tag', text: '🔒 20×4.5★ / 180 ◈' }) : null);
           };
           const mkOptBtn = ([k, n]) => {
             const unl = isGlassOpticsUnlocked(k), isAct = !mpOn && (ui.glassOptics || 'matte') === k;
             return h('button', { type: 'button', class: 'btn s' + (unl ? '' : ' fn-lock'), style: pressed(isAct), 'aria-pressed': String(isAct), 'data-act': 'uioptics', 'data-id': k },
               h('span', { text: n }),
-              !unl ? h('span', { class: 'fn-tag', text: '🔒 7d Clean / 220 ◈' }) : null);
+              !unl ? h('span', { class: 'fn-tag', text: '🔒 21d Clean / 240 ◈' }) : null);
           };
           const panel = inGlass
             ? h('div', { class: 'mode-panel' },
@@ -11441,7 +11688,7 @@ function renderSettings() {
               h('div', { class: 'grid sm:grid-cols-2 lg:grid-cols-3 gap-2' }, colK.map(k => {
                 const T = THEMES[k], P = paletteFor(T.bg, null, T.pal), unlocked = isThemeUnlocked(k), on = ui.theme === k;
                 const tagTxt = unlocked ? (on ? 'ACTIVE' : 'UNLOCKED ✓') : (T.unlockShop ? '🔒 SHOP' : T.unlockLv ? '🔒 LV ' + T.unlockLv : T.unlockObs ? '🔒 OBSIDIAN' : '🔒 SET');
-                return h('button', { type: 'button', disabled: !unlocked, 'aria-pressed': String(on), 'data-act': 'uitheme', 'data-id': k, title: T.unlockHint || ('Rank Lv ' + T.unlockLv), class: 'col-tile' + (unlocked ? '' : ' locked'), style: 'background:' + P.card + ';color:' + P.txt + ';border:2px solid ' + (on ? ui.acc : P.line) },
+                return h('button', { type: 'button', 'aria-pressed': String(on), 'data-act': 'uitheme', 'data-id': k, title: unlocked ? T.n : ('Tap to preview · Unlock via ' + (T.unlockHint || ('Rank Lv ' + T.unlockLv))), class: 'col-tile' + (unlocked ? '' : ' locked'), style: 'background:' + P.card + ';color:' + P.txt + ';border:2px solid ' + (on ? ui.acc : P.line) },
                   h('span', { class: 'flex items-center gap-2 min-w-0' },
                     h('span', { class: 'inline-block rounded-full shrink-0', style: 'width:13px;height:13px;background:' + P.bg + ';border:1px solid ' + P.line }),
                     h('span', { class: 'truncate font-medium', text: T.n })),
@@ -11459,7 +11706,7 @@ function renderSettings() {
             const unl = isBackdropUnlocked(k), isAct = !ui.masterPreset && ui.backdrop === k;
             return h('button', { type: 'button', class: 'btn s' + (unl ? '' : ' fn-lock'), style: pressed(isAct), 'aria-pressed': String(isAct), 'data-act': 'uibackdrop', 'data-id': k },
               h('span', { text: n }),
-              !unl ? h('span', { class: 'fn-tag', text: '🔒 7d / 240 ◈' }) : null);
+              !unl ? h('span', { class: 'fn-tag', text: '🔒 21d / 260 ◈' }) : null);
           }))),
         effLook().modeGrp === 'glass'
           ? h('div', { class: 'grid gap-2 pt-2', style: 'border-top:1px solid var(--line)' },
@@ -11468,7 +11715,7 @@ function renderSettings() {
                 const unl = isGlassTintUnlocked(k), isAct = !ui.masterPreset && (ui.glassTint || 'balanced') === k;
                 return h('button', { type: 'button', class: 'btn s' + (unl ? '' : ' fn-lock'), style: pressed(isAct), 'aria-pressed': String(isAct), 'data-act': 'uiglass', 'data-id': k },
                   h('span', { text: n }),
-                  !unl ? h('span', { class: 'fn-tag', text: '🔒 5×4.5★ / 160 ◈' }) : null);
+                  !unl ? h('span', { class: 'fn-tag', text: '🔒 20×4.5★ / 180 ◈' }) : null);
               })))
           : h('div', { class: 'grid gap-2 pt-2', style: 'border-top:1px solid var(--line)' },
               h('h4', { class: 'text-sm font-medium', text: 'Card surface finish (active in Classic Modes)' }),
@@ -13229,7 +13476,7 @@ function render() {
 }
 const fail = e => { if (e) { warn(e); } return e; };
 const actions = {
-  tab: id => { if (id === 'log' && tab === 'log') logView = 'log'; tab = id; render(); riseApp(); try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (_) { /* ignore */ } }, toggle: id => { const was = open.has(id); was ? open.delete(id) : open.add(id); renderSyllabus(); const hd = document.querySelector('[data-act=toggle][data-id="' + id + '"]'); if (hd) { hd.focus({ preventScroll: true }); if (was) { if (hd.scrollIntoView) hd.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } else { const bd = hd.parentElement.querySelector(':scope > div.px-4'); if (bd) bd.classList.add('drop'); } } },
+  tab: id => { if (lookPreview) clearLookPreview(false); if (id === 'log' && tab === 'log') logView = 'log'; tab = id; render(); riseApp(); try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (_) { /* ignore */ } }, toggle: id => { const was = open.has(id); was ? open.delete(id) : open.add(id); renderSyllabus(); const hd = document.querySelector('[data-act=toggle][data-id="' + id + '"]'); if (hd) { hd.focus({ preventScroll: true }); if (was) { if (hd.scrollIntoView) hd.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); } else { const bd = hd.parentElement.querySelector(':scope > div.px-4'); if (bd) bd.classList.add('drop'); } } },
   addch: id => chapterModal(id), addmany: id => bulkModal(id), rename: id => chapterModal(state.chapters.find(c => c.id === id).subjectId, id),
   archive: id => confirmM('Archive this chapter? Logs, milestones and hours are kept; it just leaves new-log dropdowns. You can restore it anytime.', () => { const e = archiveChapter(id, true); if (!e) render(); return e; }, 'Archive'),
   restore: id => { if (!fail(archiveChapter(id, false))) render(); }, editlog: id => editModal(id),
@@ -13407,7 +13654,7 @@ const actions = {
   uimaster: v => {
     const mpId = v || '';
     if (mpId && !isMasterPresetUnlocked(mpId)) {
-      toast('🔒 Unlock Aether Prism Master Preset for ◈ 620 in Quartermaster’s Exchange (Save ◈ 260)!', 'Open Shop', () => openShop('style'));
+      previewLockedItem(shopItemPreviewSpec(SHOP_CATALOG.find(x => x.id === 'mp_aether_prism')), false);
       return;
     }
     uiSet({ masterPreset: mpId }, '[data-act=uimaster]');
@@ -13439,9 +13686,15 @@ const actions = {
       uiSet({ masterPreset: '', skin: sk, backdrop: bd, lastClassicSkin: sk }, '[data-act=uimodegrp][data-id=classic]');
     }
   },
+  uipreview: shopId => {
+    const it = SHOP_CATALOG.find(x => x.id === shopId);
+    const pv = shopItemPreviewSpec(it);
+    if (pv) previewLockedItem(pv, false);
+  },
   uiskin: v => {
     if (!isSkinUnlocked(v)) {
-      toast('🔒 Liquid Glass unlocks at Rank Lv 4 or ◈ 260 in Shop (or grab the ◈ 620 Aether Prism Master Preset!).', 'Open Shop', () => openShop('style'));
+      const it = SHOP_CATALOG.find(x => x.id === 'gl_liquid');
+      previewLockedItem(shopItemPreviewSpec(it), false);
       return;
     }
     const patch = { masterPreset: '', skin: v };
@@ -13459,21 +13712,21 @@ const actions = {
   },
   uiglass: v => {
     if (!isGlassTintUnlocked(v)) {
-      toast('🔒 Crystal Clear unlocks via Sharp Mind (5× 4.5★ sessions) or ◈ 160 in Shop!', 'Open Shop', () => openShop('style'));
+      previewLockedItem(shopItemPreviewSpec(SHOP_CATALOG.find(x => x.id === 'gl_crystal')), false);
       return;
     }
     uiSet({ masterPreset: '', glassTint: v }, '[data-act=uiglass][data-id="' + v + '"]');
   },
   uioptics: v => {
     if (!isGlassOpticsUnlocked(v)) {
-      toast('🔒 Refractive Optics unlocks via Clean Week (7d) or ◈ 220 in Shop!', 'Open Shop', () => openShop('style'));
+      previewLockedItem(shopItemPreviewSpec(SHOP_CATALOG.find(x => x.id === 'gl_optics')), false);
       return;
     }
     uiSet({ masterPreset: '', glassOptics: v }, '[data-act=uioptics][data-id="' + v + '"]');
   },
   uibackdrop: v => {
     if (!isBackdropUnlocked(v)) {
-      toast('🔒 Liquid Aurora unlocks via 7-Day Flame streak or ◈ 240 in Shop!', 'Open Shop', () => openShop('style'));
+      previewLockedItem(shopItemPreviewSpec(SHOP_CATALOG.find(x => x.id === 'gl_aurora')), false);
       return;
     }
     const patch = { masterPreset: '', backdrop: v };
@@ -13485,17 +13738,49 @@ const actions = {
   uibar: v => uiSet({ barStyle: v }, '[data-act=uibar][data-id="' + v + '"]'),
   uibanner: () => uiSet({ banner: !ui.banner }, '[data-act=uibanner]'),
   uiacc: v => uiSet({ acc: v }, '[data-act=uiacc][data-id="' + v + '"]'),
-  uitheme: v => { const T = THEMES[v]; if (!T) return; if (!isThemeUnlocked(v)) { toast('Unlock via ' + (T.unlockHint || ('Rank Lv ' + T.unlockLv)) + ' to equip ' + T.n + '!', null); return; } const keep = ui.txtc && contrast(ui.txtc, T.bg) >= 3; uiSet({ theme: v, txtc: keep ? ui.txtc : null }, '[data-act=uitheme][data-id="' + v + '"]'); },
+  uitheme: v => {
+    const T = THEMES[v]; if (!T) return;
+    if (!isThemeUnlocked(v)) {
+      const shIt = T.unlockShop ? SHOP_CATALOG.find(x => x.id === T.unlockShop) : null;
+      previewLockedItem({
+        title: T.n + ' Theme', shopId: shIt ? shIt.id : null, cost: shIt ? shIt.cost : 0,
+        reqLv: T.unlockLv, reqSet: T.unlockSet, reqObs: T.unlockObs,
+        patch: { theme: v, txtc: null },
+        note: 'Unlock via ' + (T.unlockHint || ('Rank Lv ' + T.unlockLv)) + '.'
+      }, false);
+      return;
+    }
+    const keep = ui.txtc && contrast(ui.txtc, T.bg) >= 3;
+    uiSet({ theme: v, txtc: keep ? ui.txtc : null }, '[data-act=uitheme][data-id="' + v + '"]');
+  },
   uitxtauto: () => uiSet({ txtc: null }, '[data-act=uitxtauto]'),
   uisize: v => uiSet({ fs: Number(v) }, '[data-act=uisize][data-id="' + v + '"]'),
   uihfont: v => {
     const F = HFONTS[v]; if (!F) return;
-    if (!isFontUnlocked(v)) { toast('🔒 Unlock ' + F.n + ' via ' + (F.unlockHint || 'Shop / Vault') + '!', null); return; }
+    if (!isFontUnlocked(v)) {
+      const shIt = F.unlockShop ? SHOP_CATALOG.find(x => x.id === F.unlockShop) : null;
+      previewLockedItem({
+        title: F.n + ' Heading Font', shopId: shIt ? shIt.id : null, cost: shIt ? shIt.cost : 0,
+        reqLv: F.unlockLv, reqSet: F.unlockSet, reqObs: F.unlockObs, rankOnly: !shIt && !!F.unlockLv,
+        patch: { hfont: v },
+        note: 'Live heading typography preview · Unlock via ' + (F.unlockHint || 'Shop / Vault') + '.'
+      }, false);
+      return;
+    }
     uiSet({ hfont: v }, '[data-act=uihfont][data-id="' + v + '"]');
   },
   uifont: v => {
     const F = FONTS[v]; if (!F) return;
-    if (!isFontUnlocked(v)) { toast('🔒 Unlock ' + F.n + ' via ' + (F.unlockHint || 'Shop / Vault') + '!', null); return; }
+    if (!isFontUnlocked(v)) {
+      const shIt = F.unlockShop ? SHOP_CATALOG.find(x => x.id === F.unlockShop) : null;
+      previewLockedItem({
+        title: F.n + ' Body Font', shopId: shIt ? shIt.id : null, cost: shIt ? shIt.cost : 0,
+        reqLv: F.unlockLv, reqSet: F.unlockSet, reqObs: F.unlockObs, rankOnly: !shIt && !!F.unlockLv,
+        patch: { font: v },
+        note: 'Live body typography preview · Unlock via ' + (F.unlockHint || 'Shop / Vault') + '.'
+      }, false);
+      return;
+    }
     uiSet({ font: v }, '[data-act=uifont][data-id="' + v + '"]');
   },
   uidensity: v => uiSet({ density: v }, '[data-act=uidensity][data-id="' + v + '"]'),
@@ -13562,6 +13847,7 @@ function initializeApp() {
       if (e.key === 'ArrowLeft') { e.preventDefault(); rcState.slide = Math.max(0, rcState.slide - 1); renderRecapDeck(); return; }
       return;
     }
+    if (e.key === 'Escape' && document.getElementById('pv-ov')) { e.preventDefault(); clearLookPreview(true); return; }
     if (shState.open && e.key === 'Escape' && !modalOpen()) { e.preventDefault(); closeShop(); return; }
     if (e.key === 'Escape' && modalOpen()) closeM();
     trapTab(e);
