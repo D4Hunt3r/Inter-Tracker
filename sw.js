@@ -1,5 +1,5 @@
 /* CA Intermediate Study Tracker — Offline-First Auto-Updating Service Worker */
-const CACHE_NAME = 'ca-inter-tracker-pwa-v13-4-3';
+const CACHE_NAME = 'ca-inter-tracker-pwa-v13-5';
 const CORE_ASSETS = [
   './',
   './index.html',

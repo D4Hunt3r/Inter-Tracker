@@ -187,73 +187,94 @@ label.ck input[type=checkbox]:checked::after{transform:scale(1)}
  :root[data-nav=sidebar] #content{min-width:0;padding-top:.5rem}
 }
 
-/* ---- Design Skins ---- */
-/* Glass Clarity Variables (Crystal / Balanced / Deep Frost) */
-:root{--gl-a:44%;--gl-sub-a:34%;--gl-blur:26px;--gl-sat:195%;--gl-rim:22%;--gl-fg-a:62%}
-:root[data-glass=crystal]{--gl-a:28%;--gl-sub-a:22%;--gl-blur:22px;--gl-sat:210%;--gl-rim:26%;--gl-fg-a:48%}
-:root[data-glass=deep]{--gl-a:62%;--gl-sub-a:48%;--gl-blur:30px;--gl-sat:180%;--gl-rim:18%;--gl-fg-a:76%}
-:root[data-theme=light]{--gl-a:56%;--gl-sub-a:46%;--gl-fg-a:70%}
-:root[data-theme=light][data-glass=crystal]{--gl-a:38%;--gl-sub-a:30%;--gl-fg-a:56%}
-:root[data-theme=light][data-glass=deep]{--gl-a:74%;--gl-sub-a:62%;--gl-fg-a:84%}
+/* ---- v13.5 Segregated Visual Modes (Glass Family vs Classic Family — Zero Cross-Collision!) ---- */
+.mode-tabs{display:grid;grid-template-columns:1fr 1fr;gap:.45rem;padding:.32rem;border-radius:var(--rad-sub,14px);background:var(--sub);border:1px solid var(--line)}
+.mode-tab{display:flex;align-items:center;justify-content:center;gap:.42rem;padding:.52rem .75rem;border-radius:calc(var(--rad-ctrl,10px) + 1px);border:1px solid transparent;background:transparent;color:var(--mut);font-size:.84rem;font-weight:600;cursor:pointer;transition:background .18s,color .18s,border-color .18s,box-shadow .18s}
+.mode-tab:hover{color:var(--txt)}
+.mode-tab[aria-pressed=true]{background:var(--accs);color:var(--txt);border-color:color-mix(in srgb,var(--acc) 55%,var(--line));box-shadow:0 6px 18px -10px var(--acc),inset 0 1px 0 rgba(255,255,255,.18)}
+.mode-panel{display:grid;gap:.8rem;padding:.85rem;border-radius:var(--rad-sub,14px);border:1px solid color-mix(in srgb,var(--acc) 26%,var(--line));background:color-mix(in srgb,var(--sub) 68%,transparent)}
 
-/* Skin: Liquid Glass (Apple/visionOS-inspired translucent glass with specular rims & refraction) */
-:root[data-skin=liquid] .card{background:linear-gradient(142deg,rgba(255,255,255,.11) 0%,rgba(255,255,255,.025) 40%,transparent 72%),color-mix(in srgb,var(--card) var(--gl-a),transparent);backdrop-filter:blur(var(--gl-blur)) saturate(var(--gl-sat));-webkit-backdrop-filter:blur(var(--gl-blur)) saturate(var(--gl-sat));border:1px solid color-mix(in srgb,#fff var(--gl-rim),var(--line));box-shadow:inset 0 1px 0 rgba(255,255,255,.32),inset 0 -1px 0 rgba(255,255,255,.06),0 22px 50px -22px var(--shadow)}
-:root[data-theme=light][data-skin=liquid] .card{background:linear-gradient(142deg,rgba(255,255,255,.72) 0%,rgba(255,255,255,.32) 46%,rgba(255,255,255,.16) 100%),color-mix(in srgb,var(--card) var(--gl-a),transparent);border-color:rgba(255,255,255,.78);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.95),inset 0 -1px 0 rgba(15,23,42,.05),0 18px 42px -20px var(--shadow)}
-:root[data-skin=liquid] .sub,:root[data-skin=liquid] .ch-card:not(.done),:root[data-skin=liquid] .tr-card:not(.on):not(.secret-locked),:root[data-skin=liquid] .lad-card:not(.maxed),:root[data-skin=liquid] .set-card:not(.done),:root[data-skin=liquid] .sh-item:not(.eq):not(.owned),:root[data-skin=liquid] .bl-card:not(.cap):not(.safe){background:linear-gradient(155deg,rgba(255,255,255,.065),transparent 65%),color-mix(in srgb,var(--sub) var(--gl-sub-a),transparent);border-color:color-mix(in srgb,#fff 14%,var(--line));box-shadow:inset 0 1px 0 rgba(255,255,255,.16)}
-:root[data-theme=light][data-skin=liquid] .sub,:root[data-theme=light][data-skin=liquid] .ch-card:not(.done),:root[data-theme=light][data-skin=liquid] .tr-card:not(.on):not(.secret-locked),:root[data-theme=light][data-skin=liquid] .lad-card:not(.maxed),:root[data-theme=light][data-skin=liquid] .set-card:not(.done),:root[data-theme=light][data-skin=liquid] .sh-item:not(.eq):not(.owned),:root[data-theme=light][data-skin=liquid] .bl-card:not(.cap):not(.safe){background:color-mix(in srgb,#fff 52%,var(--sub));border-color:rgba(255,255,255,.72);box-shadow:inset 0 1px 0 rgba(255,255,255,.9)}
-:root[data-skin=liquid] .sv-vault{background:linear-gradient(132deg,color-mix(in srgb,#38bdf8 16%,transparent),color-mix(in srgb,var(--sub) var(--gl-sub-a),transparent) 62%);border-color:color-mix(in srgb,#38bdf8 42%,rgba(255,255,255,.22));box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
-:root[data-skin=liquid] .cmd-strip{background:linear-gradient(135deg,rgba(255,255,255,.10),transparent 52%),color-mix(in srgb,var(--card) var(--gl-a),transparent);backdrop-filter:blur(var(--gl-blur)) saturate(var(--gl-sat));-webkit-backdrop-filter:blur(var(--gl-blur)) saturate(var(--gl-sat));border-color:color-mix(in srgb,#fff 18%,var(--line));box-shadow:inset 0 1px 0 rgba(255,255,255,.26),0 14px 32px -18px var(--shadow)}
-:root[data-skin=liquid] .cmd-strip.st-debt{border-left-color:var(--bad);background:linear-gradient(125deg,color-mix(in srgb,var(--bad) 20%,transparent),color-mix(in srgb,var(--card) var(--gl-a),transparent) 60%)}
-:root[data-skin=liquid] .cmd-strip.st-zero,:root[data-skin=liquid] .cmd-strip.st-final{border-left-color:var(--warn);background:linear-gradient(125deg,color-mix(in srgb,var(--warn) 18%,transparent),color-mix(in srgb,var(--card) var(--gl-a),transparent) 60%)}
-:root[data-skin=liquid] .cmd-strip.st-good{border-left-color:var(--good);background:linear-gradient(125deg,color-mix(in srgb,var(--good) 18%,transparent),color-mix(in srgb,var(--card) var(--gl-a),transparent) 60%)}
-:root[data-skin=liquid] .hero-bar{background:linear-gradient(130deg,color-mix(in srgb,var(--acc) 22%,transparent),color-mix(in srgb,var(--card) var(--gl-a),transparent) 52%,color-mix(in srgb,#38bdf8 16%,transparent));backdrop-filter:blur(var(--gl-blur)) saturate(var(--gl-sat));-webkit-backdrop-filter:blur(var(--gl-blur)) saturate(var(--gl-sat));border-color:color-mix(in srgb,#fff 22%,var(--line));box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 18px 42px -20px var(--shadow)}
-:root[data-skin=liquid] .hero-chip,:root[data-skin=liquid] .dp-pill{background:color-mix(in srgb,var(--card) 42%,transparent);border-color:color-mix(in srgb,#fff 18%,var(--line));box-shadow:inset 0 1px 0 rgba(255,255,255,.2)}
-:root[data-skin=liquid] #tabs{background:linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,.03)),color-mix(in srgb,var(--card) var(--gl-a),transparent);backdrop-filter:blur(28px) saturate(210%);-webkit-backdrop-filter:blur(28px) saturate(210%);border-color:color-mix(in srgb,#fff 24%,var(--line));border-radius:999px;box-shadow:inset 0 1px 0 rgba(255,255,255,.36),0 18px 42px -14px var(--shadow)}
-:root[data-skin=liquid] #nav-pill{border-radius:999px;background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 30%,rgba(255,255,255,.14)),color-mix(in srgb,var(--acc) 16%,transparent));border-color:color-mix(in srgb,#fff 26%,var(--acc));box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 6px 18px -6px var(--acc)}
-:root[data-skin=liquid] .tab{border-radius:999px}
-@media(max-width:640px){:root[data-skin=liquid] #tabs{border-radius:24px}:root[data-skin=liquid] #nav-pill{border-radius:18px}}
-:root[data-skin=liquid][data-nav=sidebar] #hdr{background:linear-gradient(180deg,rgba(255,255,255,.08),transparent 40%),color-mix(in srgb,var(--card) var(--gl-a),transparent);backdrop-filter:blur(28px) saturate(200%);-webkit-backdrop-filter:blur(28px) saturate(200%);border-right-color:color-mix(in srgb,#fff 18%,var(--line))}
-:root[data-skin=liquid] .set-nav{background:color-mix(in srgb,var(--card) var(--gl-a),transparent);backdrop-filter:blur(24px) saturate(195%);-webkit-backdrop-filter:blur(24px) saturate(195%);border-color:color-mix(in srgb,#fff 20%,var(--line));box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 12px 28px -14px var(--shadow)}
-:root[data-skin=liquid] .btn:not(.p){background:linear-gradient(180deg,rgba(255,255,255,.09),rgba(255,255,255,.02)),color-mix(in srgb,var(--card2) 48%,transparent);border-color:color-mix(in srgb,#fff 16%,var(--line));box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
-:root[data-skin=liquid] .btn:not(.p):hover:not(:disabled){background:linear-gradient(180deg,rgba(255,255,255,.15),rgba(255,255,255,.04)),color-mix(in srgb,var(--acc) 18%,var(--card2));border-color:color-mix(in srgb,#fff 28%,var(--acc))}
-:root[data-skin=liquid] .btn.p{background:linear-gradient(140deg,color-mix(in srgb,var(--acc) 88%,#fff),var(--acc) 55%,color-mix(in srgb,var(--acc) 82%,#000));color:var(--onacc,#0b1020);border-color:color-mix(in srgb,#fff 32%,var(--acc));box-shadow:inset 0 1px 0 rgba(255,255,255,.48),0 10px 24px -8px var(--acc)}
-:root[data-skin=liquid] .btn.p:hover:not(:disabled){background:linear-gradient(140deg,color-mix(in srgb,var(--acc) 78%,#fff),var(--acc) 60%,color-mix(in srgb,var(--acc) 88%,#000));box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 12px 26px -8px var(--acc)}
-:root[data-skin=liquid] .inp{background:color-mix(in srgb,var(--card2) 46%,transparent);border-color:color-mix(in srgb,#fff 16%,var(--line));box-shadow:inset 0 1px 2px rgba(0,0,0,.18)}
-:root[data-theme=light][data-skin=liquid] .btn:not(.p),:root[data-theme=light][data-skin=liquid] .inp{background:rgba(255,255,255,.58);border-color:rgba(255,255,255,.82);box-shadow:inset 0 1px 0 rgba(255,255,255,.95)}
-:root[data-skin=liquid] .mdl,:root[data-skin=liquid] .sh-panel{background:linear-gradient(145deg,rgba(255,255,255,.12),rgba(255,255,255,.02) 48%),color-mix(in srgb,var(--card) 74%,transparent);backdrop-filter:blur(32px) saturate(210%);-webkit-backdrop-filter:blur(32px) saturate(210%);border-color:color-mix(in srgb,#fff 24%,var(--line));box-shadow:inset 0 1px 0 rgba(255,255,255,.34),0 28px 64px -18px rgba(0,0,0,.65)}
-:root[data-theme=light][data-skin=liquid] .mdl,:root[data-theme=light][data-skin=liquid] .sh-panel{background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(255,255,255,.72));border-color:rgba(255,255,255,.9)}
-:root[data-skin=liquid] .ach-banner,:root[data-skin=liquid] #toast>div{backdrop-filter:blur(26px) saturate(200%);-webkit-backdrop-filter:blur(26px) saturate(200%);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 22px 46px -14px rgba(0,0,0,.72)}
-:root[data-skin=liquid] .cal-day:not(.lit){background:color-mix(in srgb,var(--sub) 36%,transparent);border-color:color-mix(in srgb,#fff 12%,var(--line))}
+/* === FAMILY 1: GLASS MODES (strictly scoped to data-mode-group=glass) === */
+:root{--gl-a:44%;--gl-sub-a:34%;--gl-blur:24px;--gl-sat:185%;--gl-rim:26%;--gl-fg-a:62%;--lg-ease:cubic-bezier(0.23,1,0.32,1);--lg-drawer:cubic-bezier(0.32,0.72,0,1);--lg-spring:linear(0,0.094,0.303,0.54,0.752,0.914,1.02,1.076,1.094,1.089,1.07,1.048,1.027,1.011,1,0.993,0.991,0.991,0.993,0.995,1)}
+:root[data-mode-group=glass][data-glass=crystal]{--gl-a:28%;--gl-sub-a:22%;--gl-blur:20px;--gl-sat:205%;--gl-rim:32%;--gl-fg-a:48%}
+:root[data-mode-group=glass][data-glass=deep]{--gl-a:62%;--gl-sub-a:48%;--gl-blur:30px;--gl-sat:175%;--gl-rim:20%;--gl-fg-a:76%}
+:root[data-mode-group=glass][data-theme=light]{--gl-a:60%;--gl-sub-a:48%;--gl-fg-a:72%}
+:root[data-mode-group=glass][data-theme=light][data-glass=crystal]{--gl-a:42%;--gl-sub-a:32%;--gl-fg-a:58%}
+:root[data-mode-group=glass][data-theme=light][data-glass=deep]{--gl-a:76%;--gl-sub-a:64%;--gl-fg-a:86%}
 
-/* Skin: Frosted Glass (Calm matte translucent glass) */
-:root[data-skin=glass] .card{background:color-mix(in srgb,var(--card) var(--gl-fg-a),transparent);backdrop-filter:blur(22px) saturate(165%);-webkit-backdrop-filter:blur(22px) saturate(165%);border-color:color-mix(in srgb,var(--txt) 15%,var(--line));box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 18px 40px -20px var(--shadow)}
-:root[data-skin=glass] .sub,:root[data-skin=glass] .ch-card:not(.done){background:color-mix(in srgb,var(--sub) 54%,transparent);border-color:color-mix(in srgb,var(--txt) 11%,var(--line))}
-:root[data-skin=glass] .hero-bar{background:linear-gradient(125deg,color-mix(in srgb,var(--acc) 18%,transparent),color-mix(in srgb,var(--card) var(--gl-fg-a),transparent) 55%,color-mix(in srgb,#38bdf8 12%,transparent));backdrop-filter:blur(22px) saturate(165%);-webkit-backdrop-filter:blur(22px) saturate(165%);border-color:color-mix(in srgb,var(--txt) 16%,var(--line))}
-:root[data-skin=glass] #tabs,:root[data-skin=glass] .set-nav{background:color-mix(in srgb,var(--card) var(--gl-fg-a),transparent);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);border-color:color-mix(in srgb,var(--txt) 15%,var(--line))}
-:root[data-skin=glass] .btn:not(.p),:root[data-skin=glass] .inp{background:color-mix(in srgb,var(--card2) 62%,transparent);border-color:color-mix(in srgb,var(--txt) 12%,var(--line))}
-:root[data-skin=glass] .btn.p{background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc) 74%,#fff));color:var(--onacc,#0b1020);border-color:var(--acc);box-shadow:0 8px 20px -8px var(--acc),inset 0 1px 0 rgba(255,255,255,.3)}
-:root[data-skin=glass] .mdl,:root[data-skin=glass] .sh-panel{background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(26px) saturate(175%);-webkit-backdrop-filter:blur(26px) saturate(175%)}
-:root[data-skin=editorial] h1,:root[data-skin=editorial] h2{letter-spacing:-.01em}
-:root[data-skin=editorial] .card{background:var(--card);border:1px solid color-mix(in srgb,var(--txt) 14%,var(--line));box-shadow:0 2px 0 color-mix(in srgb,var(--txt) 6%,transparent),0 14px 28px -22px var(--shadow)}
-:root[data-skin=editorial] .hero-bar{background:var(--card);border:1px solid color-mix(in srgb,var(--txt) 16%,var(--line));box-shadow:0 2px 0 color-mix(in srgb,var(--txt) 6%,transparent)}
-:root[data-skin=editorial] .btn.p{background:var(--acc);box-shadow:0 2px 0 color-mix(in srgb,var(--acc) 55%,#000)}
-:root[data-skin=editorial] .fill::after{display:none}
-:root[data-skin=bento] .card{background:var(--card);border:1.5px solid color-mix(in srgb,var(--line) 100%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 1px 0 rgba(0,0,0,.18)}
-:root[data-skin=bento] .sub{border-width:1.5px}
-:root[data-skin=bento] .hero-bar{border-width:1.5px}
-:root[data-skin=bento] #tabs{border-width:1.5px}
+/* Glass Mode 1A: Liquid Glass (optics, dual-layer shadows & spring physics harvested from bilalgursen/liquid-glass) */
+:root[data-mode-group=glass][data-skin=liquid] .card{position:relative;background:linear-gradient(142deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,.025) 42%,transparent 72%),color-mix(in srgb,var(--card) var(--gl-a),transparent);backdrop-filter:blur(var(--gl-blur)) saturate(var(--gl-sat));-webkit-backdrop-filter:blur(var(--gl-blur)) saturate(var(--gl-sat));border:1px solid color-mix(in srgb,#fff var(--gl-rim),var(--line));box-shadow:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(255,255,255,.07),0 0 0 1px rgba(0,0,0,.22),0 16.5px 36px rgba(0,0,0,.22),0 26.4px 55.9px rgba(0,0,0,.18)}
+:root[data-mode-group=glass][data-theme=light][data-skin=liquid] .card{background:linear-gradient(142deg,rgba(255,255,255,.78) 0%,rgba(255,255,255,.38) 48%,rgba(255,255,255,.18) 100%),color-mix(in srgb,var(--card) var(--gl-a),transparent);border-color:rgba(255,255,255,.84);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.96),inset 0 -1px 0 rgba(15,23,42,.05),0 16.5px 36px rgba(0,0,0,.08),0 26.4px 55.9px rgba(0,0,0,.08)}
+:root[data-mode-group=glass][data-skin=liquid][data-optics=optics] .card.lg-lit,:root[data-mode-group=glass][data-skin=liquid][data-optics=optics] .hero-bar.lg-lit{background-image:radial-gradient(280px circle at var(--lg-x,50%) var(--lg-y,0%),rgba(255,255,255,.14),transparent 72%),linear-gradient(142deg,rgba(255,255,255,.12) 0%,rgba(255,255,255,.025) 42%,transparent 72%)}
+:root[data-mode-group=glass][data-theme=light][data-skin=liquid][data-optics=optics] .card.lg-lit,:root[data-mode-group=glass][data-theme=light][data-skin=liquid][data-optics=optics] .hero-bar.lg-lit{background-image:radial-gradient(280px circle at var(--lg-x,50%) var(--lg-y,0%),rgba(255,255,255,.62),transparent 72%),linear-gradient(142deg,rgba(255,255,255,.78) 0%,rgba(255,255,255,.38) 48%,rgba(255,255,255,.18) 100%)}
+:root[data-mode-group=glass][data-skin=liquid] .sub,:root[data-mode-group=glass][data-skin=liquid] .ch-card:not(.done),:root[data-mode-group=glass][data-skin=liquid] .tr-card:not(.on):not(.secret-locked),:root[data-mode-group=glass][data-skin=liquid] .lad-card:not(.maxed),:root[data-mode-group=glass][data-skin=liquid] .set-card:not(.done),:root[data-mode-group=glass][data-skin=liquid] .sh-item:not(.eq):not(.owned),:root[data-mode-group=glass][data-skin=liquid] .bl-card:not(.cap):not(.safe){background:linear-gradient(155deg,rgba(255,255,255,.07),transparent 65%),color-mix(in srgb,var(--sub) var(--gl-sub-a),transparent);border-color:color-mix(in srgb,#fff 15%,var(--line));box-shadow:inset 0 1px 0 rgba(255,255,255,.18)}
+:root[data-mode-group=glass][data-theme=light][data-skin=liquid] .sub,:root[data-mode-group=glass][data-theme=light][data-skin=liquid] .ch-card:not(.done),:root[data-mode-group=glass][data-theme=light][data-skin=liquid] .tr-card:not(.on):not(.secret-locked),:root[data-mode-group=glass][data-theme=light][data-skin=liquid] .lad-card:not(.maxed),:root[data-mode-group=glass][data-theme=light][data-skin=liquid] .set-card:not(.done),:root[data-mode-group=glass][data-theme=light][data-skin=liquid] .sh-item:not(.eq):not(.owned),:root[data-mode-group=glass][data-theme=light][data-skin=liquid] .bl-card:not(.cap):not(.safe){background:color-mix(in srgb,#fff 54%,var(--sub));border-color:rgba(255,255,255,.76);box-shadow:inset 0 1px 0 rgba(255,255,255,.92)}
+:root[data-mode-group=glass][data-skin=liquid] .sv-vault{background:linear-gradient(132deg,color-mix(in srgb,#38bdf8 16%,transparent),color-mix(in srgb,var(--sub) var(--gl-sub-a),transparent) 62%);border-color:color-mix(in srgb,#38bdf8 42%,rgba(255,255,255,.24));box-shadow:inset 0 1px 0 rgba(255,255,255,.24)}
+:root[data-mode-group=glass][data-skin=liquid] .cmd-strip{background:linear-gradient(135deg,rgba(255,255,255,.11),transparent 52%),color-mix(in srgb,var(--card) var(--gl-a),transparent);backdrop-filter:blur(var(--gl-blur)) saturate(var(--gl-sat));-webkit-backdrop-filter:blur(var(--gl-blur)) saturate(var(--gl-sat));border-color:color-mix(in srgb,#fff 20%,var(--line));box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 14px 32px -18px var(--shadow)}
+:root[data-mode-group=glass][data-skin=liquid] .cmd-strip.st-debt{border-left-color:var(--bad);background:linear-gradient(125deg,color-mix(in srgb,var(--bad) 20%,transparent),color-mix(in srgb,var(--card) var(--gl-a),transparent) 60%)}
+:root[data-mode-group=glass][data-skin=liquid] .cmd-strip.st-zero,:root[data-mode-group=glass][data-skin=liquid] .cmd-strip.st-final{border-left-color:var(--warn);background:linear-gradient(125deg,color-mix(in srgb,var(--warn) 18%,transparent),color-mix(in srgb,var(--card) var(--gl-a),transparent) 60%)}
+:root[data-mode-group=glass][data-skin=liquid] .cmd-strip.st-good{border-left-color:var(--good);background:linear-gradient(125deg,color-mix(in srgb,var(--good) 18%,transparent),color-mix(in srgb,var(--card) var(--gl-a),transparent) 60%)}
+:root[data-mode-group=glass][data-skin=liquid] .hero-bar{position:relative;background:linear-gradient(130deg,color-mix(in srgb,var(--acc) 22%,transparent),color-mix(in srgb,var(--card) var(--gl-a),transparent) 52%,color-mix(in srgb,#38bdf8 16%,transparent));backdrop-filter:blur(var(--gl-blur)) saturate(var(--gl-sat));-webkit-backdrop-filter:blur(var(--gl-blur)) saturate(var(--gl-sat));border-color:color-mix(in srgb,#fff 26%,var(--line));box-shadow:inset 0 1px 0 rgba(255,255,255,.36),0 0 0 1px rgba(0,0,0,.18),0 18px 42px -18px var(--shadow)}
+:root[data-mode-group=glass][data-skin=liquid] .hero-chip,:root[data-mode-group=glass][data-skin=liquid] .dp-pill{background:color-mix(in srgb,var(--card) 42%,transparent);border-color:color-mix(in srgb,#fff 20%,var(--line));box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+:root[data-mode-group=glass][data-skin=liquid] #tabs{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.03)),color-mix(in srgb,var(--card) var(--gl-a),transparent);backdrop-filter:blur(28px) saturate(210%);-webkit-backdrop-filter:blur(28px) saturate(210%);border-color:color-mix(in srgb,#fff 28%,var(--line));border-radius:999px;box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 0 0 1px rgba(0,0,0,.2),0 18px 42px -14px var(--shadow)}
+:root[data-mode-group=glass][data-skin=liquid] #nav-pill{border-radius:999px;background:linear-gradient(180deg,color-mix(in srgb,var(--acc) 32%,rgba(255,255,255,.18)),color-mix(in srgb,var(--acc) 16%,transparent));border-color:color-mix(in srgb,#fff 34%,var(--acc));box-shadow:inset 0 1.5px 0 rgba(255,255,255,.52),inset 0 -1px 0 rgba(255,255,255,.12),0 6px 20px -6px var(--acc);transition:transform .38s var(--lg-drawer),width .38s var(--lg-drawer),height .38s var(--lg-drawer),opacity .18s,box-shadow .22s}
+:root[data-mode-group=glass][data-skin=liquid][data-optics=optics] #nav-pill.lg-travel{background:linear-gradient(180deg,rgba(255,255,255,.28),color-mix(in srgb,var(--acc) 20%,rgba(255,255,255,.06)));border-color:rgba(255,255,255,.62);box-shadow:inset 0 2px 0 rgba(255,255,255,.72),0 10px 26px -6px var(--acc)}
+:root[data-mode-group=glass][data-skin=liquid] .tab{border-radius:999px}
+@media(max-width:640px){:root[data-mode-group=glass][data-skin=liquid] #tabs{border-radius:24px}:root[data-mode-group=glass][data-skin=liquid] #nav-pill{border-radius:18px}}
+:root[data-mode-group=glass][data-skin=liquid][data-nav=sidebar] #hdr{background:linear-gradient(180deg,rgba(255,255,255,.09),transparent 40%),color-mix(in srgb,var(--card) var(--gl-a),transparent);backdrop-filter:blur(28px) saturate(200%);-webkit-backdrop-filter:blur(28px) saturate(200%);border-right-color:color-mix(in srgb,#fff 20%,var(--line))}
+:root[data-mode-group=glass][data-skin=liquid] .set-nav{background:color-mix(in srgb,var(--card) var(--gl-a),transparent);backdrop-filter:blur(24px) saturate(195%);-webkit-backdrop-filter:blur(24px) saturate(195%);border-color:color-mix(in srgb,#fff 22%,var(--line));box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 12px 28px -14px var(--shadow)}
+:root[data-mode-group=glass][data-skin=liquid] .btn:not(.p){background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(255,255,255,.02)),color-mix(in srgb,var(--card2) 48%,transparent);border-color:color-mix(in srgb,#fff 18%,var(--line));box-shadow:inset 0 1px 0 rgba(255,255,255,.24)}
+:root[data-mode-group=glass][data-skin=liquid] .btn:not(.p):hover:not(:disabled){background:linear-gradient(180deg,rgba(255,255,255,.16),rgba(255,255,255,.04)),color-mix(in srgb,var(--acc) 18%,var(--card2));border-color:color-mix(in srgb,#fff 32%,var(--acc))}
+:root[data-mode-group=glass][data-skin=liquid] .btn.p{background:linear-gradient(140deg,color-mix(in srgb,var(--acc) 88%,#fff),var(--acc) 55%,color-mix(in srgb,var(--acc) 82%,#000));color:var(--onacc,#0b1020);border-color:color-mix(in srgb,#fff 36%,var(--acc));box-shadow:inset 0 1px 0 rgba(255,255,255,.52),0 10px 24px -8px var(--acc)}
+:root[data-mode-group=glass][data-skin=liquid] .btn.p:hover:not(:disabled){background:linear-gradient(140deg,color-mix(in srgb,var(--acc) 78%,#fff),var(--acc) 60%,color-mix(in srgb,var(--acc) 88%,#000));box-shadow:inset 0 1px 0 rgba(255,255,255,.58),0 12px 26px -8px var(--acc)}
+:root[data-mode-group=glass][data-skin=liquid][data-optics=optics] .btn{transition:transform .34s var(--lg-ease),border-color .16s,background .16s,box-shadow .18s}
+:root[data-mode-group=glass][data-skin=liquid][data-optics=optics] .btn:hover:not(:disabled){transform:translateY(-1px) scale(1.022)}
+:root[data-mode-group=glass][data-skin=liquid][data-optics=optics] .btn:active:not(:disabled){transform:scale(.965)}
+:root[data-mode-group=glass][data-skin=liquid][data-optics=optics] .sw-btn::after{transition:transform .42s var(--lg-spring),width .18s var(--lg-ease),background .16s;box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 2px 6px rgba(0,0,0,.28)}
+:root[data-mode-group=glass][data-skin=liquid][data-optics=optics] .sw-btn:active::after{width:24px}
+:root[data-mode-group=glass][data-skin=liquid][data-optics=optics] .sw-btn[aria-checked=true]:active::after{transform:translateX(16px)}
+:root[data-mode-group=glass][data-skin=liquid] .inp{background:color-mix(in srgb,var(--card2) 46%,transparent);border-color:color-mix(in srgb,#fff 18%,var(--line));box-shadow:inset 0 1px 2px rgba(0,0,0,.18)}
+:root[data-mode-group=glass][data-theme=light][data-skin=liquid] .btn:not(.p),:root[data-mode-group=glass][data-theme=light][data-skin=liquid] .inp{background:rgba(255,255,255,.62);border-color:rgba(255,255,255,.86);box-shadow:inset 0 1px 0 rgba(255,255,255,.96)}
+:root[data-mode-group=glass][data-skin=liquid] .mdl,:root[data-mode-group=glass][data-skin=liquid] .sh-panel{background:linear-gradient(145deg,rgba(255,255,255,.14),rgba(255,255,255,.02) 48%),color-mix(in srgb,var(--card) 74%,transparent);backdrop-filter:blur(32px) saturate(210%);-webkit-backdrop-filter:blur(32px) saturate(210%);border-color:color-mix(in srgb,#fff 32%,var(--line));box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 0 0 1px rgba(0,0,0,.22),0 28px 64px -18px rgba(0,0,0,.65)}
+:root[data-mode-group=glass][data-skin=liquid][data-optics=optics] .mdl,:root[data-mode-group=glass][data-skin=liquid][data-optics=optics] .sh-panel{animation:lgDialogIn .56s var(--lg-spring)}
+@keyframes lgDialogIn{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:scale(1)}}
+:root[data-mode-group=glass][data-theme=light][data-skin=liquid] .mdl,:root[data-mode-group=glass][data-theme=light][data-skin=liquid] .sh-panel{background:linear-gradient(145deg,rgba(255,255,255,.90),rgba(255,255,255,.74));border-color:rgba(255,255,255,.92);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.98),0 16.5px 36px rgba(0,0,0,.10),0 26.4px 55.9px rgba(0,0,0,.10)}
+:root[data-mode-group=glass][data-skin=liquid] .ach-banner,:root[data-mode-group=glass][data-skin=liquid] #toast>div{backdrop-filter:blur(26px) saturate(200%);-webkit-backdrop-filter:blur(26px) saturate(200%);box-shadow:inset 0 1px 0 rgba(255,255,255,.32),0 22px 46px -14px rgba(0,0,0,.72)}
+:root[data-mode-group=glass][data-skin=liquid][data-optics=optics] #toast>div{animation:lgDialogIn .45s var(--lg-spring)}
+:root[data-mode-group=glass][data-skin=liquid] .cal-day:not(.lit){background:color-mix(in srgb,var(--sub) 36%,transparent);border-color:color-mix(in srgb,#fff 14%,var(--line))}
+:root[data-motion=off] .mdl,:root[data-motion=off] .sh-panel,:root[data-motion=off] #toast>div{animation:none!important}
 
-/* ---- Card Surface Overrides ---- */
-:root[data-surface=flat] .card{background:var(--card)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}
-:root[data-surface=flat] .btn.p{background:var(--acc);box-shadow:none}
-:root[data-surface=flat] .btn.p:hover:not(:disabled){background:color-mix(in srgb,var(--acc) 88%,var(--txt))}
-:root[data-surface=flat] .fill::after{display:none}
-:root[data-surface=outlined] .card{background:color-mix(in srgb,var(--bg) 88%,transparent)!important;border-width:2px!important;box-shadow:none!important}
-:root[data-surface=outlined] .mdl{background:var(--card)!important}
-:root[data-surface=outlined] .sub{background:transparent!important;border-width:1.5px}
-:root[data-surface=outlined] .btn{background:transparent;border-width:1.5px}
-:root[data-surface=outlined] .btn.p{background:var(--acc);box-shadow:none}
-:root[data-surface=outlined] .fill::after{display:none}
+/* Glass Mode 1B: Frosted Glass (Calm matte translucent studio glass) */
+:root[data-mode-group=glass][data-skin=glass] .card{background:color-mix(in srgb,var(--card) var(--gl-fg-a),transparent);backdrop-filter:blur(22px) saturate(165%);-webkit-backdrop-filter:blur(22px) saturate(165%);border-color:color-mix(in srgb,var(--txt) 15%,var(--line));box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 18px 40px -20px var(--shadow)}
+:root[data-mode-group=glass][data-skin=glass] .sub,:root[data-mode-group=glass][data-skin=glass] .ch-card:not(.done){background:color-mix(in srgb,var(--sub) 54%,transparent);border-color:color-mix(in srgb,var(--txt) 11%,var(--line))}
+:root[data-mode-group=glass][data-skin=glass] .hero-bar{background:linear-gradient(125deg,color-mix(in srgb,var(--acc) 18%,transparent),color-mix(in srgb,var(--card) var(--gl-fg-a),transparent) 55%,color-mix(in srgb,#38bdf8 12%,transparent));backdrop-filter:blur(22px) saturate(165%);-webkit-backdrop-filter:blur(22px) saturate(165%);border-color:color-mix(in srgb,var(--txt) 16%,var(--line))}
+:root[data-mode-group=glass][data-skin=glass] #tabs,:root[data-mode-group=glass][data-skin=glass] .set-nav{background:color-mix(in srgb,var(--card) var(--gl-fg-a),transparent);backdrop-filter:blur(22px) saturate(170%);-webkit-backdrop-filter:blur(22px) saturate(170%);border-color:color-mix(in srgb,var(--txt) 15%,var(--line))}
+:root[data-mode-group=glass][data-skin=glass] .btn:not(.p),:root[data-mode-group=glass][data-skin=glass] .inp{background:color-mix(in srgb,var(--card2) 62%,transparent);border-color:color-mix(in srgb,var(--txt) 12%,var(--line))}
+:root[data-mode-group=glass][data-skin=glass] .btn.p{background:linear-gradient(135deg,var(--acc),color-mix(in srgb,var(--acc) 74%,#fff));color:var(--onacc,#0b1020);border-color:var(--acc);box-shadow:0 8px 20px -8px var(--acc),inset 0 1px 0 rgba(255,255,255,.3)}
+:root[data-mode-group=glass][data-skin=glass] .mdl,:root[data-mode-group=glass][data-skin=glass] .sh-panel{background:color-mix(in srgb,var(--card) 82%,transparent);backdrop-filter:blur(26px) saturate(175%);-webkit-backdrop-filter:blur(26px) saturate(175%)}
+
+/* === FAMILY 2: CLASSIC / SOLID MODES (strictly scoped to data-mode-group=classic — NEVER collides with Glass!) === */
+:root[data-mode-group=classic][data-skin=editorial] h1,:root[data-mode-group=classic][data-skin=editorial] h2{letter-spacing:-.01em}
+:root[data-mode-group=classic][data-skin=editorial] .card{background:var(--card);border:1px solid color-mix(in srgb,var(--txt) 14%,var(--line));box-shadow:0 2px 0 color-mix(in srgb,var(--txt) 6%,transparent),0 14px 28px -22px var(--shadow)}
+:root[data-mode-group=classic][data-skin=editorial] .hero-bar{background:var(--card);border:1px solid color-mix(in srgb,var(--txt) 16%,var(--line));box-shadow:0 2px 0 color-mix(in srgb,var(--txt) 6%,transparent)}
+:root[data-mode-group=classic][data-skin=editorial] .btn.p{background:var(--acc);color:var(--onacc,#0b1020);box-shadow:0 2px 0 color-mix(in srgb,var(--acc) 55%,#000)}
+:root[data-mode-group=classic][data-skin=editorial] .fill::after{display:none}
+:root[data-mode-group=classic][data-skin=bento] .card{background:var(--card);border:1.5px solid color-mix(in srgb,var(--line) 100%,transparent);box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 1px 0 rgba(0,0,0,.18)}
+:root[data-mode-group=classic][data-skin=bento] .sub{border-width:1.5px}
+:root[data-mode-group=classic][data-skin=bento] .hero-bar{border-width:1.5px}
+:root[data-mode-group=classic][data-skin=bento] #tabs{border-width:1.5px}
+
+/* Classic-Only Card Surface Overrides (100% isolated from Glass Modes!) */
+:root[data-mode-group=classic][data-surface=flat] .card{background:var(--card)!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:none!important}
+:root[data-mode-group=classic][data-surface=flat] .btn.p{background:var(--acc);color:var(--onacc,#0b1020);box-shadow:none}
+:root[data-mode-group=classic][data-surface=flat] .btn.p:hover:not(:disabled){background:color-mix(in srgb,var(--acc) 88%,var(--txt))}
+:root[data-mode-group=classic][data-surface=flat] .fill::after{display:none}
+:root[data-mode-group=classic][data-surface=outlined] .card{background:color-mix(in srgb,var(--bg) 88%,transparent)!important;border-width:2px!important;box-shadow:none!important}
+:root[data-mode-group=classic][data-surface=outlined] .mdl{background:var(--card)!important}
+:root[data-mode-group=classic][data-surface=outlined] .sub{background:transparent!important;border-width:1.5px}
+:root[data-mode-group=classic][data-surface=outlined] .btn:not(.p){background:transparent;border-width:1.5px}
+:root[data-mode-group=classic][data-surface=outlined] .btn.p{background:var(--acc);color:var(--onacc,#0b1020);box-shadow:none}
+:root[data-mode-group=classic][data-surface=outlined] .fill::after{display:none}
 
 /* ---- Rings, Charts & Heatmap ---- */
 .ring-fill{transition:stroke-dashoffset .55s cubic-bezier(.2,.8,.2,1)}
@@ -1564,7 +1585,7 @@ function setSS(s, detail = '') {
   if (ok) warn(); // a successful save clears obsolete warnings
 }
 function warn(msg) { $('#warn').replaceChildren(msg ? h('div', { class: 'p-3 rounded-xl text-sm', style: 'background:var(--badbg);border:1px solid var(--badb);color:var(--badt)', role: 'alert', text: msg }) : ''); }
-const blank = () => ({ schemaVersion: SCHEMA, chapters: [], logs: [], mocks: [], settings: { dailyTarget: null, lastExport: null, examDate: null, weeklyTarget: null, showUpFloor: null, recMin: 300, recDays: 3, recCap: 3, saverBank: 0, saverProg: [], saverCounted: [], repairedDays: [], targetHistory: [], dayTargets: {}, dayTypes: {}, dayProfileCfg: DAY_PROFILE_CFG_DEF(), customDayProfiles: [], weekDayTypes: WEEK_DAY_TYPES_DEF(), plannedDays: [], blBase: 1.25, blStep: 0.25, blCap: 2.0, blDays: 7, blRound: 5, blStart: null, forgivenDays: [], customPhases: [], customSubjects: [], subjOverrides: {}, brand: BRAND_DEF(), pact: PACT_DEF(), auditLog: [], unlockedTrophies: {}, missionAwards: {}, pinnedTrophies: [], huntTrophy: null, trophyEvents: {}, shop: SHOP_DEF(), todos: [], ttTemplates: [], ttDays: {}, breaks: [], breakCfg: BRK_CFG_DEF() }, trash: [], groups: [] });
+const blank = () => ({ schemaVersion: SCHEMA, chapters: [], logs: [], mocks: [], settings: { dailyTarget: null, lastExport: null, examDate: null, weeklyTarget: null, showUpFloor: null, recMin: 300, recDays: 3, recCap: 3, saverBank: 0, saverProg: [], saverCounted: [], repairedDays: [], targetHistory: [], dayTargets: {}, dayTypes: {}, dayProfileCfg: DAY_PROFILE_CFG_DEF(), customDayProfiles: [], weekDayTypes: WEEK_DAY_TYPES_DEF(), plannedDays: [], blBase: 1.25, blStep: 0.25, blCap: 2.0, blDays: 7, blRound: 5, blStart: null, forgivenDays: [], customPhases: [], customSubjects: [], subjOverrides: {}, brand: BRAND_DEF(), pact: PACT_DEF(), auditLog: [], unlockedTrophies: {}, missionAwards: {}, pinnedTrophies: [], huntTrophy: null, trophyEvents: {}, shop: SHOP_DEF(), todos: [], ttTemplates: [], ttDays: {}, breaks: [], breakCfg: BRK_CFG_DEF(), activeBreak: null }, trash: [], groups: [] });
 function persist(d) { // returns error text or null; never claims success on failure
   try { localStorage.setItem(KEY, JSON.stringify(d)); setSS('saved'); updateBin(d); if (typeof csMarkDirty === 'function') csMarkDirty(false); return null; }
   catch (e) {
@@ -1685,6 +1706,7 @@ function csApplyRemoteState(d) {
   csApplyingRemote = true;
   const err = applyState(d);
   csApplyingRemote = false;
+  if (!err && typeof hydrateActiveBreakFromState === 'function') hydrateActiveBreakFromState();
   return err;
 }
 async function ghFetch(path, opts = {}) {
@@ -2063,6 +2085,15 @@ function validate(d, opt = {}) { // returns an error string, or null when valid
         if (!br || typeof br !== 'object' || typeof br.id !== 'string' || !br.id || !isDate(br.date)
           || !Number.isInteger(br.sec) || br.sec < 1 || br.sec > 21600 || typeof br.tag !== 'string' || !br.tag) return 'Invalid break entry.';
       }
+    }
+    if (d.settings.activeBreak != null) {
+      const ab = d.settings.activeBreak;
+      if (typeof ab !== 'object' || Array.isArray(ab)
+        || !Number.isFinite(ab.startAt) || ab.startAt < 0
+        || !Number.isFinite(ab.updatedAt) || ab.updatedAt < 0
+        || (ab.kind != null && ab.kind !== 'between' && ab.kind !== 'pause')
+        || (ab.alarmMin != null && (!Number.isInteger(ab.alarmMin) || ab.alarmMin < 0 || ab.alarmMin > 60))
+        || (ab.preTag != null && (typeof ab.preTag !== 'string' || ab.preTag.length > 40))) return 'Invalid active break state.';
     }
   }
   const gmap = new Map(), gnames = new Set();
@@ -4797,7 +4828,7 @@ function refreshLog(popDate) { if (popDate) { calPopDate = popDate; calY = Numbe
 
 /* ===== YPT-Style Live Study Timer (Real-Time Auto-Logging + Stopwatch + Pomodoro; own localStorage key) ===== */
 const TM_KEY = 'ca_inter_tracker_timer_v1', POMO_PRESETS = [25, 45, 50, 60, 90];
-let tm = { mode: 'sw', running: false, startedAt: 0, firstStartedAt: 0, elapsedMs: 0, pomoMin: 50, notified: false, wakeLock: false, subjectId: '', chapterId: '', focus: 3.5, segments: [], brkStartAt: 0, brkKind: 'between', brkAlarmMin: 0, brkAlarmNotified: false, brkPreTag: '' }, tmTick = null, tmWakeLock = null, pendingFormSegs = null, pendingBreakPrompt = null, brkShowAll = false;
+let tm = { mode: 'sw', running: false, startedAt: 0, firstStartedAt: 0, elapsedMs: 0, pomoMin: 50, notified: false, wakeLock: false, subjectId: '', chapterId: '', focus: 3.5, segments: [], brkStartAt: 0, brkKind: 'between', brkAlarmMin: 0, brkAlarmNotified: false, brkPreTag: '', brkUpdatedAt: 0 }, tmTick = null, tmWakeLock = null, pendingFormSegs = null, pendingBreakPrompt = null, brkShowAll = false;
 function breakCfg(st) {
   st = st || (stateReady && state && state.settings) || {};
   const d = BRK_CFG_DEF(), r = (st.breakCfg && typeof st.breakCfg === 'object' && !Array.isArray(st.breakCfg)) ? st.breakCfg : {};
@@ -4906,18 +4937,66 @@ function tmCheckBreakExpiry() {
   }
   return false;
 }
+function syncActiveBreakToState(atMs) {
+  if (!stateReady || !state || locked() || csApplyingRemote) return;
+  const now = atMs || Date.now();
+  const cur = (state.settings && state.settings.activeBreak && typeof state.settings.activeBreak === 'object') ? state.settings.activeBreak : null;
+  const nextStart = tm.brkStartAt > 0 ? tm.brkStartAt : 0;
+  if (nextStart === 0 && (!cur || !cur.startAt)) return;
+  if (cur && cur.startAt === nextStart && (cur.kind || 'between') === (tm.brkKind || 'between') && (cur.alarmMin || 0) === (tm.brkAlarmMin || 0) && (cur.preTag || '') === (tm.brkPreTag || '')) return;
+  tm.brkUpdatedAt = now;
+  saveTimer();
+  commit(d => {
+    d.settings.activeBreak = {
+      startAt: nextStart,
+      kind: tm.brkKind === 'pause' ? 'pause' : 'between',
+      alarmMin: Number.isInteger(tm.brkAlarmMin) ? tm.brkAlarmMin : 0,
+      preTag: typeof tm.brkPreTag === 'string' ? tm.brkPreTag.slice(0, 40) : '',
+      updatedAt: now
+    };
+  });
+}
+function hydrateActiveBreakFromState() {
+  if (!stateReady || !state || !state.settings) return;
+  if (tm.running) return;
+  const ab = state.settings.activeBreak, cfg = breakCfg();
+  if (!ab || typeof ab !== 'object') return;
+  const remUpd = Number.isFinite(ab.updatedAt) ? ab.updatedAt : 0;
+  const locUpd = Number.isFinite(tm.brkUpdatedAt) ? tm.brkUpdatedAt : 0;
+  if (remUpd < locUpd) return;
+  if (!cfg.enabled || !ab.startAt || (Date.now() - ab.startAt) > cfg.cutoffMin * 60000) {
+    if (tm.brkStartAt > 0 || remUpd > locUpd) {
+      tm.brkStartAt = 0; tm.brkAlarmMin = 0; tm.brkAlarmNotified = false; tm.brkPreTag = ''; tm.brkUpdatedAt = remUpd;
+      saveTimer(); tmEnsureLoop();
+    }
+    return;
+  }
+  const sameAlarm = tm.brkStartAt === ab.startAt && tm.brkAlarmMin === (ab.alarmMin || 0);
+  tm.brkStartAt = ab.startAt;
+  tm.brkKind = ab.kind === 'pause' ? 'pause' : 'between';
+  tm.brkAlarmMin = Number.isInteger(ab.alarmMin) ? ab.alarmMin : 0;
+  tm.brkPreTag = typeof ab.preTag === 'string' ? ab.preTag : '';
+  tm.brkUpdatedAt = remUpd;
+  if (!sameAlarm) tm.brkAlarmNotified = false;
+  saveTimer();
+  tmEnsureLoop();
+}
 function tmStartBreak(kind, atMs) {
   const cfg = breakCfg();
   if (!cfg.enabled) return;
-  tm.brkStartAt = atMs || Date.now();
+  const now = atMs || Date.now();
+  tm.brkStartAt = now;
   tm.brkKind = kind === 'pause' ? 'pause' : 'between';
   tm.brkAlarmMin = cfg.defaultAlarm || 0;
   tm.brkAlarmNotified = false;
   tm.brkPreTag = '';
+  tm.brkUpdatedAt = now;
+  syncActiveBreakToState(now);
 }
 function tmDismissBreak() {
-  tm.brkStartAt = 0; tm.brkAlarmMin = 0; tm.brkAlarmNotified = false; tm.brkPreTag = '';
-  saveTimer(); tmEnsureLoop(); renderExam(); if (tab === 'log') renderTimerBox();
+  const now = Date.now();
+  tm.brkStartAt = 0; tm.brkAlarmMin = 0; tm.brkAlarmNotified = false; tm.brkPreTag = ''; tm.brkUpdatedAt = now;
+  saveTimer(); syncActiveBreakToState(now); tmEnsureLoop(); renderExam(); if (tab === 'log') renderTimerBox();
   toast('Study block wrapped up — break timer dismissed.', null);
 }
 function tmFinishPendingBreak(nowMs) {
@@ -4931,6 +5010,7 @@ function tmFinishPendingBreak(nowMs) {
     }
   }
   tm.brkStartAt = 0; tm.brkAlarmMin = 0; tm.brkAlarmNotified = false; tm.brkPreTag = '';
+  syncActiveBreakToState(now);
   return endedBreak;
 }
 function tmHandleEndedBreak(endedBreak) {
@@ -4952,7 +5032,7 @@ function tmLogBreakNow() {
   const now = Date.now(), bSec = Math.max(1, Math.floor((now - tm.brkStartAt) / 1000));
   const ended = { startAt: tm.brkStartAt, endAt: now, sec: bSec, kind: tm.brkKind, preTag: tm.brkPreTag };
   tm.brkStartAt = 0; tm.brkAlarmMin = 0; tm.brkAlarmNotified = false; tm.brkPreTag = '';
-  saveTimer(); tmEnsureLoop(); renderExam(); if (tab === 'log') renderTimerBox();
+  saveTimer(); syncActiveBreakToState(now); tmEnsureLoop(); renderExam(); if (tab === 'log') renderTimerBox();
   tmHandleEndedBreak(ended);
 }
 function tmSetBreakAlarm(mins) {
@@ -4960,14 +5040,14 @@ function tmSetBreakAlarm(mins) {
   if (!tm.brkStartAt) return;
   tm.brkAlarmMin = (tm.brkAlarmMin === m) ? 0 : Math.max(0, Math.min(60, m));
   tm.brkAlarmNotified = false;
-  saveTimer();
+  saveTimer(); syncActiveBreakToState();
   if (tab === 'log') renderTimerBox();
   toast(tm.brkAlarmMin ? 'Break alarm set for ' + tm.brkAlarmMin + ' min.' : 'Break alarm turned off.', null);
 }
 function tmSetBreakPreTag(tid) {
   if (!tm.brkStartAt) return;
   tm.brkPreTag = (tm.brkPreTag === tid) ? '' : tid;
-  saveTimer();
+  saveTimer(); syncActiveBreakToState();
   if (tab === 'log') renderTimerBox();
   if (tm.brkPreTag) {
     const m = breakTagMeta(tm.brkPreTag);
@@ -5136,7 +5216,7 @@ function breakSettingsModal() {
         : h('span', { class: 'mut', text: 'No custom tags yet — built-in tags cover Water, Meal, Walk, Nap, Phone, YouTube, Gaming & more.' }))),
   [{ t: 'Cancel' }, { t: 'Save rules', c: 'p', f: () => {
     saveBreakSettings({ enabled: en, cutoffMin: cut, minSec: minS, defaultAlarm: defAl });
-    if (!en && tm.brkStartAt) { tm.brkStartAt = 0; tm.brkAlarmMin = 0; tm.brkPreTag = ''; saveTimer(); tmEnsureLoop(); }
+    if (!en && tm.brkStartAt) { tm.brkStartAt = 0; tm.brkAlarmMin = 0; tm.brkPreTag = ''; saveTimer(); syncActiveBreakToState(); tmEnsureLoop(); }
     render(); toast('Saved Break & Distraction Ledger rules!', null);
   } }]);
 }
@@ -5159,6 +5239,7 @@ function loadTimer() {
       if (Number.isInteger(r.brkAlarmMin) && r.brkAlarmMin >= 0 && r.brkAlarmMin <= 60) tm.brkAlarmMin = r.brkAlarmMin;
       tm.brkAlarmNotified = !!r.brkAlarmNotified;
       if (typeof r.brkPreTag === 'string') tm.brkPreTag = r.brkPreTag.slice(0, 40);
+      if (Number.isFinite(r.brkUpdatedAt) && r.brkUpdatedAt > 0) tm.brkUpdatedAt = r.brkUpdatedAt;
       if (Array.isArray(r.segments)) tm.segments = r.segments.filter(p => p && Number.isFinite(p.s) && Number.isFinite(p.e) && p.e > p.s && Date.now() - p.e < 864e5).slice(-100);
     }
   } catch (e) { /* defaults */ }
@@ -5319,7 +5400,7 @@ function tmToggle() {
 function tmReset() {
   tm.running = false; tm.startedAt = 0; tm.firstStartedAt = 0; tm.elapsedMs = 0; tm.notified = false; tm.segments = [];
   tm.brkStartAt = 0; tm.brkAlarmMin = 0; tm.brkAlarmNotified = false; tm.brkPreTag = '';
-  saveTimer(); tmEnsureLoop(); renderExam(); if (tab === 'log') renderTimerBox();
+  saveTimer(); syncActiveBreakToState(); tmEnsureLoop(); renderExam(); if (tab === 'log') renderTimerBox();
 }
 function tmSetMode(m) {
   if (m !== 'sw' && m !== 'pomo') return;
@@ -10511,14 +10592,17 @@ const THEMES = {
 const ACCENTS = [['Indigo', '#7c83ff'], ['Violet', '#a78bfa'], ['Sky', '#38bdf8'], ['Emerald', '#34d399'], ['Lime', '#a3e635'], ['Amber', '#fbbf24'], ['Orange', '#fb923c'], ['Rose', '#f472b6']];
 const SIZES = [['Small', 15], ['Normal', 16], ['Large', 18], ['Extra large', 20]];
 const SKINS = [
-  ['liquid', 'Liquid Glass', 'Deep translucent glass, luminous specular rims & floating capsule nav'],
-  ['glass', 'Frosted Glass', 'Calm matte frosted cards over soft ambient glow'],
-  ['studio', 'Midnight Studio', 'Crisp hairlines, specular edges & Linear-style calm'],
+  ['liquid', 'Liquid Glass', 'Optical specular rims, spring-lens nav & floating glass depth'],
+  ['glass', 'Frosted Glass', 'Calm matte translucent frost for long, quiet reading sessions'],
+  ['studio', 'Midnight Studio', 'Crisp hairlines, clean contrast & Linear-style calm'],
   ['editorial', 'Warm Editorial', 'Refined serif headings & tactile paper ink depth'],
   ['bento', 'Neo-Bento', 'Structured modular tiles with crisp 1.5px framing']
 ];
+const GLASS_SKIN_IDS = new Set(['liquid', 'glass']);
+const isGlassMode = sk => GLASS_SKIN_IDS.has(sk !== undefined ? sk : ui.skin);
 const BACKDROPS = [['aurora', 'Liquid Aurora'], ['mesh', 'Multi-Orb Mesh'], ['glow', 'Top Halo Glow'], ['dots', 'Dot Grid'], ['grid', 'Graph Paper'], ['grain', 'Paper Grain'], ['clean', 'Pure Solid']];
 const GLASS_TINTS = [['crystal', 'Crystal Clear'], ['balanced', 'Balanced'], ['deep', 'Deep Frost']];
+const GLASS_OPTICS = [['optics', 'Refractive Optics'], ['matte', 'Quiet Glass']];
 const NAVMODES = [['pills', 'Floating Pill Nav'], ['sidebar', 'Left Sidebar Rail']];
 const BARSTYLES = [['segmented', '4-Segment Pills'], ['bar', 'Smooth Bar']];
 const FONTS = {
@@ -10590,7 +10674,7 @@ const SEM = { dark: { bad: '#fca5a5', good: '#34d399', warn: '#fbbf24', badb: '#
 const UI_CFG_DEFAULT = () => ({
   skin: 'studio', backdrop: 'mesh', navMode: 'pills', banner: true, barStyle: 'segmented',
   theme: 'midnight', acc: '#7c83ff', fs: 16, bgc: '#0b1020', txtc: null,
-  font: 'inter', hfont: 'jakarta', cfont: '', chfont: '', density: 'normal', surface: 'soft', glassTint: 'balanced', radius: 'rounded', width: 'centered',
+  font: 'inter', hfont: 'jakarta', cfont: '', chfont: '', density: 'normal', surface: 'soft', glassTint: 'balanced', glassOptics: 'optics', lastGlassSkin: 'liquid', lastClassicSkin: 'studio', glassBackdrop: 'aurora', classicBackdrop: 'mesh', radius: 'rounded', width: 'centered',
   motion: true, confetti: true, sound: true, crest: 'none', flair: '', cfStyle: 'subject', clockStyle: 'classic', chimePack: 'classic', revDays: 21,
   scols: { ...DEF_SUBJ_COLS }, dcols: { ...DEF_DIFF_COLS }
 });
@@ -10616,6 +10700,11 @@ function cleanUICfg(r) {
   if (DENSITIES.some(z => z[0] === r.density)) o.density = r.density;
   if (SURFACES.some(z => z[0] === r.surface)) o.surface = r.surface;
   if (GLASS_TINTS.some(z => z[0] === r.glassTint)) o.glassTint = r.glassTint;
+  if (GLASS_OPTICS.some(z => z[0] === r.glassOptics)) o.glassOptics = r.glassOptics;
+  if (r.lastGlassSkin === 'liquid' || r.lastGlassSkin === 'glass') o.lastGlassSkin = r.lastGlassSkin;
+  if (r.lastClassicSkin === 'studio' || r.lastClassicSkin === 'editorial' || r.lastClassicSkin === 'bento') o.lastClassicSkin = r.lastClassicSkin;
+  if (BACKDROPS.some(z => z[0] === r.glassBackdrop)) o.glassBackdrop = r.glassBackdrop;
+  if (BACKDROPS.some(z => z[0] === r.classicBackdrop)) o.classicBackdrop = r.classicBackdrop;
   if (RADII.some(z => z[0] === r.radius)) o.radius = r.radius;
   if (WIDTHS.some(z => z[0] === r.width)) o.width = r.width;
   if (typeof r.motion === 'boolean') o.motion = r.motion;
@@ -10635,7 +10724,7 @@ function extractUICfg(u) {
   return {
     skin: u.skin, backdrop: u.backdrop, navMode: u.navMode, banner: u.banner, barStyle: u.barStyle,
     theme: u.theme, acc: u.acc, fs: u.fs, bgc: u.bgc, txtc: u.txtc,
-    font: u.font, hfont: u.hfont, cfont: u.cfont || '', chfont: u.chfont || '', density: u.density, surface: u.surface, glassTint: u.glassTint || 'balanced', radius: u.radius, width: u.width,
+    font: u.font, hfont: u.hfont, cfont: u.cfont || '', chfont: u.chfont || '', density: u.density, surface: u.surface, glassTint: u.glassTint || 'balanced', glassOptics: u.glassOptics || 'optics', lastGlassSkin: u.lastGlassSkin || 'liquid', lastClassicSkin: u.lastClassicSkin || 'studio', glassBackdrop: u.glassBackdrop || 'aurora', classicBackdrop: u.classicBackdrop || 'mesh', radius: u.radius, width: u.width,
     motion: u.motion, confetti: u.confetti, sound: u.sound !== false,
     crest: u.crest || 'none', flair: u.flair || '', cfStyle: u.cfStyle || 'subject',
     clockStyle: u.clockStyle || 'classic', chimePack: u.chimePack || 'classic', revDays: u.revDays,
@@ -10674,13 +10763,28 @@ function syncNavHost() {
   if (isSide && bar.parentElement !== hdr) hdr.append(bar);
   else if (!isSide && bar.parentElement !== shell) shell.insertBefore(bar, content);
 }
+let _lgNavPrevTab = '', _lgNavTimer = null;
 function moveNavPill() {
   const pill = $('#nav-pill'), active = $('#tab-' + tab), nav = $('#tabs');
   if (!pill || !active || !nav) return;
   const w = active.offsetWidth, ht = active.offsetHeight;
   if (!w || !ht) return;
+  const changed = _lgNavPrevTab && _lgNavPrevTab !== tab;
+  _lgNavPrevTab = tab;
+  const useLens = changed && ui.skin === 'liquid' && (ui.glassOptics || 'optics') === 'optics' && ui.motion !== false;
   pill.style.width = w + 'px'; pill.style.height = ht + 'px';
-  pill.style.transform = 'translate3d(' + active.offsetLeft + 'px,' + active.offsetTop + 'px,0)';
+  if (useLens) {
+    clearTimeout(_lgNavTimer);
+    pill.classList.add('lg-travel');
+    pill.style.transform = 'translate3d(' + active.offsetLeft + 'px,' + active.offsetTop + 'px,0) scale(1.06,1.16)';
+    _lgNavTimer = setTimeout(() => {
+      pill.classList.remove('lg-travel');
+      pill.style.transform = 'translate3d(' + active.offsetLeft + 'px,' + active.offsetTop + 'px,0)';
+    }, 240);
+  } else {
+    pill.classList.remove('lg-travel');
+    pill.style.transform = 'translate3d(' + active.offsetLeft + 'px,' + active.offsetTop + 'px,0)';
+  }
   pill.classList.add('ready');
 }
 function applyUI() {
@@ -10714,12 +10818,15 @@ function applyUI() {
   rs.setProperty('--hfont', headFam);
   rs.setProperty('--rad', rad[2] + 'px'); rs.setProperty('--rad-sub', rad[3] + 'px'); rs.setProperty('--rad-ctrl', rad[4] + 'px');
   rs.setProperty('--page-max', wd[2]);
+  const modeGrp = isGlassMode(ui.skin) ? 'glass' : 'classic';
   doc.setAttribute('data-theme', P.light ? 'light' : 'dark');
+  doc.setAttribute('data-mode-group', modeGrp);
   doc.setAttribute('data-skin', ui.skin);
   doc.setAttribute('data-backdrop', ui.backdrop);
   doc.setAttribute('data-nav', ui.navMode);
-  doc.setAttribute('data-surface', ui.surface);
+  doc.setAttribute('data-surface', modeGrp === 'classic' ? ui.surface : 'soft');
   doc.setAttribute('data-glass', ui.glassTint || 'balanced');
+  doc.setAttribute('data-optics', ui.glassOptics || 'optics');
   doc.setAttribute('data-density', ui.density);
   doc.setAttribute('data-motion', ui.motion ? 'on' : 'off');
   rs.fontSize = ui.fs + 'px'; curPal = P; inkCache.clear();
@@ -11154,13 +11261,40 @@ function renderSettings() {
       })(),
       motCard,
       brandCard,
-      mkSec('set-skin', card('Design skin & navigation', 'Switch the overall visual architecture, navigation layout, hero banner, and chapter bar style.',
-        h('div', { class: 'grid sm:grid-cols-2 gap-2.5' }, SKINS.map(([k, n, d]) => h('button', { type: 'button', class: 'skin-tile', 'aria-pressed': String(ui.skin === k), 'data-act': 'uiskin', 'data-id': k },
-          h('div', { class: 'font-semibold text-sm flex items-center justify-between gap-2' }, h('span', { text: n }), ui.skin === k ? h('span', { class: 'attempt-pill', text: 'ACTIVE' }) : null),
-          h('div', { class: 'text-xs mut', text: d })))),
-        (ui.skin === 'liquid' || ui.skin === 'glass') ? h('div', { class: 'sub flex flex-wrap items-center justify-between gap-2 text-xs' },
-          h('span', { class: 'font-medium', text: 'Glass clarity' }),
-          h('div', { class: 'flex flex-wrap gap-1.5' }, GLASS_TINTS.map(([k, n]) => h('button', { type: 'button', class: 'btn s', style: pressed((ui.glassTint || 'balanced') === k), 'aria-pressed': String((ui.glassTint || 'balanced') === k), 'data-act': 'uiglass', 'data-id': k, text: n })))) : null,
+      mkSec('set-skin', card('Visual Mode & Mood', 'Glass Modes and Classic Solid Modes are completely segregated — switch mood in 1 tap without any style collisions.',
+        (() => {
+          const inGlass = isGlassMode(ui.skin);
+          const glassSkins = SKINS.filter(([k]) => GLASS_SKIN_IDS.has(k));
+          const classicSkins = SKINS.filter(([k]) => !GLASS_SKIN_IDS.has(k));
+          const modeBtns = h('div', { class: 'mode-tabs', role: 'group', 'aria-label': 'Visual mode family' },
+            h('button', { type: 'button', class: 'mode-tab', 'aria-pressed': String(inGlass), 'data-act': 'uimodegrp', 'data-id': 'glass', text: '✨ Glass Modes' }),
+            h('button', { type: 'button', class: 'mode-tab', 'aria-pressed': String(!inGlass), 'data-act': 'uimodegrp', 'data-id': 'classic', text: '◼ Classic Modes' }));
+          const skinTile = ([k, n, d]) => h('button', { type: 'button', class: 'skin-tile', 'aria-pressed': String(ui.skin === k), 'data-act': 'uiskin', 'data-id': k },
+            h('div', { class: 'font-semibold text-sm flex items-center justify-between gap-2' }, h('span', { text: n }), ui.skin === k ? h('span', { class: 'attempt-pill', text: 'ACTIVE' }) : null),
+            h('div', { class: 'text-xs mut', text: d }));
+          const panel = inGlass
+            ? h('div', { class: 'mode-panel' },
+                h('div', { class: 'flex flex-wrap items-center justify-between gap-2' },
+                  h('span', { class: 'text-xs font-semibold uppercase tracking-wide mut', text: 'GLASS MOOD · TRANSLUCENT & REFRACTIVE' }),
+                  h('span', { class: 'text-xs mut', text: 'Isolated from Classic Flat/Outlined overrides' })),
+                h('div', { class: 'grid sm:grid-cols-2 gap-2.5' }, glassSkins.map(skinTile)),
+                h('div', { class: 'grid sm:grid-cols-2 gap-2.5 pt-2', style: 'border-top:1px solid var(--line)' },
+                  h('div', { class: 'grid gap-1.5 text-xs' },
+                    h('span', { class: 'font-medium', text: 'Glass clarity' }),
+                    h('div', { class: 'flex flex-wrap gap-1.5' }, GLASS_TINTS.map(([k, n]) => h('button', { type: 'button', class: 'btn s', style: pressed((ui.glassTint || 'balanced') === k), 'aria-pressed': String((ui.glassTint || 'balanced') === k), 'data-act': 'uiglass', 'data-id': k, text: n })))),
+                  ui.skin === 'liquid' ? h('div', { class: 'grid gap-1.5 text-xs' },
+                    h('span', { class: 'font-medium', text: 'Liquid optics & spring physics' }),
+                    h('div', { class: 'flex flex-wrap gap-1.5' }, GLASS_OPTICS.map(([k, n]) => h('button', { type: 'button', class: 'btn s', style: pressed((ui.glassOptics || 'optics') === k), 'aria-pressed': String((ui.glassOptics || 'optics') === k), 'data-act': 'uioptics', 'data-id': k, text: n })))) : null))
+            : h('div', { class: 'mode-panel' },
+                h('div', { class: 'flex flex-wrap items-center justify-between gap-2' },
+                  h('span', { class: 'text-xs font-semibold uppercase tracking-wide mut', text: 'CLASSIC MOOD · SOLID & CRISP' }),
+                  h('span', { class: 'text-xs mut', text: 'Zero glass blur overhead' })),
+                h('div', { class: 'grid sm:grid-cols-3 gap-2.5' }, classicSkins.map(skinTile)),
+                h('div', { class: 'grid gap-1.5 pt-2 text-xs', style: 'border-top:1px solid var(--line)' },
+                  h('span', { class: 'font-medium', text: 'Card surface finish (Classic only)' }),
+                  h('div', { class: 'flex flex-wrap gap-1.5' }, SURFACES.map(([k, n]) => h('button', { type: 'button', class: 'btn s', style: pressed(ui.surface === k), 'aria-pressed': String(ui.surface === k), 'data-act': 'uisurface', 'data-id': k, text: n })))));
+          return [modeBtns, panel];
+        })(),
         h('div', { class: 'grid sm:grid-cols-2 gap-3 pt-2', style: 'border-top:1px solid var(--line)' },
           h('div', { class: 'grid gap-1.5' }, h('h4', { class: 'text-sm font-medium', text: 'Desktop navigation' }),
             h('div', { class: 'flex flex-wrap gap-2' }, NAVMODES.map(([k, n]) => h('button', { type: 'button', class: 'btn s', style: pressed(ui.navMode === k), 'aria-pressed': String(ui.navMode === k), 'data-act': 'uinav', 'data-id': k, text: n })))),
@@ -11199,11 +11333,13 @@ function renderSettings() {
       mkSec('set-surface', card('Backdrop, surface & motion', 'Layer atmospheric textures behind cards, override card finish, adjust corners, and control motion.',
         h('div', { class: 'grid gap-2' }, h('h4', { class: 'text-sm font-medium', text: 'Background atmosphere' }),
           h('div', { class: 'flex flex-wrap gap-2' }, BACKDROPS.map(([k, n]) => h('button', { type: 'button', class: 'btn s', style: pressed(ui.backdrop === k), 'aria-pressed': String(ui.backdrop === k), 'data-act': 'uibackdrop', 'data-id': k, text: n })))),
-        (ui.skin === 'liquid' || ui.skin === 'glass') ? h('div', { class: 'grid gap-2 pt-2', style: 'border-top:1px solid var(--line)' },
-          h('h4', { class: 'text-sm font-medium', text: 'Glass translucency' }),
-          h('div', { class: 'flex flex-wrap gap-2' }, GLASS_TINTS.map(([k, n]) => h('button', { type: 'button', class: 'btn s', style: pressed((ui.glassTint || 'balanced') === k), 'aria-pressed': String((ui.glassTint || 'balanced') === k), 'data-act': 'uiglass', 'data-id': k, text: n })))) : null,
-        h('div', { class: 'grid gap-2 pt-2', style: 'border-top:1px solid var(--line)' }, h('h4', { class: 'text-sm font-medium', text: 'Card surface override' }),
-          h('div', { class: 'flex flex-wrap gap-2' }, SURFACES.map(([k, n]) => h('button', { type: 'button', class: 'btn s', style: pressed(ui.surface === k), 'aria-pressed': String(ui.surface === k), 'data-act': 'uisurface', 'data-id': k, text: n })))),
+        isGlassMode(ui.skin)
+          ? h('div', { class: 'grid gap-2 pt-2', style: 'border-top:1px solid var(--line)' },
+              h('h4', { class: 'text-sm font-medium', text: 'Glass clarity (active in Glass Modes)' }),
+              h('div', { class: 'flex flex-wrap gap-2' }, GLASS_TINTS.map(([k, n]) => h('button', { type: 'button', class: 'btn s', style: pressed((ui.glassTint || 'balanced') === k), 'aria-pressed': String((ui.glassTint || 'balanced') === k), 'data-act': 'uiglass', 'data-id': k, text: n }))))
+          : h('div', { class: 'grid gap-2 pt-2', style: 'border-top:1px solid var(--line)' },
+              h('h4', { class: 'text-sm font-medium', text: 'Card surface finish (active in Classic Modes)' }),
+              h('div', { class: 'flex flex-wrap gap-2' }, SURFACES.map(([k, n]) => h('button', { type: 'button', class: 'btn s', style: pressed(ui.surface === k), 'aria-pressed': String(ui.surface === k), 'data-act': 'uisurface', 'data-id': k, text: n })))),
         h('div', { class: 'grid gap-2 pt-2', style: 'border-top:1px solid var(--line)' }, h('h4', { class: 'text-sm font-medium', text: 'Corner roundness' }),
           h('div', { class: 'flex flex-wrap gap-2' }, RADII.map(([k, n]) => h('button', { type: 'button', class: 'btn s', style: pressed(ui.radius === k), 'aria-pressed': String(ui.radius === k), 'data-act': 'uiradius', 'data-id': k, text: n })))),
         h('div', { class: 'grid gap-2 pt-2', style: 'border-top:1px solid var(--line)' }, h('h4', { class: 'text-sm font-medium', text: 'Motion & celebrations' }),
@@ -12751,14 +12887,24 @@ function mergeBackup(cur, inc) { // returns { d, rep } or { err }. Never deletes
   }
   if (Array.isArray(inc.settings.breaks) && inc.settings.breaks.length) {
     ensureBreakFields(d.settings);
-    const bIds = new Set(d.settings.breaks.map(x => x.id));
+    const bSig = x => [x.date, x.startTime || '', x.endTime || '', x.tag, x.sec].join('|');
+    const bIds = new Set(d.settings.breaks.map(x => x.id)), bSigs = new Set(d.settings.breaks.map(bSig));
     for (const br0 of inc.settings.breaks) {
-      if (!bIds.has(br0.id) && d.settings.breaks.length < 3000) {
+      if (!bIds.has(br0.id) && !bSigs.has(bSig(br0)) && d.settings.breaks.length < 3000) {
         d.settings.breaks.push(JSON.parse(JSON.stringify(br0)));
-        bIds.add(br0.id); rep.any = true;
+        bIds.add(br0.id); bSigs.add(bSig(br0)); rep.any = true;
       }
     }
     d.settings.breaks.sort((a, b) => a.date.localeCompare(b.date) || (a.startTime || '').localeCompare(b.startTime || ''));
+  }
+  if (inc.settings.activeBreak && typeof inc.settings.activeBreak === 'object' && !Array.isArray(inc.settings.activeBreak)) {
+    const curAb = (d.settings.activeBreak && typeof d.settings.activeBreak === 'object') ? d.settings.activeBreak : null;
+    const incUpd = Number.isFinite(inc.settings.activeBreak.updatedAt) ? inc.settings.activeBreak.updatedAt : 0;
+    const curUpd = (curAb && Number.isFinite(curAb.updatedAt)) ? curAb.updatedAt : 0;
+    if (incUpd > curUpd) {
+      d.settings.activeBreak = JSON.parse(JSON.stringify(inc.settings.activeBreak));
+      rep.any = true;
+    }
   }
   if (inc.settings.breakCfg && typeof inc.settings.breakCfg === 'object' && !Array.isArray(inc.settings.breakCfg)) {
     ensureBreakFields(d.settings);
@@ -12995,7 +13141,7 @@ const actions = {
   brkset: () => breakSettingsModal(),
   brkdismiss: () => tmDismissBreak(),
   brklognow: () => tmLogBreakNow(),
-  brkaddtag: () => customBreakTagModal(newTid => { if (tm.brkStartAt) { tm.brkPreTag = newTid; saveTimer(); } if (tab === 'log') renderTimerBox(); else render(); toast('Added & selected custom break tag “' + breakTagMeta(newTid).name + '”!', null); }),
+  brkaddtag: () => customBreakTagModal(newTid => { if (tm.brkStartAt) { tm.brkPreTag = newTid; saveTimer(); syncActiveBreakToState(); } if (tab === 'log') renderTimerBox(); else render(); toast('Added & selected custom break tag “' + breakTagMeta(newTid).name + '”!', null); }),
   brkalarm: m => tmSetBreakAlarm(m),
   brkpretag: tid => tmSetBreakPreTag(tid),
   brklog: () => manualBreakModal(),
@@ -13125,15 +13271,37 @@ const actions = {
   budquiet: () => { saveShopPatch(s => { s.buddy.quiet = !s.buddy.quiet; }); if (tab === 'log') renderTimerBox(); },
   vopen: id => viewModal(id || null),
   vclear: id => { if (id) delete vSubj[id]; else vGlobal = { ...VDEF }; saveView(); renderSyllabus(); },
+  uimodegrp: grp => {
+    if (grp === 'glass') {
+      const sk = (ui.lastGlassSkin === 'glass' || ui.lastGlassSkin === 'liquid') ? ui.lastGlassSkin : 'liquid';
+      const bd = BACKDROPS.some(z => z[0] === ui.glassBackdrop) ? ui.glassBackdrop : (sk === 'liquid' ? 'aurora' : 'mesh');
+      uiSet({ skin: sk, backdrop: bd, lastGlassSkin: sk }, '[data-act=uimodegrp][data-id=glass]');
+    } else {
+      const sk = (ui.lastClassicSkin === 'editorial' || ui.lastClassicSkin === 'bento' || ui.lastClassicSkin === 'studio') ? ui.lastClassicSkin : 'studio';
+      const bd = BACKDROPS.some(z => z[0] === ui.classicBackdrop) ? ui.classicBackdrop : 'mesh';
+      uiSet({ skin: sk, backdrop: bd, lastClassicSkin: sk }, '[data-act=uimodegrp][data-id=classic]');
+    }
+  },
   uiskin: v => {
     const patch = { skin: v };
-    if (v === 'liquid') { patch.surface = 'soft'; if (ui.backdrop !== 'aurora') patch.backdrop = 'aurora'; }
-    else if (v === 'glass') { patch.surface = 'soft'; if (ui.backdrop === 'clean') patch.backdrop = 'mesh'; }
-    if (v === 'editorial' && ui.hfont === 'jakarta') patch.hfont = 'playfair';
+    if (GLASS_SKIN_IDS.has(v)) {
+      patch.lastGlassSkin = v;
+      if (v === 'liquid' && ui.backdrop === 'clean') { patch.backdrop = 'aurora'; patch.glassBackdrop = 'aurora'; }
+      else if (v === 'glass' && ui.backdrop === 'clean') { patch.backdrop = 'mesh'; patch.glassBackdrop = 'mesh'; }
+    } else {
+      patch.lastClassicSkin = v;
+      if (v === 'editorial' && ui.hfont === 'jakarta') patch.hfont = 'playfair';
+    }
     uiSet(patch, '[data-act=uiskin][data-id="' + v + '"]');
   },
-  uiglass: v => uiSet({ glassTint: v, surface: 'soft' }, '[data-act=uiglass][data-id="' + v + '"]'),
-  uibackdrop: v => uiSet({ backdrop: v }, '[data-act=uibackdrop][data-id="' + v + '"]'),
+  uiglass: v => uiSet({ glassTint: v }, '[data-act=uiglass][data-id="' + v + '"]'),
+  uioptics: v => uiSet({ glassOptics: v }, '[data-act=uioptics][data-id="' + v + '"]'),
+  uibackdrop: v => {
+    const patch = { backdrop: v };
+    if (isGlassMode(ui.skin)) patch.glassBackdrop = v;
+    else patch.classicBackdrop = v;
+    uiSet(patch, '[data-act=uibackdrop][data-id="' + v + '"]');
+  },
   uinav: v => uiSet({ navMode: v }, '[data-act=uinav][data-id="' + v + '"]'),
   uibar: v => uiSet({ barStyle: v }, '[data-act=uibar][data-id="' + v + '"]'),
   uibanner: () => uiSet({ banner: !ui.banner }, '[data-act=uibanner]'),
@@ -13171,13 +13339,33 @@ function initializeApp() {
   loadData();
   reconcileAwards({ quiet: true });
   applyBrand(state.settings);
-  loadSticky(); loadTimer();
+  loadSticky(); loadTimer(); hydrateActiveBreakFromState();
+  // Lightweight pointer-reactive specular sheen (ONLY active in Liquid Glass + Refractive Optics on fine desktop pointers)
+  let _lgLitEl = null;
+  if (typeof window !== 'undefined' && window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+    document.addEventListener('pointermove', e => {
+      if (ui.skin !== 'liquid' || (ui.glassOptics || 'optics') !== 'optics' || ui.motion === false) {
+        if (_lgLitEl) { _lgLitEl.classList.remove('lg-lit'); _lgLitEl = null; }
+        return;
+      }
+      const el = e.target && e.target.closest ? e.target.closest('.card,.hero-bar') : null;
+      if (_lgLitEl && _lgLitEl !== el) _lgLitEl.classList.remove('lg-lit');
+      _lgLitEl = el;
+      if (el) {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--lg-x', (e.clientX - r.left).toFixed(0) + 'px');
+        el.style.setProperty('--lg-y', (e.clientY - r.top).toFixed(0) + 'px');
+        el.classList.add('lg-lit');
+      }
+    }, { passive: true });
+    document.addEventListener('pointerleave', () => { if (_lgLitEl) { _lgLitEl.classList.remove('lg-lit'); _lgLitEl = null; } }, { passive: true });
+  }
   try { if (navigator.storage && navigator.storage.persist) navigator.storage.persist(); } catch (_) {} // ask the browser not to evict this data
   window.addEventListener('storage', e => { // another tab of this app saved: pick up its data so this tab never overwrites it with stale state
     if (e.key === TM_KEY && e.newValue !== null) { loadTimer(); tmEnsureLoop(); renderExam(); if (tab === 'log') renderTimerBox(); return; }
     if (e.key === UI_KEY && e.newValue !== null) { loadUI(); applyUI(); if (tab === 'settings') renderSettings(); else render(); return; }
     if (e.key !== KEY || e.newValue === null || locked()) return; const p = parseBackup(e.newValue);
-    if (p.d) { state = p.d; bumpStateRev(); syncSubjects(state.settings); updateBin(); render(); toast('Updated from another tab.', null); } else warn('Another tab saved data this tab could not read. Reload this page before editing.');
+    if (p.d) { state = p.d; bumpStateRev(); syncSubjects(state.settings); hydrateActiveBreakFromState(); updateBin(); render(); toast('Updated from another tab.', null); } else warn('Another tab saved data this tab could not read. Reload this page before editing.');
   });
   document.addEventListener('click', e => { const t = e.target.closest('[data-act]'); if (t && t.type !== 'checkbox' && actions[t.dataset.act]) actions[t.dataset.act](t.dataset.id); });
   document.addEventListener('change', e => { const t = e.target; if (t.dataset && t.dataset.act === 'chgroup') { fail(setChapterGroup([t.dataset.id], t.value || null)); renderSyllabus(); refocus('select[data-act=chgroup][data-id="' + t.dataset.id + '"]'); return; }
